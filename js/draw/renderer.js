@@ -1,7 +1,7 @@
 // Renders one frame of the animatic at time t. Pure function of (project, timeline, t) → deterministic,
 // so the browser preview, the motion checks and the cloud render all see the same pictures.
 import { drawCharacter, pose, lifeFor, proportions } from './character.js';
-import { drawPlace } from './places.js';
+import { drawPlace, drawDog } from './places.js';
 import { drawProp, setFont, roundRect, FONT } from './props.js';
 import { shotAt, wordAt } from '../analysis.js';
 import { clamp, ease, noise1, lerp } from '../util.js';
@@ -14,12 +14,12 @@ function camFor(p, entry, lt) {
   const s = entry.shot;
   const dur = Math.max(0.5, entry.dur);
   const u = ease.inOut(clamp(lt / (dur + DISSOLVE), 0, 1));
-  const main = s.angle === 'ots' ? s.chars[1] || s.chars[0] : s.chars[0];
+  const main = (s.focus && s.chars.find((c) => c.id === s.focus)) || (s.angle === 'ots' ? s.chars[1] || s.chars[0] : s.chars[0]);
   const mx = main ? charX(main, lt) : 0;
   const mc = main ? p.characters.find((c) => c.id === main.id) : null;
   const P = mc ? proportions(mc) : null;
   const hScale = mc ? (CHAR_H * (mc.height || 1) * (mc.age === 'child' ? 0.72 : 1)) / 100 : 7.2;
-  const headY = P ? P.headY * hScale : -600;
+  const headY = (P ? P.headY * hScale : -600) + (main ? charY(main, lt) : 0);
   let c;
   switch (s.angle) {
     case 'wide': c = { z: 0.82, cx: mx * 0.4, cy: -600 }; break;
@@ -31,6 +31,9 @@ function camFor(p, entry, lt) {
     case 'macro': c = { z: 1.0, cx: 0, cy: -500 }; break;
     default: c = { z: 1.28, cx: mx, cy: headY + 330 }; // medium
   }
+  if (s.zoom) c.z *= s.zoom;
+  if (s.camX !== undefined) c.cx = s.camX;
+  if (s.camY !== undefined) c.cy = s.camY;
   switch (s.move) {
     case 'push-in': c.z *= 1 + 0.15 * u; break;
     case 'pull-out': c.z *= 1.15 - 0.15 * u; break;
@@ -44,10 +47,30 @@ function camFor(p, entry, lt) {
 }
 
 function charX(sc, lt) {
-  const base = (sc.x || 0) * 520;
+  let base = (sc.x || 0) * 520;
+  if (sc.runTo && lt > (sc.runAt || 0)) base += sc.runTo * 1300 * ease.inOut(clamp((lt - (sc.runAt || 0)) / 1.3, 0, 1)); // runs off
   if (!sc.enterFrom) return base;
   const k = ease.out(clamp(lt / 1.1, 0, 1));
   return lerp(base + sc.enterFrom * 700, base, k);
+}
+
+// vertical offset: seated inside the car (sc.y) and ducking down from sc.duckAt seconds
+function charY(sc, lt) {
+  let y = sc.y || 0;
+  if (sc.duckAt !== undefined && sc.duckAt !== null && sc.duckAt !== '') y += 190 * ease.antic(clamp((lt - sc.duckAt) / 0.45, 0, 1));
+  return y;
+}
+
+function isMoving(sc, lt) {
+  return (sc.enterFrom && lt < 1.1) || (sc.runTo && lt > (sc.runAt || 0) && lt < (sc.runAt || 0) + 1.3);
+}
+
+// HUD smoke meter value (0-100) at time t
+export function meterAt(p, t) {
+  const keys = p.hud?.meter?.keys || [];
+  if (!keys.length || t < keys[0][0]) return 0;
+  for (let i = 0; i < keys.length - 1; i++) if (t < keys[i + 1][0]) return lerp(keys[i][1], keys[i + 1][1], (t - keys[i][0]) / (keys[i + 1][0] - keys[i][0]));
+  return keys[keys.length - 1][1];
 }
 
 function layerTransform(ctx, S, cam, d, shake) {
@@ -83,11 +106,12 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
   s.chars.forEach((sc, idx) => {
     const inFg = s.angle === 'ots' && idx === 0 && s.chars.length > 1;
     if ((which === 'fg') !== inFg) return;
+    if (!inFg && (which === 'front') !== !!sc.front) return;
     const ch = p.characters.find((c) => c.id === sc.id);
     if (!ch) return;
     const life = lifeFor(ch, t);
     const x = charX(sc, lt);
-    const moving = sc.enterFrom && lt < 1.1;
+    const moving = isMoving(sc, lt);
     const gestT = clamp(lt / 0.36, 0, 1);
     const talk = speakingAmount(p, tl, sc, t, opts);
     let squash = 0, browPop = 0;
@@ -102,7 +126,8 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     const spk = s.chars.find((o) => o !== sc && speakingAmount(p, tl, o, t, opts) > 0);
     if (spk) lookX = Math.sign(charX(spk, lt) - x) * 1.8;
     let facing = 1;
-    if (moving) facing = Math.sign(-sc.enterFrom) || 1;
+    if (moving) facing = sc.runTo && lt > (sc.runAt || 0) ? Math.sign(sc.runTo) : Math.sign(-sc.enterFrom) || 1;
+    else if (sc.facing) facing = sc.facing;
     else if (sc.view === 'three' || sc.view === 'side') {
       const other = s.chars.find((o) => o !== sc);
       facing = other ? Math.sign(charX(other, lt) - x) || 1 : x > 0 ? -1 : 1;
@@ -111,12 +136,13 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     const po = pose({
       view: sc.view, facing, expr: sc.expr, arm: sc.arm, armT: sc.arm === 'down' ? 1 : ease.antic(gestT), held: sc.held || 'none',
       heldText, talk, blink: sc.expr === 'shocked' && lt < 1 ? 0 : life.blink, lookX, lookY: life.lookY,
-      tilt: life.sway * 0.4 + talk * 0.15, lean: moving ? 0.25 * -Math.sign(sc.enterFrom) * -1 : 0,
-      walk: moving ? 1 : 0, walkPhase: lt * 9, squash, browPop, t,
+      tilt: life.sway * 0.4 + talk * 0.15, lean: moving ? 0.3 : 0,
+      walk: moving ? 1 : 0, walkPhase: lt * (sc.runTo ? 14 : 9), squash, browPop, t,
     });
     ctx.save();
+    if (sc.y && !inFg) { ctx.beginPath(); ctx.rect(x - 900, -4000, 1800, 4000 - 210); ctx.clip(); } // seated in the car: nothing below the sill
     if (inFg) { ctx.translate((opts.cam?.cx || 0) * 1.45 - 330, 560); ctx.scale(1.6, 1.6); }
-    const r = drawCharacter(ctx, ch, po, { x: inFg ? 0 : x, y: 0, height: CHAR_H, ink: p0.ink, outline: p0.outline });
+    const r = drawCharacter(ctx, ch, po, { x: inFg ? 0 : x, y: inFg ? 0 : charY(sc, lt), height: CHAR_H, ink: p0.ink, outline: p0.outline, shadow: !sc.y });
     // where is the head on screen? (frame check: a person in frame)
     const m = ctx.getTransform();
     const hy = r.headY, hx = inFg ? 0 : x;
@@ -135,6 +161,10 @@ function drawMacro(ctx, p, entry, lt, t, S) {
   ctx.translate(W / 2 + noise1(t * 1.2, 4) * 8, H * 0.43 + bob);
   ctx.scale(z, z); ctx.rotate(sway);
   const ink = p.series.ink;
+  const kind = s.prop.kind !== 'none' ? s.prop.kind : 'phone';
+  const G = { phone: [-205, 60, 760], battery: [-430, -120, 760], lock: [-300, 20, 620], buckle: [-150, 300, 700], hammer: [-75, 170, 760],
+    sack: [-320, -60, 700], paper: [-300, -100, 760], key: [-180, -20, 600], cup: [-240, -60, 700], vent: null }[kind] ?? [-205, 60, 760];
+  if (!G || s.prop.noHand) { drawProp(ctx, kind, { size: kind === 'sign' ? 520 : 760, text: s.prop.text, t, ink, lw: 9 }); return; }
   // arm from the bottom: one jointed drawing (forearm + cuff over the wrist), fist closes over the prop
   ctx.lineCap = 'round';
   ctx.strokeStyle = ink; ctx.lineWidth = 200; ctx.beginPath(); ctx.moveTo(170, 1200); ctx.lineTo(70, 330); ctx.stroke();
@@ -143,11 +173,10 @@ function drawMacro(ctx, p, entry, lt, t, S) {
   ctx.beginPath(); ctx.ellipse(40, 240, 120, 100, -0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); // palm
   ctx.strokeStyle = ink; ctx.lineWidth = 200; ctx.beginPath(); ctx.moveTo(110, 520); ctx.lineTo(85, 380); ctx.stroke();
   ctx.strokeStyle = holder.shirt; ctx.lineWidth = 186; ctx.stroke(); // cuff over the wrist
-  const kind = s.prop.kind !== 'none' ? s.prop.kind : 'phone';
-  drawProp(ctx, kind, { size: kind === 'sign' ? 520 : 760, text: s.prop.text, t, ink, lw: 9 });
+  drawProp(ctx, kind, { size: kind === 'sign' ? 520 : G[2], text: s.prop.text, t, ink, lw: 9 });
   // fingers over the prop, thumb inside
   ctx.fillStyle = holder.skin; ctx.strokeStyle = ink; ctx.lineWidth = 8;
-  for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.ellipse(-205, 60 + i * 62, 52, 30, 0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+  for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.ellipse(G[0], G[1] + i * 62, 52, 30, 0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
   ctx.beginPath(); ctx.ellipse(210, 170, 40, 62, -0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   // screen glow + tap ripple on the trigger word
   if (lt >= 0 && lt < 0.6 && kind === 'phone') {
@@ -161,12 +190,24 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
   const s = entry.shot;
   const lt = t - entry.start;
   const cam = camFor(p, entry, lt);
-  const amp = (p.series.shake ?? 0.2) * 22;
-  const shake = { x: noise1(t * 1.6, 1) * amp, y: noise1(t * 1.3, 2) * amp };
+  const fx = s.fx || {};
+  const since = (k) => (fx[k] === undefined || fx[k] === null ? null : lt - fx[k]);
+  let amp = (p.series.shake ?? 0.2) * 22;
+  for (const k of ['shake', 'doorbreak', 'kick']) { const d = since(k); if (d !== null && d >= 0 && d < 0.7) amp += 60 * (1 - d / 0.7); } // a shock gets a real shake
+  const shake = { x: noise1(t * 1.6, 1) * amp + (amp > 30 ? Math.sin(t * 60) * amp * 0.4 : 0), y: noise1(t * 1.3, 2) * amp };
   info.cam = cam;
-  const po = { light: s.light, sign: s.sign, signX: s.signX, noSofa: false };
+  const fireD = since('fire');
+  const po = { light: s.light, sign: s.sign, signX: s.signX, noSofa: false, doorBreak: since('doorbreak'),
+    fire: fireD === null ? 0 : clamp(fireD / 1.2, 0, 1) + (s.fireLevel || 0), dog: s.dog, dogX: s.dogX, hay: s.hay, hayX: s.hayX, car: s.car, carX: s.carX,
+    smoke: s.smoke ? meterAt(p, t) / 100 : 0, bonnet: s.bonnet ? clamp((lt - (s.bonnet || 0)) / 0.5, 0, 1) : 0, tumX: s.tumX, cracked: s.cracked };
   ctx.save();
-  if (s.angle === 'macro') {
+  if (s.place === 'dash') {
+    drawDash(ctx, p, entry, lt, t, S, shake, fx);
+    info.heads.push({ name: 'hands', x: W / 2, y: H * 0.75, r: 150, hand: true });
+  } else if (s.place === 'mascot') {
+    drawMascot(ctx, p, lt, t, S);
+    info.heads.push({ name: 'mascot', x: W / 2, y: H * 0.45, r: 200 });
+  } else if (s.angle === 'macro') {
     blurLayer(ctx, 10, (b, s2) => {
       layerTransform(b, s2, { z: 1.6, cx: Math.sin(t * 0.4) * 60, cy: -900 }, 0.6, shake);
       drawPlace(b, s.place, 'bg', t, po); drawPlace(b, s.place, 'mid', t, po);
@@ -179,6 +220,8 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
     layerTransform(ctx, S, cam, 0.55, shake); drawPlace(ctx, s.place, 'bg', t, po);
     layerTransform(ctx, S, cam, 1, shake); drawPlace(ctx, s.place, 'mid', t, po);
     drawChars(ctx, p, tl, entry, lt, t, 'mid', { ...opts, S, cam }, info);
+    drawPlace(ctx, s.place, 'over', t, po);
+    drawChars(ctx, p, tl, entry, lt, t, 'front', { ...opts, S, cam }, info);
     // foreground: drawn small and scaled up = a cheap, soft depth-of-field blur
     blurLayer(ctx, 4, (b, s2) => {
       layerTransform(b, s2, cam, 1.45, shake); drawPlace(b, s.place, 'fg', t, po);
@@ -191,6 +234,183 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
   const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.75);
   g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(15,5,30,0.38)');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+
+// ---------- driver's view (POV): windscreen, dashboard, steering wheel, hands ----------
+function drawDash(ctx, p, entry, lt, t, S, shake, fx) {
+  const s = entry.shot;
+  const ink = p.series.ink;
+  const z = 1 + 0.05 * ease.inOut(clamp(lt / Math.max(1, entry.dur), 0, 1));
+  const scr = () => ctx.setTransform(S * z, 0, 0, S * z, S * (W / 2 - (W / 2) * z + shake.x), S * (H / 2 - (H / 2) * z + shake.y));
+  // outside, seen through the glass
+  ctx.setTransform(S * 0.6, 0, 0, S * 0.6, S * (W / 2 + shake.x * 0.4 + Math.sin(t * 0.3) * 20), S * (930 + shake.y * 0.4));
+  drawPlace(ctx, 'village', 'bg', t, {});
+  drawPlace(ctx, 'village', 'mid', t, { hay: s.hay ?? false, fire: s.fireLevel || 0 });
+  if (s.dog) drawDog(ctx, 300, 120, 1.2, t);
+  scr();
+  // smoke inside the cabin, on the glass
+  const sm = meterAt(p, t) / 100;
+  if (sm > 0) {
+    ctx.fillStyle = `rgba(200,200,205,${sm * 0.45})`; ctx.fillRect(0, 0, W, 920);
+    for (let i = 0; i < 10; i++) { ctx.globalAlpha = 0.3 * sm; ctx.fillStyle = '#f1f1f1'; ctx.beginPath(); ctx.arc((i * 137 + t * 40) % 1200 - 60, 200 + (i * 71) % 600 + Math.sin(t + i) * 30, 120, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+  // the kick: chappal comes up, hits the glass on fx.kick, glass cracks and stays cracked
+  const kick = fx.kick;
+  const hitP = { x: 540, y: 470 };
+  const crackAt = kick ?? (s.cracked ? -10 : null);
+  if (crackAt !== null && crackAt !== undefined && lt >= crackAt) {
+    const k = clamp((lt - crackAt) / 0.15, 0, 1);
+    ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = 5;
+    for (let i = 0; i < 11; i++) {
+      const a = i * 0.57 + 0.2; let x = hitP.x, y = hitP.y; ctx.beginPath(); ctx.moveTo(x, y);
+      for (let j = 1; j <= 4; j++) { x = hitP.x + Math.cos(a + (j % 2 ? 0.08 : -0.06)) * j * 90 * k; y = hitP.y + Math.sin(a + (j % 2 ? 0.08 : -0.06)) * j * 70 * k; ctx.lineTo(x, y); }
+      ctx.stroke();
+    }
+    for (const rr of [50, 110]) { ctx.beginPath(); ctx.ellipse(hitP.x, hitP.y, rr * k, rr * 0.8 * k, 0, 0, 7); ctx.stroke(); }
+  }
+  if (kick !== undefined && kick !== null) {
+    const d = lt - (kick - 0.35);
+    if (d > 0 && d < 1.2) {
+      const k = d < 0.35 ? ease.out(d / 0.35) : d < 0.6 ? 1 : 1 - ease.inOut((d - 0.6) / 0.5);
+      const fxp = lerp(-150, hitP.x - 40, k), fyp = lerp(1500, hitP.y + 60, k);
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = ink; ctx.lineWidth = 190; ctx.beginPath(); ctx.moveTo(-250, 1900); ctx.lineTo(fxp - 60, fyp + 140); ctx.stroke();
+      ctx.strokeStyle = '#f8f9fa'; ctx.lineWidth = 176; ctx.stroke(); // white pajama
+      ctx.save(); ctx.translate(fxp, fyp); ctx.rotate(-0.7);
+      ctx.fillStyle = '#7b4a2a'; ctx.beginPath(); ctx.ellipse(0, 0, 80, 150, 0, 0, 7); ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = ink; ctx.stroke(); // chappal sole
+      ctx.fillStyle = '#d9a07a'; ctx.beginPath(); ctx.ellipse(0, 10, 62, 128, 0, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#5c3a21'; ctx.lineWidth = 18; ctx.beginPath(); ctx.moveTo(-60, -20); ctx.lineTo(60, -20); ctx.stroke();
+      ctx.restore();
+    }
+  }
+  // windscreen frame + mirror
+  ctx.fillStyle = '#161a33';
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, 70); ctx.lineTo(0, 70); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(170, 0); ctx.lineTo(40, 920); ctx.lineTo(0, 920); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W, 0); ctx.lineTo(W - 170, 0); ctx.lineTo(W - 40, 920); ctx.lineTo(W, 920); ctx.fill();
+  roundRect(ctx, 420, 70, 240, 80, 20); ctx.fillStyle = '#2b2d42'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = ink; ctx.stroke();
+  ctx.fillStyle = 'rgba(150,180,255,0.35)'; roundRect(ctx, 432, 82, 216, 56, 14); ctx.fill();
+  // dashboard
+  ctx.beginPath(); ctx.moveTo(0, 940); ctx.quadraticCurveTo(W / 2, 830, W, 940); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+  ctx.fillStyle = '#232a4d'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = ink; ctx.stroke();
+  for (const [gx, max] of [[300, 160], [780, 8]]) {
+    ctx.beginPath(); ctx.arc(gx, 1130, 150, 0, 7); ctx.fillStyle = '#0d1b3e'; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = '#8d99ae'; ctx.stroke();
+    ctx.fillStyle = '#e9ecef'; ctx.font = `800 26px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let i = 0; i <= 8; i++) { const a = Math.PI * (0.75 + i * 0.1875); ctx.fillText(String(Math.round(max * i / 8)), gx + Math.cos(a) * 112, 1130 + Math.sin(a) * 112); }
+    const a = Math.PI * 0.75 + Math.abs(Math.sin(t * 7)) * 0.02; // engine dead: needles on zero
+    ctx.strokeStyle = '#ff4d4d'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(gx, 1130); ctx.lineTo(gx + Math.cos(a) * 120, 1130 + Math.sin(a) * 120); ctx.stroke();
+  }
+  const blink = Math.sin(t * 8) > 0;
+  ctx.beginPath(); ctx.arc(540, 1080, 52, 0, 7); ctx.fillStyle = blink ? '#ff2e3f' : '#5a1a22'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = ink; ctx.stroke();
+  roundRect(ctx, 510, 1062, 60, 36, 6); ctx.fillStyle = blink ? '#fff' : '#bbb'; ctx.fill();
+  ctx.fillStyle = '#e9ecef'; ctx.font = `900 26px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('BATTERY', 540, 1168);
+  // steering wheel
+  const grip = fx.grip !== undefined && lt >= fx.grip && lt < fx.grip + 0.9 ? Math.sin((lt - fx.grip) * 40) * 12 : 0;
+  ctx.save(); ctx.translate(540 + grip, 1640); ctx.rotate(Math.sin(t * 1.1) * 0.03 + grip * 0.004);
+  ctx.lineWidth = 90; ctx.strokeStyle = ink; ctx.beginPath(); ctx.arc(0, 0, 340, 0, 7); ctx.stroke();
+  ctx.lineWidth = 74; ctx.strokeStyle = '#2b2d42'; ctx.stroke();
+  for (const a of [Math.PI, 0, Math.PI / 2]) { ctx.lineWidth = 60; ctx.strokeStyle = '#2b2d42'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * 320, Math.sin(a) * 320); ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(0, 0, 120, 0, 7); ctx.fillStyle = '#3d405b'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = ink; ctx.stroke();
+  ctx.restore();
+  // seat belt + buckle on the right
+  ctx.strokeStyle = '#3a3a48'; ctx.lineWidth = 60; ctx.beginPath(); ctx.moveTo(1120, 760); ctx.lineTo(930, 1980); ctx.stroke();
+  ctx.save(); ctx.translate(985, 1290); ctx.rotate(0.15 + Math.sin(t * 2) * 0.05); drawProp(ctx, 'buckle', { size: 170, t, ink, lw: 7 }); ctx.restore();
+  // driver's hands on the wheel (grey sleeves)
+  const tum = p.characters.find((c) => /tum|papa/i.test(c.name)) || { skin: '#d9a07a', shirt: '#8d99ae' };
+  for (const [hx, hy, ox] of [[270, 1380, -60], [810, 1380, 1140]]) {
+    const jx = hx + grip + Math.sin(t * 2.3 + hx) * 4;
+    ctx.lineCap = 'round'; ctx.strokeStyle = ink; ctx.lineWidth = 180; ctx.beginPath(); ctx.moveTo(ox, 2050); ctx.lineTo(jx, hy + 60); ctx.stroke();
+    ctx.strokeStyle = tum.shirt; ctx.lineWidth = 166; ctx.stroke();
+    ctx.fillStyle = tum.skin; ctx.lineWidth = 8; ctx.strokeStyle = ink;
+    ctx.beginPath(); ctx.ellipse(jx, hy, 78, 66, 0, 0, 7); ctx.fill(); ctx.stroke();
+    for (let f = 0; f < 4; f++) { ctx.beginPath(); ctx.moveTo(jx - 55 + f * 36, hy - 40); ctx.lineTo(jx - 55 + f * 36, hy + 10); ctx.stroke(); }
+  }
+}
+
+// ---------- end sting: the series mascot pops up ----------
+function drawMascot(ctx, p, lt, t, S) {
+  ctx.setTransform(S, 0, 0, S, 0, 0);
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2a1f5e'); g.addColorStop(1, '#5b3fa0');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 30; i++) { ctx.globalAlpha = 0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i)); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc((i * 211) % W, (i * 397) % H, 3, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  const k = ease.antic(clamp(lt / 0.5, 0, 1));
+  ctx.translate(W / 2, 900 + (1 - k) * 700); ctx.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k); ctx.rotate(Math.sin(t * 3) * 0.05);
+  const ink = p.series.ink;
+  for (const sd of [-1, 1]) {
+    ctx.strokeStyle = ink; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(sd * 90, -220); ctx.quadraticCurveTo(sd * 140, -340, sd * 120 + Math.sin(t * 6 + sd) * 20, -400); ctx.stroke();
+    ctx.beginPath(); ctx.arc(sd * 120 + Math.sin(t * 6 + sd) * 20, -410, 34, 0, 7); ctx.fillStyle = '#ffd23f'; ctx.fill(); ctx.lineWidth = 8; ctx.stroke();
+  }
+  ctx.beginPath(); ctx.ellipse(0, 0, 270, 250, 0, 0, 7); ctx.fillStyle = '#7ee08a'; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = ink; ctx.stroke();
+  const bl = (t % 3) < 0.12;
+  for (const sd of [-1, 1]) {
+    ctx.beginPath(); ctx.ellipse(sd * 95, -20, 62, bl ? 6 : 80, 0, 0, 7); ctx.fillStyle = '#1b1320'; ctx.fill();
+    if (!bl) { ctx.beginPath(); ctx.arc(sd * 95 + 18, -50, 18, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); }
+  }
+  ctx.strokeStyle = ink; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(0, 90, 70, 0.2, Math.PI - 0.2); ctx.stroke();
+  ctx.setTransform(S, 0, 0, S, 0, 0);
+  ctx.globalAlpha = clamp((lt - 0.3) / 0.3, 0, 1);
+  ctx.font = `900 92px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.lineWidth = 18; ctx.strokeStyle = '#000'; ctx.strokeText(p.hud?.series || 'Agyani Paheli', W / 2, 1380);
+  ctx.fillStyle = '#7ee08a'; ctx.fillText(p.hud?.series || 'Agyani Paheli', W / 2, 1380);
+  ctx.globalAlpha = 1;
+}
+
+// ---------- series HUD: tag, goal, smoke meter, answer options, big cards ----------
+function pill(ctx, x, y, text, { bg = 'rgba(15,12,30,0.78)', fg = '#fff', size = 34, align = 'left', icon = null } = {}) {
+  ctx.font = `900 ${size}px ${FONT}`;
+  const w = ctx.measureText(text).width + size * 1.1 + (icon ? size * 1.2 : 0), hh = size * 1.55;
+  const x0 = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
+  roundRect(ctx, x0, y - hh / 2, w, hh, hh / 2); ctx.fillStyle = bg; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.stroke();
+  let tx = x0 + size * 0.55;
+  if (icon) { icon(tx + size * 0.45, y, size * 0.45); tx += size * 1.2; }
+  ctx.fillStyle = fg; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(text, tx, y + 2);
+  return w;
+}
+
+export function drawHud(ctx, p, t) {
+  const hud = p.hud;
+  if (!hud) return;
+  ctx.save();
+  if (hud.tag) pill(ctx, 40, 110, hud.tag, { size: 36, icon: (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = '#7ee08a'; ctx.fill(); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(x - r * 0.35, y, r * 0.22, 0, 7); ctx.arc(x + r * 0.35, y, r * 0.22, 0, 7); ctx.fill(); } });
+  if (hud.objective && t >= hud.objective.from) {
+    const k = ease.out(clamp((t - hud.objective.from) / 0.3, 0, 1));
+    ctx.globalAlpha = k; pill(ctx, 40 - (1 - k) * 60, 190, hud.objective.text, { size: 32, bg: 'rgba(42,157,143,0.92)' }); ctx.globalAlpha = 1;
+  }
+  const m = meterAt(p, t);
+  if (hud.meter && t >= hud.meter.keys[0][0]) {
+    const label = `${hud.meter.label} ${Math.round(m / 5) * 5}%`;
+    const pulse = m > 60 ? 1 + 0.05 * Math.sin(t * 10) : 1;
+    ctx.save(); ctx.translate(1040, 110); ctx.scale(pulse, pulse);
+    pill(ctx, 0, 0, label, { size: 42, align: 'right', bg: m > 60 ? 'rgba(214,40,57,0.92)' : 'rgba(15,12,30,0.8)' });
+    ctx.restore();
+    ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.fillRect(700, 160, 340, 14);
+    ctx.fillStyle = m > 60 ? '#ff4d4d' : '#ced4da'; ctx.fillRect(700, 160, 340 * m / 100, 14);
+  }
+  (hud.options || []).forEach((o, i) => {
+    if (t < o.at) return;
+    const k = ease.antic(clamp((t - o.at) / 0.35, 0, 1));
+    const hi = (o.hi || []).some(([a, b]) => t >= a && t < b);
+    ctx.save(); ctx.translate(W / 2, 1320 + i * 92); ctx.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k); ctx.globalAlpha = clamp(k, 0, 1);
+    pill(ctx, 0, 0, o.text, { size: 44, align: 'center', bg: hi ? 'rgba(255,210,63,0.98)' : 'rgba(255,255,255,0.95)', fg: '#1f1a2e',
+      icon: (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r * 1.05, 0, 7); ctx.fillStyle = hi ? '#1f1a2e' : '#ffd23f'; ctx.fill(); ctx.fillStyle = hi ? '#ffd23f' : '#1f1a2e'; ctx.font = `900 ${r * 1.5}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(o.n), x, y + 2); ctx.font = `900 44px ${FONT}`; } });
+    ctx.restore();
+  });
+  for (const c of hud.cards || []) {
+    if (t < c.from || t >= c.to) continue;
+    const k = ease.antic(clamp((t - c.from) / 0.35, 0, 1));
+    const out = clamp((c.to - t) / 0.2, 0, 1);
+    ctx.save(); ctx.translate(W / 2, c.y || 330); ctx.scale(k, k); ctx.globalAlpha = out;
+    ctx.font = `900 ${c.size || 78}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    (c.lines || [c.text]).forEach((ln, i, arr) => {
+      const y = (i - (arr.length - 1) / 2) * (c.size || 78) * 1.1;
+      ctx.lineWidth = 20; ctx.strokeStyle = '#000'; ctx.strokeText(ln, 0, y);
+      ctx.fillStyle = i === arr.length - 1 && c.accent ? c.accent : '#fff'; ctx.fillText(ln, 0, y);
+    });
+    ctx.restore();
+  }
   ctx.restore();
 }
 
@@ -261,6 +481,7 @@ export function renderFrame(ctx, p, tl, t, opts = {}) {
     drawShot(ctx, p, tl, cur, t, opts, info);
   }
   ctx.setTransform(S, 0, 0, S, 0, 0);
+  drawHud(ctx, p, t);
   if (opts.captions !== false) drawCaptions(ctx, p, tl, t);
   if (p.script.hookText && t < 3.2) drawHook(ctx, p, t);
   if (opts.safe) drawSafe(ctx);

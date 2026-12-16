@@ -16,17 +16,17 @@ export const SCORE_ITEMS = [
 ];
 
 export const FEELINGS = ['laugh', 'cringe', 'awe', 'mystery', 'warmth', 'suspense', 'hope'];
-export const ANGLES = ['wide', 'medium', 'closeup', 'ots', 'macro', 'low', 'top', 'reaction'];
+export const ANGLES = ['wide', 'medium', 'closeup', 'ots', 'macro', 'low', 'top', 'reaction', 'pov'];
 export const ANGLE_NAMES = {
-  wide: 'Wide establishing', medium: 'Medium in depth', closeup: 'Face close-up', ots: 'Over-the-shoulder',
+  pov: 'Driver POV', wide: 'Wide establishing', medium: 'Medium in depth', closeup: 'Face close-up', ots: 'Over-the-shoulder',
   macro: 'Macro insert (prop)', low: 'Low angle', top: 'Top-down / high', reaction: 'Reaction pan',
 };
 export const MOVES = ['push-in', 'pull-out', 'pan-left', 'pan-right', 'drift', 'follow', 'rise'];
-export const PLACES = ['room', 'street', 'door', 'shop', 'office'];
+export const PLACES = ['room', 'street', 'door', 'shop', 'office', 'house', 'village', 'carside', 'dash', 'mascot'];
 export const EXPRESSIONS = ['neutral', 'happy', 'angry', 'shocked', 'sad', 'smug', 'scared', 'thinking', 'laugh'];
-export const ARMS = ['down', 'phone', 'wave', 'point', 'head', 'knock', 'shrug', 'type'];
+export const ARMS = ['down', 'phone', 'wave', 'point', 'head', 'knock', 'shrug', 'type', 'carry'];
 export const VIEWS = ['front', 'three', 'side', 'back'];
-export const PROPS = ['none', 'phone', 'cup', 'paper', 'key', 'laptop', 'router', 'sign'];
+export const PROPS = ['none', 'phone', 'cup', 'paper', 'key', 'laptop', 'router', 'sign', 'battery', 'sack', 'lock', 'vent', 'buckle', 'hammer'];
 
 export function defaultSeries() {
   return {

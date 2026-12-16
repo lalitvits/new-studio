@@ -7,8 +7,8 @@ import { anim } from '../runtime.js';
 
 const OPTS = {
   age: ['adult', 'child'], body: ['slim', 'round', 'tall', 'stocky'], head: ['round', 'oval', 'square'],
-  hair: ['short', 'messy', 'bun', 'long', 'curly', 'cap', 'bald'], eyes: ['round', 'big', 'narrow'],
-  accessory: ['none', 'glasses', 'scarf', 'mustache'],
+  hair: ['short', 'messy', 'bun', 'long', 'curly', 'cap', 'turban', 'bald'], eyes: ['round', 'big', 'narrow'],
+  accessory: ['none', 'glasses', 'scarf', 'mustache', 'mask', 'sash', 'bindi', 'glasses+sash+bindi', 'mustache+mask'],
 };
 
 export function renderCharacters(p, root) {

@@ -48,7 +48,7 @@ export function timeline(p) {
   words.forEach((w, i) => { w.t = clock[i].t; w.end = clock[i].end; });
   const lastLine = p.script.lines[p.script.lines.length - 1];
   const lastEnd = words.length ? words[words.length - 1].end : 0;
-  const duration = Math.max(3, lastEnd + 0.4 + (real ? (lastLine?.beatAfter || 0) : 0) + 0.6);
+  const duration = Math.max(3, lastEnd + 0.4 + (real ? (lastLine?.beatAfter || 0) : 0) + 0.6, real ? p.voice.audioDuration || 0 : 0);
 
   const shots = p.shots
     .map((s, i) => ({ shot: s, i, start: words.length ? (words[wordIndex(p, s.trigger.line, s.trigger.word)]?.t || 0) + (s.offset || 0) : 0 }))

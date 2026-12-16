@@ -110,6 +110,68 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       if (text) screenText(ctx, text, 0, -s * 0.2, w * 0.95, s * 0.17, '#3d2b1f');
       break;
     }
+    case 'battery': {
+      roundRect(ctx, -s * 0.55, -s * 0.38, s * 1.1, s * 0.7, s * 0.05); inkFill(ctx, '#2b2d42', ink, lw);
+      roundRect(ctx, -s * 0.55, -s * 0.38, s * 1.1, s * 0.16, s * 0.04); inkFill(ctx, '#e63946', ink, lw);
+      for (const [dx, col] of [[-0.33, '#e63946'], [0.33, '#8d99ae']]) { roundRect(ctx, s * dx - s * 0.08, -s * 0.5, s * 0.16, s * 0.13, s * 0.02); inkFill(ctx, col, ink, lw); }
+      ctx.fillStyle = '#fff'; ctx.font = `900 ${s * 0.2}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('12V', 0, s * 0.06); ctx.font = `900 ${s * 0.13}px ${FONT}`; ctx.fillText('+          −', 0, -s * 0.29);
+      break;
+    }
+    case 'sack': {
+      ctx.beginPath(); ctx.moveTo(-s * 0.12, -s * 0.42); ctx.quadraticCurveTo(-s * 0.55, -s * 0.1, -s * 0.42, s * 0.35);
+      ctx.quadraticCurveTo(0, s * 0.5, s * 0.42, s * 0.35); ctx.quadraticCurveTo(s * 0.55, -s * 0.1, s * 0.12, -s * 0.42); ctx.closePath();
+      inkFill(ctx, '#c8a46b', ink, lw);
+      ctx.beginPath(); ctx.ellipse(0, -s * 0.44, s * 0.16, s * 0.06, 0, 0, 7); inkFill(ctx, '#8a6a3c', ink, lw);
+      for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(-s * 0.25 + i * s * 0.12, -s * 0.5 - (i % 2) * s * 0.06, s * 0.06, 0, 7); inkFill(ctx, '#ffd23f', ink, lw * 0.6); }
+      ctx.fillStyle = '#6b4f3a'; ctx.font = `900 ${s * 0.22}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('₹', 0, s * 0.18);
+      break;
+    }
+    case 'lock': {
+      // car door lock cylinder, smashed: housing + bent pin + flying pieces
+      roundRect(ctx, -s * 0.45, -s * 0.3, s * 0.9, s * 0.6, s * 0.12); inkFill(ctx, '#e63946', ink, lw);
+      ctx.beginPath(); ctx.arc(0, 0, s * 0.2, 0, 7); inkFill(ctx, '#adb5bd', ink, lw);
+      ctx.save(); ctx.rotate(0.6 + Math.sin(t * 20) * 0.05); roundRect(ctx, -s * 0.03, -s * 0.16, s * 0.06, s * 0.32, s * 0.02); inkFill(ctx, '#495057', ink, lw * 0.7); ctx.restore();
+      ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.8;
+      ctx.beginPath(); ctx.moveTo(-s * 0.05, -s * 0.18); ctx.lineTo(s * 0.06, -s * 0.02); ctx.lineTo(-s * 0.02, s * 0.06); ctx.lineTo(s * 0.1, s * 0.19); ctx.stroke();
+      for (let i = 0; i < 6; i++) { const a = i * 1.1 + 0.3, d = s * (0.5 + (t * 0.6 % 0.4)); ctx.fillStyle = '#adb5bd'; ctx.fillRect(Math.cos(a) * d, Math.sin(a) * d, s * 0.05, s * 0.05); }
+      break;
+    }
+    case 'vent': {
+      roundRect(ctx, -s * 0.55, -s * 0.4, s * 1.1, s * 0.8, s * 0.25); inkFill(ctx, '#9aa5b1', ink, lw);
+      roundRect(ctx, -s * 0.47, -s * 0.32, s * 0.94, s * 0.64, s * 0.2); inkFill(ctx, '#2b2d42', ink, lw);
+      ctx.strokeStyle = '#6c757d'; ctx.lineWidth = s * 0.03;
+      for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(-s * 0.42, -s * 0.24 + i * s * 0.1); ctx.lineTo(s * 0.42, -s * 0.24 + i * s * 0.1); ctx.stroke(); }
+      ctx.beginPath(); ctx.arc(0, s * 0.02, s * 0.06, 0, 7); inkFill(ctx, '#adb5bd', ink, lw * 0.7);
+      // smoke curling out of the grille
+      for (let k = 0; k < 7; k++) {
+        const ph = (t * 0.5 + k / 7) % 1;
+        ctx.globalAlpha = 0.65 * (1 - ph);
+        ctx.fillStyle = '#d9d9d9';
+        ctx.beginPath(); ctx.arc((k - 3) * s * 0.12 + Math.sin(t * 2 + k) * s * 0.05, -s * 0.1 - ph * s * 0.9, s * (0.08 + ph * 0.2), 0, 7); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#fff'; ctx.font = `900 ${s * 0.12}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('AC', 0, -s * 0.33);
+      break;
+    }
+    case 'buckle': {
+      ctx.fillStyle = '#3a3a48'; ctx.fillRect(-s * 0.14, s * 0.05, s * 0.28, s * 0.7); ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.strokeRect(-s * 0.14, s * 0.05, s * 0.28, s * 0.7);
+      ctx.beginPath(); ctx.moveTo(-s * 0.2, s * 0.08); ctx.lineTo(-s * 0.2, -s * 0.2); ctx.lineTo(-s * 0.1, -s * 0.55); ctx.lineTo(s * 0.1, -s * 0.55); ctx.lineTo(s * 0.2, -s * 0.2); ctx.lineTo(s * 0.2, s * 0.08); ctx.closePath();
+      const g = ctx.createLinearGradient(-s * 0.2, 0, s * 0.2, 0); g.addColorStop(0, '#e9ecef'); g.addColorStop(0.5, '#adb5bd'); g.addColorStop(1, '#f8f9fa');
+      ctx.fillStyle = g; ctx.fill(); ctx.stroke();
+      roundRect(ctx, -s * 0.07, -s * 0.38, s * 0.14, s * 0.14, s * 0.02); inkFill(ctx, '#495057', ink, lw * 0.7);
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = s * 0.02; ctx.globalAlpha = 0.5 + 0.5 * Math.sin(t * 6);
+      ctx.beginPath(); ctx.moveTo(-s * 0.3, -s * 0.6); ctx.lineTo(-s * 0.22, -s * 0.5); ctx.moveTo(s * 0.3, -s * 0.62); ctx.lineTo(s * 0.22, -s * 0.52); ctx.stroke(); ctx.globalAlpha = 1;
+      break;
+    }
+    case 'hammer': {
+      roundRect(ctx, -s * 0.08, -s * 0.2, s * 0.16, s * 0.75, s * 0.05); inkFill(ctx, '#e63946', ink, lw);
+      roundRect(ctx, -s * 0.42, -s * 0.42, s * 0.84, s * 0.24, s * 0.06); inkFill(ctx, '#e63946', ink, lw);
+      for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * s * 0.42, -s * 0.38); ctx.lineTo(sd * s * 0.56, -s * 0.3); ctx.lineTo(sd * s * 0.42, -s * 0.22); ctx.closePath(); inkFill(ctx, '#ced4da', ink, lw); }
+      ctx.beginPath(); ctx.arc(0, s * 0.42, s * 0.06, 0, 7); inkFill(ctx, '#ced4da', ink, lw * 0.6);
+      ctx.fillStyle = '#fff'; ctx.font = `900 ${s * 0.07}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('SOS', 0, -s * 0.28);
+      break;
+    }
     default: break;
   }
   ctx.restore();

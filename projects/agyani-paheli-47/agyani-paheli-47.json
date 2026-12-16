@@ -1,0 +1,2646 @@
+{
+ "id": "p_agyani47",
+ "name": "Agyani Paheli #47 · Daaku aur gaadi mein dhuaan",
+ "created": "2026-12-16T00:00:00Z",
+ "series": {
+  "name": "Agyani Paheli",
+  "outline": 5,
+  "ink": "#1f1a2e",
+  "font": "Baloo 2, Arial Rounded MT Bold, Arial Black, sans-serif",
+  "palette": [
+   "#1b1f5e",
+   "#86d3c8",
+   "#e63946",
+   "#ffd23f",
+   "#f8f4e8",
+   "#8e5cc4",
+   "#c4553f",
+   "#7ee08a",
+   "#2b2d42",
+   "#e86fa0"
+  ],
+  "captionColors": {
+   "NARRATOR": "#ffffff",
+   "NETA JI": "#7ee0ff",
+   "DADI": "#d7b8ff",
+   "BUNTY": "#ffd23f"
+  },
+  "shake": 0.2
+ },
+ "ideas": [
+  {
+   "title": "Daaku lock the family in their own car; smoke fills it; whose advice do you follow?",
+   "feeling": "suspense",
+   "structure": "situation → 3 advisers → viewer picks",
+   "pain": "everyone fears being trapped in a car",
+   "sendTo": "the friend who always sits in front",
+   "hero": "you, the driver",
+   "twist": "answer only in Part 2",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "script": {
+  "title": "Agyani Paheli #47 · Daaku aur gaadi mein dhuaan",
+  "limit": 60,
+  "wps": 2.6,
+  "frame0": "Dadi and Bunty at home at 2 a.m., jumping awake as something smashes the door",
+  "feeling": "suspense",
+  "hookText": "",
+  "ending": "Mascot sting; answer promised in Part 2.",
+  "drift": "Audio is the creator's original; visuals rebuilt in Shorts Studio. Answer is not given (Part 2).",
+  "lines": [
+   {
+    "speaker": "NARRATOR",
+    "text": "Raat do baje paanch daakuon ne tumhare ghar ka darwaaza tod diya.",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Sardaar ne sab loota aur poore parivaar ko maut ki saza suna di.",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Tum sabko tumhari hi gaadi mein band kiya, lock tode aur battery nikaal li.",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Phir bhoose mein aag laga ke bhaag gaye",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "aur ab AC ki jaali se dhuaan andar bhar raha hai.",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NETA JI",
+    "text": "Aage ka sheesha sabse bada hai, main laat maar ke todta hoon.",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "DADI",
+    "text": "Sab neeche jhuk ke saans rok lo, subah tak koi to aayega.",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "BUNTY",
+    "text": "Papa, seat belt ke lohe waale hisse se bagal ka sheesha todo.",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Dhuaan badh raha hai. Tum kiski sunoge? Ek, do ya teen?",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Ye us dost ko bhejo jo gaadi mein hamesha aage baithta hai.",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Sabse pehle sahi jawaab aur uski wajah likhne waalon ka naam kal Part 2 mein loonga.",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Aisi musibat ke liye gaadi mein ek emergency hammer rakho. Link product tag mein hai, wahin se khareedo.",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ],
+  "versions": []
+ },
+ "score": {
+  "hook": {
+   "v": 0,
+   "r": ""
+  },
+  "open": {
+   "v": 0,
+   "r": ""
+  },
+  "escalation": {
+   "v": 0,
+   "r": ""
+  },
+  "specific": {
+   "v": 0,
+   "r": ""
+  },
+  "twist": {
+   "v": 0,
+   "r": ""
+  },
+  "reaction": {
+   "v": 0,
+   "r": ""
+  },
+  "ending": {
+   "v": 0,
+   "r": ""
+  },
+  "length": {
+   "v": 0,
+   "r": ""
+  }
+ },
+ "characters": [
+  {
+   "id": "c_dadi",
+   "name": "Dadi",
+   "brief": "70, the grandmother; calm, says wait till morning; hook: white bun, round glasses, purple sash",
+   "age": "adult",
+   "body": "round",
+   "height": 0.88,
+   "head": "round",
+   "hair": "bun",
+   "eyes": "round",
+   "skin": "#e2ad86",
+   "hairColor": "#f4f4f4",
+   "shirt": "#f8f4e8",
+   "pants": "#f8f4e8",
+   "accent": "#8e5cc4",
+   "accessory": "glasses+sash+bindi",
+   "captionColor": "#d7b8ff",
+   "direction": "old, slow, worried",
+   "locked": true
+  },
+  {
+   "id": "c_bunty",
+   "name": "Bunty",
+   "brief": "9, the clever kid; has the right idea; hook: spiky hair, yellow shirt, red neckerchief",
+   "age": "child",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "messy",
+   "eyes": "round",
+   "skin": "#e8b08a",
+   "hairColor": "#1c140f",
+   "shirt": "#ffd23f",
+   "pants": "#3d5a99",
+   "accent": "#e63946",
+   "accessory": "scarf",
+   "captionColor": "#ffd23f",
+   "direction": "kid, quick, sure of himself",
+   "locked": true
+  },
+  {
+   "id": "c_neta",
+   "name": "Neta ji",
+   "brief": "55, the uncle who acts first; hook: big moustache, red vest",
+   "age": "adult",
+   "body": "stocky",
+   "height": 1,
+   "head": "round",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d49a72",
+   "hairColor": "#1c140f",
+   "shirt": "#c0392b",
+   "pants": "#f8f4e8",
+   "accent": "#ffd23f",
+   "accessory": "mustache",
+   "captionColor": "#7ee0ff",
+   "direction": "loud, confident",
+   "locked": true
+  },
+  {
+   "id": "c_sardaar",
+   "name": "Sardaar",
+   "brief": "the daaku leader; hook: red turban, huge moustache",
+   "age": "adult",
+   "body": "tall",
+   "height": 1,
+   "head": "oval",
+   "hair": "turban",
+   "eyes": "narrow",
+   "skin": "#c68b62",
+   "hairColor": "#1c140f",
+   "shirt": "#8b1e2d",
+   "pants": "#f2efe6",
+   "accent": "#d62828",
+   "accessory": "mustache",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_daaku",
+   "name": "Daaku",
+   "brief": "the leader's man; hook: brown turban, face cloth",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "turban",
+   "eyes": "narrow",
+   "skin": "#c68b62",
+   "hairColor": "#1c140f",
+   "shirt": "#5d4a3c",
+   "pants": "#3e3229",
+   "accent": "#6d4c41",
+   "accessory": "mask",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_tum",
+   "name": "Tum",
+   "brief": "you (Papa), the driver; hook: grey kurta, hands on the wheel",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d9a07a",
+   "hairColor": "#1c140f",
+   "shirt": "#8d99ae",
+   "pants": "#495057",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  }
+ ],
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.2,
+    "end": 0.599
+   },
+   {
+    "t": 0.62,
+    "end": 0.877
+   },
+   {
+    "t": 0.89,
+    "end": 1.289
+   },
+   {
+    "t": 1.67,
+    "end": 1.947
+   },
+   {
+    "t": 1.962,
+    "end": 2.275
+   },
+   {
+    "t": 2.292,
+    "end": 2.423
+   },
+   {
+    "t": 2.47,
+    "end": 2.801
+   },
+   {
+    "t": 2.819,
+    "end": 3.035
+   },
+   {
+    "t": 3.046,
+    "end": 3.185
+   },
+   {
+    "t": 3.23,
+    "end": 3.886
+   },
+   {
+    "t": 3.921,
+    "end": 4.235
+   },
+   {
+    "t": 4.252,
+    "end": 4.635
+   },
+   {
+    "t": 4.73,
+    "end": 5.118
+   },
+   {
+    "t": 5.139,
+    "end": 5.301
+   },
+   {
+    "t": 5.31,
+    "end": 5.517
+   },
+   {
+    "t": 5.57,
+    "end": 5.982
+   },
+   {
+    "t": 6.003,
+    "end": 6.29
+   },
+   {
+    "t": 6.305,
+    "end": 6.717
+   },
+   {
+    "t": 6.8,
+    "end": 7.215
+   },
+   {
+    "t": 7.237,
+    "end": 7.392
+   },
+   {
+    "t": 7.4,
+    "end": 7.642
+   },
+   {
+    "t": 7.7,
+    "end": 7.847
+   },
+   {
+    "t": 7.855,
+    "end": 8.084
+   },
+   {
+    "t": 8.096,
+    "end": 8.324
+   },
+   {
+    "t": 8.37,
+    "end": 8.627
+   },
+   {
+    "t": 9.43,
+    "end": 9.64
+   },
+   {
+    "t": 9.651,
+    "end": 9.952
+   },
+   {
+    "t": 9.967,
+    "end": 10.359
+   },
+   {
+    "t": 10.43,
+    "end": 10.541
+   },
+   {
+    "t": 10.547,
+    "end": 10.75
+   },
+   {
+    "t": 10.761,
+    "end": 10.934
+   },
+   {
+    "t": 10.97,
+    "end": 11.289
+   },
+   {
+    "t": 11.306,
+    "end": 11.625
+   },
+   {
+    "t": 11.641,
+    "end": 11.96
+   },
+   {
+    "t": 12.03,
+    "end": 12.237
+   },
+   {
+    "t": 12.248,
+    "end": 12.418
+   },
+   {
+    "t": 12.427,
+    "end": 12.745
+   },
+   {
+    "t": 12.8,
+    "end": 13.341
+   },
+   {
+    "t": 13.37,
+    "end": 13.627
+   },
+   {
+    "t": 14.17,
+    "end": 14.358
+   },
+   {
+    "t": 14.368,
+    "end": 14.623
+   },
+   {
+    "t": 14.637,
+    "end": 14.825
+   },
+   {
+    "t": 14.87,
+    "end": 15.05
+   },
+   {
+    "t": 15.06,
+    "end": 15.28
+   },
+   {
+    "t": 15.291,
+    "end": 15.433
+   },
+   {
+    "t": 15.47,
+    "end": 15.775
+   },
+   {
+    "t": 15.791,
+    "end": 16.05
+   },
+   {
+    "t": 16.063,
+    "end": 16.276
+   },
+   {
+    "t": 16.33,
+    "end": 16.553
+   },
+   {
+    "t": 16.564,
+    "end": 16.787
+   },
+   {
+    "t": 16.799,
+    "end": 17.021
+   },
+   {
+    "t": 17.07,
+    "end": 17.314
+   },
+   {
+    "t": 17.327,
+    "end": 17.46
+   },
+   {
+    "t": 17.467,
+    "end": 17.749
+   },
+   {
+    "t": 17.8,
+    "end": 18.044
+   },
+   {
+    "t": 18.057,
+    "end": 18.264
+   },
+   {
+    "t": 18.275,
+    "end": 18.483
+   },
+   {
+    "t": 18.53,
+    "end": 18.858
+   },
+   {
+    "t": 19.4,
+    "end": 19.664
+   },
+   {
+    "t": 19.678,
+    "end": 19.848
+   },
+   {
+    "t": 19.857,
+    "end": 20.262
+   },
+   {
+    "t": 20.33,
+    "end": 20.674
+   },
+   {
+    "t": 20.692,
+    "end": 20.984
+   },
+   {
+    "t": 20.999,
+    "end": 21.239
+   },
+   {
+    "t": 21.3,
+    "end": 21.502
+   },
+   {
+    "t": 21.512,
+    "end": 21.714
+   },
+   {
+    "t": 21.724,
+    "end": 21.926
+   },
+   {
+    "t": 21.97,
+    "end": 22.226
+   },
+   {
+    "t": 22.24,
+    "end": 22.71
+   },
+   {
+    "t": 22.735,
+    "end": 23.134
+   },
+   {
+    "t": 23.33,
+    "end": 23.563
+   },
+   {
+    "t": 23.576,
+    "end": 23.961
+   },
+   {
+    "t": 23.981,
+    "end": 24.265
+   },
+   {
+    "t": 24.33,
+    "end": 24.586
+   },
+   {
+    "t": 24.6,
+    "end": 25.07
+   },
+   {
+    "t": 25.095,
+    "end": 25.423
+   },
+   {
+    "t": 25.9,
+    "end": 26.098
+   },
+   {
+    "t": 26.108,
+    "end": 26.47
+   },
+   {
+    "t": 26.489,
+    "end": 26.742
+   },
+   {
+    "t": 26.8,
+    "end": 27.128
+   },
+   {
+    "t": 27.145,
+    "end": 27.401
+   },
+   {
+    "t": 27.415,
+    "end": 27.956
+   },
+   {
+    "t": 28.57,
+    "end": 28.94
+   },
+   {
+    "t": 28.96,
+    "end": 29.33
+   },
+   {
+    "t": 29.349,
+    "end": 29.719
+   },
+   {
+    "t": 29.8,
+    "end": 30.047
+   },
+   {
+    "t": 30.06,
+    "end": 30.444
+   },
+   {
+    "t": 30.464,
+    "end": 30.916
+   },
+   {
+    "t": 31.0,
+    "end": 31.344
+   },
+   {
+    "t": 31.362,
+    "end": 31.55
+   },
+   {
+    "t": 31.559,
+    "end": 31.903
+   },
+   {
+    "t": 31.97,
+    "end": 32.227
+   },
+   {
+    "t": 32.24,
+    "end": 32.853
+   },
+   {
+    "t": 32.885,
+    "end": 33.284
+   },
+   {
+    "t": 33.93,
+    "end": 34.211
+   },
+   {
+    "t": 34.226,
+    "end": 34.433
+   },
+   {
+    "t": 34.444,
+    "end": 34.651
+   },
+   {
+    "t": 34.7,
+    "end": 34.91
+   },
+   {
+    "t": 34.921,
+    "end": 35.131
+   },
+   {
+    "t": 35.143,
+    "end": 35.444
+   },
+   {
+    "t": 35.5,
+    "end": 36.041
+   },
+   {
+    "t": 36.07,
+    "end": 36.327
+   },
+   {
+    "t": 36.34,
+    "end": 36.597
+   },
+   {
+    "t": 37.1,
+    "end": 37.357
+   },
+   {
+    "t": 37.37,
+    "end": 37.769
+   },
+   {
+    "t": 38.67,
+    "end": 38.838
+   },
+   {
+    "t": 38.846,
+    "end": 39.014
+   },
+   {
+    "t": 39.023,
+    "end": 39.283
+   },
+   {
+    "t": 39.33,
+    "end": 39.511
+   },
+   {
+    "t": 39.521,
+    "end": 39.853
+   },
+   {
+    "t": 39.871,
+    "end": 40.052
+   },
+   {
+    "t": 40.1,
+    "end": 40.395
+   },
+   {
+    "t": 40.41,
+    "end": 40.661
+   },
+   {
+    "t": 40.674,
+    "end": 41.058
+   },
+   {
+    "t": 41.13,
+    "end": 41.529
+   },
+   {
+    "t": 41.55,
+    "end": 42.163
+   },
+   {
+    "t": 42.195,
+    "end": 42.523
+   },
+   {
+    "t": 43.03,
+    "end": 43.369
+   },
+   {
+    "t": 43.387,
+    "end": 43.726
+   },
+   {
+    "t": 43.744,
+    "end": 44.031
+   },
+   {
+    "t": 44.1,
+    "end": 44.474
+   },
+   {
+    "t": 44.493,
+    "end": 44.72
+   },
+   {
+    "t": 44.732,
+    "end": 45.007
+   },
+   {
+    "t": 45.07,
+    "end": 45.289
+   },
+   {
+    "t": 45.3,
+    "end": 45.552
+   },
+   {
+    "t": 45.565,
+    "end": 45.817
+   },
+   {
+    "t": 45.87,
+    "end": 46.082
+   },
+   {
+    "t": 46.093,
+    "end": 46.423
+   },
+   {
+    "t": 46.44,
+    "end": 46.711
+   },
+   {
+    "t": 46.77,
+    "end": 46.953
+   },
+   {
+    "t": 46.963,
+    "end": 47.048
+   },
+   {
+    "t": 47.052,
+    "end": 47.235
+   },
+   {
+    "t": 47.27,
+    "end": 47.812
+   },
+   {
+    "t": 48.47,
+    "end": 48.726
+   },
+   {
+    "t": 48.739,
+    "end": 49.131
+   },
+   {
+    "t": 49.152,
+    "end": 49.316
+   },
+   {
+    "t": 49.37,
+    "end": 49.614
+   },
+   {
+    "t": 49.627,
+    "end": 49.915
+   },
+   {
+    "t": 49.93,
+    "end": 50.174
+   },
+   {
+    "t": 50.23,
+    "end": 50.385
+   },
+   {
+    "t": 50.393,
+    "end": 50.85
+   },
+   {
+    "t": 50.874,
+    "end": 51.201
+   },
+   {
+    "t": 51.27,
+    "end": 51.74
+   },
+   {
+    "t": 52.03,
+    "end": 52.256
+   },
+   {
+    "t": 52.268,
+    "end": 52.614
+   },
+   {
+    "t": 52.633,
+    "end": 52.818
+   },
+   {
+    "t": 52.87,
+    "end": 53.12
+   },
+   {
+    "t": 53.133,
+    "end": 53.338
+   },
+   {
+    "t": 53.349,
+    "end": 53.643
+   },
+   {
+    "t": 53.7,
+    "end": 53.957
+   },
+   {
+    "t": 53.97,
+    "end": 54.654
+   }
+  ],
+  "heard": [],
+  "audioName": "agyani-paheli-47.m4a",
+  "offset": 0,
+  "audioDuration": 55.97
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "house",
+   "angle": "medium",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_dadi",
+     "x": -0.35,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "head",
+     "held": "none",
+     "look": 0
+    },
+    {
+     "id": "c_bunty",
+     "x": 0.3,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "shocked",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "2 baje: Dadi and Bunty jump awake",
+   "visual": "raat baje ghar",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "zoom": 0.82,
+   "camY": -470
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 0,
+    "word": 9
+   },
+   "offset": 0,
+   "place": "house",
+   "angle": "wide",
+   "move": "pan-right",
+   "chars": [
+    {
+     "id": "c_sardaar",
+     "x": -0.1,
+     "enterFrom": -1,
+     "view": "front",
+     "expr": "angry",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    },
+    {
+     "id": "c_daaku",
+     "x": -0.6,
+     "enterFrom": -1,
+     "view": "front",
+     "expr": "angry",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    },
+    {
+     "id": "c_dadi",
+     "x": 0.65,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "head",
+     "held": "none",
+     "look": 0
+    },
+    {
+     "id": "c_bunty",
+     "x": 1.0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "shocked",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "door bursts open, five daaku walk in",
+   "visual": "paanch daakuon darwaaza",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "fx": {
+    "doorbreak": 0.69
+   }
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 1,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "house",
+   "angle": "low",
+   "move": "rise",
+   "chars": [
+    {
+     "id": "c_sardaar",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "smug",
+     "arm": "carry",
+     "held": "sack",
+     "look": 0
+    },
+    {
+     "id": "c_daaku",
+     "x": 0.8,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "smug",
+     "arm": "carry",
+     "held": "sack",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Sardaar with the loot sack",
+   "visual": "sardaar loota sab",
+   "fg": "",
+   "bg": "",
+   "light": "night"
+  },
+  {
+   "id": "s4",
+   "trigger": {
+    "line": 1,
+    "word": 6
+   },
+   "offset": 0,
+   "place": "house",
+   "angle": "closeup",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_sardaar",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "angry",
+     "arm": "point",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "death sentence",
+   "visual": "parivaar maut saza",
+   "fg": "",
+   "bg": "",
+   "light": "night"
+  },
+  {
+   "id": "s5",
+   "trigger": {
+    "line": 2,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "wide",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    },
+    {
+     "id": "c_daaku",
+     "x": -1.35,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "angry",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "front": true,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "family locked in their own car",
+   "visual": "tumhari gaadi sabko",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "zoom": 0.85,
+   "tumX": 260.0
+  },
+  {
+   "id": "s6",
+   "trigger": {
+    "line": 2,
+    "word": 6
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_daaku",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "lock",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "lock smashed",
+   "visual": "band lock",
+   "fg": "",
+   "bg": "",
+   "light": "night"
+  },
+  {
+   "id": "s7",
+   "trigger": {
+    "line": 2,
+    "word": 9
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    },
+    {
+     "id": "c_daaku",
+     "x": 1.3,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "smug",
+     "arm": "carry",
+     "held": "battery",
+     "look": 0,
+     "front": true,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "bonnet up, battery pulled out",
+   "visual": "tode battery nikaal",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "bonnet": 0.01,
+   "tumX": 260.0,
+   "camX": 560
+  },
+  {
+   "id": "s8",
+   "trigger": {
+    "line": 3,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "village",
+   "angle": "wide",
+   "move": "pan-left",
+   "chars": [
+    {
+     "id": "c_daaku",
+     "x": -0.2,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "smug",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "runTo": -1,
+     "runAt": 1.3
+    },
+    {
+     "id": "c_sardaar",
+     "x": 0.15,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "smug",
+     "arm": "carry",
+     "held": "sack",
+     "look": 0,
+     "runTo": -1,
+     "runAt": 1.45
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "hay set on fire, daaku run",
+   "visual": "phir bhoose aag bhaag gaye",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "car": true,
+   "carX": 560,
+   "hay": true,
+   "hayX": -560,
+   "zoom": 0.85,
+   "camX": 0,
+   "fx": {
+    "fire": 0.7
+   }
+  },
+  {
+   "id": "s9",
+   "trigger": {
+    "line": 4,
+    "word": 1
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "vent",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "smoke from the AC vent",
+   "visual": "jaali dhuaan",
+   "fg": "",
+   "bg": "",
+   "light": "night"
+  },
+  {
+   "id": "s10",
+   "trigger": {
+    "line": 4,
+    "word": 7
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "smoke filling the car",
+   "visual": "andar bhar raha",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "smoke": true,
+   "zoom": 0.8,
+   "tumX": 260.0
+  },
+  {
+   "id": "s11",
+   "trigger": {
+    "line": 5,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "closeup",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "angry",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Neta ji: front glass, I'll kick it",
+   "visual": "neta aage sheesha sabse bada",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "smoke": true,
+   "tumX": 260.0,
+   "focus": "c_neta"
+  },
+  {
+   "id": "s12",
+   "trigger": {
+    "line": 5,
+    "word": 6
+   },
+   "offset": 0,
+   "place": "dash",
+   "angle": "pov",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "kick hits the windscreen",
+   "visual": "laat maar todta",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "smoke": true,
+   "fx": {
+    "kick": 0.41
+   }
+  },
+  {
+   "id": "s13",
+   "trigger": {
+    "line": 6,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Dadi: everyone duck",
+   "visual": "dadi neeche jhuk",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "focus": "c_dadi",
+   "smoke": true,
+   "tumX": 260.0,
+   "cracked": true
+  },
+  {
+   "id": "s14",
+   "trigger": {
+    "line": 6,
+    "word": 3
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "medium",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1,
+     "duckAt": 0.0
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1,
+     "duckAt": -0.2
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1,
+     "duckAt": 0.1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1,
+     "duckAt": 0.05
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "all duck, hold breath",
+   "visual": "saans rok",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "smoke": true,
+   "zoom": 0.85,
+   "camY": -560,
+   "tumX": 260.0,
+   "cracked": true
+  },
+  {
+   "id": "s15",
+   "trigger": {
+    "line": 6,
+    "word": 7
+   },
+   "offset": 0,
+   "place": "village",
+   "angle": "wide",
+   "move": "pan-right",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.462,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1,
+     "duckAt": -5
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.097,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1,
+     "duckAt": -5
+    },
+    {
+     "id": "c_neta",
+     "x": 0.403,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1,
+     "duckAt": -5
+    },
+    {
+     "id": "c_tum",
+     "x": 0.788,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1,
+     "duckAt": -5
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "night drags on, a stray dog waits",
+   "visual": "subah tak koi aayega",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "car": true,
+   "carX": 150,
+   "smoke": true,
+   "dog": true,
+   "dogX": 650,
+   "tumX": 260.0,
+   "camX": 60,
+   "hay": true,
+   "hayX": -760,
+   "fireLevel": 0.6
+  },
+  {
+   "id": "s16",
+   "trigger": {
+    "line": 7,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "closeup",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Bunty has the idea",
+   "visual": "bunty papa",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "smoke": true,
+   "tumX": 260.0,
+   "focus": "c_bunty"
+  },
+  {
+   "id": "s17",
+   "trigger": {
+    "line": 7,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_tum",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "buckle",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the metal part of the seat belt",
+   "visual": "seat belt lohe",
+   "fg": "",
+   "bg": "",
+   "light": "night"
+  },
+  {
+   "id": "s18",
+   "trigger": {
+    "line": 7,
+    "word": 6
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "angry",
+     "arm": "knock",
+     "held": "buckle",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Papa hits the side glass with the buckle",
+   "visual": "hisse bagal sheesha",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "smoke": true,
+   "tumX": 260.0,
+   "focus": "c_tum"
+  },
+  {
+   "id": "s19",
+   "trigger": {
+    "line": 8,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "wide",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "smoke rising",
+   "visual": "dhuaan badh",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "smoke": true,
+   "zoom": 0.85,
+   "tumX": 260.0
+  },
+  {
+   "id": "s20",
+   "trigger": {
+    "line": 8,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "dash",
+   "angle": "pov",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "you, at the wheel: who do you listen to?",
+   "visual": "tum kiski sunoge",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "smoke": true,
+   "fx": {
+    "grip": 0.1
+   },
+   "cracked": false
+  },
+  {
+   "id": "s21",
+   "trigger": {
+    "line": 8,
+    "word": 7
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "1, 2 or 3",
+   "visual": "ek do teen",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "smoke": true,
+   "zoom": 0.8,
+   "tumX": 260.0
+  },
+  {
+   "id": "s22",
+   "trigger": {
+    "line": 9,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "village",
+   "angle": "low",
+   "move": "rise",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1,
+     "duckAt": -5
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1,
+     "duckAt": -5
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the car in smoke",
+   "visual": "dost gaadi aage baithta",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "car": true,
+   "carX": 0,
+   "smoke": true,
+   "zoom": 0.72,
+   "camX": 0,
+   "tumX": 260.0,
+   "dog": true,
+   "dogX": -650,
+   "hay": true,
+   "hayX": -900,
+   "fireLevel": 0.5
+  },
+  {
+   "id": "s23",
+   "trigger": {
+    "line": 10,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "top",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "write the right answer",
+   "visual": "sahi jawaab wajah naam part",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "smoke": true,
+   "zoom": 0.8,
+   "tumX": 260.0
+  },
+  {
+   "id": "s24",
+   "trigger": {
+    "line": 11,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "dash",
+   "angle": "pov",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "for trouble like this",
+   "visual": "aisi musibat",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "smoke": true,
+   "fx": {
+    "grip": 0.2
+   }
+  },
+  {
+   "id": "s25",
+   "trigger": {
+    "line": 11,
+    "word": 6
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_tum",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "hammer",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "emergency hammer",
+   "visual": "emergency hammer",
+   "fg": "",
+   "bg": "",
+   "light": "night"
+  },
+  {
+   "id": "s26",
+   "trigger": {
+    "line": 11,
+    "word": 10
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_dadi",
+     "x": -0.3,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    },
+    {
+     "id": "c_bunty",
+     "x": -0.6,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "phone",
+     "held": "hammer",
+     "look": 0,
+     "y": -252,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Bunty holds up the hammer",
+   "visual": "link product tag khareedo",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "smoke": true,
+   "tumX": 260.0,
+   "focus": "c_bunty"
+  },
+  {
+   "id": "s27",
+   "trigger": {
+    "line": 11,
+    "word": 17
+   },
+   "offset": 1.6,
+   "place": "mascot",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "series sting",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "night"
+  }
+ ],
+ "sounds": [
+  {
+   "id": "a_orig",
+   "name": "Original mix (voice + music + SFX) from the creator's video",
+   "kind": "music",
+   "shot": 0,
+   "offset": 0,
+   "source": "creator's own video",
+   "licence": "own recording",
+   "url": "",
+   "until": ""
+  }
+ ],
+ "post": {
+  "title": "Daaku ne gaadi mein band kar diya",
+  "description": "Tum kiski sunoge? 1, 2 ya 3? #paheli #riddle #shorts",
+  "hashtags": "#paheli #riddle #hindi #shorts",
+  "ask": "Ye us dost ko bhejo jo gaadi mein hamesha aage baithta hai",
+  "coverTime": 21.7
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ },
+ "hud": {
+  "series": "Agyani Paheli",
+  "tag": "Agyani Paheli #47",
+  "objective": {
+   "text": "SABKO GAADI SE BAAHAR NIKAALO",
+   "from": 16.33
+  },
+  "meter": {
+   "label": "DHUAAN",
+   "keys": [
+    [
+     16.9,
+     0
+    ],
+    [
+     17.3,
+     10
+    ],
+    [
+     17.9,
+     25
+    ],
+    [
+     19.4,
+     35
+    ],
+    [
+     21.3,
+     40
+    ],
+    [
+     25.9,
+     45
+    ],
+    [
+     27.0,
+     50
+    ],
+    [
+     31.0,
+     55
+    ],
+    [
+     33.9,
+     65
+    ],
+    [
+     35.0,
+     70
+    ],
+    [
+     40.0,
+     75
+    ],
+    [
+     56.0,
+     75
+    ]
+   ]
+  },
+  "options": [
+   {
+    "n": 1,
+    "text": "AAGE KA SHEESHA",
+    "at": 20.0,
+    "hi": [
+     [
+      36.07,
+      36.34
+     ]
+    ]
+   },
+   {
+    "n": 2,
+    "text": "SUBAH TAK RUKO",
+    "at": 26.11,
+    "hi": [
+     [
+      36.34,
+      37.37
+     ]
+    ]
+   },
+   {
+    "n": 3,
+    "text": "BELT SE BAGAL KA SHEESHA",
+    "at": 31.56,
+    "hi": [
+     [
+      37.37,
+      38.37
+     ]
+    ]
+   }
+  ],
+  "cards": [
+   {
+    "lines": [
+     "DAAKU AUR",
+     "GAADI MEIN DHUAAN!"
+    ],
+    "accent": "#ffd23f",
+    "to": 1.65,
+    "y": 380,
+    "size": 84,
+    "from": 0
+   },
+   {
+    "lines": [
+     "TUM KISKI SUNOGE?"
+    ],
+    "to": 38.6,
+    "y": 380,
+    "size": 80,
+    "accent": "#ffd23f",
+    "from": 34.92
+   },
+   {
+    "lines": [
+     "NAAM KAL",
+     "PART 2 MEIN"
+    ],
+    "accent": "#7ee08a",
+    "to": 48.3,
+    "y": 380,
+    "size": 84,
+    "from": 46.96
+   }
+  ]
+ }
+}

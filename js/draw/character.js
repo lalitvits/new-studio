@@ -10,13 +10,15 @@ const BODY = {
   stocky: { sw: 34, hw: 28, leg: 26, torso: 30 },
 };
 
+export const has = (c, a) => String(c.accessory || '').split('+').includes(a);
+
 export function proportions(c) {
   const b = { ...(BODY[c.body] || BODY.slim) };
   let headR = 19;
   if (c.age === 'child') { b.leg *= 0.78; b.torso *= 0.82; b.sw *= 0.9; b.hw *= 0.9; headR = 20.5; }
   const shoulderY = -(b.leg + b.torso);
   const headY = shoulderY - headR * 0.93;
-  const total = -headY + headR + (c.hair === 'bun' ? 10 : c.hair === 'messy' ? 5 : 2);
+  const total = -headY + headR + (c.hair === 'bun' ? 10 : c.hair === 'turban' ? 12 : c.hair === 'messy' ? 5 : 2);
   return { ...b, headR, shoulderY, headY, total, hipY: -b.leg };
 }
 
@@ -48,6 +50,7 @@ function armTargets(P, arm, t, side) {
   switch (arm) {
     case 'phone': return side > 0 ? { x: 15, y: P.headY + 4 + Math.sin(t * 3) * 1.5 } : down;
     case 'type': return { x: side * 3.5 + 4, y: chestY - 2 };
+    case 'carry': return side > 0 ? { x: P.sw / 2 + 5, y: P.shoulderY - 3 } : down;
     case 'wave': return side > 0 ? { x: P.sw / 2 + 12 + Math.sin(t * 14) * 4, y: P.headY - 12 } : down;
     case 'point': return side > 0 ? { x: P.sw / 2 + 25, y: P.shoulderY + 5 } : { x: -(P.hw / 2 + 1), y: P.hipY - 5 };
     case 'head': return { x: side * P.headR * 0.85, y: P.headY - P.headR * 0.55 };
@@ -127,6 +130,16 @@ function drawHair(ctx, c, r, turn, back, front, ink, lw) {
         path(() => ctx.arc(Math.cos(a) * r * 0.95 + hx, Math.sin(a) * r * 0.95 - 2, r * 0.33, 0, Math.PI * 2));
       }
       break;
+    case 'turban': {
+      // wrapped turban (pagdi): dome, folded bands, side knot
+      ctx.fillStyle = c.accent;
+      path(() => { ctx.ellipse(hx * 0.5, -r * 0.55, r * 1.12, r * 0.82, 0, Math.PI * 0.98, Math.PI * 2.02); ctx.quadraticCurveTo(r * 0.2, -r * 0.2, -r * 1.1, -r * 0.42); ctx.closePath(); });
+      ctx.strokeStyle = 'rgba(0,0,0,0.28)'; ctx.lineWidth = lw * 1.2;
+      for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.ellipse(hx * 0.5, -r * (0.5 + k * 0.22), r * (1.05 - k * 0.12), r * (0.35 - k * 0.05), -0.12, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke(); }
+      ctx.strokeStyle = ink; ctx.lineWidth = lw;
+      path(() => ctx.ellipse(-r * 0.95 * (turn >= 0 ? 1 : -1) + hx, -r * 0.55, r * 0.28, r * 0.36, 0.4, 0, Math.PI * 2));
+      break;
+    }
     case 'cap':
       ctx.fillStyle = c.accent;
       path(() => { ctx.ellipse(hx, -r * 0.35, r * 1.05, r * 0.85, 0, Math.PI, 0); ctx.closePath(); });
@@ -208,9 +221,9 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
     if (withHeld && po.held !== 'none') {
       ctx.save();
       // the fist grips the prop's edge, so fingers never cover the screen / text
-      const big = po.held === 'paper' || po.held === 'sign' || po.held === 'laptop';
-      const size = big ? 26 : 15;
-      const grip = { phone: [3.6, -1], paper: [9.5, -7], sign: [0, -14], laptop: [0, -4], cup: [5, -1], key: [4, 0], router: [5, -2] }[po.held] || [0, 0];
+      const size = { paper: 26, sign: 26, laptop: 26, battery: 20, sack: 24, hammer: 20, buckle: 14, lock: 14 }[po.held] || 15;
+      const grip = { phone: [3.6, -1], paper: [9.5, -7], sign: [0, -14], laptop: [0, -4], cup: [5, -1], key: [4, 0], router: [5, -2],
+        battery: [0, 7], sack: [3, 12], hammer: [2, -7], buckle: [4, -4], lock: [3, -2] }[po.held] || [0, 0];
       ctx.translate(hand.x + grip[0] * (po.facing || 1), hand.y + grip[1]);
       ctx.scale(1 / (po.facing || 1), 1); // text stays readable when flipped
       drawProp(ctx, po.held, { size, text: po.heldText, t, ink, lw });
@@ -249,13 +262,19 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
   ctx.save(); ctx.clip(torso);
   ctx.fillStyle = shade(c.shirt, -0.18);
   ctx.fillRect(tw / 2 - 6 - turn * 4, P.shoulderY - 2, 20, P.torso + 8);
+  if (has(c, 'sash')) { // diagonal sash over the shoulder
+    ctx.strokeStyle = c.accent; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(-tw / 2 + 1, P.shoulderY + 1); ctx.lineTo(hw / 2 - 1, P.hipY + 1); ctx.stroke();
+    ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = lw * 0.8;
+    ctx.beginPath(); ctx.moveTo(-tw / 2 - 2, P.shoulderY + 4); ctx.lineTo(hw / 2 - 4, P.hipY + 4); ctx.stroke();
+  }
   if (!back) { // hoodie pocket / neckline detail in accent
     ctx.strokeStyle = shade(c.shirt, -0.3); ctx.lineWidth = lw * 0.8;
     ctx.beginPath(); ctx.moveTo(-5 + turn * 4, P.shoulderY + 1); ctx.lineTo(turn * 4, P.shoulderY + 6); ctx.lineTo(5 + turn * 4, P.shoulderY + 1); ctx.stroke();
   }
   ctx.restore();
   ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke(torso);
-  if (c.accessory === 'scarf') {
+  if (has(c, 'scarf')) {
     ctx.fillStyle = c.accent; ctx.beginPath(); ctx.ellipse(turn * 2, P.shoulderY + 1, tw * 0.45, 4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.rect(tw * 0.1 + turn * 3, P.shoulderY + 2, 4, 12); ctx.fill(); ctx.stroke();
   }
@@ -297,6 +316,7 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
       ctx.fillStyle = c.hairColor; ctx.strokeStyle = ink;
       ctx.beginPath(); ctx.ellipse(0, -r * 0.08, r * 1.02, r * 0.95, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       if (c.hair === 'bun') { ctx.beginPath(); ctx.arc(0, -r * 0.55, r * 0.42, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+      if (c.hair === 'turban') { ctx.fillStyle = c.accent; ctx.beginPath(); ctx.ellipse(0, -r * 0.45, r * 1.12, r * 0.85, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
       if (c.hair === 'cap') { ctx.fillStyle = c.accent; ctx.beginPath(); ctx.ellipse(0, -r * 0.3, r * 1.05, r * 0.85, 0, Math.PI, 0); ctx.fill(); ctx.stroke(); }
     }
   } else {
@@ -337,7 +357,7 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
       ctx.stroke();
       ctx.restore();
     }
-    if (c.accessory === 'glasses') {
+    if (has(c, 'glasses')) {
       ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.9;
       for (const s of eyes) { const far = turn > 0 && s < 0; ctx.beginPath(); ctx.arc(s * 7.5 * (1 - turn * 0.35) + fx + (turn > 0.7 ? 2 : 0), -1, 6.3 * (far ? 0.8 : 1), 0, Math.PI * 2); ctx.stroke(); }
       if (eyes.length === 2) { ctx.beginPath(); ctx.moveTo(-1.8 + fx, -2); ctx.lineTo(1.8 + fx, -2); ctx.stroke(); }
@@ -347,8 +367,16 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
       ctx.strokeStyle = shade(c.skin, -0.35); ctx.lineWidth = lw * 0.9;
       ctx.beginPath(); ctx.moveTo(fx * 1.25 + 0.5, 3); ctx.quadraticCurveTo(fx * 1.25 + 3, 7, fx * 1.25 - 1, 7.5); ctx.stroke();
     }
-    if (c.accessory === 'mustache') {
-      ctx.fillStyle = c.hairColor; ctx.beginPath(); ctx.ellipse(fx * 1.2 - 2.5, 9.5, 4, 1.8, 0.2, 0, 7); ctx.ellipse(fx * 1.2 + 2.5, 9.5, 4, 1.8, -0.2, 0, 7); ctx.fill();
+    if (has(c, 'mustache')) {
+      // big curled moustache
+      ctx.fillStyle = c.hairColor === '#ffffff' ? '#ddd' : c.hairColor; ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.7;
+      for (const sd of [-1, 1]) {
+        ctx.beginPath(); ctx.moveTo(fx * 1.2, 8.6);
+        ctx.quadraticCurveTo(fx * 1.2 + sd * 6, 6.5, fx * 1.2 + sd * 10, 9.5);
+        ctx.quadraticCurveTo(fx * 1.2 + sd * 11.5, 7.2, fx * 1.2 + sd * 10.5, 6.2);
+        ctx.quadraticCurveTo(fx * 1.2 + sd * 13, 8.5, fx * 1.2 + sd * 10, 11.6);
+        ctx.quadraticCurveTo(fx * 1.2 + sd * 5, 11.8, fx * 1.2, 10.4); ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
     }
     // mouth: opens by the real loudness of the voice (po.talk 0..1)
     const mx = fx * 1.15, my = 12.5;
@@ -374,6 +402,13 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
       const sy = -r * 0.6 + ((t * 8) % 10);
       ctx.beginPath(); ctx.moveTo(r * 0.85, sy - 4); ctx.quadraticCurveTo(r * 0.85 + 3, sy + 1, r * 0.85, sy + 2); ctx.quadraticCurveTo(r * 0.85 - 3, sy + 1, r * 0.85, sy - 4); ctx.fill(); ctx.stroke();
     }
+    if (has(c, 'mask')) { // cloth over nose and mouth
+      ctx.fillStyle = '#2f2a2a'; ctx.strokeStyle = ink; ctx.lineWidth = lw;
+      ctx.beginPath(); ctx.moveTo(-r * 0.95 + fx * 0.6, 2.5); ctx.quadraticCurveTo(fx, 0.5, r * 0.95 + fx * 0.6, 2.5);
+      ctx.quadraticCurveTo(r * 0.85, r * 0.95, fx, r * 1.02); ctx.quadraticCurveTo(-r * 0.85, r * 0.95, -r * 0.95 + fx * 0.6, 2.5); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.beginPath(); ctx.moveTo(-r * 0.6, 9); ctx.lineTo(r * 0.6, 9); ctx.stroke();
+    }
+    if (has(c, 'bindi')) { ctx.fillStyle = '#d62828'; ctx.beginPath(); ctx.arc(fx * 0.9, -r * 0.42, 2.1, 0, Math.PI * 2); ctx.fill(); }
     drawHair(ctx, c, r, turn, false, true, ink, lw);
   }
   ctx.restore();
