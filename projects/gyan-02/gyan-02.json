@@ -1,0 +1,2524 @@
+{
+ "id": "p_gyan02",
+ "name": "Gyan #2 · Baarish aur doobti gaadi",
+ "created": "2026-12-16T00:00:00Z",
+ "series": {
+  "name": "Gyan",
+  "outline": 5,
+  "ink": "#1f1a2e",
+  "font": "Baloo 2, Arial Rounded MT Bold, Arial Black, sans-serif",
+  "palette": [
+   "#1b1f5e",
+   "#3d4250",
+   "#e63946",
+   "#ffd23f",
+   "#34608c",
+   "#8d99ae",
+   "#2e8b57",
+   "#e5679a",
+   "#7ee08a",
+   "#f8f4e8"
+  ],
+  "captionColors": {
+   "NARRATOR": "#ffffff",
+   "CHACHA": "#7ee08a",
+   "MUMMY": "#ffa6c9",
+   "BUNTY": "#ffd23f"
+  },
+  "shake": 0.2
+ },
+ "ideas": [
+  {
+   "title": "Car stalls in a flooded underpass at night; whose advice gets you out?",
+   "feeling": "suspense",
+   "structure": "situation → 3 advisers → viewer picks",
+   "pain": "monsoon flooding is real every year",
+   "sendTo": "the friend who drives fast in the rain",
+   "hero": "you, the driver",
+   "twist": "answer in Part 2",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "script": {
+  "title": "Gyan #2 · Baarish aur doobti gaadi",
+  "limit": 60,
+  "wps": 2.7,
+  "frame0": "The family's red car (TUM at the wheel) drives into a flooded underpass in heavy rain and stalls",
+  "feeling": "suspense",
+  "hookText": "",
+  "ending": "Freeze on the driver's face, 1-2-3 flashing; ends on PART 2 KAL over the sinking car.",
+  "drift": "Script as given by the creator; product plug and mascot removed on request. Emoji drawn as plain text.",
+  "lines": [
+   {
+    "speaker": "NARRATOR",
+    "text": "Raat ke 11 baje bhaari baarish mein tumhari gaadi ek underpass mein phans gayi.",
+    "voiceText": "रात के ग्यारह बजे भारी बारिश में तुम्हारी गाड़ी एक अंडरपास में फँस गई।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Achanak engine band ho gaya aur chaaron taraf se paani tezi se bharne laga.",
+    "voiceText": "अचानक इंजन बंद हो गया और चारों तरफ़ से पानी तेज़ी से भरने लगा।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Ab paani khidkiyon tak pahunch chuka hai aur gaadi dheere-dheere doob rahi hai!",
+    "voiceText": "अब पानी खिड़कियों तक पहुँच चुका है और गाड़ी धीरे-धीरे डूब रही है!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "CHACHA",
+    "text": "Bhai, chaabi ghumao aur reverse gear mein gaadi kheench kar baahar nikaalo!",
+    "voiceText": "भाई, चाबी घुमाओ और रिवर्स गियर में गाड़ी खींच कर बाहर निकालो!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "MUMMY",
+    "text": "Nahi! Sab milkar darwaze ko zor se dhakka do, khul jayega toh tair kar nikal jayenge!",
+    "voiceText": "नहीं! सब मिलकर दरवाज़े को ज़ोर से धक्का दो, खुल जाएगा तो तैर कर निकल जाएँगे!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "BUNTY",
+    "text": "Papa, battery abhi chal rahi hai! Turant power window neeche karo aur khidki se baahar niklo!",
+    "voiceText": "पापा, बैटरी अभी चल रही है! तुरंत पावर विंडो नीचे करो और खिड़की से बाहर निकलो!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Paani sar tak aa raha hai, tum kiski sunoge? 1, 2 ya 3?",
+    "voiceText": "पानी सर तक आ रहा है, तुम किसकी सुनोगे? एक, दो या तीन?",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Yeh video us dost ko bhejo jo baarish mein bhi gaadi bhagata hai!",
+    "voiceText": "ये वीडियो उस दोस्त को भेजो जो बारिश में भी गाड़ी भगाता है!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Sabse pehle sahi jawaab aur uski wajah likhne walon ka naam kal Part 2 mein loonga.",
+    "voiceText": "सबसे पहले सही जवाब और उसकी वजह लिखने वालों का नाम कल पार्ट टू में लूँगा।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ],
+  "versions": []
+ },
+ "score": {
+  "hook": {
+   "v": 0,
+   "r": ""
+  },
+  "open": {
+   "v": 0,
+   "r": ""
+  },
+  "escalation": {
+   "v": 0,
+   "r": ""
+  },
+  "specific": {
+   "v": 0,
+   "r": ""
+  },
+  "twist": {
+   "v": 0,
+   "r": ""
+  },
+  "reaction": {
+   "v": 0,
+   "r": ""
+  },
+  "ending": {
+   "v": 0,
+   "r": ""
+  },
+  "length": {
+   "v": 0,
+   "r": ""
+  }
+ },
+ "characters": [
+  {
+   "id": "c_chacha",
+   "name": "Chacha",
+   "brief": "45, overconfident uncle; wants to drive out; hook: bald head, big moustache, green kurta",
+   "age": "adult",
+   "body": "round",
+   "height": 1,
+   "head": "round",
+   "hair": "bald",
+   "eyes": "round",
+   "skin": "#c98d68",
+   "hairColor": "#2b2118",
+   "shirt": "#2e8b57",
+   "pants": "#f8f4e8",
+   "accent": "#ffd23f",
+   "accessory": "mustache",
+   "captionColor": "#7ee08a",
+   "direction": "loud, sure of himself",
+   "locked": false
+  },
+  {
+   "id": "c_mummy",
+   "name": "Mummy",
+   "brief": "40, quick and practical; wants to push the door; hook: long hair, pink saree, bindi",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "long",
+   "eyes": "round",
+   "skin": "#e0a982",
+   "hairColor": "#1c140f",
+   "shirt": "#e5679a",
+   "pants": "#e5679a",
+   "accent": "#ffd23f",
+   "accessory": "sash+bindi",
+   "captionColor": "#ffa6c9",
+   "direction": "panicked, fast",
+   "locked": false
+  },
+  {
+   "id": "c_bunty",
+   "name": "Bunty",
+   "brief": "9, the clever kid; has the right idea; hook: spiky hair, yellow shirt, red neckerchief",
+   "age": "child",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "messy",
+   "eyes": "round",
+   "skin": "#e8b08a",
+   "hairColor": "#1c140f",
+   "shirt": "#ffd23f",
+   "pants": "#3d5a99",
+   "accent": "#e63946",
+   "accessory": "scarf",
+   "captionColor": "#ffd23f",
+   "direction": "kid, quick, sure",
+   "locked": true
+  },
+  {
+   "id": "c_tum",
+   "name": "Tum",
+   "brief": "you (Papa), the driver; hook: grey kurta, hands on the wheel",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d9a07a",
+   "hairColor": "#1c140f",
+   "shirt": "#8d99ae",
+   "pants": "#495057",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  }
+ ],
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.25,
+    "end": 0.499
+   },
+   {
+    "t": 0.513,
+    "end": 0.679
+   },
+   {
+    "t": 0.688,
+    "end": 0.854
+   },
+   {
+    "t": 0.863,
+    "end": 1.112
+   },
+   {
+    "t": 1.125,
+    "end": 1.458
+   },
+   {
+    "t": 1.476,
+    "end": 1.85
+   },
+   {
+    "t": 1.87,
+    "end": 2.119
+   },
+   {
+    "t": 2.132,
+    "end": 2.506
+   },
+   {
+    "t": 2.526,
+    "end": 2.817
+   },
+   {
+    "t": 2.833,
+    "end": 2.999
+   },
+   {
+    "t": 3.008,
+    "end": 3.465
+   },
+   {
+    "t": 3.489,
+    "end": 3.739
+   },
+   {
+    "t": 3.752,
+    "end": 4.043
+   },
+   {
+    "t": 4.058,
+    "end": 4.308
+   },
+   {
+    "t": 4.571,
+    "end": 4.942
+   },
+   {
+    "t": 4.961,
+    "end": 5.291
+   },
+   {
+    "t": 5.308,
+    "end": 5.556
+   },
+   {
+    "t": 5.569,
+    "end": 5.733
+   },
+   {
+    "t": 5.742,
+    "end": 5.989
+   },
+   {
+    "t": 6.002,
+    "end": 6.209
+   },
+   {
+    "t": 6.219,
+    "end": 6.59
+   },
+   {
+    "t": 6.61,
+    "end": 6.898
+   },
+   {
+    "t": 6.914,
+    "end": 7.078
+   },
+   {
+    "t": 7.087,
+    "end": 7.376
+   },
+   {
+    "t": 7.391,
+    "end": 7.638
+   },
+   {
+    "t": 7.651,
+    "end": 7.816
+   },
+   {
+    "t": 7.825,
+    "end": 8.154
+   },
+   {
+    "t": 8.172,
+    "end": 8.419
+   },
+   {
+    "t": 8.682,
+    "end": 8.849
+   },
+   {
+    "t": 8.858,
+    "end": 9.15
+   },
+   {
+    "t": 9.166,
+    "end": 9.625
+   },
+   {
+    "t": 9.649,
+    "end": 9.858
+   },
+   {
+    "t": 9.869,
+    "end": 10.245
+   },
+   {
+    "t": 10.265,
+    "end": 10.557
+   },
+   {
+    "t": 10.573,
+    "end": 10.781
+   },
+   {
+    "t": 10.792,
+    "end": 11.001
+   },
+   {
+    "t": 11.012,
+    "end": 11.305
+   },
+   {
+    "t": 11.32,
+    "end": 11.905
+   },
+   {
+    "t": 11.935,
+    "end": 12.186
+   },
+   {
+    "t": 12.199,
+    "end": 12.45
+   },
+   {
+    "t": 12.463,
+    "end": 12.672
+   },
+   {
+    "t": 12.943,
+    "end": 13.246
+   },
+   {
+    "t": 13.482,
+    "end": 13.825
+   },
+   {
+    "t": 13.843,
+    "end": 14.186
+   },
+   {
+    "t": 14.204,
+    "end": 14.418
+   },
+   {
+    "t": 14.43,
+    "end": 14.816
+   },
+   {
+    "t": 14.836,
+    "end": 15.093
+   },
+   {
+    "t": 15.107,
+    "end": 15.364
+   },
+   {
+    "t": 15.378,
+    "end": 15.678
+   },
+   {
+    "t": 15.694,
+    "end": 16.08
+   },
+   {
+    "t": 16.1,
+    "end": 16.315
+   },
+   {
+    "t": 16.326,
+    "end": 16.669
+   },
+   {
+    "t": 16.687,
+    "end": 17.073
+   },
+   {
+    "t": 17.343,
+    "end": 17.666
+   },
+   {
+    "t": 18.032,
+    "end": 18.276
+   },
+   {
+    "t": 18.289,
+    "end": 18.679
+   },
+   {
+    "t": 18.7,
+    "end": 19.139
+   },
+   {
+    "t": 19.162,
+    "end": 19.357
+   },
+   {
+    "t": 19.368,
+    "end": 19.612
+   },
+   {
+    "t": 19.624,
+    "end": 19.82
+   },
+   {
+    "t": 19.83,
+    "end": 20.22
+   },
+   {
+    "t": 20.241,
+    "end": 20.436
+   },
+   {
+    "t": 20.646,
+    "end": 20.92
+   },
+   {
+    "t": 20.935,
+    "end": 21.301
+   },
+   {
+    "t": 21.32,
+    "end": 21.549
+   },
+   {
+    "t": 21.561,
+    "end": 21.835
+   },
+   {
+    "t": 21.85,
+    "end": 22.078
+   },
+   {
+    "t": 22.09,
+    "end": 22.411
+   },
+   {
+    "t": 22.428,
+    "end": 22.839
+   },
+   {
+    "t": 23.111,
+    "end": 23.394
+   },
+   {
+    "t": 23.409,
+    "end": 23.834
+   },
+   {
+    "t": 23.856,
+    "end": 24.14
+   },
+   {
+    "t": 24.155,
+    "end": 24.438
+   },
+   {
+    "t": 24.453,
+    "end": 24.736
+   },
+   {
+    "t": 24.751,
+    "end": 24.987
+   },
+   {
+    "t": 24.999,
+    "end": 25.377
+   },
+   {
+    "t": 25.397,
+    "end": 25.728
+   },
+   {
+    "t": 25.745,
+    "end": 26.123
+   },
+   {
+    "t": 26.143,
+    "end": 26.52
+   },
+   {
+    "t": 26.54,
+    "end": 26.823
+   },
+   {
+    "t": 26.838,
+    "end": 27.074
+   },
+   {
+    "t": 27.087,
+    "end": 27.465
+   },
+   {
+    "t": 27.484,
+    "end": 27.673
+   },
+   {
+    "t": 27.683,
+    "end": 28.061
+   },
+   {
+    "t": 28.081,
+    "end": 28.411
+   },
+   {
+    "t": 28.689,
+    "end": 28.95
+   },
+   {
+    "t": 28.964,
+    "end": 29.15
+   },
+   {
+    "t": 29.16,
+    "end": 29.347
+   },
+   {
+    "t": 29.357,
+    "end": 29.506
+   },
+   {
+    "t": 29.514,
+    "end": 29.738
+   },
+   {
+    "t": 29.749,
+    "end": 29.936
+   },
+   {
+    "t": 30.135,
+    "end": 30.387
+   },
+   {
+    "t": 30.4,
+    "end": 30.752
+   },
+   {
+    "t": 30.77,
+    "end": 31.172
+   },
+   {
+    "t": 31.492,
+    "end": 31.71
+   },
+   {
+    "t": 31.941,
+    "end": 32.115
+   },
+   {
+    "t": 32.124,
+    "end": 32.355
+   },
+   {
+    "t": 32.367,
+    "end": 32.541
+   },
+   {
+    "t": 32.8,
+    "end": 33.008
+   },
+   {
+    "t": 33.019,
+    "end": 33.311
+   },
+   {
+    "t": 33.326,
+    "end": 33.493
+   },
+   {
+    "t": 33.502,
+    "end": 33.752
+   },
+   {
+    "t": 33.765,
+    "end": 33.932
+   },
+   {
+    "t": 33.941,
+    "end": 34.233
+   },
+   {
+    "t": 34.248,
+    "end": 34.415
+   },
+   {
+    "t": 34.423,
+    "end": 34.798
+   },
+   {
+    "t": 34.818,
+    "end": 35.068
+   },
+   {
+    "t": 35.081,
+    "end": 35.29
+   },
+   {
+    "t": 35.301,
+    "end": 35.593
+   },
+   {
+    "t": 35.608,
+    "end": 35.983
+   },
+   {
+    "t": 36.003,
+    "end": 36.211
+   },
+   {
+    "t": 36.482,
+    "end": 36.797
+   },
+   {
+    "t": 36.814,
+    "end": 37.129
+   },
+   {
+    "t": 37.145,
+    "end": 37.415
+   },
+   {
+    "t": 37.43,
+    "end": 37.79
+   },
+   {
+    "t": 37.808,
+    "end": 38.033
+   },
+   {
+    "t": 38.045,
+    "end": 38.315
+   },
+   {
+    "t": 38.33,
+    "end": 38.645
+   },
+   {
+    "t": 38.661,
+    "end": 39.021
+   },
+   {
+    "t": 39.04,
+    "end": 39.355
+   },
+   {
+    "t": 39.372,
+    "end": 39.552
+   },
+   {
+    "t": 39.561,
+    "end": 39.831
+   },
+   {
+    "t": 39.845,
+    "end": 40.07
+   },
+   {
+    "t": 40.082,
+    "end": 40.352
+   },
+   {
+    "t": 40.366,
+    "end": 40.501
+   },
+   {
+    "t": 40.508,
+    "end": 40.778
+   },
+   {
+    "t": 40.793,
+    "end": 41.153
+   }
+  ],
+  "heard": [
+   {
+    "w": "Raat",
+    "start": 0.25,
+    "end": 0.499
+   },
+   {
+    "w": "ke",
+    "start": 0.513,
+    "end": 0.679
+   },
+   {
+    "w": "11",
+    "start": 0.688,
+    "end": 0.854
+   },
+   {
+    "w": "baje",
+    "start": 0.863,
+    "end": 1.112
+   },
+   {
+    "w": "bhaari",
+    "start": 1.125,
+    "end": 1.458
+   },
+   {
+    "w": "baarish",
+    "start": 1.476,
+    "end": 1.85
+   },
+   {
+    "w": "mein",
+    "start": 1.87,
+    "end": 2.119
+   },
+   {
+    "w": "tumhari",
+    "start": 2.132,
+    "end": 2.506
+   },
+   {
+    "w": "gaadi",
+    "start": 2.526,
+    "end": 2.817
+   },
+   {
+    "w": "ek",
+    "start": 2.833,
+    "end": 2.999
+   },
+   {
+    "w": "underpass",
+    "start": 3.008,
+    "end": 3.465
+   },
+   {
+    "w": "mein",
+    "start": 3.489,
+    "end": 3.739
+   },
+   {
+    "w": "phans",
+    "start": 3.752,
+    "end": 4.043
+   },
+   {
+    "w": "gayi",
+    "start": 4.058,
+    "end": 4.308
+   },
+   {
+    "w": "Achanak",
+    "start": 4.571,
+    "end": 4.942
+   },
+   {
+    "w": "engine",
+    "start": 4.961,
+    "end": 5.291
+   },
+   {
+    "w": "band",
+    "start": 5.308,
+    "end": 5.556
+   },
+   {
+    "w": "ho",
+    "start": 5.569,
+    "end": 5.733
+   },
+   {
+    "w": "gaya",
+    "start": 5.742,
+    "end": 5.989
+   },
+   {
+    "w": "aur",
+    "start": 6.002,
+    "end": 6.209
+   },
+   {
+    "w": "chaaron",
+    "start": 6.219,
+    "end": 6.59
+   },
+   {
+    "w": "taraf",
+    "start": 6.61,
+    "end": 6.898
+   },
+   {
+    "w": "se",
+    "start": 6.914,
+    "end": 7.078
+   },
+   {
+    "w": "paani",
+    "start": 7.087,
+    "end": 7.376
+   },
+   {
+    "w": "tezi",
+    "start": 7.391,
+    "end": 7.638
+   },
+   {
+    "w": "se",
+    "start": 7.651,
+    "end": 7.816
+   },
+   {
+    "w": "bharne",
+    "start": 7.825,
+    "end": 8.154
+   },
+   {
+    "w": "laga",
+    "start": 8.172,
+    "end": 8.419
+   },
+   {
+    "w": "Ab",
+    "start": 8.682,
+    "end": 8.849
+   },
+   {
+    "w": "paani",
+    "start": 8.858,
+    "end": 9.15
+   },
+   {
+    "w": "khidkiyon",
+    "start": 9.166,
+    "end": 9.625
+   },
+   {
+    "w": "tak",
+    "start": 9.649,
+    "end": 9.858
+   },
+   {
+    "w": "pahunch",
+    "start": 9.869,
+    "end": 10.245
+   },
+   {
+    "w": "chuka",
+    "start": 10.265,
+    "end": 10.557
+   },
+   {
+    "w": "hai",
+    "start": 10.573,
+    "end": 10.781
+   },
+   {
+    "w": "aur",
+    "start": 10.792,
+    "end": 11.001
+   },
+   {
+    "w": "gaadi",
+    "start": 11.012,
+    "end": 11.305
+   },
+   {
+    "w": "dheere-dheere",
+    "start": 11.32,
+    "end": 11.905
+   },
+   {
+    "w": "doob",
+    "start": 11.935,
+    "end": 12.186
+   },
+   {
+    "w": "rahi",
+    "start": 12.199,
+    "end": 12.45
+   },
+   {
+    "w": "hai",
+    "start": 12.463,
+    "end": 12.672
+   },
+   {
+    "w": "Bhai",
+    "start": 12.943,
+    "end": 13.246
+   },
+   {
+    "w": "chaabi",
+    "start": 13.482,
+    "end": 13.825
+   },
+   {
+    "w": "ghumao",
+    "start": 13.843,
+    "end": 14.186
+   },
+   {
+    "w": "aur",
+    "start": 14.204,
+    "end": 14.418
+   },
+   {
+    "w": "reverse",
+    "start": 14.43,
+    "end": 14.816
+   },
+   {
+    "w": "gear",
+    "start": 14.836,
+    "end": 15.093
+   },
+   {
+    "w": "mein",
+    "start": 15.107,
+    "end": 15.364
+   },
+   {
+    "w": "gaadi",
+    "start": 15.378,
+    "end": 15.678
+   },
+   {
+    "w": "kheench",
+    "start": 15.694,
+    "end": 16.08
+   },
+   {
+    "w": "kar",
+    "start": 16.1,
+    "end": 16.315
+   },
+   {
+    "w": "baahar",
+    "start": 16.326,
+    "end": 16.669
+   },
+   {
+    "w": "nikaalo",
+    "start": 16.687,
+    "end": 17.073
+   },
+   {
+    "w": "Nahi",
+    "start": 17.343,
+    "end": 17.666
+   },
+   {
+    "w": "Sab",
+    "start": 18.032,
+    "end": 18.276
+   },
+   {
+    "w": "milkar",
+    "start": 18.289,
+    "end": 18.679
+   },
+   {
+    "w": "darwaze",
+    "start": 18.7,
+    "end": 19.139
+   },
+   {
+    "w": "ko",
+    "start": 19.162,
+    "end": 19.357
+   },
+   {
+    "w": "zor",
+    "start": 19.368,
+    "end": 19.612
+   },
+   {
+    "w": "se",
+    "start": 19.624,
+    "end": 19.82
+   },
+   {
+    "w": "dhakka",
+    "start": 19.83,
+    "end": 20.22
+   },
+   {
+    "w": "do",
+    "start": 20.241,
+    "end": 20.436
+   },
+   {
+    "w": "khul",
+    "start": 20.646,
+    "end": 20.92
+   },
+   {
+    "w": "jayega",
+    "start": 20.935,
+    "end": 21.301
+   },
+   {
+    "w": "toh",
+    "start": 21.32,
+    "end": 21.549
+   },
+   {
+    "w": "tair",
+    "start": 21.561,
+    "end": 21.835
+   },
+   {
+    "w": "kar",
+    "start": 21.85,
+    "end": 22.078
+   },
+   {
+    "w": "nikal",
+    "start": 22.09,
+    "end": 22.411
+   },
+   {
+    "w": "jayenge",
+    "start": 22.428,
+    "end": 22.839
+   },
+   {
+    "w": "Papa",
+    "start": 23.111,
+    "end": 23.394
+   },
+   {
+    "w": "battery",
+    "start": 23.409,
+    "end": 23.834
+   },
+   {
+    "w": "abhi",
+    "start": 23.856,
+    "end": 24.14
+   },
+   {
+    "w": "chal",
+    "start": 24.155,
+    "end": 24.438
+   },
+   {
+    "w": "rahi",
+    "start": 24.453,
+    "end": 24.736
+   },
+   {
+    "w": "hai",
+    "start": 24.751,
+    "end": 24.987
+   },
+   {
+    "w": "Turant",
+    "start": 24.999,
+    "end": 25.377
+   },
+   {
+    "w": "power",
+    "start": 25.397,
+    "end": 25.728
+   },
+   {
+    "w": "window",
+    "start": 25.745,
+    "end": 26.123
+   },
+   {
+    "w": "neeche",
+    "start": 26.143,
+    "end": 26.52
+   },
+   {
+    "w": "karo",
+    "start": 26.54,
+    "end": 26.823
+   },
+   {
+    "w": "aur",
+    "start": 26.838,
+    "end": 27.074
+   },
+   {
+    "w": "khidki",
+    "start": 27.087,
+    "end": 27.465
+   },
+   {
+    "w": "se",
+    "start": 27.484,
+    "end": 27.673
+   },
+   {
+    "w": "baahar",
+    "start": 27.683,
+    "end": 28.061
+   },
+   {
+    "w": "niklo",
+    "start": 28.081,
+    "end": 28.411
+   },
+   {
+    "w": "Paani",
+    "start": 28.689,
+    "end": 28.95
+   },
+   {
+    "w": "sar",
+    "start": 28.964,
+    "end": 29.15
+   },
+   {
+    "w": "tak",
+    "start": 29.16,
+    "end": 29.347
+   },
+   {
+    "w": "aa",
+    "start": 29.357,
+    "end": 29.506
+   },
+   {
+    "w": "raha",
+    "start": 29.514,
+    "end": 29.738
+   },
+   {
+    "w": "hai",
+    "start": 29.749,
+    "end": 29.936
+   },
+   {
+    "w": "tum",
+    "start": 30.135,
+    "end": 30.387
+   },
+   {
+    "w": "kiski",
+    "start": 30.4,
+    "end": 30.752
+   },
+   {
+    "w": "sunoge",
+    "start": 30.77,
+    "end": 31.172
+   },
+   {
+    "w": "1",
+    "start": 31.492,
+    "end": 31.71
+   },
+   {
+    "w": "2",
+    "start": 31.941,
+    "end": 32.115
+   },
+   {
+    "w": "ya",
+    "start": 32.124,
+    "end": 32.355
+   },
+   {
+    "w": "3",
+    "start": 32.367,
+    "end": 32.541
+   },
+   {
+    "w": "Yeh",
+    "start": 32.8,
+    "end": 33.008
+   },
+   {
+    "w": "video",
+    "start": 33.019,
+    "end": 33.311
+   },
+   {
+    "w": "us",
+    "start": 33.326,
+    "end": 33.493
+   },
+   {
+    "w": "dost",
+    "start": 33.502,
+    "end": 33.752
+   },
+   {
+    "w": "ko",
+    "start": 33.765,
+    "end": 33.932
+   },
+   {
+    "w": "bhejo",
+    "start": 33.941,
+    "end": 34.233
+   },
+   {
+    "w": "jo",
+    "start": 34.248,
+    "end": 34.415
+   },
+   {
+    "w": "baarish",
+    "start": 34.423,
+    "end": 34.798
+   },
+   {
+    "w": "mein",
+    "start": 34.818,
+    "end": 35.068
+   },
+   {
+    "w": "bhi",
+    "start": 35.081,
+    "end": 35.29
+   },
+   {
+    "w": "gaadi",
+    "start": 35.301,
+    "end": 35.593
+   },
+   {
+    "w": "bhagata",
+    "start": 35.608,
+    "end": 35.983
+   },
+   {
+    "w": "hai",
+    "start": 36.003,
+    "end": 36.211
+   },
+   {
+    "w": "Sabse",
+    "start": 36.482,
+    "end": 36.797
+   },
+   {
+    "w": "pehle",
+    "start": 36.814,
+    "end": 37.129
+   },
+   {
+    "w": "sahi",
+    "start": 37.145,
+    "end": 37.415
+   },
+   {
+    "w": "jawaab",
+    "start": 37.43,
+    "end": 37.79
+   },
+   {
+    "w": "aur",
+    "start": 37.808,
+    "end": 38.033
+   },
+   {
+    "w": "uski",
+    "start": 38.045,
+    "end": 38.315
+   },
+   {
+    "w": "wajah",
+    "start": 38.33,
+    "end": 38.645
+   },
+   {
+    "w": "likhne",
+    "start": 38.661,
+    "end": 39.021
+   },
+   {
+    "w": "walon",
+    "start": 39.04,
+    "end": 39.355
+   },
+   {
+    "w": "ka",
+    "start": 39.372,
+    "end": 39.552
+   },
+   {
+    "w": "naam",
+    "start": 39.561,
+    "end": 39.831
+   },
+   {
+    "w": "kal",
+    "start": 39.845,
+    "end": 40.07
+   },
+   {
+    "w": "Part",
+    "start": 40.082,
+    "end": 40.352
+   },
+   {
+    "w": "2",
+    "start": 40.366,
+    "end": 40.501
+   },
+   {
+    "w": "mein",
+    "start": 40.508,
+    "end": 40.778
+   },
+   {
+    "w": "loonga",
+    "start": 40.793,
+    "end": 41.153
+   }
+  ],
+  "audioName": "gyan-02.wav",
+  "offset": 0,
+  "placeholderVoices": {
+   "NARRATOR": [
+    "hi+m3",
+    178,
+    45
+   ],
+   "CHACHA": [
+    "hi+m1",
+    165,
+    30
+   ],
+   "MUMMY": [
+    "hi+f3",
+    172,
+    62
+   ],
+   "BUNTY": [
+    "hi+f4",
+    180,
+    85
+   ]
+  },
+  "audioDuration": 42.55
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carflood",
+   "angle": "wide",
+   "move": "pan-right",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_mummy",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    },
+    {
+     "id": "c_chacha",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -85,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "car drives into the flooded underpass",
+   "visual": "raat baarish gaadi",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "zoom": 0.8,
+   "camX": -150,
+   "rain": true,
+   "lights": true,
+   "water": true,
+   "tumX": 260.0,
+   "carMove": {
+    "from": -700,
+    "dur": 3.0
+   }
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 0,
+    "word": 10
+   },
+   "offset": 0,
+   "place": "carflood",
+   "angle": "low",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "shocked",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_mummy",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "shocked",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    },
+    {
+     "id": "c_chacha",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "shocked",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -85,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "shocked",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "splash, the car stops dead under the UNDERPASS sign",
+   "visual": "underpass phans",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "rain": true,
+   "lights": true,
+   "water": true,
+   "tumX": 260.0,
+   "camX": -200,
+   "zoom": 0.9
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 1,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "dash",
+   "angle": "pov",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "key turns, nothing; ENGINE warning",
+   "visual": "achanak engine band",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "outside": "underpass",
+   "rain": true,
+   "water": true,
+   "warn": "ENGINE",
+   "fx": {
+    "key": 0.39
+   }
+  },
+  {
+   "id": "s4",
+   "trigger": {
+    "line": 1,
+    "word": 6
+   },
+   "offset": 0,
+   "place": "carflood",
+   "angle": "wide",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_mummy",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    },
+    {
+     "id": "c_chacha",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -85,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "water pours in from all sides",
+   "visual": "chaaron taraf paani",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "zoom": 0.75,
+   "camX": 0,
+   "rain": true,
+   "water": true,
+   "tumX": 260.0
+  },
+  {
+   "id": "s5",
+   "trigger": {
+    "line": 2,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carflood",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_mummy",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    },
+    {
+     "id": "c_chacha",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -85,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "water at the windows",
+   "visual": "khidkiyon gaadi doob",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "zoom": 0.8,
+   "rain": 0.6,
+   "water": true,
+   "waterMax": 58,
+   "tumX": 260.0
+  },
+  {
+   "id": "s6",
+   "trigger": {
+    "line": 3,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carflood",
+   "angle": "closeup",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_mummy",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    },
+    {
+     "id": "c_chacha",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "smug",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "y": -85,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Chacha: start it, reverse out",
+   "visual": "chacha bhai chaabi",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "focus": "c_chacha",
+   "rain": 0.4,
+   "water": true,
+   "waterMax": 58
+  },
+  {
+   "id": "s7",
+   "trigger": {
+    "line": 3,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "carflood",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_tum",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "gear",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "hand on the gear stick, R",
+   "visual": "reverse gear ghumao",
+   "fg": "",
+   "bg": "",
+   "light": "night"
+  },
+  {
+   "id": "s8",
+   "trigger": {
+    "line": 4,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carflood",
+   "angle": "closeup",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_mummy",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "angry",
+     "arm": "knock",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    },
+    {
+     "id": "c_chacha",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -85,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Mummy: push the door",
+   "visual": "mummy nahi",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "focus": "c_mummy",
+   "rain": 0.4,
+   "water": true,
+   "waterMax": 58
+  },
+  {
+   "id": "s9",
+   "trigger": {
+    "line": 4,
+    "word": 3
+   },
+   "offset": 0,
+   "place": "carflood",
+   "angle": "macro",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_mummy",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "doorpanel",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the door won't move against the water",
+   "visual": "darwaze dhakka khul tair",
+   "fg": "",
+   "bg": "",
+   "light": "night"
+  },
+  {
+   "id": "s10",
+   "trigger": {
+    "line": 5,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carflood",
+   "angle": "closeup",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_mummy",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    },
+    {
+     "id": "c_chacha",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -85,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Bunty: battery still works",
+   "visual": "bunty papa battery",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "focus": "c_bunty",
+   "rain": 0.4,
+   "water": true,
+   "waterMax": 58
+  },
+  {
+   "id": "s11",
+   "trigger": {
+    "line": 5,
+    "word": 7
+   },
+   "offset": 0,
+   "place": "carflood",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_tum",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "winswitch",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "power-window switch glowing",
+   "visual": "power window khidki niklo",
+   "fg": "",
+   "bg": "",
+   "light": "night"
+  },
+  {
+   "id": "s12",
+   "trigger": {
+    "line": 6,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carflood",
+   "angle": "closeup",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_mummy",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    },
+    {
+     "id": "c_chacha",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -85,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "freeze on the driver: 1, 2 or 3?",
+   "visual": "paani sar tum",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "focus": "c_tum",
+   "rain": 0.4,
+   "water": true,
+   "waterMax": 64
+  },
+  {
+   "id": "s13",
+   "trigger": {
+    "line": 7,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carflood",
+   "angle": "wide",
+   "move": "pan-left",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_mummy",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    },
+    {
+     "id": "c_chacha",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -85,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "only the roof above water",
+   "visual": "video dost",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "zoom": 0.75,
+   "camX": 0,
+   "rain": true,
+   "water": true,
+   "tumX": 260.0
+  },
+  {
+   "id": "s14",
+   "trigger": {
+    "line": 8,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carflood",
+   "angle": "top",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_mummy",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    },
+    {
+     "id": "c_chacha",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -85,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "comment card, Part 2 tomorrow",
+   "visual": "sahi jawaab wajah naam part",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "zoom": 0.8,
+   "rain": 0.6,
+   "water": true,
+   "tumX": 260.0
+  }
+ ],
+ "sounds": [
+  {
+   "id": "a_rain",
+   "name": "Rain + thunder ambience",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "generated placeholder",
+   "licence": "generated",
+   "url": "",
+   "until": "",
+   "file": "sfx/rain.wav"
+  },
+  {
+   "id": "a_splash",
+   "name": "Car splash into water",
+   "kind": "cue",
+   "shot": 1,
+   "offset": 0,
+   "source": "generated placeholder",
+   "licence": "generated",
+   "url": "",
+   "until": "",
+   "file": "sfx/splash.wav"
+  },
+  {
+   "id": "a_click",
+   "name": "Ignition click, engine won't start",
+   "kind": "cue",
+   "shot": 2,
+   "offset": 0.39,
+   "source": "generated placeholder",
+   "licence": "generated",
+   "url": "",
+   "until": "",
+   "file": "sfx/click.wav"
+  }
+ ],
+ "post": {
+  "title": "Underpass mein doobti gaadi, tum kiski sunoge?",
+  "description": "1, 2 ya 3? Comment karo wajah ke saath. #gyan #monsoon #shorts",
+  "hashtags": "#gyan #monsoon #survival #shorts",
+  "ask": "Us dost ko bhejo jo baarish mein bhi gaadi bhagata hai",
+  "coverTime": 37.0
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ },
+ "hud": {
+  "series": "Gyan",
+  "tag": "Gyan #2",
+  "tagIcon": "bulb",
+  "objective": {
+   "text": "SABKO GAADI SE BAAHAR NIKAALO",
+   "from": 0.0
+  },
+  "meter": {
+   "label": "PAANI",
+   "keys": [
+    [
+     0,
+     5
+    ],
+    [
+     4.571,
+     10
+    ],
+    [
+     8.682,
+     15
+    ],
+    [
+     12.943,
+     35
+    ],
+    [
+     23.111,
+     50
+    ],
+    [
+     28.689,
+     60
+    ],
+    [
+     29.514,
+     80
+    ],
+    [
+     36.482,
+     85
+    ],
+    [
+     43.153,
+     85
+    ]
+   ]
+  },
+  "options": [
+   {
+    "n": 1,
+    "text": "ENGINE START KARO",
+    "at": 13.48,
+    "hi": [
+     [
+      31.492,
+      31.941
+     ]
+    ]
+   },
+   {
+    "n": 2,
+    "text": "DARWAZA KHOLO",
+    "at": 18.03,
+    "hi": [
+     [
+      31.941,
+      32.367
+     ]
+    ]
+   },
+   {
+    "n": 3,
+    "text": "KHIDKI SE NIKLO",
+    "at": 25.0,
+    "hi": [
+     [
+      32.367,
+      33.367
+     ]
+    ]
+   }
+  ],
+  "cards": [
+   {
+    "lines": [
+     "UNDERPASS MEIN",
+     "DOOBTI GAADI!"
+    ],
+    "accent": "#7ec8ff",
+    "from": 0.0,
+    "to": 3.01,
+    "y": 380,
+    "size": 84
+   },
+   {
+    "lines": [
+     "ENGINE BAND!"
+    ],
+    "accent": "#ff4d4d",
+    "from": 5.31,
+    "to": 6.22,
+    "y": 380,
+    "size": 90
+   },
+   {
+    "lines": [
+     "TUM KISKI SUNOGE?"
+    ],
+    "accent": "#ffd23f",
+    "from": 30.14,
+    "to": 31.49,
+    "y": 380,
+    "size": 80
+   },
+   {
+    "lines": [
+     "1, 2 YA 3?"
+    ],
+    "accent": "#ffd23f",
+    "blink": true,
+    "from": 31.49,
+    "to": 32.8,
+    "y": 380,
+    "size": 110
+   },
+   {
+    "lines": [
+     "COMMENT: 1, 2 YA 3",
+     "+ WAJAH"
+    ],
+    "accent": "#7ee08a",
+    "from": 36.48,
+    "to": 40.08,
+    "y": 380,
+    "size": 70
+   },
+   {
+    "lines": [
+     "PART 2 KAL"
+    ],
+    "accent": "#7ee08a",
+    "from": 40.08,
+    "to": 43.15,
+    "y": 380,
+    "size": 96
+   }
+  ]
+ }
+}

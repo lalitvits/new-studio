@@ -429,10 +429,20 @@ export function drawCar(ctx, layer, x, t, o = {}) {
     box(ctx, 0, -30, 250, 40, RED, 6, 10); ctx.restore();
     box(ctx, 440, -470, 200, 120, '#2b2d42', 5, 10);
   }
+  if (o.lights) { // headlight beams through the rain
+    const g = ctx.createLinearGradient(640, -400, 1500, -300); g.addColorStop(0, 'rgba(255,250,200,0.55)'); g.addColorStop(1, 'rgba(255,250,200,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(640, -430); ctx.lineTo(1600, -620); ctx.lineTo(1600, -80); ctx.lineTo(640, -370); ctx.fill();
+  }
+  if (o.splash) for (let i = 0; i < 18; i++) { // spray from the wheels while driving through water
+    const ph = (t * 2 + hash(i)) % 1, wx = i % 2 ? -420 : 430;
+    ctx.globalAlpha = (1 - ph) * o.splash; ctx.fillStyle = '#d0e8ff';
+    ctx.beginPath(); ctx.arc(wx - 120 - ph * 260 * (0.5 + hash(i + 3)), -60 - Math.sin(ph * Math.PI) * 260 * hash(i + 5), 10 + hash(i) * 10, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
   for (const wx of [-420, 430]) { // wheels
     ctx.beginPath(); ctx.arc(wx, -125, 125, 0, 7); ctx.fillStyle = '#2b2d42'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
     ctx.beginPath(); ctx.arc(wx, -125, 70, 0, 7); ctx.fillStyle = '#e9ecef'; ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#adb5bd'; ctx.lineWidth = 10; for (let k = 0; k < 5; k++) { const a = k * 1.2566; ctx.beginPath(); ctx.moveTo(wx, -125); ctx.lineTo(wx + Math.cos(a) * 60, -125 + Math.sin(a) * 60); ctx.stroke(); }
+    ctx.strokeStyle = '#adb5bd'; ctx.lineWidth = 10; for (let k = 0; k < 5; k++) { const a = k * 1.2566 + (o.wheelRot || 0); ctx.beginPath(); ctx.moveTo(wx, -125); ctx.lineTo(wx + Math.cos(a) * 60, -125 + Math.sin(a) * 60); ctx.stroke(); }
   }
   ctx.fillStyle = 'rgba(20,10,30,0.3)'; ctx.beginPath(); ctx.ellipse(0, 5, 760, 30, 0, 0, 7); ctx.fill();
   if (o.tumX !== undefined) { // "TUM" marker over the driver
@@ -498,8 +508,72 @@ function carside(ctx, layer, t, o) {
   village(ctx, layer, t, { ...o, car: true, carX: 0, hay: o.hay ?? false });
 }
 
-const PLACES = { room, door, street, shop, office, house, village, carside };
-const WITH_OVER = new Set(['village', 'carside']);
+
+// ================= Agyani Paheli #48 set: flooded underpass in the rain =================
+export function waterY(level) { return -(level || 0) * 8.2; } // level 0-100 → world y of the water surface
+
+function water(ctx, level, t, x0 = -2200, x1 = 2200) {
+  if (!level) return;
+  const y = waterY(level);
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(x0, 1600);
+  for (let x = x0; x <= x1; x += 40) ctx.lineTo(x, y + Math.sin(x / 90 + t * 3) * 10 + Math.sin(x / 37 - t * 5) * 5);
+  ctx.lineTo(x1, 1600); ctx.closePath();
+  ctx.fillStyle = 'rgba(52,96,140,0.62)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(200,230,255,0.8)'; ctx.lineWidth = 6; ctx.stroke();
+  for (let i = 0; i < 26; i++) { // rain rings on the surface
+    const ph = (t * 1.7 + hash(i)) % 1, x = x0 + hash(i + 11) * (x1 - x0);
+    ctx.globalAlpha = 1 - ph; ctx.strokeStyle = '#d0e8ff'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(x, y + 12, 10 + ph * 50, 3 + ph * 10, 0, 0, 7); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function underpass(ctx, layer, t, o) {
+  if (layer === 'bg') {
+    nightSky(ctx, -2200, -2700, 4400, 1500, t);
+    // city skyline far away
+    for (let i = 0; i < 12; i++) { const x = -2200 + i * 380, hh = 500 + hash(i + 7) * 600; ctx.fillStyle = '#2a2550'; ctx.fillRect(x, -1200 - hh, 330, hh); ctx.fillStyle = '#ffe59a';
+      for (let k = 0; k < 6; k++) if (Math.sin(t * 0.3 + i + k) > 0.3) ctx.fillRect(x + 40 + (k % 3) * 90, -1150 - hh + 90 + Math.floor(k / 3) * 160, 40, 60); }
+    // flyover deck above + pillars
+    box(ctx, -2300, -1450, 4600, 230, '#8d99ae', 6, 0);
+    ctx.fillStyle = '#ffd23f'; for (let x = -2300; x < 2300; x += 160) ctx.fillRect(x, -1240, 80, 22);
+    for (const px of [-1400, -300, 800, 1900]) { box(ctx, px, -1220, 170, 1220, '#a3acbb', 6, 0); ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillRect(px + 110, -1220, 60, 1220); ctx.fillStyle = 'rgba(40,60,80,0.35)'; ctx.fillRect(px, -380, 170, 380); }
+    // sign
+    ctx.save(); ctx.translate(o.signX ?? -850, -1130);
+    box(ctx, -230, -60, 460, 130, '#2a9d8f', 6, 10);
+    ctx.fillStyle = '#fff'; ctx.font = `900 70px ${'Arial Black'}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('UNDERPASS', 0, 6);
+    ctx.restore();
+    // orange street lights under the deck
+    for (const lx of [-850, 250, 1350]) {
+      const fl = 0.8 + 0.2 * Math.sin(t * 13 + lx) * Math.sin(t * 2.3);
+      const g = ctx.createRadialGradient(lx, -1190, 5, lx, -1190, 700); g.addColorStop(0, `rgba(255,170,70,${0.45 * fl})`); g.addColorStop(1, 'rgba(255,170,70,0)');
+      ctx.fillStyle = g; ctx.fillRect(lx - 700, -1900, 1400, 1900);
+      box(ctx, lx - 50, -1215, 100, 30, '#ffcf7a', 4, 8);
+    }
+    // road + dip, wet reflections
+    ctx.fillStyle = '#3d4250'; ctx.fillRect(-2300, -40, 4600, 1700);
+    ctx.fillStyle = 'rgba(255,170,70,0.15)'; for (const lx of [-850, 250, 1350]) ctx.fillRect(lx - 60, -40, 120, 900);
+    ctx.fillStyle = '#f8f9fa'; for (let x = -2300; x < 2300; x += 300) ctx.fillRect(x, 120, 150, 16);
+  } else if (layer === 'mid') {
+    if (o.car) drawCar(ctx, 'mid', o.carX ?? 0, t, o);
+  } else if (layer === 'over') {
+    if (o.car) drawCar(ctx, 'over', o.carX ?? 0, t, o);
+    water(ctx, o.water, t);
+  } else if (layer === 'fg') {
+    // guard rail with hazard stripes in front
+    box(ctx, -2300, 330, 4600, 70, '#ffd23f', 6, 0);
+    ctx.fillStyle = '#1f1a2e'; for (let x = -2300; x < 2300; x += 120) { ctx.beginPath(); ctx.moveTo(x, 330); ctx.lineTo(x + 50, 330); ctx.lineTo(x + 100, 400); ctx.lineTo(x + 50, 400); ctx.fill(); }
+    if (o.water) water(ctx, Math.max(o.water - 10, 0), t + 1.3);
+  }
+}
+
+function carflood(ctx, layer, t, o) {
+  underpass(ctx, layer, t, { ...o, car: true, carX: o.carX ?? 0 });
+}
+
+const PLACES = { room, door, street, shop, office, house, village, carside, underpass, carflood };
+const WITH_OVER = new Set(['village', 'carside', 'underpass', 'carflood']);
 export function drawPlace(ctx, place, layer, t, o = {}) {
   if (layer === 'over' && !WITH_OVER.has(place)) return;
   (PLACES[place] || room)(ctx, layer, t, o);

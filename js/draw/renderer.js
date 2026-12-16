@@ -1,7 +1,7 @@
 // Renders one frame of the animatic at time t. Pure function of (project, timeline, t) → deterministic,
 // so the browser preview, the motion checks and the cloud render all see the same pictures.
 import { drawCharacter, pose, lifeFor, proportions } from './character.js';
-import { drawPlace, drawDog } from './places.js';
+import { drawPlace, drawDog, waterY } from './places.js';
 import { drawProp, setFont, roundRect, FONT } from './props.js';
 import { shotAt, wordAt } from '../analysis.js';
 import { clamp, ease, noise1, lerp } from '../util.js';
@@ -15,7 +15,7 @@ function camFor(p, entry, lt) {
   const dur = Math.max(0.5, entry.dur);
   const u = ease.inOut(clamp(lt / (dur + DISSOLVE), 0, 1));
   const main = (s.focus && s.chars.find((c) => c.id === s.focus)) || (s.angle === 'ots' ? s.chars[1] || s.chars[0] : s.chars[0]);
-  const mx = main ? charX(main, lt) : 0;
+  const mx = main ? charX(main, lt, s) : 0;
   const mc = main ? p.characters.find((c) => c.id === main.id) : null;
   const P = mc ? proportions(mc) : null;
   const hScale = mc ? (CHAR_H * (mc.height || 1) * (mc.age === 'child' ? 0.72 : 1)) / 100 : 7.2;
@@ -46,8 +46,14 @@ function camFor(p, entry, lt) {
   return c;
 }
 
-function charX(sc, lt) {
-  let base = (sc.x || 0) * 520;
+function carOffset(s, lt) {
+  if (!s || !s.carMove) return 0;
+  const m = s.carMove;
+  return lerp(m.from, 0, ease.out(clamp(lt / (m.dur || 2), 0, 1)));
+}
+
+function charX(sc, lt, s) {
+  let base = (sc.x || 0) * 520 + (sc.y ? carOffset(s, lt) : 0);
   if (sc.runTo && lt > (sc.runAt || 0)) base += sc.runTo * 1300 * ease.inOut(clamp((lt - (sc.runAt || 0)) / 1.3, 0, 1)); // runs off
   if (!sc.enterFrom) return base;
   const k = ease.out(clamp(lt / 1.1, 0, 1));
@@ -110,7 +116,7 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     const ch = p.characters.find((c) => c.id === sc.id);
     if (!ch) return;
     const life = lifeFor(ch, t);
-    const x = charX(sc, lt);
+    const x = charX(sc, lt, s);
     const moving = isMoving(sc, lt);
     const gestT = clamp(lt / 0.36, 0, 1);
     const talk = speakingAmount(p, tl, sc, t, opts);
@@ -124,13 +130,13 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     // listeners look toward the speaker
     let lookX = life.lookX;
     const spk = s.chars.find((o) => o !== sc && speakingAmount(p, tl, o, t, opts) > 0);
-    if (spk) lookX = Math.sign(charX(spk, lt) - x) * 1.8;
+    if (spk) lookX = Math.sign(charX(spk, lt, s) - x) * 1.8;
     let facing = 1;
     if (moving) facing = sc.runTo && lt > (sc.runAt || 0) ? Math.sign(sc.runTo) : Math.sign(-sc.enterFrom) || 1;
     else if (sc.facing) facing = sc.facing;
     else if (sc.view === 'three' || sc.view === 'side') {
       const other = s.chars.find((o) => o !== sc);
-      facing = other ? Math.sign(charX(other, lt) - x) || 1 : x > 0 ? -1 : 1;
+      facing = other ? Math.sign(charX(other, lt, s) - x) || 1 : x > 0 ? -1 : 1;
     }
     const heldText = s.prop.kind === sc.held ? s.prop.text : '';
     const po = pose({
@@ -199,11 +205,17 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
   const fireD = since('fire');
   const po = { light: s.light, sign: s.sign, signX: s.signX, noSofa: false, doorBreak: since('doorbreak'),
     fire: fireD === null ? 0 : clamp(fireD / 1.2, 0, 1) + (s.fireLevel || 0), dog: s.dog, dogX: s.dogX, hay: s.hay, hayX: s.hayX, car: s.car, carX: s.carX,
-    smoke: s.smoke ? meterAt(p, t) / 100 : 0, bonnet: s.bonnet ? clamp((lt - (s.bonnet || 0)) / 0.5, 0, 1) : 0, tumX: s.tumX, cracked: s.cracked };
+    smoke: s.smoke ? meterAt(p, t) / 100 : 0, water: s.water ? Math.min(meterAt(p, t), s.waterMax ?? 100) : 0, lights: s.lights,
+    splash: s.carMove && lt < (s.carMove.dur || 2) * 0.8 ? 1 : 0, wheelRot: s.carMove ? (carOffset(s, lt) - s.carMove.from) / 125 : 0, bonnet: s.bonnet ? clamp((lt - (s.bonnet || 0)) / 0.5, 0, 1) : 0, tumX: s.tumX, cracked: s.cracked };
+  if (s.carMove) po.carX = (s.carX || 0) + carOffset(s, lt);
+  if (s.carMove && po.tumX !== undefined) po.tumX = s.tumX;
   ctx.save();
   if (s.place === 'dash') {
     drawDash(ctx, p, entry, lt, t, S, shake, fx);
     info.heads.push({ name: 'hands', x: W / 2, y: H * 0.75, r: 150, hand: true });
+  } else if (s.place === 'product') {
+    drawProduct(ctx, p, s, lt, t, S);
+    info.heads.push({ name: 'product', x: W / 2, y: H * 0.45, r: 200 });
   } else if (s.place === 'mascot') {
     drawMascot(ctx, p, lt, t, S);
     info.heads.push({ name: 'mascot', x: W / 2, y: H * 0.45, r: 200 });
@@ -229,6 +241,7 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
     });
   }
   ctx.restore();
+  if (s.rain) drawRain(ctx, S, t, s.rain === true ? 1 : s.rain);
   // vignette
   ctx.save(); ctx.setTransform(S, 0, 0, S, 0, 0);
   const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.75);
@@ -245,12 +258,25 @@ function drawDash(ctx, p, entry, lt, t, S, shake, fx) {
   const scr = () => ctx.setTransform(S * z, 0, 0, S * z, S * (W / 2 - (W / 2) * z + shake.x), S * (H / 2 - (H / 2) * z + shake.y));
   // outside, seen through the glass
   ctx.setTransform(S * 0.6, 0, 0, S * 0.6, S * (W / 2 + shake.x * 0.4 + Math.sin(t * 0.3) * 20), S * (930 + shake.y * 0.4));
-  drawPlace(ctx, 'village', 'bg', t, {});
-  drawPlace(ctx, 'village', 'mid', t, { hay: s.hay ?? false, fire: s.fireLevel || 0 });
+  const outside = s.outside || 'village';
+  drawPlace(ctx, outside, 'bg', t, {});
+  drawPlace(ctx, outside, 'mid', t, { hay: s.hay ?? false, fire: s.fireLevel || 0 });
+  if (s.water) drawPlace(ctx, outside, 'over', t, { water: meterAt(p, t) * 0.9 });
   if (s.dog) drawDog(ctx, 300, 120, 1.2, t);
   scr();
+  if (s.rain) { // drops sliding down the glass + wipers
+    for (let i = 0; i < 70; i++) {
+      const x = 60 + ((i * 151) % 960), y0 = (i * 97) % 880, y = (y0 + ((t * (20 + (i % 7) * 12)) % 300)) % 900;
+      ctx.fillStyle = 'rgba(220,240,255,0.55)'; ctx.beginPath(); ctx.ellipse(x, y, 6, 9, 0, 0, 7); ctx.fill();
+    }
+    for (const [px, ph] of [[330, 0], [720, 0.3]]) {
+      const a = -Math.PI / 2 + Math.sin(t * 3.2 + ph) * 1.05;
+      ctx.strokeStyle = '#111'; ctx.lineWidth = 16; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(px, 905); ctx.lineTo(px + Math.cos(a) * 420, 905 + Math.sin(a) * 420); ctx.stroke();
+    }
+  }
   // smoke inside the cabin, on the glass
-  const sm = meterAt(p, t) / 100;
+  const sm = s.smoke ? meterAt(p, t) / 100 : 0;
   if (sm > 0) {
     ctx.fillStyle = `rgba(200,200,205,${sm * 0.45})`; ctx.fillRect(0, 0, W, 920);
     for (let i = 0; i < 10; i++) { ctx.globalAlpha = 0.3 * sm; ctx.fillStyle = '#f1f1f1'; ctx.beginPath(); ctx.arc((i * 137 + t * 40) % 1200 - 60, 200 + (i * 71) % 600 + Math.sin(t + i) * 30, 120, 0, 7); ctx.fill(); }
@@ -305,7 +331,12 @@ function drawDash(ctx, p, entry, lt, t, S, shake, fx) {
   const blink = Math.sin(t * 8) > 0;
   ctx.beginPath(); ctx.arc(540, 1080, 52, 0, 7); ctx.fillStyle = blink ? '#ff2e3f' : '#5a1a22'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = ink; ctx.stroke();
   roundRect(ctx, 510, 1062, 60, 36, 6); ctx.fillStyle = blink ? '#fff' : '#bbb'; ctx.fill();
-  ctx.fillStyle = '#e9ecef'; ctx.font = `900 26px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('BATTERY', 540, 1168);
+  ctx.fillStyle = '#e9ecef'; ctx.font = `900 26px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText(s.warn || 'BATTERY', 540, 1168);
+  if (fx.key !== undefined) { // key in the ignition: turns on fx.key, springs back (engine won't start)
+    const d = lt - fx.key, a = d < 0 ? 0 : d < 0.25 ? d / 0.25 * 0.9 : d < 0.9 ? 0.9 - Math.abs(Math.sin(d * 30)) * 0.1 : Math.max(0, 0.9 - (d - 0.9) * 3);
+    ctx.save(); ctx.translate(860, 1190); ctx.beginPath(); ctx.arc(0, 0, 38, 0, 7); ctx.fillStyle = '#495057'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = p.series.ink; ctx.stroke();
+    ctx.rotate(a); drawProp(ctx, 'key', { size: 130, t, ink: p.series.ink, lw: 6 }); ctx.restore();
+  }
   // steering wheel
   const grip = fx.grip !== undefined && lt >= fx.grip && lt < fx.grip + 0.9 ? Math.sin((lt - fx.grip) * 40) * 12 : 0;
   ctx.save(); ctx.translate(540 + grip, 1640); ctx.rotate(Math.sin(t * 1.1) * 0.03 + grip * 0.004);
@@ -326,6 +357,55 @@ function drawDash(ctx, p, entry, lt, t, S, shake, fx) {
     ctx.fillStyle = tum.skin; ctx.lineWidth = 8; ctx.strokeStyle = ink;
     ctx.beginPath(); ctx.ellipse(jx, hy, 78, 66, 0, 0, 7); ctx.fill(); ctx.stroke();
     for (let f = 0; f < 4; f++) { ctx.beginPath(); ctx.moveTo(jx - 55 + f * 36, hy - 40); ctx.lineTo(jx - 55 + f * 36, hy + 10); ctx.stroke(); }
+  }
+}
+
+// ---------- rain over the whole frame ----------
+function drawRain(ctx, S, t, k = 1) {
+  ctx.save(); ctx.setTransform(S, 0, 0, S, 0, 0);
+  ctx.strokeStyle = 'rgba(200,225,255,0.55)'; ctx.lineWidth = 3;
+  const n = Math.round(160 * k);
+  ctx.beginPath();
+  for (let i = 0; i < n; i++) {
+    const sp = 1400 + (i % 5) * 220, x0 = ((i * 97.3) % (W + 300)) - 150;
+    const y = ((i * 211.7) + t * sp) % (H + 200) - 100, x = x0 - (y * 0.18);
+    ctx.moveTo(x, y); ctx.lineTo(x - 14, y + 70);
+  }
+  ctx.stroke();
+  // lightning flash every ~7 s
+  const ph = t % 7.3;
+  if (ph < 0.09 || (ph > 0.16 && ph < 0.2)) { ctx.fillStyle = 'rgba(230,240,255,0.28)'; ctx.fillRect(0, 0, W, H); }
+  ctx.restore();
+}
+
+// ---------- affiliate product card ----------
+function drawProduct(ctx, p, s, lt, t, S) {
+  ctx.setTransform(S, 0, 0, S, 0, 0);
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#f7f3ea'); g.addColorStop(1, '#ffe9b8');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(255,210,63,0.35)'; ctx.beginPath(); ctx.arc(W / 2, 760, 420 + Math.sin(t * 2) * 12, 0, 7); ctx.fill();
+  const k = ease.antic(clamp(lt / 0.5, 0, 1));
+  ctx.save(); ctx.translate(W / 2 + (s.variant === 'b' ? -60 : 0), 800); ctx.scale(k * (s.variant === 'b' ? 1.3 : 1), k * (s.variant === 'b' ? 1.3 : 1)); ctx.rotate(Math.sin(t * 1.5) * 0.04);
+  drawProp(ctx, 'torch', { size: 620, t, ink: p.series.ink, lw: 10 });
+  ctx.restore();
+  const feats = s.features || [];
+  feats.forEach((f, i) => {
+    const kk = ease.antic(clamp((lt - 0.4 - i * 0.35) / 0.35, 0, 1));
+    if (kk <= 0) return;
+    ctx.save(); ctx.translate(W / 2, 1320 + i * 96); ctx.scale(kk, kk);
+    ctx.font = `900 44px ${FONT}`; const w = ctx.measureText(f).width + 110;
+    roundRect(ctx, -w / 2, -40, w, 80, 40); ctx.fillStyle = '#1f1a2e'; ctx.fill();
+    ctx.beginPath(); ctx.arc(-w / 2 + 42, 0, 22, 0, 7); ctx.fillStyle = '#7ee08a'; ctx.fill();
+    ctx.strokeStyle = '#1f1a2e'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-w / 2 + 31, 0); ctx.lineTo(-w / 2 + 40, 10); ctx.lineTo(-w / 2 + 54, -9); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(f, -w / 2 + 76, 3);
+    ctx.restore();
+  });
+  // disclosure, always visible
+  roundRect(ctx, 820, 250, 150, 70, 20); ctx.fillStyle = '#e63946'; ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = `900 40px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('#ad', 895, 287);
+  if (s.headline) {
+    ctx.font = `900 64px ${FONT}`; ctx.lineJoin = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = '#1f1a2e'; ctx.strokeText(s.headline, W / 2, 380);
+    ctx.fillStyle = '#ffd23f'; ctx.fillText(s.headline, W / 2, 380);
   }
 }
 
@@ -370,11 +450,15 @@ function pill(ctx, x, y, text, { bg = 'rgba(15,12,30,0.78)', fg = '#fff', size =
   return w;
 }
 
-export function drawHud(ctx, p, t) {
+export function drawHud(ctx, p, t, minimal = false) {
   const hud = p.hud;
   if (!hud) return;
+  if (minimal) return;
   ctx.save();
-  if (hud.tag) pill(ctx, 40, 110, hud.tag, { size: 36, icon: (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = '#7ee08a'; ctx.fill(); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(x - r * 0.35, y, r * 0.22, 0, 7); ctx.arc(x + r * 0.35, y, r * 0.22, 0, 7); ctx.fill(); } });
+  const alien = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = '#7ee08a'; ctx.fill(); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(x - r * 0.35, y, r * 0.22, 0, 7); ctx.arc(x + r * 0.35, y, r * 0.22, 0, 7); ctx.fill(); };
+  const bulb = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y - r * 0.2, r * 0.8, 0, 7); ctx.fillStyle = '#ffd23f'; ctx.fill(); ctx.fillStyle = '#adb5bd'; ctx.fillRect(x - r * 0.35, y + r * 0.45, r * 0.7, r * 0.45); };
+  const tagIcon = hud.tagIcon === 'none' ? null : hud.tagIcon === 'bulb' ? bulb : alien;
+  if (hud.tag) pill(ctx, 40, 110, hud.tag, { size: 36, icon: tagIcon });
   if (hud.objective && t >= hud.objective.from) {
     const k = ease.out(clamp((t - hud.objective.from) / 0.3, 0, 1));
     ctx.globalAlpha = k; pill(ctx, 40 - (1 - k) * 60, 190, hud.objective.text, { size: 32, bg: 'rgba(42,157,143,0.92)' }); ctx.globalAlpha = 1;
@@ -401,7 +485,7 @@ export function drawHud(ctx, p, t) {
   for (const c of hud.cards || []) {
     if (t < c.from || t >= c.to) continue;
     const k = ease.antic(clamp((t - c.from) / 0.35, 0, 1));
-    const out = clamp((c.to - t) / 0.2, 0, 1);
+    const out = clamp((c.to - t) / 0.2, 0, 1) * (c.blink && Math.sin(t * 12) < -0.3 ? 0.25 : 1);
     ctx.save(); ctx.translate(W / 2, c.y || 330); ctx.scale(k, k); ctx.globalAlpha = out;
     ctx.font = `900 ${c.size || 78}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     (c.lines || [c.text]).forEach((ln, i, arr) => {
@@ -481,7 +565,8 @@ export function renderFrame(ctx, p, tl, t, opts = {}) {
     drawShot(ctx, p, tl, cur, t, opts, info);
   }
   ctx.setTransform(S, 0, 0, S, 0, 0);
-  drawHud(ctx, p, t);
+  const curPlace = tl.shots.length ? tl.shots[shotAt(tl, t)].shot.place : '';
+  drawHud(ctx, p, t, ['product', 'mascot'].includes(curPlace));
   if (opts.captions !== false) drawCaptions(ctx, p, tl, t);
   if (p.script.hookText && t < 3.2) drawHook(ctx, p, t);
   if (opts.safe) drawSafe(ctx);

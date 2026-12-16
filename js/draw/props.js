@@ -172,6 +172,61 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       ctx.fillStyle = '#fff'; ctx.font = `900 ${s * 0.07}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('SOS', 0, -s * 0.28);
       break;
     }
+    case 'gear': {
+      roundRect(ctx, -s * 0.5, s * 0.15, s, s * 0.3, s * 0.06); inkFill(ctx, '#2b2d42', ink, lw);
+      ctx.fillStyle = '#adb5bd'; ctx.font = `900 ${s * 0.09}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ['1', '3', '5', 'R'].forEach((g, i) => ctx.fillText(g, -s * 0.36 + i * s * 0.24, s * 0.3));
+      ctx.save(); ctx.rotate(-0.25 + Math.sin(t * 9) * 0.05);
+      roundRect(ctx, -s * 0.05, -s * 0.45, s * 0.1, s * 0.62, s * 0.04); inkFill(ctx, '#495057', ink, lw);
+      ctx.beginPath(); ctx.arc(0, -s * 0.48, s * 0.14, 0, 7); inkFill(ctx, '#1d1d2b', ink, lw);
+      ctx.fillStyle = '#ff4d4d'; ctx.font = `900 ${s * 0.12}px ${FONT}`; ctx.fillText('R', 0, -s * 0.47); ctx.restore();
+      break;
+    }
+    case 'doorpanel': {
+      roundRect(ctx, -s * 0.6, -s * 0.55, s * 1.2, s * 1.1, s * 0.06); inkFill(ctx, '#5a4a4a', ink, lw);
+      // window above, outside water pressing on it
+      roundRect(ctx, -s * 0.55, -s * 0.52, s * 1.1, s * 0.42, s * 0.05); ctx.fillStyle = '#1f3a5f'; ctx.fill();
+      ctx.save(); roundRect(ctx, -s * 0.55, -s * 0.52, s * 1.1, s * 0.42, s * 0.05); ctx.clip();
+      ctx.fillStyle = 'rgba(70,140,200,0.85)'; ctx.fillRect(-s * 0.6, -s * 0.32 + Math.sin(t * 3) * s * 0.02, s * 1.2, s * 0.3);
+      for (let i = 0; i < 6; i++) { ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.beginPath(); ctx.arc(-s * 0.45 + i * s * 0.18, -s * 0.2 - ((t * 0.4 + i * 0.3) % 0.25) * s, s * 0.02, 0, 7); ctx.fill(); }
+      ctx.restore(); ctx.lineWidth = lw; ctx.strokeStyle = ink; roundRect(ctx, -s * 0.55, -s * 0.52, s * 1.1, s * 0.42, s * 0.05); ctx.stroke();
+      roundRect(ctx, -s * 0.4, s * 0.02, s * 0.3, s * 0.1, s * 0.04); inkFill(ctx, '#adb5bd', ink, lw); // handle
+      ctx.fillStyle = '#ff4d4d'; ctx.font = `900 ${s * 0.11}px ${FONT}`; ctx.textAlign = 'center';
+      ctx.lineWidth = s * 0.02; ctx.strokeStyle = '#000'; ctx.strokeText('NAHI KHULA!', 0, -s * 0.66); ctx.fillText('NAHI KHULA!', 0, -s * 0.66);
+      break;
+    }
+    case 'winswitch': {
+      roundRect(ctx, -s * 0.5, -s * 0.35, s, s * 0.7, s * 0.08); inkFill(ctx, '#2b2d42', ink, lw);
+      for (const [dx, lit] of [[-0.22, true], [0.22, false]]) {
+        roundRect(ctx, s * dx - s * 0.14, -s * 0.22, s * 0.28, s * 0.44, s * 0.06); inkFill(ctx, '#495057', ink, lw);
+        ctx.fillStyle = lit && Math.sin(t * 8) > 0 ? '#7ee08a' : '#ced4da';
+        ctx.beginPath(); ctx.moveTo(s * dx, s * 0.14); ctx.lineTo(s * dx - s * 0.08, s * 0.02); ctx.lineTo(s * dx + s * 0.08, s * 0.02); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#ced4da'; ctx.beginPath(); ctx.moveTo(s * dx, -s * 0.14); ctx.lineTo(s * dx - s * 0.08, -s * 0.02); ctx.lineTo(s * dx + s * 0.08, -s * 0.02); ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = '#7ee08a'; ctx.font = `900 ${s * 0.09}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('WINDOW', 0, -s * 0.42);
+      break;
+    }
+    case 'torch': {
+      ctx.save(); ctx.rotate(-0.35);
+      // beam
+      const g = ctx.createRadialGradient(0, -s * 0.62, 2, 0, -s * 1.1, s * 0.6); g.addColorStop(0, 'rgba(255,255,210,0.95)'); g.addColorStop(1, 'rgba(255,255,210,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-s * 0.16, -s * 0.6); ctx.lineTo(-s * 0.55, -s * 1.45); ctx.lineTo(s * 0.55, -s * 1.45); ctx.lineTo(s * 0.16, -s * 0.6); ctx.fill();
+      // head + lens
+      ctx.beginPath(); ctx.moveTo(-s * 0.2, -s * 0.62); ctx.lineTo(s * 0.2, -s * 0.62); ctx.lineTo(s * 0.14, -s * 0.38); ctx.lineTo(-s * 0.14, -s * 0.38); ctx.closePath(); inkFill(ctx, '#2b2d42', ink, lw);
+      ctx.beginPath(); ctx.ellipse(0, -s * 0.62, s * 0.2, s * 0.05, 0, 0, 7); inkFill(ctx, '#fffbe0', ink, lw * 0.7);
+      // body with rubber grip rings
+      roundRect(ctx, -s * 0.13, -s * 0.38, s * 0.26, s * 0.7, s * 0.06); inkFill(ctx, '#ffd23f', ink, lw);
+      ctx.fillStyle = '#2b2d42'; for (let i = 0; i < 4; i++) ctx.fillRect(-s * 0.13, -s * 0.2 + i * s * 0.09, s * 0.26, s * 0.035);
+      roundRect(ctx, -s * 0.07, -s * 0.33, s * 0.14, s * 0.08, s * 0.02); inkFill(ctx, '#e63946', ink, lw * 0.7); // power button
+      // red hammer head across the tail, steel tips
+      roundRect(ctx, -s * 0.3, s * 0.3, s * 0.6, s * 0.16, s * 0.05); inkFill(ctx, '#e63946', ink, lw);
+      for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * s * 0.3, s * 0.32); ctx.lineTo(sd * s * 0.42, s * 0.38); ctx.lineTo(sd * s * 0.3, s * 0.44); ctx.closePath(); inkFill(ctx, '#ced4da', ink, lw); }
+      // belt-cutter hook
+      ctx.beginPath(); ctx.arc(s * 0.13, s * 0.12, s * 0.07, -Math.PI / 2, Math.PI / 2); ctx.lineWidth = lw * 2; ctx.strokeStyle = ink; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = `900 ${s * 0.06}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('SOS', 0, s * 0.385);
+      ctx.restore();
+      break;
+    }
     default: break;
   }
   ctx.restore();

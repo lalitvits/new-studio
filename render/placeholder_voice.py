@@ -35,7 +35,7 @@ def say(text, voice):
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
         path = f.name
     subprocess.run(["espeak-ng", "-v", v, "-s", str(speed), "-p", str(pitch), "-w", path, text], check=True)
-    with wave.open(path) as w:
+    with wave.open(path) as w:  # noqa: SIM117
         a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
         assert w.getframerate() == SR
     os.unlink(path)
@@ -81,7 +81,9 @@ def spoken(token):
     return t.replace("Wi Fi", "WiFi").replace("Wi-Fi", "WiFi")
 
 
-def voice_for(speaker, characters):
+def voice_for(speaker, characters, custom=None):
+    if custom and speaker in custom:
+        return tuple(custom[speaker])
     if speaker in VOICES:
         return VOICES[speaker]
     ch = next((c for c in characters if c["name"].upper() == speaker.upper()), None)
@@ -99,7 +101,7 @@ def main(project_path, out_dir):
         toks = line["text"].split()
         if not toks:
             continue
-        voice = voice_for(line["speaker"], p["characters"])
+        voice = voice_for(line["speaker"], p["characters"], p["voice"].get("placeholderVoices"))
         text = line.get("voiceText") or " ".join(spoken(x) for x in toks)
         audio = trim(say(text, voice))
         # groups of words between punctuation ↔ speech stretches between pauses
@@ -119,7 +121,10 @@ def main(project_path, out_dir):
         if len(segs) != len(groups):
             segs, groups = [[0, len(audio) / SR]], [list(range(len(toks)))]
         for (a, b), g in zip(segs, groups):
-            weights = [len(trim(say(spoken(toks[i]), voice))) for i in g]
+            if line.get("voiceText"):  # spoken text is in another script (e.g. Devanagari): weigh by word length
+                weights = [len(re.sub(r"[^\w]", "", toks[i])) + 2 for i in g]
+            else:
+                weights = [len(trim(say(spoken(toks[i]), voice))) for i in g]
             total = sum(weights)
             x = a
             for i, wgt in zip(g, weights):

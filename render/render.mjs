@@ -157,7 +157,7 @@ async function master(videoFile, tl, finalFile) {
   let graph = '';
   let outLabel;
   if (voiceLabel) {
-    filters.push(`${voiceLabel}aformat=sample_rates=48000:channel_layouts=stereo,adelay=${Math.round((project.voice?.offset || 0) * 1000)}|${Math.round((project.voice?.offset || 0) * 1000)}${fx.length ? ',asplit=2[v1][v2]' : '[v1]'}`);
+    filters.push(`${voiceLabel}aformat=sample_rates=48000:channel_layouts=stereo,adelay=${Math.round((project.voice?.offset || 0) * 1000)}|${Math.round((project.voice?.offset || 0) * 1000)},apad=whole_dur=${dur.toFixed(3)}${fx.length ? ',asplit=2[v1][v2]' : '[v1]'}`);
     if (fx.length) {
       filters.push(`${fx.join('')}amix=inputs=${fx.length}:normalize=0[fxmix]`);
       filters.push(`[fxmix][v2]sidechaincompress=threshold=0.05:ratio=6:attack=15:release=250[ducked]`); // duck under the voice
