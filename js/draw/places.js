@@ -176,7 +176,7 @@ function door(ctx, layer, t, o) {
     // doormat + slippers
     box(ctx, 120, -40, 340, 70, '#a44a3f', 4, 10);
     ctx.fillStyle = '#fdf0d5'; ctx.font = `900 34px ${'Arial Black'}`; ctx.textAlign = 'center'; ctx.fillText('WELCOME', 290, 8);
-    if (o.sign) { ctx.save(); ctx.translate(-250, -400); drawProp(ctx, 'sign', { size: 250, text: o.sign, t }); ctx.restore(); }
+    if (o.sign) { ctx.save(); ctx.translate((o.signX ?? -0.48) * 520, -400); drawProp(ctx, 'sign', { size: 210, text: o.sign, t }); ctx.restore(); }
     dust(ctx, t, -900, 900, -1400, -100, 14, 'rgba(255,255,255,0.45)');
   } else {
     ctx.save();

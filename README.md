@@ -65,6 +65,13 @@ npm install
 node render/render.mjs --project projects/bunty-01-password.json --out out/bunty.mp4
 ```
 
+## Sample video
+
+`projects/sample/` holds a ready-to-render copy of the demo with a **placeholder** voice (espeak-ng, made by
+`render/placeholder_voice.py`, word times matched to its pauses) and **generated placeholder** sound effects in
+`projects/sample/sfx/`. Run the *Render Short* action with `projects/sample/bunty-01-password.json` to get the MP4.
+Replace the voice and the sounds with a real voice and CC0 recordings before publishing anything.
+
 ## Files
 
 | Path | What |

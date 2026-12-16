@@ -26,7 +26,7 @@ function camFor(p, entry, lt) {
     case 'closeup': c = { z: 2.1, cx: mx, cy: headY + 60 }; break;
     case 'reaction': c = { z: 1.7, cx: mx, cy: headY + 150 }; break;
     case 'ots': c = { z: 1.45, cx: mx - 60, cy: headY + 260 }; break;
-    case 'low': c = { z: 1.3, cx: mx, cy: -330, low: true }; break;
+    case 'low': c = { z: 1.12, cx: mx, cy: -360, low: true }; break;
     case 'top': c = { z: 1.05, cx: mx, cy: -480, top: true }; break;
     case 'macro': c = { z: 1.0, cx: 0, cy: -500 }; break;
     default: c = { z: 1.28, cx: mx, cy: headY + 330 }; // medium
@@ -164,7 +164,7 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
   const amp = (p.series.shake ?? 0.2) * 22;
   const shake = { x: noise1(t * 1.6, 1) * amp, y: noise1(t * 1.3, 2) * amp };
   info.cam = cam;
-  const po = { light: s.light, sign: s.sign, noSofa: false };
+  const po = { light: s.light, sign: s.sign, signX: s.signX, noSofa: false };
   ctx.save();
   if (s.angle === 'macro') {
     blurLayer(ctx, 10, (b, s2) => {

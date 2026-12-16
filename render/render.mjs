@@ -168,7 +168,14 @@ async function master(videoFile, tl, finalFile) {
     filters.push(`${fx.join('')}amix=inputs=${fx.length}:normalize=0[mix]`); outLabel = '[mix]';
   }
   if (outLabel) {
-    filters.push(`${outLabel}apad=whole_dur=${dur.toFixed(3)},atrim=0:${dur.toFixed(3)},loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]`);
+    const pre = `${outLabel}apad=whole_dur=${dur.toFixed(3)},atrim=0:${dur.toFixed(3)}`;
+    // pass 1: measure loudness of the mix
+    const probeGraph = [...filters, `${pre},loudnorm=I=-14:TP=-2:LRA=11:print_format=json[aout]`].join(';');
+    const log = await run('ffmpeg', ['-hide_banner', '-nostats', ...inputs, '-filter_complex', probeGraph, '-map', '[aout]', '-f', 'null', '-']);
+    const m = JSON.parse(log.slice(log.lastIndexOf('{'), log.lastIndexOf('}') + 1));
+    // pass 2: linear gain to -14 LUFS, then a limiter so the true peak stays under -1.5 dB
+    const ln = `loudnorm=I=-14:TP=-2:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
+    filters.push(`${pre},${ln},aresample=192000,alimiter=limit=0.79:attack=1:release=60:level=false,aresample=48000[aout]`);
     graph = filters.join(';');
     await run('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', graph, '-map', '0:v', '-map', '[aout]',
       '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', dur.toFixed(3), '-movflags', '+faststart', finalFile]);
