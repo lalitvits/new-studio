@@ -1,0 +1,13 @@
+{
+  "name": "shorts-studio",
+  "private": true,
+  "description": "2D animated comedy Shorts/Reels studio that follows RULES.md",
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "render": "node render/render.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

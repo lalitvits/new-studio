@@ -1,0 +1,92 @@
+name: Render Short
+
+# Renders a project exported from the app (projects/<name>.json) into a 1080x1920 MP4
+# in parallel parts, joins them, masters the audio (-14 LUFS, TP -1.5) and writes a QA report.
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 'Project JSON in the repo, e.g. projects/bunty-01-password.json'
+        required: true
+        default: 'projects/bunty-01-password.json'
+      audio:
+        description: 'Voice file (optional; default = same name as the project with .mp3/.wav/.m4a)'
+        required: false
+        default: ''
+      parts:
+        description: 'Parallel parts'
+        required: true
+        default: '4'
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - id: p
+        env:
+          PARTS: ${{ inputs.parts }}
+        run: echo "parts=$(python3 -c "import json,os; print(json.dumps(list(range(max(1,min(12,int(os.environ['PARTS'])))))))")" >> "$GITHUB_OUTPUT"
+
+  part:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        part: ${{ fromJson(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Render part
+        env:
+          PROJECT: ${{ inputs.project }}
+          PARTS: ${{ inputs.parts }}
+          PART: ${{ matrix.part }}
+        run: node render/render.mjs --project "$PROJECT" --parts "$PARTS" --part "$PART" --out "out/part$PART.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: out/part${{ matrix.part }}.*
+
+  join:
+    needs: [plan, part]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: out
+          merge-multiple: true
+      - name: Join, master audio, QA
+        env:
+          PROJECT: ${{ inputs.project }}
+          AUDIO: ${{ inputs.audio }}
+          PARTS_JSON: ${{ needs.plan.outputs.parts }}
+        run: |
+          LIST=$(python3 -c "import json,os; print(','.join(f'out/part{k}.mp4' for k in json.loads(os.environ['PARTS_JSON'])))")
+          NAME=$(basename "$PROJECT" .json)
+          echo "NAME=$NAME" >> "$GITHUB_ENV"
+          if [ -n "$AUDIO" ]; then A=(--audio "$AUDIO"); else A=(); fi
+          node render/render.mjs --project "$PROJECT" "${A[@]}" --join "$LIST" --out "out/$NAME.mp4"
+          cat "out/$NAME.qa.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: short
+          path: |
+            out/${{ env.NAME }}.mp4
+            out/${{ env.NAME }}.qa.md
+          if-no-files-found: error

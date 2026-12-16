@@ -1,0 +1,87 @@
+# Shorts Studio
+
+A browser app for making 15-35 s vertical 2D cartoon comedy Shorts/Reels, built around [`RULES.md`](RULES.md).
+It walks one video through the order of work in RULES section 1, draws the animation from code + data,
+and checks the result against the rules before anyone sees it.
+
+No install needed to use it: open `index.html` from any static host (GitHub Pages works) in Chrome, Edge or Firefox.
+Everything you type is saved in your browser. Use **Export** to keep a project as a JSON file.
+
+## The 9 steps
+
+| Step | What you do | What the app checks |
+|---|---|---|
+| 1 Idea | 3 ideas with different feelings, one experiment, share test (4 lines). Pick one. | feelings differ, experiment present, share test 4/4 |
+| 2 Script | Lines in the fixed format (RULES 3.6), punchline flag, held beats, gap notes, score 0-2 × 8. Save versions; changed lines are marked **(new)**. | word count, length vs limit, max 2 voices, lines ≤ 9 words, score ≥ 12/16 |
+| 3 Characters | Series style guide (outline, ink, 8-12 colour palette, font). Design each character from parameters, see the turnaround (front · 3/4 · side · back) and the 9 expressions live, then **lock**. | distinct designs, child ≈ 0.7 adult, brief per character, all locked |
+| 4 Voice + word clock | Acting direction per speaker, spoken spelling, voice plan to copy. Attach the voice file. Paste Whisper word times: the app shows the heard transcript next to the script (dropped / extra words) and builds the word clock. | real word times used, words/s, long silences inside lines |
+| 5 Shots + camera | One shot per clause, each pinned to its trigger word (+ offset). Place, angle (8 kinds), camera move, key prop, people with view / face / gesture / held prop. “Auto shot list” makes a first pass. | 6+ angles, no repeat in a row, a new picture every ≤ 5 s, person in 0-3 s, every noun has a visual |
+| 6 Sound | Sound list pinned to shots (moves with the word), kind, licence, source. CREDITS.md export. | room tone, silence before the punchline, licences, not a sound on every move |
+| 7 Preview + sheets | Player with captions (2-3 words, highlighted on the real word time, at 62 % height), safe-area overlay, loop. 1 s contact sheets (20 per sheet), 1:1 frame view, 5-word sync check, motion-bar measurement, WebM recording. | motion ≥ 96 %, camera ≥ 83 %, no still window > 0.5 s, a person in every checked frame of 0-3 s |
+| 8 Checks | All automatic checks + the by-eye checklist + a findings summary to send the creator. | RULES 12 and 16 |
+| 9 Render + post | Cloud render instructions, post title / description / hashtags / the ONE ask, cover frame, and the log (skip %, share %, avg watch %) across all videos. | title 4-8 words, 3-5 hashtags |
+
+The app opens with a demo project (“Bunty #1 · The Password”) so you can see every step filled in.
+
+## How the animation works
+
+- **Characters are code + data** (`js/draw/character.js`): design parameters from the locked sheet plus a pose
+  contract per frame (view, face, gesture, held prop, mouth). Arms are one jointed drawing with computed hand
+  positions (2-bone IK); held props sit in the fist with fingers drawn over them.
+- **Faces live:** seeded blinks every ~2-5 s, eye darts, brows on emphasis, the mouth opens by the real loudness of
+  the attached voice (or by syllables without one). Listeners look at the speaker.
+- **Camera in a 2.5D world** (`js/draw/renderer.js`): background / mid / foreground layers with parallax, contact
+  shadows, push-in, pull-out, pans, rise, drift and a light handheld shake. Shots join with a 0.5 s dissolve centred on
+  the trigger word.
+- **Places** (`js/draw/places.js`): room, door/porch, shop, office, each with 3 layers, 6+ props and something moving
+  (clouds, curtains, cars, lamp flicker, dust, steam).
+- Every frame is a pure function of time, so the preview, the checks and the cloud render show the same pictures.
+
+## Cloud render (MP4)
+
+The full-quality video is rendered on GitHub Actions, not on your laptop (RULES 13):
+
+1. In the app: **Render + post → Export project JSON**. Commit it as `projects/<name>.json`.
+2. Commit the voice next to it as `projects/<name>.mp3` (or `.wav` / `.m4a`).
+   For each sound effect you want in the mix, commit the file (e.g. `projects/sfx/knock.wav`) and add
+   `"file": "sfx/knock.wav"` to that sound in the JSON.
+3. GitHub → **Actions → Render Short → Run workflow** with the project path.
+4. Download the `short` artifact: `<name>.mp4` (1080×1920, 30 fps, H.264 yuv420p, AAC 48 kHz, faststart) and
+   `<name>.qa.md` (duration, loudness, true peak, silence gaps, black / frozen frames, A/V length, words/s).
+
+Audio master: voice on top, effects ducked under the voice (sidechain), ambience muted in planned silences,
+loudness normalised to −14 LUFS with true peak −1.5 dB.
+
+**Word clock:** commit the voice file and run **Actions → Word clock (Whisper)**, then paste `words.json` into the
+Voice tab. Or locally: `pip install faster-whisper && python render/wordclock.py voice.mp3`.
+
+Locally (optional, needs Node 18+, ffmpeg and `npx playwright install chromium`):
+
+```bash
+npm install
+```
+
+```bash
+node render/render.mjs --project projects/bunty-01-password.json --out out/bunty.mp4
+```
+
+## Files
+
+| Path | What |
+|---|---|
+| `index.html`, `css/`, `js/` | The app (plain ES modules, no build step) |
+| `render/frame.html` | Headless frame renderer used by the cloud render |
+| `render/render.mjs` | Frames → MP4, audio master, QA report; `--parts/--part/--join` for parallel machines |
+| `render/wordclock.py` | Whisper word timestamps |
+| `.github/workflows/` | `render.yml` (parallel render), `wordclock.yml` |
+| `projects/` | Exported projects (the demo is here) |
+| `RULES.md`, `CLAUDE.md`, `RULES-PACK.md` | The rules pack this app follows |
+
+## Limits (honest list)
+
+- The browser cannot transcribe speech; word times come from Whisper (Action above, or any Whisper tool).
+- Sounds are planned in the app but mixed only in the cloud render, from files you commit with a known licence.
+- Characters are drawn from parameters (body, head, hair, eyes, hook, colours). For a fully custom drawing style,
+  extend `js/draw/character.js`; keep one style per series.
+- The “every noun has a visual” check is a word-match heuristic; it can flag verbs or miss synonyms.
+- Numbers in the checks are RULES.md’s starting bars. Replace them with your own after ~10 videos.

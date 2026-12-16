@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Frame renderer (used by the cloud render)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+  import { renderFrame } from '../js/draw/renderer.js';
+  import { timeline } from '../js/analysis.js';
+  import { demoProject, upgrade } from '../js/store.js';
+
+  const ctx = document.getElementById('c').getContext('2d');
+  let P = demoProject(), TL = timeline(P), ENV = null, RATE = 60;
+  window.setup = (project, env, rate = 60) => {
+    if (project) P = upgrade(project);
+    TL = timeline(P);
+    ENV = env ? Float32Array.from(env) : P.voice?.env ? Float32Array.from(P.voice.env) : null;
+    if (!env && P.voice?.envRate) rate = P.voice.envRate;
+    RATE = rate;
+    return { duration: TL.duration, shots: TL.shots.length, real: TL.real };
+  };
+  window.renderAt = (t, opts = {}) => {
+    const info = renderFrame(ctx, P, TL, t, { env: ENV, envRate: RATE, ...opts });
+    return { shot: info.shot, personVisible: info.personVisible };
+  };
+  window.timelineInfo = () => ({ duration: TL.duration, shots: TL.shots.map((s) => ({ i: s.i, start: s.start, end: s.end })) });
+  await document.fonts.load('900 80px "Baloo 2"').catch(() => {});
+  await document.fonts.ready;
+  window.ready = true;
+</script>
+</body>
+</html>

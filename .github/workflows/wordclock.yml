@@ -1,0 +1,43 @@
+name: Word clock (Whisper)
+
+# Speech-to-text with word timestamps on a committed voice file. Paste the result into the app (Voice tab).
+on:
+  workflow_dispatch:
+    inputs:
+      audio:
+        description: 'Voice file in the repo, e.g. projects/bunty-01-password.mp3'
+        required: true
+      model:
+        description: 'Whisper model size (tiny, base, small, medium)'
+        required: true
+        default: 'small'
+      language:
+        description: 'Language code (optional, e.g. en, hi)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  words:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install faster-whisper
+      - name: Transcribe with word times
+        env:
+          AUDIO: ${{ inputs.audio }}
+          MODEL: ${{ inputs.model }}
+          LANGUAGE: ${{ inputs.language }}
+        run: |
+          mkdir -p out
+          python render/wordclock.py "$AUDIO" "$MODEL" $LANGUAGE > out/words.json
+          python -c "import json; d=json.load(open('out/words.json')); print(' '.join(w['word'] for w in d['words']))" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: word-clock
+          path: out/words.json
