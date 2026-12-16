@@ -1,6 +1,6 @@
 import { h, download } from './util.js';
 import { state, project, save, onChange, addProject, removeProject, blankProject, demoProject, upgrade } from './store.js';
-import { btn, toast } from './ui.js';
+import { btn, toast, ask } from './ui.js';
 import { stopAll } from './runtime.js';
 import { timeline } from './analysis.js';
 import { renderIdeas } from './views/ideas.js';
@@ -50,7 +50,14 @@ function topbar(p) {
       btn('Demo', () => addProject(demoProject()), 'ghost'),
       btn('Import', () => fileIn.click(), 'ghost'), fileIn,
       btn('Export', () => download(`${p.name.replace(/[^\w-]+/g, '_')}.json`, JSON.stringify(p, null, 2)), 'ghost'),
-      btn('Delete', () => { if (confirm(`Delete “${p.name}”? Export it first if you want to keep it.`)) removeProject(p.id); }, 'ghost danger'),
+      btn('Copy JSON', () => { navigator.clipboard?.writeText(JSON.stringify(p, null, 2)).then(() => toast('Project JSON copied'), () => toast('Copy refused by the browser')); }, 'ghost'),
+      btn('Paste JSON', async () => {
+        const txt = await ask('Paste a project JSON (from Copy JSON or an exported file):', { ok: 'Import', input: true });
+        if (!txt) return;
+        try { const np = upgrade(JSON.parse(txt)); if (state.projects.some((x) => x.id === np.id)) np.id += '_' + Date.now().toString(36); addProject(np); toast('Imported ' + np.name); }
+        catch (err) { toast('Not a project: ' + err.message); }
+      }, 'ghost'),
+      btn('Delete', async () => { if (await ask(`Delete “${p.name}”? Export or copy it first if you want to keep it.`, { ok: 'Delete' })) removeProject(p.id); }, 'ghost danger'),
       h('a', { class: 'btn ghost', href: 'RULES.md', target: '_blank' }, 'RULES.md')));
 }
 

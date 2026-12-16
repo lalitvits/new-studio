@@ -1,6 +1,6 @@
 import { h, badge } from '../util.js';
 import { blankCharacter, EXPRESSIONS, save } from '../store.js';
-import { field, rule, btn, toast } from '../ui.js';
+import { field, rule, btn, toast, ask } from '../ui.js';
 import { drawTurnaround } from '../draw/renderer.js';
 import { drawCharacter, pose, lifeFor } from '../draw/character.js';
 import { anim } from '../runtime.js';
@@ -62,7 +62,7 @@ function characterCard(p, c, idx) {
     h('div', { class: 'row between' }, h('h3', {}, `${c.name} ${lock ? '🔒 locked' : ''}`),
       h('div', { class: 'row' },
         btn(lock ? 'Unlock to edit' : 'Lock (turnaround OK)', () => { c.locked = !c.locked; save(true); toast(c.locked ? `${c.name} locked` : 'Unlocked'); }, lock ? 'ghost' : 'primary'),
-        btn('Delete', () => { if (confirm(`Delete ${c.name}?`)) { p.characters.splice(idx, 1); save(true); } }, 'ghost'))),
+        btn('Delete', async () => { if (await ask(`Delete ${c.name}?`, { ok: 'Delete' })) { p.characters.splice(idx, 1); save(true); } }, 'ghost'))),
     h('div', { class: 'grid g2 wide-left' },
       h('div', {}, cv, ex, h('small', {}, 'Turnaround: front · 3/4 · side · back, same proportions (red guide lines). Expression set below.')),
       h('div', {},

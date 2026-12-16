@@ -79,6 +79,7 @@ node render/render.mjs --project projects/bunty-01-password.json --out out/bunty
 
 ## Limits (honest list)
 
+- Inside the claude.ai hosted page, downloads (Export, PNG, WebM, CSV) are blocked by its sandbox: use **Copy JSON / Paste JSON** and the Copy buttons there, or host the app on GitHub Pages for downloads.
 - The browser cannot transcribe speech; word times come from Whisper (Action above, or any Whisper tool).
 - Sounds are planned in the app but mixed only in the cloud render, from files you commit with a known licence.
 - Characters are drawn from parameters (body, head, hair, eyes, hook, colours). For a fully custom drawing style,

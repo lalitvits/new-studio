@@ -1,6 +1,6 @@
 import { h, badge, fmt, tokens } from '../util.js';
 import { ANGLES, ANGLE_NAMES, MOVES, PLACES, EXPRESSIONS, ARMS, VIEWS, PROPS, blankShot, shotChar, save } from '../store.js';
-import { field, rule, btn, toast } from '../ui.js';
+import { field, rule, btn, toast, ask } from '../ui.js';
 import { scriptWords, timeline } from '../analysis.js';
 import { renderFrame } from '../draw/renderer.js';
 import { anim, state as appState } from '../runtime.js';
@@ -70,7 +70,7 @@ export function renderShots(p, root) {
       h('p', {}, 'One picture per clause. Each shot starts ON its trigger word (from the word clock). Never the same angle twice in a row; 6+ kinds of angle; a new picture every 3-5 s.')),
     h('div', { class: 'row' },
       btn('+ Shot', () => { const last = p.shots.at(-1); const s = blankShot(last ? last.trigger.line : 0, last ? last.trigger.word + 1 : 0); p.shots.push(s); appState.selShot = p.shots.length - 1; save(true); }, 'primary'),
-      btn('Auto shot list from script (one per clause)', () => { if (!p.shots.length || confirm('Replace the current shot list?')) { p.shots = autoShots(p); appState.selShot = 0; save(true); toast(`${p.shots.length} shots`); } }),
+      btn('Auto shot list from script (one per clause)', async () => { if (!p.shots.length || await ask('Replace the current shot list?', { ok: 'Replace' })) { p.shots = autoShots(p); appState.selShot = 0; save(true); toast(`${p.shots.length} shots`); } }),
       h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: !!appState.safe, onchange: (e) => { appState.safe = e.target.checked; } }), ' show safe area')),
     h('div', { class: 'shotgrid' },
       h('section', { class: 'card' }, h('h3', {}, 'Timeline order'), list,

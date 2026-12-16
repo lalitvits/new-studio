@@ -49,3 +49,19 @@ export function toast(msg) {
   setTimeout(() => t.classList.add('show'), 10);
   setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 2600);
 }
+
+// In-page dialogs (window.confirm is blocked inside sandboxed frames).
+export function ask(msg, { ok = 'Yes', cancel = 'Cancel', input = false, value = '' } = {}) {
+  return new Promise((resolve) => {
+    const ta = input ? h('textarea', { rows: 10, placeholder: 'Paste here…' }) : null;
+    if (ta) ta.value = value;
+    const close = (v) => { box.remove(); resolve(v); };
+    const box = h('div', { class: 'modal', onclick: (e) => { if (e.target === box) close(input ? null : false); } },
+      h('div', { class: 'card' }, h('p', {}, msg), ta,
+        h('div', { class: 'row' },
+          btn(ok, () => close(input ? ta.value : true), 'primary'),
+          btn(cancel, () => close(input ? null : false), 'ghost'))));
+    document.body.append(box);
+    (ta || box.querySelector('.btn.primary')).focus();
+  });
+}
