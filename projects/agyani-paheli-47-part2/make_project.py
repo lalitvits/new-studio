@@ -143,7 +143,7 @@ def main():
     p["shots"] = shots
     p["voice"]["audioDuration"] = round(end_t + 2.2, 2)
     p["hud"] = dict(
-        series="Gyan ChorDas", tag="Agyani Paheli #47 · Part 2",  # series = the name on the end card
+        series="Gyan ChorDas", tag="Gyan ChorDas · Part 2", tagIcon="bulb", mascot="bulb",  # series = the name on the end card
         objective=dict(text="SABKO GAADI SE BAAHAR NIKAALO", **{"from": 0.0}),
         meter=dict(label="DHUAAN", keys=[[0, 75], [at(5, 0), 85], [at(8, 5) + 0.4, 85], [at(8, 5) + 1.6, 40], [at(9, 0), 20], [end_t + 3, 20]]),
         options=[dict(n=1, text="AAGE KA SHEESHA", at=0.0, mark=dict(at=round(at(3, 7), 2), ok=False)),

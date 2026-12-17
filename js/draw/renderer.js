@@ -419,22 +419,41 @@ function drawMascot(ctx, p, lt, t, S) {
   const k = ease.antic(clamp(lt / 0.5, 0, 1));
   ctx.translate(W / 2, 900 + (1 - k) * 700); ctx.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k); ctx.rotate(Math.sin(t * 3) * 0.05);
   const ink = p.series.ink;
-  for (const sd of [-1, 1]) {
+  if (p.hud?.mascot === 'bulb') { // Gyan ChorDas: a light bulb with a face
+    const glow = 0.75 + 0.25 * Math.sin(t * 5);
+    const gl = ctx.createRadialGradient(0, -60, 40, 0, -60, 520); gl.addColorStop(0, `rgba(255,230,120,${0.55 * glow})`); gl.addColorStop(1, 'rgba(255,230,120,0)');
+    ctx.fillStyle = gl; ctx.fillRect(-600, -640, 1200, 1200);
+    ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 16; ctx.lineCap = 'round';
+    for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + (i - 3.5) * 0.38, r0 = 330 + Math.sin(t * 6 + i) * 12; ctx.globalAlpha = glow; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r0, -60 + Math.sin(a) * r0); ctx.lineTo(Math.cos(a) * (r0 + 90), -60 + Math.sin(a) * (r0 + 90)); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.moveTo(-120, 170); ctx.bezierCurveTo(-130, 80, -260, 20, -260, -100); ctx.arc(0, -100, 260, Math.PI, 0); ctx.bezierCurveTo(260, 20, 130, 80, 120, 170); ctx.closePath();
+    ctx.fillStyle = '#ffe066'; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = ink; ctx.stroke();
+    for (let i = 0; i < 3; i++) { ctx.beginPath(); roundRect(ctx, -125 + i * 6, 175 + i * 52, 250 - i * 12, 48, 18); ctx.fillStyle = '#adb5bd'; ctx.fill(); ctx.lineWidth = 10; ctx.stroke(); }
+    const bl = (t % 3) < 0.12;
+    for (const sd of [-1, 1]) {
+      ctx.beginPath(); ctx.ellipse(sd * 85, -110, 46, bl ? 6 : 60, 0, 0, 7); ctx.fillStyle = '#1b1320'; ctx.fill();
+      if (!bl) { ctx.beginPath(); ctx.arc(sd * 85 + 14, -135, 14, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); }
+    }
+    ctx.strokeStyle = ink; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(0, -10, 60, 0.25, Math.PI - 0.25); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,120,120,0.45)'; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sd * 150, -30, 34, 20, 0, 0, 7); ctx.fill(); }
+  } else for (const sd of [-1, 1]) {
     ctx.strokeStyle = ink; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(sd * 90, -220); ctx.quadraticCurveTo(sd * 140, -340, sd * 120 + Math.sin(t * 6 + sd) * 20, -400); ctx.stroke();
     ctx.beginPath(); ctx.arc(sd * 120 + Math.sin(t * 6 + sd) * 20, -410, 34, 0, 7); ctx.fillStyle = '#ffd23f'; ctx.fill(); ctx.lineWidth = 8; ctx.stroke();
   }
-  ctx.beginPath(); ctx.ellipse(0, 0, 270, 250, 0, 0, 7); ctx.fillStyle = '#7ee08a'; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = ink; ctx.stroke();
-  const bl = (t % 3) < 0.12;
-  for (const sd of [-1, 1]) {
-    ctx.beginPath(); ctx.ellipse(sd * 95, -20, 62, bl ? 6 : 80, 0, 0, 7); ctx.fillStyle = '#1b1320'; ctx.fill();
-    if (!bl) { ctx.beginPath(); ctx.arc(sd * 95 + 18, -50, 18, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); }
+  if (p.hud?.mascot !== 'bulb') {
+    ctx.beginPath(); ctx.ellipse(0, 0, 270, 250, 0, 0, 7); ctx.fillStyle = '#7ee08a'; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = ink; ctx.stroke();
+    const bl = (t % 3) < 0.12;
+    for (const sd of [-1, 1]) {
+      ctx.beginPath(); ctx.ellipse(sd * 95, -20, 62, bl ? 6 : 80, 0, 0, 7); ctx.fillStyle = '#1b1320'; ctx.fill();
+      if (!bl) { ctx.beginPath(); ctx.arc(sd * 95 + 18, -50, 18, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); }
+    }
+    ctx.strokeStyle = ink; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(0, 90, 70, 0.2, Math.PI - 0.2); ctx.stroke();
   }
-  ctx.strokeStyle = ink; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(0, 90, 70, 0.2, Math.PI - 0.2); ctx.stroke();
   ctx.setTransform(S, 0, 0, S, 0, 0);
   ctx.globalAlpha = clamp((lt - 0.3) / 0.3, 0, 1);
   ctx.font = `900 92px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   ctx.lineWidth = 18; ctx.strokeStyle = '#000'; ctx.strokeText(p.hud?.series || 'Agyani Paheli', W / 2, 1380);
-  ctx.fillStyle = '#7ee08a'; ctx.fillText(p.hud?.series || 'Agyani Paheli', W / 2, 1380);
+  ctx.fillStyle = p.hud?.mascot === 'bulb' ? '#ffd23f' : '#7ee08a'; ctx.fillText(p.hud?.series || 'Agyani Paheli', W / 2, 1380);
   ctx.globalAlpha = 1;
 }
 

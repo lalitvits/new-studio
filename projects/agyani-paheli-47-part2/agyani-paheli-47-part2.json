@@ -2107,7 +2107,9 @@
  },
  "hud": {
   "series": "Gyan ChorDas",
-  "tag": "Agyani Paheli #47 · Part 2",
+  "tag": "Gyan ChorDas · Part 2",
+  "tagIcon": "bulb",
+  "mascot": "bulb",
   "objective": {
    "text": "SABKO GAADI SE BAAHAR NIKAALO",
    "from": 0.0
