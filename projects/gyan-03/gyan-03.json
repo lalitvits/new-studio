@@ -2143,7 +2143,7 @@
    "url": "https://freesound.org/people/BenjaminNelan/sounds/353124/",
    "until": 3.47,
    "file": "sfx/sizzle.mp3",
-   "gain": -12
+   "gain": 3.1
   },
   {
    "id": "a_whoosh",
@@ -2156,7 +2156,7 @@
    "url": "https://freesound.org/people/hnhnh/sounds/244926/",
    "until": "",
    "file": "sfx/whoosh.mp3",
-   "gain": -4
+   "gain": -10.2
   },
   {
    "id": "a_fire",
@@ -2169,7 +2169,7 @@
    "url": "https://freesound.org/people/TheWoodlandNomad/sounds/363092/",
    "until": "",
    "file": "sfx/fire.mp3",
-   "gain": -10
+   "gain": 9.1
   },
   {
    "id": "a_tick",
@@ -2182,7 +2182,7 @@
    "url": "https://freesound.org/people/abyeditsound/sounds/450509/",
    "until": 11.19,
    "file": "sfx/tick.mp3",
-   "gain": -12
+   "gain": 0.6
   },
   {
    "id": "a_alarm",
@@ -2195,7 +2195,7 @@
    "url": "https://freesound.org/people/SpliceSound/sounds/369847/",
    "until": 27.97,
    "file": "sfx/alarm.mp3",
-   "gain": -16
+   "gain": 10.4
   },
   {
    "id": "a_sting",
@@ -2208,7 +2208,7 @@
    "url": "https://freesound.org/people/5ro4/sounds/611113/",
    "until": "",
    "file": "sfx/sting.mp3",
-   "gain": -4
+   "gain": -7.2
   }
  ],
  "post": {

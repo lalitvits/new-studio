@@ -161,7 +161,7 @@ async function master(videoFile, tl, finalFile) {
     filters.push(`${voiceLabel}aformat=sample_rates=48000:channel_layouts=stereo,adelay=${Math.round((project.voice?.offset || 0) * 1000)}|${Math.round((project.voice?.offset || 0) * 1000)},apad=whole_dur=${dur.toFixed(3)}${fx.length ? ',asplit=2[v1][v2]' : '[v1]'}`);
     if (fx.length) {
       filters.push(`${fx.join('')}amix=inputs=${fx.length}:normalize=0[fxmix]`);
-      filters.push(`[fxmix][v2]sidechaincompress=threshold=0.05:ratio=6:attack=15:release=250[ducked]`); // duck under the voice
+      filters.push(`[fxmix][v2]sidechaincompress=threshold=0.08:ratio=${project.voice?.duckRatio ?? 3}:attack=20:release=300[ducked]`); // duck under the voice (gentle: effects stay audible)
       filters.push(`[v1][ducked]amix=inputs=2:normalize=0[mix]`);
     } else filters.push(`[v1]anull[mix]`);
     outLabel = '[mix]';

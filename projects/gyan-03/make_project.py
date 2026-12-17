@@ -183,25 +183,35 @@ def sounds(p, at, end_t):
     """Real CC0 recordings from Freesound (sfx/sources.json, CREDITS.md). Times are absolute seconds."""
     src = json.load(open(os.path.join(HERE, "sfx", "sources.json")))
 
-    def snd(sid, name, kind, at_s, key, until="", **kw):
+    import re as _re
+
+    def lufs(path):
+        out = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+        return float(_re.findall(r"I:\s+(-?[\d.]+) LUFS", out)[-1])
+
+    voice_lufs = lufs(os.path.join(HERE, NAME + ".wav"))
+
+    def snd(sid, name, kind, at_s, key, until="", under=10, **kw):
+        """`under` = how many dB below the voice this effect should sit (RULES 10); gain is computed from measured loudness."""
         m = src[key]
+        kw.setdefault("gain", round(voice_lufs - under - lufs(os.path.join(HERE, "sfx", key + ".mp3")), 1))
         d = {"id": sid, "name": name, "kind": kind, "shot": 0, "offset": round(max(0, at_s), 2), "source": f"Freesound: {m['name']} by {m['username']}",
              "licence": "CC0", "url": m["url"], "until": until if until == "" else round(until, 2), "file": f"sfx/{key}.mp3"}
         d.update(kw)
         return d
 
     flare = at(0, 10)
-    out = [snd("a_sizzle", "Frying sizzle", "ambience", 0, "sizzle", until=flare + 0.6, gain=-12)]
+    out = [snd("a_sizzle", "Frying sizzle", "ambience", 0, "sizzle", until=flare + 0.6, under=9)]
     if "whoosh" in src:
-        out.append(snd("a_whoosh", "Oil flares up", "cue", flare - 0.1, "whoosh", gain=-4))
+        out.append(snd("a_whoosh", "Oil flares up", "cue", flare - 0.1, "whoosh", under=3))
     if "fire" in src:
-        out.append(snd("a_fire", "Fire roaring", "ambience", flare, "fire", gain=-10))
+        out.append(snd("a_fire", "Fire roaring", "ambience", flare, "fire", under=9))
     if "tick" in src:
-        out.append(snd("a_tick", "10-second ticking", "cue", at(2, 1), "tick", until=at(3, 0), gain=-12))
+        out.append(snd("a_tick", "10-second ticking", "cue", at(2, 1), "tick", until=at(3, 0), under=7))
     if "alarm" in src:
-        out.append(snd("a_alarm", "Smoke alarm", "cue", at(6, 0), "alarm", until=at(7, 0) + 1.5, gain=-16))
+        out.append(snd("a_alarm", "Smoke alarm", "cue", at(6, 0), "alarm", until=at(7, 0) + 1.5, under=9))
     if "sting" in src:
-        out.append(snd("a_sting", "End-card sting", "gag", end_t + 0.7, "sting", gain=-4))
+        out.append(snd("a_sting", "End-card sting", "gag", end_t + 0.7, "sting", under=3))
     credits = ["# CREDITS · Gyan ChorDas · Kitchen mein bhayanak aag", "", "Sound effects (all CC0 1.0, public domain), from Freesound:", ""]
     credits += [f"- {m['name']} by {m['username']}: {m['url']}" for m in src.values()]
     credits += ["", "Voice: Gemini text-to-speech (render/gemini_voice.py)."]
