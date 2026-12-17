@@ -105,6 +105,8 @@ def transcribe(path):
 def note_spoken(transcript, note):
     t = (transcript or "").lower()
     words = [w for w in re.findall(r"[a-z]+", note.lower()) if len(w) > 3][:4]
+    if re.search(r"dramat|traumat|urgent|\bvoice\b", t):
+        return True
     deva = ["वॉइस", "वॉयस", "वाइस", "ड्रामैटिक", "ड्रामेटिक", "अर्जेंट", "फ़ास्ट", "फास्ट"]  # the note heard in Devanagari spelling
     return t.startswith("say") or t.startswith("scene") or sum(w in t for w in words) >= 2 or sum(w in t for w in deva) >= 2
 
@@ -113,9 +115,11 @@ def verify_clip(path, note, expected=""):
     """RULES 5.4: TTS models sometimes read the acting note aloud. Detect it and cut it off at the pause before the line."""
     if not note:
         return "no note"
-    tr = transcribe(path)
-    if tr is None:
+    # The transcriber misses the spoken note on some passes, so listen 3 times and trust any pass that hears it.
+    passes = [x for x in (transcribe(path) for _ in range(3)) if x]
+    if not passes:
         return "not checked (transcriber busy)"
+    tr = next((x for x in passes if note_spoken(x, note)), passes[0])
     if not note_spoken(tr, note):
         if expected and len(re.sub(r"\W", "", tr)) < 0.6 * len(re.sub(r"\W", "", expected)):
             return "SHORT: words may be missing → " + tr[:60]
@@ -130,9 +134,10 @@ def verify_clip(path, note, expected=""):
         tmp = path + ".cut.wav"
         with wave.open(tmp, "w") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(cut, -1, 1) * 32000).astype(np.int16).tobytes())
-        tr2 = transcribe(tmp)
-        long_enough = len(re.sub(r"\W", "", tr2 or "")) >= 0.6 * len(re.sub(r"\W", "", expected)) if expected else True
-        if tr2 and not note_spoken(tr2, note) and long_enough:
+        checks = [x for x in (transcribe(tmp) for _ in range(3)) if x]
+        tr2 = checks[0] if checks else None
+        long_enough = all(len(re.sub(r"\W", "", x)) >= 0.6 * len(re.sub(r"\W", "", expected)) for x in checks) if expected else True
+        if checks and not any(note_spoken(x, note) for x in checks) and long_enough:
             os.replace(tmp, path)
             return f"note was spoken: cut at {g1:.2f}s → {tr2[:60]}"
         os.remove(tmp)

@@ -618,43 +618,43 @@
    },
    {
     "t": 26.88,
-    "end": 27.545
+    "end": 27.076
    },
    {
-    "t": 27.58,
-    "end": 28.378
+    "t": 27.087,
+    "end": 27.322
    },
    {
-    "t": 28.42,
-    "end": 28.952
+    "t": 27.335,
+    "end": 27.492
    },
    {
-    "t": 29.33,
-    "end": 29.538
+    "t": 27.68,
+    "end": 27.81
    },
    {
-    "t": 29.548,
-    "end": 29.86
+    "t": 27.816,
+    "end": 28.011
    },
    {
-    "t": 29.876,
-    "end": 30.136
+    "t": 28.021,
+    "end": 28.183
    },
    {
-    "t": 30.149,
-    "end": 30.461
+    "t": 28.192,
+    "end": 28.386
    },
    {
-    "t": 30.477,
-    "end": 30.788
+    "t": 28.396,
+    "end": 28.591
    },
    {
-    "t": 30.805,
-    "end": 31.116
+    "t": 28.601,
+    "end": 28.795
    },
    {
-    "t": 31.132,
-    "end": 31.444
+    "t": 28.805,
+    "end": 29.0
    }
   ],
   "heard": [
@@ -1106,52 +1106,52 @@
    {
     "w": "Aur",
     "start": 26.88,
-    "end": 27.545
+    "end": 27.076
    },
    {
     "w": "Neta",
-    "start": 27.58,
-    "end": 28.378
+    "start": 27.087,
+    "end": 27.322
    },
    {
     "w": "ji",
-    "start": 28.42,
-    "end": 28.952
+    "start": 27.335,
+    "end": 27.492
    },
    {
     "w": "Wo",
-    "start": 29.33,
-    "end": 29.538
+    "start": 27.68,
+    "end": 27.81
    },
    {
     "w": "abhi",
-    "start": 29.548,
-    "end": 29.86
+    "start": 27.816,
+    "end": 28.011
    },
    {
     "w": "bhi",
-    "start": 29.876,
-    "end": 30.136
+    "start": 28.021,
+    "end": 28.183
    },
    {
     "w": "laat",
-    "start": 30.149,
-    "end": 30.461
+    "start": 28.192,
+    "end": 28.386
    },
    {
     "w": "maar",
-    "start": 30.477,
-    "end": 30.788
+    "start": 28.396,
+    "end": 28.591
    },
    {
     "w": "rahe",
-    "start": 30.805,
-    "end": 31.116
+    "start": 28.601,
+    "end": 28.795
    },
    {
     "w": "hain",
-    "start": 31.132,
-    "end": 31.444
+    "start": 28.805,
+    "end": 29.0
    }
   ],
   "audioName": "agyani-paheli-47-part2.wav",
@@ -1188,7 +1188,7 @@
    ]
   },
   "engine": "gemini:gemini-3.8-flash-lite-tts",
-  "audioDuration": 33.64
+  "audioDuration": 31.2
  },
  "shots": [
   {
@@ -2008,7 +2008,7 @@
     "line": 10,
     "word": 9
    },
-   "offset": 1.21,
+   "offset": 1.1,
    "place": "mascot",
    "angle": "medium",
    "move": "drift",
@@ -2084,7 +2084,7 @@
    "name": "Mascot sting",
    "kind": "gag",
    "shot": 0,
-   "offset": 32.44,
+   "offset": 30.0,
    "source": "Freesound: Cartoon Wink Ting by Qvantor",
    "licence": "CC0",
    "url": "https://freesound.org/people/Qvantor/sounds/882268/",
@@ -2136,7 +2136,7 @@
      20
     ],
     [
-     34.444,
+     32.0,
      20
     ]
    ]
