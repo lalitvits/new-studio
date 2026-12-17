@@ -200,6 +200,7 @@ def main(project_path, out_dir):
     for li, line in enumerate(p["script"]["lines"]):
         toks = line["text"].split()
         voice, note = voices[line["speaker"]]
+        note = line.get("voiceNote", note)  # per-line override ("" = no acting note)
         spoken = line.get("voiceText") or line["text"]
         tts(spoken, voice, note, cache)
         if spoken in USED_MODELS:  # a new clip: check it before using it

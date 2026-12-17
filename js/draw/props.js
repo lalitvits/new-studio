@@ -269,6 +269,50 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       ctx.beginPath(); ctx.arc(gx + gw - s * 0.05, gy + s * 0.05, s * 0.05, 0, 7); ctx.strokeStyle = '#ff4d4d'; ctx.lineWidth = lw * 1.2; ctx.stroke();
       break;
     }
+    case 'jhara': { // slotted frying spoon, head down into the kadhai
+      ctx.fillStyle = '#868e96'; ctx.fillRect(-s * 0.03, -s * 0.25, s * 0.06, s * 0.55); ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.strokeRect(-s * 0.03, -s * 0.25, s * 0.06, s * 0.55);
+      ctx.beginPath(); ctx.arc(0, s * 0.45, s * 0.18, 0, 7); inkFill(ctx, '#ced4da', ink, lw);
+      ctx.fillStyle = '#495057'; for (let i = 0; i < 7; i++) { ctx.beginPath(); ctx.arc(Math.cos(i) * s * 0.09, s * 0.45 + Math.sin(i) * s * 0.09, s * 0.02, 0, 7); ctx.fill(); }
+      break;
+    }
+    case 'bucket': { // steel bucket of water, sloshing
+      ctx.beginPath(); ctx.moveTo(-s * 0.4, -s * 0.3); ctx.lineTo(s * 0.4, -s * 0.3); ctx.lineTo(s * 0.32, s * 0.45); ctx.lineTo(-s * 0.32, s * 0.45); ctx.closePath();
+      const g = ctx.createLinearGradient(-s * 0.4, 0, s * 0.4, 0); g.addColorStop(0, '#adb5bd'); g.addColorStop(0.5, '#f1f3f5'); g.addColorStop(1, '#868e96');
+      ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0, -s * 0.3, s * 0.4, s * 0.08, 0, 0, 7); ctx.fillStyle = '#4ea8de'; ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.7)'; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(-s * 0.15 + i * s * 0.15, -s * 0.31 + Math.sin(t * 6 + i) * s * 0.01, s * 0.05, s * 0.012, 0, 0, 7); ctx.fill(); }
+      ctx.beginPath(); ctx.arc(0, -s * 0.3, s * 0.42, Math.PI * 1.1, Math.PI * 1.9); ctx.lineWidth = lw * 1.5; ctx.stroke();
+      for (let i = 0; i < 4; i++) { ctx.fillStyle = '#4ea8de'; ctx.beginPath(); ctx.arc(s * 0.35 + i * s * 0.04, -s * 0.3 + ((t * 2 + i * 0.25) % 1) * s * 0.4, s * 0.025, 0, 7); ctx.fill(); }
+      break;
+    }
+    case 'cloth': { // kitchen towel wrapped on a burning kadhai's handle
+      ctx.beginPath(); ctx.arc(s * 0.15, s * 0.05, s * 0.45, Math.PI * 1.05, Math.PI * 1.75); ctx.lineWidth = s * 0.12; ctx.strokeStyle = '#2b2d42'; ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(-s * 0.32, -s * 0.12, s * 0.1, s * 0.07, 0.4, 0, 7); inkFill(ctx, '#2b2d42', ink, lw);
+      ctx.save(); ctx.rotate(0.4);
+      roundRect(ctx, -s * 0.55, -s * 0.22, s * 0.32, s * 0.22, s * 0.05); inkFill(ctx, '#e63946', ink, lw);
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = s * 0.02; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-s * 0.55, -s * 0.16 + i * s * 0.06); ctx.lineTo(-s * 0.23, -s * 0.16 + i * s * 0.06); ctx.stroke(); }
+      ctx.restore();
+      for (let i = 0; i < 5; i++) { const fx = -s * 0.05 + i * s * 0.1, hh = s * (0.25 + 0.1 * Math.sin(t * 9 + i));
+        ctx.beginPath(); ctx.moveTo(fx - s * 0.05, -s * 0.38); ctx.quadraticCurveTo(fx, -s * 0.38 - hh, fx + s * 0.05, -s * 0.38); ctx.fillStyle = i % 2 ? '#f77f00' : '#ffd23f'; ctx.fill(); }
+      break;
+    }
+    case 'thali': { // big steel plate
+      ctx.beginPath(); ctx.ellipse(0, 0, s * 0.5, s * 0.5, 0, 0, 7);
+      const g = ctx.createRadialGradient(-s * 0.15, -s * 0.15, s * 0.05, 0, 0, s * 0.5); g.addColorStop(0, '#ffffff'); g.addColorStop(0.6, '#dee2e6'); g.addColorStop(1, '#adb5bd');
+      ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0, 0, s * 0.4, s * 0.4, 0, 0, 7); ctx.lineWidth = lw * 0.6; ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = s * 0.03; ctx.beginPath(); ctx.arc(0, 0, s * 0.3, Math.PI * 1.1 + Math.sin(t) * 0.1, Math.PI * 1.4 + Math.sin(t) * 0.1); ctx.stroke();
+      break;
+    }
+    case 'gasknob': { // stove knob panel: ON → OFF
+      roundRect(ctx, -s * 0.55, -s * 0.3, s * 1.1, s * 0.6, s * 0.08); inkFill(ctx, '#2b2d42', ink, lw);
+      const k = Math.min(1, Math.max(0, (t - 0.5) / 0.5));
+      ctx.save(); ctx.translate(0, 0); ctx.rotate(-Math.PI / 2 * k);
+      ctx.beginPath(); ctx.arc(0, 0, s * 0.2, 0, 7); inkFill(ctx, '#e63946', ink, lw); ctx.fillStyle = '#fff'; ctx.fillRect(-s * 0.025, -s * 0.18, s * 0.05, s * 0.14); ctx.restore();
+      ctx.fillStyle = '#fff'; ctx.font = `900 ${s * 0.1}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('ON', 0, -s * 0.24); ctx.fillText('OFF', -s * 0.36, 0);
+      break;
+    }
     default: break;
   }
   ctx.restore();

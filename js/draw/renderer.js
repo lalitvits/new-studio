@@ -168,9 +168,9 @@ function drawMacro(ctx, p, entry, lt, t, S) {
   ctx.scale(z, z); ctx.rotate(sway);
   const ink = p.series.ink;
   const kind = s.prop.kind !== 'none' ? s.prop.kind : 'phone';
-  const G = { phone: [-205, 60, 760], battery: [-430, -120, 760], lock: [-300, 20, 620], buckle: [-150, 300, 700], hammer: [-75, 170, 760],
+  const G = { thali: [-330, -60, 700], bucket: [-260, -80, 700], gasknob: null, cloth: null, phone: [-205, 60, 760], battery: [-430, -120, 760], lock: [-300, 20, 620], buckle: [-150, 300, 700], hammer: [-75, 170, 760],
     sack: [-320, -60, 700], paper: [-300, -100, 760], key: [-180, -20, 600], cup: [-240, -60, 700], vent: null }[kind] ?? [-205, 60, 760];
-  if (!G || s.prop.noHand) { drawProp(ctx, kind, { size: kind === 'sign' ? 520 : 760, text: s.prop.text, t: ['cornerhit', 'laminated'].includes(kind) ? lt : t, ink, lw: 9 }); return; }
+  if (!G || s.prop.noHand) { drawProp(ctx, kind, { size: kind === 'sign' ? 520 : 760, text: s.prop.text, t: ['cornerhit', 'laminated', 'gasknob'].includes(kind) ? lt : t, ink, lw: 9 }); return; }
   // arm from the bottom: one jointed drawing (forearm + cuff over the wrist), fist closes over the prop
   ctx.lineCap = 'round';
   ctx.strokeStyle = ink; ctx.lineWidth = 200; ctx.beginPath(); ctx.moveTo(170, 1200); ctx.lineTo(70, 330); ctx.stroke();
@@ -205,8 +205,9 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
   const fireD = since('fire');
   const po = { light: s.light, sign: s.sign, signX: s.signX, noSofa: false, doorBreak: since('doorbreak'),
     fire: fireD === null ? 0 : clamp(fireD / 1.2, 0, 1) + (s.fireLevel || 0), dog: s.dog, dogX: s.dogX, hay: s.hay, hayX: s.hayX, car: s.car, carX: s.carX,
-    smoke: s.smoke ? meterAt(p, t) / 100 : 0, water: s.water ? Math.min(meterAt(p, t), s.waterMax ?? 100) : 0, lights: s.lights,
+    smoke: s.smoke ? meterAt(p, t) / 100 : 0, water: s.water ? Math.min(meterAt(p, t), s.waterMax ?? 100) : 0, fire: s.firemeter ? meterAt(p, t) / 100 : (s.fireLevel || 0), knobOff: since('knob'), covered: s.covered, lights: s.lights,
     splash: s.carMove && lt < (s.carMove.dur || 2) * 0.8 ? 1 : 0, wheelRot: s.carMove ? (carOffset(s, lt) - s.carMove.from) / 125 : 0, bonnet: s.bonnet ? clamp((lt - (s.bonnet || 0)) / 0.5, 0, 1) : 0, tumX: s.tumX, cracked: s.cracked, shatter: since('shatter') };
+  if (fireD !== null) po.fire = clamp(fireD / 1.2, 0, 1) + (s.fireLevel || 0);
   if (s.carMove) po.carX = (s.carX || 0) + carOffset(s, lt);
   if (s.carMove && po.tumX !== undefined) po.tumX = s.tumX;
   ctx.save();
