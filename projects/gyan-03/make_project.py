@@ -60,9 +60,9 @@ def main():
         dict(keep["c_tum"], brief="you, at the stove with the jhara; hook: grey kurta"),
         C("c_papa", "Papa", brief="50, flustered dad; wants water on it; hook: glasses + moustache, blue shirt", body="stocky", head="square",
           hairColor="#5c5c5c", skin="#d49a72", shirt="#3a6ea5", pants="#2b2d42", accessory="glasses+mustache", captionColor="#7ec8ff",
-          direction="loud, panicky"),
+          direction="loud, panicky", locked=True),
         C("c_chhotu", "Chhotu", brief="12, quick kid; wants to run to the sink; hook: red cap, green tee", age="child", hair="cap",
-          accent="#e63946", skin="#c98d68", shirt="#2e8b57", pants="#3d5a99", eyes="big", captionColor="#7ee08a", direction="fast, excited"),
+          accent="#e63946", skin="#c98d68", shirt="#2e8b57", pants="#3d5a99", eyes="big", captionColor="#7ee08a", direction="fast, excited", locked=True),
         dict(keep["c_mummy"], brief="40, calm in a crisis; gas off and cover it; hook: long hair, pink saree, bindi", captionColor="#ffa6c9"),
     ]
     p = {

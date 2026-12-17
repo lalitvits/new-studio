@@ -199,7 +199,7 @@
    "accessory": "glasses+mustache",
    "captionColor": "#7ec8ff",
    "direction": "loud, panicky",
-   "locked": false
+   "locked": true
   },
   {
    "id": "c_chhotu",
@@ -219,7 +219,7 @@
    "accessory": "none",
    "captionColor": "#7ee08a",
    "direction": "fast, excited",
-   "locked": false
+   "locked": true
   },
   {
    "id": "c_mummy",
