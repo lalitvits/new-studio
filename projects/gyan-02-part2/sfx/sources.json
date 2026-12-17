@@ -1,0 +1,58 @@
+{
+ "rain": {
+  "id": 164206,
+  "name": "Rain very heavy with thunder.wav",
+  "username": "Danjocross",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Danjocross/sounds/164206/",
+  "duration": 122.849
+ },
+ "thunder": {
+  "id": 486274,
+  "name": "R30-29-Classic Thunder Clap.wav",
+  "username": "craigsmith",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/craigsmith/sounds/486274/",
+  "duration": 8.33031
+ },
+ "splash": {
+  "id": 442773,
+  "name": "Big Water Splash",
+  "username": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/qubodup/sounds/442773/",
+  "duration": 2.17225
+ },
+ "ignition": {
+  "id": 520773,
+  "name": "Car not starting.wav",
+  "username": "Ika.Komura",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Ika.Komura/sounds/520773/",
+  "duration": 10.3091
+ },
+ "wipers": {
+  "id": 50769,
+  "name": "Windshield Wiper Outside 1.mp3",
+  "username": "RutgerMuller",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/RutgerMuller/sounds/50769/",
+  "duration": 6.36188
+ },
+ "window": {
+  "id": 369057,
+  "name": "car_window_open.wav",
+  "username": "AndrewAlexander",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/AndrewAlexander/sounds/369057/",
+  "duration": 3.98503
+ },
+ "bubbles": {
+  "id": 539823,
+  "name": "Bubbles 001.wav",
+  "username": "ristooooo1",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/ristooooo1/sounds/539823/",
+  "duration": 4.80004
+ }
+}

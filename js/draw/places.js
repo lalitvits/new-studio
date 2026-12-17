@@ -410,6 +410,11 @@ export function drawCar(ctx, layer, x, t, o = {}) {
       continue;
     }
     ctx.save(); ctx.clip(win);
+    if (win === front && o.winDown > 0) { // power window rolling down: only the glass below its top edge is left
+      const gy = -770 + 290 * o.winDown;
+      ctx.beginPath(); ctx.rect(-700, gy, 1400, 400); ctx.clip();
+      ctx.strokeStyle = 'rgba(230,245,255,0.95)'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-60, gy + 4); ctx.lineTo(440, gy + 4); ctx.stroke();
+    }
     ctx.fillStyle = 'rgba(170,215,255,0.16)'; ctx.fillRect(-700, -820, 1400, 360);
     const sm = o.smoke || 0;
     if (sm > 0) {
@@ -520,6 +525,20 @@ function carside(ctx, layer, t, o) {
 // ================= Agyani Paheli #48 set: flooded underpass in the rain =================
 export function waterY(level) { return -(level || 0) * 8.2; } // level 0-100 → world y of the water surface
 
+// outside water pressing the car's front door shut: big arrows pushing in, pulsing, drawn over the water
+function pressureArrows(ctx, x, t) {
+  const pu = 0.5 + 0.5 * Math.sin(t * 6);
+  ctx.save(); ctx.translate(x, 0); ctx.fillStyle = '#7ec8ff'; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.lineJoin = 'round';
+  for (const [ax, ay, ang] of [[-290, -360, 0], [-290, -220, 0], [620, -360, Math.PI], [620, -220, Math.PI], [110, 20, -Math.PI / 2], [260, 20, -Math.PI / 2]]) {
+    ctx.save(); ctx.translate(ax + Math.cos(ang) * pu * 35, ay + Math.sin(ang) * pu * 35); ctx.rotate(ang); ctx.scale(1.5, 1.5);
+    ctx.beginPath(); ctx.moveTo(-60, -16); ctx.lineTo(10, -16); ctx.lineTo(10, -36); ctx.lineTo(60, 0); ctx.lineTo(10, 36); ctx.lineTo(10, 16); ctx.lineTo(-60, 16); ctx.closePath();
+    ctx.fill(); ctx.stroke(); ctx.restore();
+  }
+  ctx.font = `900 64px ${'Arial Black'}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 12; ctx.strokeStyle = INK;
+  ctx.strokeText('PAANI KA DABAAV', 0, -960); ctx.fillStyle = '#7ec8ff'; ctx.fillText('PAANI KA DABAAV', 0, -960);
+  ctx.restore();
+}
+
 function water(ctx, level, t, x0 = -2200, x1 = 2200) {
   if (!level) return;
   const y = waterY(level);
@@ -568,6 +587,7 @@ function underpass(ctx, layer, t, o) {
   } else if (layer === 'over') {
     if (o.car) drawCar(ctx, 'over', o.carX ?? 0, t, o);
     water(ctx, o.water, t);
+    if (o.pressure) pressureArrows(ctx, o.carX ?? 0, t);
   } else if (layer === 'fg') {
     // guard rail with hazard stripes in front
     box(ctx, -2300, 330, 4600, 70, '#ffd23f', 6, 0);

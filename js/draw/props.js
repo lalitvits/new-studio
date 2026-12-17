@@ -172,6 +172,40 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       ctx.fillStyle = '#fff'; ctx.font = `900 ${s * 0.07}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('SOS', 0, -s * 0.28);
       break;
     }
+    case 'engine': { // flooded engine: water sucked up the air intake into the cylinders (t = seconds into the shot)
+      const k = Math.max(0, Math.min(1, t / 1.6));
+      // water outside, rising
+      const wy = s * (0.5 - 0.25 * k);
+      ctx.save(); ctx.fillStyle = 'rgba(52,96,140,0.75)'; ctx.beginPath(); ctx.moveTo(-s * 0.9, s * 0.9);
+      for (let x = -s * 0.9; x <= s * 0.9; x += s * 0.05) ctx.lineTo(x, wy + Math.sin(x / (s * 0.06) + t * 4) * s * 0.012);
+      ctx.lineTo(s * 0.9, s * 0.9); ctx.closePath(); ctx.fill(); ctx.restore();
+      // engine block + cylinder head
+      roundRect(ctx, -s * 0.42, -s * 0.2, s * 0.84, s * 0.55, s * 0.05); inkFill(ctx, '#6c757d', ink, lw);
+      roundRect(ctx, -s * 0.46, -s * 0.32, s * 0.92, s * 0.14, s * 0.04); inkFill(ctx, '#495057', ink, lw);
+      for (let i = 0; i < 3; i++) { // cylinders filling with water
+        const cx = -s * 0.25 + i * s * 0.25;
+        roundRect(ctx, cx - s * 0.08, -s * 0.15, s * 0.16, s * 0.38, s * 0.03); inkFill(ctx, '#2b2d42', ink, lw * 0.7);
+        const f = Math.max(0, Math.min(1, (t - 0.5 - i * 0.25) / 0.8));
+        ctx.fillStyle = '#4ea8de'; ctx.fillRect(cx - s * 0.07, s * 0.22 - s * 0.36 * f, s * 0.14, s * 0.36 * f);
+      }
+      // air intake pipe from the water up to the head
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const pipe = () => { ctx.beginPath(); ctx.moveTo(-s * 0.7, s * 0.6); ctx.lineTo(-s * 0.7, -s * 0.45); ctx.quadraticCurveTo(-s * 0.7, -s * 0.55, -s * 0.6, -s * 0.55); ctx.lineTo(-s * 0.25, -s * 0.55); ctx.lineTo(-s * 0.25, -s * 0.32); };
+      pipe(); ctx.strokeStyle = ink; ctx.lineWidth = s * 0.11; ctx.stroke(); pipe(); ctx.strokeStyle = '#adb5bd'; ctx.lineWidth = s * 0.08; ctx.stroke();
+      // water racing up the pipe, with bubbles
+      ctx.save(); pipe(); ctx.strokeStyle = '#4ea8de'; ctx.lineWidth = s * 0.05; ctx.setLineDash([s * 2.2 * k, s * 3]); ctx.stroke(); ctx.restore();
+      for (let i = 0; i < 8; i++) { const ph = (t * 1.4 + i / 8) % 1; ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.beginPath(); ctx.arc(-s * 0.7 + Math.sin(i * 3 + t * 5) * s * 0.015, s * 0.55 - ph * s * 0.95 * k, s * 0.014, 0, 7); ctx.fill(); }
+      // the hit: red cross over the block
+      if (t > 1.3) {
+        const a = Math.min(1, (t - 1.3) / 0.2), sc2 = 1 + 0.3 * (1 - a);
+        ctx.save(); ctx.translate(0, s * 0.05); ctx.scale(sc2, sc2); ctx.globalAlpha = a; ctx.lineCap = 'round';
+        for (const [c, w] of [[ink, 0.11], ['#ff4d4d', 0.075]]) { ctx.strokeStyle = c; ctx.lineWidth = s * w; ctx.beginPath(); ctx.moveTo(-s * 0.28, -s * 0.28); ctx.lineTo(s * 0.28, s * 0.28); ctx.moveTo(s * 0.28, -s * 0.28); ctx.lineTo(-s * 0.28, s * 0.28); ctx.stroke(); }
+        ctx.restore();
+      }
+      ctx.fillStyle = '#ff4d4d'; ctx.font = `900 ${s * 0.1}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.02; ctx.strokeStyle = '#000';
+      ctx.strokeText('ENGINE MEIN PAANI!', 0, -s * 0.72); ctx.fillText('ENGINE MEIN PAANI!', 0, -s * 0.72);
+      break;
+    }
     case 'gear': {
       roundRect(ctx, -s * 0.5, s * 0.15, s, s * 0.3, s * 0.06); inkFill(ctx, '#2b2d42', ink, lw);
       ctx.fillStyle = '#adb5bd'; ctx.font = `900 ${s * 0.09}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
