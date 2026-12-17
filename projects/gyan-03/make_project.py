@@ -159,7 +159,7 @@ def main():
     p["voice"]["audioDuration"] = round(end_t + 2.0, 2)
     ek, do_, teen = at(6, 9), at(6, 10), at(6, 12)
     p["hud"] = dict(
-        series="Gyan ChorDas", tag="Gyan ChorDas", tagIcon="bulb", mascot="bulb",
+        series="Gyan ChorDas", tag="Gyan #3", tagIcon="bulb", mascot="bulb",
         objective=dict(text="AAG KO FAILNE SE ROKO", **{"from": 0.0}),
         meter=dict(label="AAG", keys=[[0, 0], [at(0, 10) - 0.05, 0], [at(0, 10) + 0.4, 20], [at(1, 0), 30], [at(3, 0), 45], [at(5, 0), 60],
                                       [at(6, 0), 70], [at(6, 6), 90], [end_t + 3, 90]]),
