@@ -170,7 +170,7 @@ function drawMacro(ctx, p, entry, lt, t, S) {
   const kind = s.prop.kind !== 'none' ? s.prop.kind : 'phone';
   const G = { phone: [-205, 60, 760], battery: [-430, -120, 760], lock: [-300, 20, 620], buckle: [-150, 300, 700], hammer: [-75, 170, 760],
     sack: [-320, -60, 700], paper: [-300, -100, 760], key: [-180, -20, 600], cup: [-240, -60, 700], vent: null }[kind] ?? [-205, 60, 760];
-  if (!G || s.prop.noHand) { drawProp(ctx, kind, { size: kind === 'sign' ? 520 : 760, text: s.prop.text, t, ink, lw: 9 }); return; }
+  if (!G || s.prop.noHand) { drawProp(ctx, kind, { size: kind === 'sign' ? 520 : 760, text: s.prop.text, t: ['cornerhit', 'laminated'].includes(kind) ? lt : t, ink, lw: 9 }); return; }
   // arm from the bottom: one jointed drawing (forearm + cuff over the wrist), fist closes over the prop
   ctx.lineCap = 'round';
   ctx.strokeStyle = ink; ctx.lineWidth = 200; ctx.beginPath(); ctx.moveTo(170, 1200); ctx.lineTo(70, 330); ctx.stroke();
@@ -206,7 +206,7 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
   const po = { light: s.light, sign: s.sign, signX: s.signX, noSofa: false, doorBreak: since('doorbreak'),
     fire: fireD === null ? 0 : clamp(fireD / 1.2, 0, 1) + (s.fireLevel || 0), dog: s.dog, dogX: s.dogX, hay: s.hay, hayX: s.hayX, car: s.car, carX: s.carX,
     smoke: s.smoke ? meterAt(p, t) / 100 : 0, water: s.water ? Math.min(meterAt(p, t), s.waterMax ?? 100) : 0, lights: s.lights,
-    splash: s.carMove && lt < (s.carMove.dur || 2) * 0.8 ? 1 : 0, wheelRot: s.carMove ? (carOffset(s, lt) - s.carMove.from) / 125 : 0, bonnet: s.bonnet ? clamp((lt - (s.bonnet || 0)) / 0.5, 0, 1) : 0, tumX: s.tumX, cracked: s.cracked };
+    splash: s.carMove && lt < (s.carMove.dur || 2) * 0.8 ? 1 : 0, wheelRot: s.carMove ? (carOffset(s, lt) - s.carMove.from) / 125 : 0, bonnet: s.bonnet ? clamp((lt - (s.bonnet || 0)) / 0.5, 0, 1) : 0, tumX: s.tumX, cracked: s.cracked, shatter: since('shatter') };
   if (s.carMove) po.carX = (s.carX || 0) + carOffset(s, lt);
   if (s.carMove && po.tumX !== undefined) po.tumX = s.tumX;
   ctx.save();
@@ -285,7 +285,7 @@ function drawDash(ctx, p, entry, lt, t, S, shake, fx) {
   // the kick: chappal comes up, hits the glass on fx.kick, glass cracks and stays cracked
   const kick = fx.kick;
   const hitP = { x: 540, y: 470 };
-  const crackAt = kick ?? (s.cracked ? -10 : null);
+  const crackAt = s.cracked ? -10 : kick;
   if (crackAt !== null && crackAt !== undefined && lt >= crackAt) {
     const k = clamp((lt - crackAt) / 0.15, 0, 1);
     ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = 5;
@@ -478,9 +478,17 @@ export function drawHud(ctx, p, t, minimal = false) {
     const k = ease.antic(clamp((t - o.at) / 0.35, 0, 1));
     const hi = (o.hi || []).some(([a, b]) => t >= a && t < b);
     ctx.save(); ctx.translate(W / 2, 1320 + i * 92); ctx.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k); ctx.globalAlpha = clamp(k, 0, 1);
-    pill(ctx, 0, 0, o.text, { size: 44, align: 'center', bg: hi ? 'rgba(255,210,63,0.98)' : 'rgba(255,255,255,0.95)', fg: '#1f1a2e',
+    const pw = pill(ctx, 0, 0, o.text, { size: 44, align: 'center', bg: hi ? 'rgba(255,210,63,0.98)' : 'rgba(255,255,255,0.95)', fg: '#1f1a2e',
       icon: (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r * 1.05, 0, 7); ctx.fillStyle = hi ? '#1f1a2e' : '#ffd23f'; ctx.fill(); ctx.fillStyle = hi ? '#ffd23f' : '#1f1a2e'; ctx.font = `900 ${r * 1.5}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(o.n), x, y + 2); ctx.font = `900 44px ${FONT}`; } });
     ctx.restore();
+    if (o.mark && t >= o.mark.at) { // answer reveal: ✓ / ✗ drawn as shapes (no emoji font needed)
+      const k2 = ease.antic(clamp((t - o.mark.at) / 0.3, 0, 1));
+      ctx.save(); ctx.translate(W / 2 + pw / 2 + 48, 1320 + i * 92); ctx.scale(k2, k2);
+      ctx.beginPath(); ctx.arc(0, 0, 36, 0, 7); ctx.fillStyle = o.mark.ok ? '#2bb673' : '#e63946'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#000'; ctx.stroke();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath();
+      if (o.mark.ok) { ctx.moveTo(-15, 0); ctx.lineTo(-4, 12); ctx.lineTo(16, -12); } else { ctx.moveTo(-12, -12); ctx.lineTo(12, 12); ctx.moveTo(12, -12); ctx.lineTo(-12, 12); }
+      ctx.stroke(); ctx.restore();
+    }
   });
   for (const c of hud.cards || []) {
     if (t < c.from || t >= c.to) continue;

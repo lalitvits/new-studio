@@ -401,6 +401,14 @@ export function drawCar(ctx, layer, x, t, o = {}) {
   ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(body); ctx.lineWidth = 6; ctx.stroke(rear); ctx.stroke(front);
   // glass: tint, smoke inside, reflections
   for (const win of [rear, front]) {
+    if (win === front && o.shatter !== null && o.shatter !== undefined && o.shatter >= 0) { // glass gone: show the hole + falling pieces
+      ctx.save(); ctx.clip(win); ctx.fillStyle = 'rgba(20,20,40,0.15)'; ctx.fillRect(-60, -780, 500, 320); ctx.restore();
+      if (o.shatter < 1.6) for (let i = 0; i < 90; i++) {
+        const px = -40 + hash(i) * 440, py = -760 + hash(i + 3) * 280, d = o.shatter * (0.7 + hash(i + 7) * 0.6);
+        ctx.fillStyle = 'rgba(210,240,255,0.9)'; ctx.fillRect(px + (hash(i + 1) - 0.3) * 300 * d, py + 900 * d * d, 12, 12);
+      }
+      continue;
+    }
     ctx.save(); ctx.clip(win);
     ctx.fillStyle = 'rgba(170,215,255,0.16)'; ctx.fillRect(-700, -820, 1400, 360);
     const sm = o.smoke || 0;

@@ -227,6 +227,48 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       ctx.restore();
       break;
     }
+    case 'laminated': {
+      // windscreen cross-section: glass | plastic film | glass. The kick cracks the glass, the film holds it together.
+      const k = Math.min(1, t / 0.6);
+      const layers = [[-0.34, '#bfe3ff'], [-0.04, '#ffe08a'], [0.06, '#bfe3ff']];
+      roundRect(ctx, -s * 0.55, -s * 0.34, s * 1.1, s * 0.3, s * 0.02); inkFill(ctx, layers[0][1], ink, lw);
+      roundRect(ctx, -s * 0.55, -s * 0.04, s * 1.1, s * 0.1, s * 0.02); inkFill(ctx, layers[1][1], ink, lw);
+      roundRect(ctx, -s * 0.55, s * 0.06, s * 1.1, s * 0.3, s * 0.02); inkFill(ctx, layers[2][1], ink, lw);
+      ctx.strokeStyle = '#1f3a5f'; ctx.lineWidth = lw * 0.8;
+      for (const [y0, sgn] of [[-0.34, 1], [0.36, -1]]) for (let i = 0; i < 7; i++) {
+        const x = -s * 0.45 + i * s * 0.15;
+        ctx.beginPath(); ctx.moveTo(x, s * y0); ctx.lineTo(x + s * 0.03 * (i % 2 ? 1 : -1), s * y0 + sgn * s * 0.15 * k); ctx.lineTo(x - s * 0.02, s * y0 + sgn * s * 0.29 * k); ctx.stroke();
+      }
+      ctx.font = `900 ${s * 0.075}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+      for (const [txt, y, sz] of [['SHEESHA', -0.19, 1], ['PLASTIC PARAT', 0.01, 0.8], ['SHEESHA', 0.21, 1]]) {
+        ctx.font = `900 ${s * 0.075 * sz}px ${FONT}`; ctx.lineWidth = s * 0.025; ctx.strokeStyle = '#fff'; ctx.strokeText(txt, 0, s * y); ctx.fillStyle = '#1f1a2e'; ctx.fillText(txt, 0, s * y);
+      }
+      break;
+    }
+    case 'cornerhit': {
+      // side window (tempered): metal tip hits the corner at t=0.45 → whole pane crumbles into small cubes
+      const hit = 0.45, d = t - hit;
+      roundRect(ctx, -s * 0.6, -s * 0.5, s * 1.2, s * 1.0, s * 0.05); inkFill(ctx, '#3d405b', ink, lw);
+      const gx = -s * 0.52, gy = -s * 0.42, gw = s * 1.04, gh = s * 0.84;
+      if (d < 0) { ctx.fillStyle = 'rgba(170,215,255,0.6)'; ctx.fillRect(gx, gy, gw, gh); ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.fillRect(gx + gw * 0.2, gy, gw * 0.08, gh); }
+      else {
+        ctx.fillStyle = '#1b1f3a'; ctx.fillRect(gx, gy, gw, gh); // open now: night outside
+        for (let i = 0; i < 160; i++) {
+          const cx = gx + ((i * 37) % 26) / 26 * gw, cy = gy + Math.floor(i / 26) / 7 * gh;
+          const fall = Math.max(0, d) * (0.6 + ((i * 13) % 10) / 10);
+          ctx.fillStyle = 'rgba(200,235,255,0.9)';
+          ctx.fillRect(cx + Math.sin(i) * fall * s * 0.1, cy + fall * fall * s * 1.6, s * 0.03, s * 0.03);
+        }
+        if (d < 0.25) { ctx.strokeStyle = '#fff'; ctx.lineWidth = lw; for (let a = 0; a < 8; a++) { ctx.beginPath(); ctx.moveTo(gx + gw - s * 0.05, gy + s * 0.05); ctx.lineTo(gx + gw - s * 0.05 - Math.cos(a * 0.4) * s * 0.4, gy + s * 0.05 + Math.sin(a * 0.4) * s * 0.4); ctx.stroke(); } }
+      }
+      // buckle tip striking the top-right corner
+      const k = d < 0 ? Math.min(1, t / hit) : 1 - Math.min(1, d / 0.6) * 0.3;
+      ctx.save(); ctx.translate(gx + gw - s * 0.05 + (1 - k) * s * 0.5, gy + s * 0.05 + (1 - k) * s * 0.5); ctx.rotate(-2.4);
+      drawProp(ctx, 'buckle', { size: s * 0.5, t, ink, lw });
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(gx + gw - s * 0.05, gy + s * 0.05, s * 0.05, 0, 7); ctx.strokeStyle = '#ff4d4d'; ctx.lineWidth = lw * 1.2; ctx.stroke();
+      break;
+    }
     default: break;
   }
   ctx.restore();

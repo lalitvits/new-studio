@@ -1,0 +1,2235 @@
+{
+ "id": "p_agyani47b",
+ "name": "Agyani Paheli #47 · Part 2 (Jawaab)",
+ "created": "2026-12-17T00:00:00Z",
+ "series": {
+  "name": "Agyani Paheli",
+  "outline": 5,
+  "ink": "#1f1a2e",
+  "font": "Baloo 2, Arial Rounded MT Bold, Arial Black, sans-serif",
+  "palette": [
+   "#1b1f5e",
+   "#86d3c8",
+   "#e63946",
+   "#ffd23f",
+   "#f8f4e8",
+   "#8e5cc4",
+   "#c4553f",
+   "#7ee08a",
+   "#2b2d42",
+   "#e86fa0"
+  ],
+  "captionColors": {
+   "NARRATOR": "#ffffff",
+   "NETA JI": "#7ee0ff",
+   "DADI": "#d7b8ff",
+   "BUNTY": "#ffd23f"
+  },
+  "shake": 0.2
+ },
+ "ideas": [
+  {
+   "title": "Answer to #47: which advice gets you out of the smoke-filled car",
+   "feeling": "laugh",
+   "structure": "wrong answers fail on screen → right answer → tag",
+   "pain": "everyone thinks kicking the windscreen works",
+   "sendTo": "the friend who sits in front",
+   "hero": "Bunty",
+   "twist": "Neta ji is still inside kicking",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "script": {
+  "title": "Agyani Paheli #47 · Part 2 (Jawaab)",
+  "limit": 45,
+  "wps": 3.0,
+  "frame0": "Neta ji kicks the windscreen from inside the smoky car; it cracks but holds",
+  "feeling": "laugh",
+  "hookText": "",
+  "ending": "Family safe outside; Neta ji still inside kicking (callback to frame 0); mascot.",
+  "drift": "Commenter names replaced by 'pinned comment' (no real names given). No product plug.",
+  "lines": [
+   {
+    "speaker": "NARRATOR",
+    "text": "Neta ji ki suni? Toh tum abhi bhi andar ho.",
+    "voiceText": "नेता जी की सुनी? तो तुम अभी भी अंदर हो।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Aage ka sheesha do parat ka hota hai.",
+    "voiceText": "आगे का शीशा दो परत का होता है।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NETA JI",
+    "text": "Arre! Ye toot kyun nahi raha?",
+    "voiceText": "अरे! ये टूट क्यों नहीं रहा?",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Laat se sirf crack padta hai, sheesha girta nahi.",
+    "voiceText": "लात से सिर्फ़ क्रैक पड़ता है, शीशा गिरता नहीं।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Dadi ki suni? Band gaadi mein dhuaan subah ka intezaar nahi karta.",
+    "voiceText": "दादी की सुनी? बंद गाड़ी में धुआँ सुबह का इंतज़ार नहीं करता।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Sahi jawaab: number teen. Bunty ka.",
+    "voiceText": "सही जवाब: नंबर तीन। बंटी का।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Bagal ka sheesha ek jhatke mein chhote tukdon mein bikhar jaata hai.",
+    "voiceText": "बगल का शीशा एक झटके में छोटे टुकड़ों में बिखर जाता है।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Belt ka lohe wala hissa, sheeshe ke kone pe maaro.",
+    "voiceText": "बेल्ट का लोहे वाला हिस्सा, शीशे के कोने पे मारो।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "BUNTY",
+    "text": "Papa, beech mein nahi, kone pe!",
+    "voiceText": "पापा, बीच में नहीं, कोने पे!",
+    "punch": false,
+    "beatAfter": 1.3,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Sahi jawaab dene waalon ke naam pinned comment mein hain.",
+    "voiceText": "सही जवाब देने वालों के नाम पिन्ड कमेंट में हैं।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Aur Neta ji? Wo abhi bhi laat maar rahe hain.",
+    "voiceText": "और नेता जी? वो अभी भी लात मार रहे हैं।",
+    "punch": true,
+    "beatAfter": 0.8,
+    "gap": ""
+   }
+  ],
+  "versions": []
+ },
+ "score": {
+  "hook": {
+   "v": 0,
+   "r": ""
+  },
+  "open": {
+   "v": 0,
+   "r": ""
+  },
+  "escalation": {
+   "v": 0,
+   "r": ""
+  },
+  "specific": {
+   "v": 0,
+   "r": ""
+  },
+  "twist": {
+   "v": 0,
+   "r": ""
+  },
+  "reaction": {
+   "v": 0,
+   "r": ""
+  },
+  "ending": {
+   "v": 0,
+   "r": ""
+  },
+  "length": {
+   "v": 0,
+   "r": ""
+  }
+ },
+ "characters": [
+  {
+   "id": "c_dadi",
+   "name": "Dadi",
+   "brief": "70, the grandmother; calm, says wait till morning; hook: white bun, round glasses, purple sash",
+   "age": "adult",
+   "body": "round",
+   "height": 0.88,
+   "head": "round",
+   "hair": "bun",
+   "eyes": "round",
+   "skin": "#e2ad86",
+   "hairColor": "#f4f4f4",
+   "shirt": "#f8f4e8",
+   "pants": "#f8f4e8",
+   "accent": "#8e5cc4",
+   "accessory": "glasses+sash+bindi",
+   "captionColor": "#d7b8ff",
+   "direction": "old, slow, worried",
+   "locked": true
+  },
+  {
+   "id": "c_bunty",
+   "name": "Bunty",
+   "brief": "9, the clever kid; has the right idea; hook: spiky hair, yellow shirt, red neckerchief",
+   "age": "child",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "messy",
+   "eyes": "round",
+   "skin": "#e8b08a",
+   "hairColor": "#1c140f",
+   "shirt": "#ffd23f",
+   "pants": "#3d5a99",
+   "accent": "#e63946",
+   "accessory": "scarf",
+   "captionColor": "#ffd23f",
+   "direction": "kid, quick, sure of himself",
+   "locked": true
+  },
+  {
+   "id": "c_neta",
+   "name": "Neta ji",
+   "brief": "55, the uncle who acts first; hook: big moustache, red vest",
+   "age": "adult",
+   "body": "stocky",
+   "height": 1,
+   "head": "round",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d49a72",
+   "hairColor": "#1c140f",
+   "shirt": "#c0392b",
+   "pants": "#f8f4e8",
+   "accent": "#ffd23f",
+   "accessory": "mustache",
+   "captionColor": "#7ee0ff",
+   "direction": "loud, confident",
+   "locked": true
+  },
+  {
+   "id": "c_tum",
+   "name": "Tum",
+   "brief": "you (Papa), the driver; hook: grey kurta, hands on the wheel",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d9a07a",
+   "hairColor": "#1c140f",
+   "shirt": "#8d99ae",
+   "pants": "#495057",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  }
+ ],
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.27,
+    "end": 0.526
+   },
+   {
+    "t": 0.54,
+    "end": 0.711
+   },
+   {
+    "t": 0.72,
+    "end": 0.891
+   },
+   {
+    "t": 0.9,
+    "end": 1.157
+   },
+   {
+    "t": 1.4,
+    "end": 1.577
+   },
+   {
+    "t": 1.586,
+    "end": 1.763
+   },
+   {
+    "t": 1.772,
+    "end": 1.984
+   },
+   {
+    "t": 1.995,
+    "end": 2.172
+   },
+   {
+    "t": 2.181,
+    "end": 2.428
+   },
+   {
+    "t": 2.441,
+    "end": 2.583
+   },
+   {
+    "t": 2.83,
+    "end": 3.019
+   },
+   {
+    "t": 3.029,
+    "end": 3.154
+   },
+   {
+    "t": 3.161,
+    "end": 3.444
+   },
+   {
+    "t": 3.459,
+    "end": 3.585
+   },
+   {
+    "t": 3.592,
+    "end": 3.812
+   },
+   {
+    "t": 3.823,
+    "end": 3.949
+   },
+   {
+    "t": 3.956,
+    "end": 4.145
+   },
+   {
+    "t": 4.154,
+    "end": 4.312
+   },
+   {
+    "t": 4.54,
+    "end": 4.844
+   },
+   {
+    "t": 5.21,
+    "end": 5.359
+   },
+   {
+    "t": 5.367,
+    "end": 5.591
+   },
+   {
+    "t": 5.603,
+    "end": 5.827
+   },
+   {
+    "t": 5.839,
+    "end": 6.062
+   },
+   {
+    "t": 6.074,
+    "end": 6.298
+   },
+   {
+    "t": 6.55,
+    "end": 6.778
+   },
+   {
+    "t": 6.79,
+    "end": 6.942
+   },
+   {
+    "t": 6.95,
+    "end": 7.178
+   },
+   {
+    "t": 7.19,
+    "end": 7.456
+   },
+   {
+    "t": 7.47,
+    "end": 7.736
+   },
+   {
+    "t": 7.75,
+    "end": 7.94
+   },
+   {
+    "t": 8.09,
+    "end": 8.486
+   },
+   {
+    "t": 8.507,
+    "end": 8.816
+   },
+   {
+    "t": 8.832,
+    "end": 9.096
+   },
+   {
+    "t": 9.33,
+    "end": 9.571
+   },
+   {
+    "t": 9.584,
+    "end": 9.745
+   },
+   {
+    "t": 9.753,
+    "end": 9.995
+   },
+   {
+    "t": 10.007,
+    "end": 10.249
+   },
+   {
+    "t": 10.261,
+    "end": 10.543
+   },
+   {
+    "t": 10.558,
+    "end": 10.799
+   },
+   {
+    "t": 10.812,
+    "end": 11.134
+   },
+   {
+    "t": 11.151,
+    "end": 11.432
+   },
+   {
+    "t": 11.447,
+    "end": 11.608
+   },
+   {
+    "t": 11.616,
+    "end": 12.018
+   },
+   {
+    "t": 12.04,
+    "end": 12.281
+   },
+   {
+    "t": 12.294,
+    "end": 12.575
+   },
+   {
+    "t": 12.83,
+    "end": 13.139
+   },
+   {
+    "t": 13.156,
+    "end": 13.568
+   },
+   {
+    "t": 13.81,
+    "end": 14.092
+   },
+   {
+    "t": 14.107,
+    "end": 14.319
+   },
+   {
+    "t": 14.65,
+    "end": 14.94
+   },
+   {
+    "t": 14.955,
+    "end": 15.121
+   },
+   {
+    "t": 15.37,
+    "end": 15.596
+   },
+   {
+    "t": 15.608,
+    "end": 15.737
+   },
+   {
+    "t": 15.744,
+    "end": 16.035
+   },
+   {
+    "t": 16.05,
+    "end": 16.179
+   },
+   {
+    "t": 16.186,
+    "end": 16.444
+   },
+   {
+    "t": 16.458,
+    "end": 16.652
+   },
+   {
+    "t": 16.662,
+    "end": 16.92
+   },
+   {
+    "t": 16.934,
+    "end": 17.192
+   },
+   {
+    "t": 17.206,
+    "end": 17.4
+   },
+   {
+    "t": 17.41,
+    "end": 17.668
+   },
+   {
+    "t": 17.682,
+    "end": 17.908
+   },
+   {
+    "t": 17.92,
+    "end": 18.082
+   },
+   {
+    "t": 18.31,
+    "end": 18.524
+   },
+   {
+    "t": 18.535,
+    "end": 18.677
+   },
+   {
+    "t": 18.685,
+    "end": 18.898
+   },
+   {
+    "t": 18.909,
+    "end": 19.123
+   },
+   {
+    "t": 19.134,
+    "end": 19.383
+   },
+   {
+    "t": 19.396,
+    "end": 19.717
+   },
+   {
+    "t": 19.733,
+    "end": 19.876
+   },
+   {
+    "t": 19.883,
+    "end": 20.097
+   },
+   {
+    "t": 20.108,
+    "end": 20.25
+   },
+   {
+    "t": 20.258,
+    "end": 20.507
+   },
+   {
+    "t": 20.74,
+    "end": 21.128
+   },
+   {
+    "t": 21.148,
+    "end": 21.6
+   },
+   {
+    "t": 21.624,
+    "end": 22.012
+   },
+   {
+    "t": 22.032,
+    "end": 22.42
+   },
+   {
+    "t": 22.44,
+    "end": 22.828
+   },
+   {
+    "t": 22.848,
+    "end": 23.106
+   },
+   {
+    "t": 24.66,
+    "end": 24.828
+   },
+   {
+    "t": 24.837,
+    "end": 25.062
+   },
+   {
+    "t": 25.074,
+    "end": 25.242
+   },
+   {
+    "t": 25.251,
+    "end": 25.476
+   },
+   {
+    "t": 25.487,
+    "end": 25.6
+   },
+   {
+    "t": 25.606,
+    "end": 25.774
+   },
+   {
+    "t": 25.783,
+    "end": 26.008
+   },
+   {
+    "t": 26.019,
+    "end": 26.272
+   },
+   {
+    "t": 26.285,
+    "end": 26.454
+   },
+   {
+    "t": 26.463,
+    "end": 26.631
+   },
+   {
+    "t": 26.88,
+    "end": 27.545
+   },
+   {
+    "t": 27.58,
+    "end": 28.378
+   },
+   {
+    "t": 28.42,
+    "end": 28.952
+   },
+   {
+    "t": 29.33,
+    "end": 29.538
+   },
+   {
+    "t": 29.548,
+    "end": 29.86
+   },
+   {
+    "t": 29.876,
+    "end": 30.136
+   },
+   {
+    "t": 30.149,
+    "end": 30.461
+   },
+   {
+    "t": 30.477,
+    "end": 30.788
+   },
+   {
+    "t": 30.805,
+    "end": 31.116
+   },
+   {
+    "t": 31.132,
+    "end": 31.444
+   }
+  ],
+  "heard": [
+   {
+    "w": "Neta",
+    "start": 0.27,
+    "end": 0.526
+   },
+   {
+    "w": "ji",
+    "start": 0.54,
+    "end": 0.711
+   },
+   {
+    "w": "ki",
+    "start": 0.72,
+    "end": 0.891
+   },
+   {
+    "w": "suni",
+    "start": 0.9,
+    "end": 1.157
+   },
+   {
+    "w": "Toh",
+    "start": 1.4,
+    "end": 1.577
+   },
+   {
+    "w": "tum",
+    "start": 1.586,
+    "end": 1.763
+   },
+   {
+    "w": "abhi",
+    "start": 1.772,
+    "end": 1.984
+   },
+   {
+    "w": "bhi",
+    "start": 1.995,
+    "end": 2.172
+   },
+   {
+    "w": "andar",
+    "start": 2.181,
+    "end": 2.428
+   },
+   {
+    "w": "ho",
+    "start": 2.441,
+    "end": 2.583
+   },
+   {
+    "w": "Aage",
+    "start": 2.83,
+    "end": 3.019
+   },
+   {
+    "w": "ka",
+    "start": 3.029,
+    "end": 3.154
+   },
+   {
+    "w": "sheesha",
+    "start": 3.161,
+    "end": 3.444
+   },
+   {
+    "w": "do",
+    "start": 3.459,
+    "end": 3.585
+   },
+   {
+    "w": "parat",
+    "start": 3.592,
+    "end": 3.812
+   },
+   {
+    "w": "ka",
+    "start": 3.823,
+    "end": 3.949
+   },
+   {
+    "w": "hota",
+    "start": 3.956,
+    "end": 4.145
+   },
+   {
+    "w": "hai",
+    "start": 4.154,
+    "end": 4.312
+   },
+   {
+    "w": "Arre",
+    "start": 4.54,
+    "end": 4.844
+   },
+   {
+    "w": "Ye",
+    "start": 5.21,
+    "end": 5.359
+   },
+   {
+    "w": "toot",
+    "start": 5.367,
+    "end": 5.591
+   },
+   {
+    "w": "kyun",
+    "start": 5.603,
+    "end": 5.827
+   },
+   {
+    "w": "nahi",
+    "start": 5.839,
+    "end": 6.062
+   },
+   {
+    "w": "raha",
+    "start": 6.074,
+    "end": 6.298
+   },
+   {
+    "w": "Laat",
+    "start": 6.55,
+    "end": 6.778
+   },
+   {
+    "w": "se",
+    "start": 6.79,
+    "end": 6.942
+   },
+   {
+    "w": "sirf",
+    "start": 6.95,
+    "end": 7.178
+   },
+   {
+    "w": "crack",
+    "start": 7.19,
+    "end": 7.456
+   },
+   {
+    "w": "padta",
+    "start": 7.47,
+    "end": 7.736
+   },
+   {
+    "w": "hai",
+    "start": 7.75,
+    "end": 7.94
+   },
+   {
+    "w": "sheesha",
+    "start": 8.09,
+    "end": 8.486
+   },
+   {
+    "w": "girta",
+    "start": 8.507,
+    "end": 8.816
+   },
+   {
+    "w": "nahi",
+    "start": 8.832,
+    "end": 9.096
+   },
+   {
+    "w": "Dadi",
+    "start": 9.33,
+    "end": 9.571
+   },
+   {
+    "w": "ki",
+    "start": 9.584,
+    "end": 9.745
+   },
+   {
+    "w": "suni",
+    "start": 9.753,
+    "end": 9.995
+   },
+   {
+    "w": "Band",
+    "start": 10.007,
+    "end": 10.249
+   },
+   {
+    "w": "gaadi",
+    "start": 10.261,
+    "end": 10.543
+   },
+   {
+    "w": "mein",
+    "start": 10.558,
+    "end": 10.799
+   },
+   {
+    "w": "dhuaan",
+    "start": 10.812,
+    "end": 11.134
+   },
+   {
+    "w": "subah",
+    "start": 11.151,
+    "end": 11.432
+   },
+   {
+    "w": "ka",
+    "start": 11.447,
+    "end": 11.608
+   },
+   {
+    "w": "intezaar",
+    "start": 11.616,
+    "end": 12.018
+   },
+   {
+    "w": "nahi",
+    "start": 12.04,
+    "end": 12.281
+   },
+   {
+    "w": "karta",
+    "start": 12.294,
+    "end": 12.575
+   },
+   {
+    "w": "Sahi",
+    "start": 12.83,
+    "end": 13.139
+   },
+   {
+    "w": "jawaab",
+    "start": 13.156,
+    "end": 13.568
+   },
+   {
+    "w": "number",
+    "start": 13.81,
+    "end": 14.092
+   },
+   {
+    "w": "teen",
+    "start": 14.107,
+    "end": 14.319
+   },
+   {
+    "w": "Bunty",
+    "start": 14.65,
+    "end": 14.94
+   },
+   {
+    "w": "ka",
+    "start": 14.955,
+    "end": 15.121
+   },
+   {
+    "w": "Bagal",
+    "start": 15.37,
+    "end": 15.596
+   },
+   {
+    "w": "ka",
+    "start": 15.608,
+    "end": 15.737
+   },
+   {
+    "w": "sheesha",
+    "start": 15.744,
+    "end": 16.035
+   },
+   {
+    "w": "ek",
+    "start": 16.05,
+    "end": 16.179
+   },
+   {
+    "w": "jhatke",
+    "start": 16.186,
+    "end": 16.444
+   },
+   {
+    "w": "mein",
+    "start": 16.458,
+    "end": 16.652
+   },
+   {
+    "w": "chhote",
+    "start": 16.662,
+    "end": 16.92
+   },
+   {
+    "w": "tukdon",
+    "start": 16.934,
+    "end": 17.192
+   },
+   {
+    "w": "mein",
+    "start": 17.206,
+    "end": 17.4
+   },
+   {
+    "w": "bikhar",
+    "start": 17.41,
+    "end": 17.668
+   },
+   {
+    "w": "jaata",
+    "start": 17.682,
+    "end": 17.908
+   },
+   {
+    "w": "hai",
+    "start": 17.92,
+    "end": 18.082
+   },
+   {
+    "w": "Belt",
+    "start": 18.31,
+    "end": 18.524
+   },
+   {
+    "w": "ka",
+    "start": 18.535,
+    "end": 18.677
+   },
+   {
+    "w": "lohe",
+    "start": 18.685,
+    "end": 18.898
+   },
+   {
+    "w": "wala",
+    "start": 18.909,
+    "end": 19.123
+   },
+   {
+    "w": "hissa",
+    "start": 19.134,
+    "end": 19.383
+   },
+   {
+    "w": "sheeshe",
+    "start": 19.396,
+    "end": 19.717
+   },
+   {
+    "w": "ke",
+    "start": 19.733,
+    "end": 19.876
+   },
+   {
+    "w": "kone",
+    "start": 19.883,
+    "end": 20.097
+   },
+   {
+    "w": "pe",
+    "start": 20.108,
+    "end": 20.25
+   },
+   {
+    "w": "maaro",
+    "start": 20.258,
+    "end": 20.507
+   },
+   {
+    "w": "Papa",
+    "start": 20.74,
+    "end": 21.128
+   },
+   {
+    "w": "beech",
+    "start": 21.148,
+    "end": 21.6
+   },
+   {
+    "w": "mein",
+    "start": 21.624,
+    "end": 22.012
+   },
+   {
+    "w": "nahi",
+    "start": 22.032,
+    "end": 22.42
+   },
+   {
+    "w": "kone",
+    "start": 22.44,
+    "end": 22.828
+   },
+   {
+    "w": "pe",
+    "start": 22.848,
+    "end": 23.106
+   },
+   {
+    "w": "Sahi",
+    "start": 24.66,
+    "end": 24.828
+   },
+   {
+    "w": "jawaab",
+    "start": 24.837,
+    "end": 25.062
+   },
+   {
+    "w": "dene",
+    "start": 25.074,
+    "end": 25.242
+   },
+   {
+    "w": "waalon",
+    "start": 25.251,
+    "end": 25.476
+   },
+   {
+    "w": "ke",
+    "start": 25.487,
+    "end": 25.6
+   },
+   {
+    "w": "naam",
+    "start": 25.606,
+    "end": 25.774
+   },
+   {
+    "w": "pinned",
+    "start": 25.783,
+    "end": 26.008
+   },
+   {
+    "w": "comment",
+    "start": 26.019,
+    "end": 26.272
+   },
+   {
+    "w": "mein",
+    "start": 26.285,
+    "end": 26.454
+   },
+   {
+    "w": "hain",
+    "start": 26.463,
+    "end": 26.631
+   },
+   {
+    "w": "Aur",
+    "start": 26.88,
+    "end": 27.545
+   },
+   {
+    "w": "Neta",
+    "start": 27.58,
+    "end": 28.378
+   },
+   {
+    "w": "ji",
+    "start": 28.42,
+    "end": 28.952
+   },
+   {
+    "w": "Wo",
+    "start": 29.33,
+    "end": 29.538
+   },
+   {
+    "w": "abhi",
+    "start": 29.548,
+    "end": 29.86
+   },
+   {
+    "w": "bhi",
+    "start": 29.876,
+    "end": 30.136
+   },
+   {
+    "w": "laat",
+    "start": 30.149,
+    "end": 30.461
+   },
+   {
+    "w": "maar",
+    "start": 30.477,
+    "end": 30.788
+   },
+   {
+    "w": "rahe",
+    "start": 30.805,
+    "end": 31.116
+   },
+   {
+    "w": "hain",
+    "start": 31.132,
+    "end": 31.444
+   }
+  ],
+  "audioName": "agyani-paheli-47-part2.wav",
+  "offset": 0,
+  "geminiVoices": {
+   "NARRATOR": [
+    "Puck",
+    "Say in a fast, urgent, dramatic voice"
+   ],
+   "NETA JI": [
+    "Algenib",
+    ""
+   ],
+   "BUNTY": [
+    "Leda",
+    "Say quickly and excitedly, like a young boy shouting an idea"
+   ]
+  },
+  "placeholderVoices": {
+   "NARRATOR": [
+    "hi+m3",
+    170,
+    40
+   ],
+   "NETA JI": [
+    "hi+m1",
+    165,
+    30
+   ],
+   "BUNTY": [
+    "hi+f4",
+    180,
+    85
+   ]
+  },
+  "engine": "gemini:gemini-3.8-flash-lite-tts",
+  "audioDuration": 33.64
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "dash",
+   "angle": "pov",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Neta ji kicks: crack, no break",
+   "visual": "neta suni andar",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "smoke": true,
+   "fx": {
+    "kick": 0.35
+   }
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 1,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "laminated",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "cross-section: 2 layers of glass + plastic",
+   "visual": "aage sheesha parat",
+   "fg": "",
+   "bg": "",
+   "light": "night"
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 2,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "closeup",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "angry",
+     "arm": "head",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Neta ji: why won't it break?",
+   "visual": "arre toot",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "focus": "c_neta",
+   "smoke": true,
+   "tumX": 260.0,
+   "cracked": true
+  },
+  {
+   "id": "s4",
+   "trigger": {
+    "line": 3,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "dash",
+   "angle": "pov",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "second kick: only more cracks",
+   "visual": "laat crack girta",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "smoke": true,
+   "cracked": true,
+   "fx": {
+    "kick": 0.4,
+    "grip": 0.0
+   }
+  },
+  {
+   "id": "s5",
+   "trigger": {
+    "line": 4,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "village",
+   "angle": "wide",
+   "move": "pan-right",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1,
+     "duckAt": -5
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1,
+     "duckAt": -5
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the night drags on, smoke keeps rising",
+   "visual": "dadi band gaadi dhuaan subah intezaar",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "car": true,
+   "carX": 150,
+   "smoke": true,
+   "dog": true,
+   "dogX": 650,
+   "hay": true,
+   "hayX": -760,
+   "fireLevel": 0.5,
+   "tumX": 260.0,
+   "camX": 60
+  },
+  {
+   "id": "s6",
+   "trigger": {
+    "line": 5,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "medium",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "answer: 3",
+   "visual": "sahi jawaab number teen",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "smoke": true,
+   "zoom": 0.8,
+   "tumX": 260.0,
+   "cracked": true
+  },
+  {
+   "id": "s7",
+   "trigger": {
+    "line": 5,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "closeup",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "wave",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Bunty was right",
+   "visual": "bunty",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "focus": "c_bunty",
+   "smoke": true,
+   "tumX": 260.0,
+   "cracked": true
+  },
+  {
+   "id": "s8",
+   "trigger": {
+    "line": 6,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "macro",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "cornerhit",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "tempered side glass crumbles into cubes",
+   "visual": "bagal sheesha jhatke chhote tukdon bikhar",
+   "fg": "",
+   "bg": "",
+   "light": "night"
+  },
+  {
+   "id": "s9",
+   "trigger": {
+    "line": 7,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_tum",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "buckle",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the metal tongue of the belt",
+   "visual": "belt lohe hissa kone maaro",
+   "fg": "",
+   "bg": "",
+   "light": "night"
+  },
+  {
+   "id": "s10",
+   "trigger": {
+    "line": 8,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "closeup",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Bunty: the corner!",
+   "visual": "papa beech kone",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "focus": "c_bunty",
+   "smoke": true,
+   "tumX": 260.0,
+   "cracked": true
+  },
+  {
+   "id": "s11",
+   "trigger": {
+    "line": 8,
+    "word": 5
+   },
+   "offset": 0.1,
+   "place": "carside",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -252,
+     "facing": 1
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.385,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -150,
+     "facing": 1
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "side",
+     "expr": "angry",
+     "arm": "knock",
+     "held": "buckle",
+     "look": 0,
+     "y": -71,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Papa hits the corner: the side glass bursts",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "focus": "c_tum",
+   "smoke": true,
+   "tumX": 260.0,
+   "cracked": true,
+   "fx": {
+    "shatter": 0.3,
+    "shake": 0.3
+   }
+  },
+  {
+   "id": "s12",
+   "trigger": {
+    "line": 9,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "village",
+   "angle": "wide",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -1.0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "front": true
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.62,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "front": true
+    },
+    {
+     "id": "c_tum",
+     "x": 1.05,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "front": true
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "angry",
+     "arm": "knock",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "family out, coughing, safe",
+   "visual": "sahi jawaab naam pinned comment",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "car": true,
+   "carX": 0,
+   "smoke": true,
+   "zoom": 0.72,
+   "camX": 0,
+   "cracked": true,
+   "fx": {
+    "shatter": -5
+   }
+  },
+  {
+   "id": "s13",
+   "trigger": {
+    "line": 10,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "carside",
+   "angle": "closeup",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "angry",
+     "arm": "knock",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Neta ji alone inside",
+   "visual": "aur neta",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "focus": "c_neta",
+   "smoke": true,
+   "cracked": true,
+   "fx": {
+    "shatter": -5
+   }
+  },
+  {
+   "id": "s14",
+   "trigger": {
+    "line": 10,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "village",
+   "angle": "wide",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": -1.0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "front": true
+    },
+    {
+     "id": "c_dadi",
+     "x": -0.62,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "front": true
+    },
+    {
+     "id": "c_tum",
+     "x": 1.05,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "front": true
+    },
+    {
+     "id": "c_neta",
+     "x": 0.115,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "angry",
+     "arm": "knock",
+     "held": "none",
+     "look": 0,
+     "y": -99,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "pull back: still kicking",
+   "visual": "abhi laat maar rahe",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "car": true,
+   "carX": 0,
+   "smoke": true,
+   "zoom": 0.72,
+   "camX": 0,
+   "cracked": true,
+   "fx": {
+    "shatter": -5,
+    "shake": 0.2
+   }
+  },
+  {
+   "id": "s15",
+   "trigger": {
+    "line": 10,
+    "word": 9
+   },
+   "offset": 1.21,
+   "place": "mascot",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "series sting",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "night"
+  }
+ ],
+ "sounds": [
+  {
+   "id": "a_night",
+   "name": "Village night ambience (crickets)",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Countryside ambiance in village outskirts near forest at night with cricket, cicada, light wind, foliage, distant village atmosphere and distant dog barking by felix.blume",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/felix.blume/sounds/668654/",
+   "until": "",
+   "file": "sfx/night.mp3",
+   "gain": -10
+  },
+  {
+   "id": "a_kick1",
+   "name": "Kick hits the windscreen (frame 0)",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 0.35,
+   "source": "Freesound: Hard Glass Impact by deleted_user_3656686",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/deleted_user_3656686/sounds/418194/",
+   "until": "",
+   "file": "sfx/kick_glass.mp3",
+   "start": 0.4
+  },
+  {
+   "id": "a_kick2",
+   "name": "Second kick, more cracks",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 6.95,
+   "source": "Freesound: Hard Glass Impact by deleted_user_3656686",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/deleted_user_3656686/sounds/418194/",
+   "until": "",
+   "file": "sfx/kick_glass.mp3",
+   "start": 0.4
+  },
+  {
+   "id": "a_break",
+   "name": "Side window bursts",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 23.25,
+   "source": "Freesound: break-window.mp3 by Kneeling",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Kneeling/sounds/448004/",
+   "until": "",
+   "file": "sfx/window_break.mp3",
+   "gain": -6
+  },
+  {
+   "id": "a_sting",
+   "name": "Mascot sting",
+   "kind": "gag",
+   "shot": 0,
+   "offset": 32.44,
+   "source": "Freesound: Cartoon Wink Ting by Qvantor",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Qvantor/sounds/882268/",
+   "until": "",
+   "file": "sfx/sting.mp3",
+   "gain": -4
+  }
+ ],
+ "post": {
+  "title": "Neta ji ki suni? Toh abhi bhi andar ho",
+  "description": "Agyani Paheli #47 ka jawaab. #paheli #carsafety #shorts",
+  "hashtags": "#paheli #carsafety #hindishorts #shorts",
+  "ask": "Us dost ko bhejo jo kehta tha laat maaro",
+  "coverTime": 1.0
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ },
+ "hud": {
+  "series": "Agyani Paheli",
+  "tag": "Agyani Paheli #47 · Part 2",
+  "objective": {
+   "text": "SABKO GAADI SE BAAHAR NIKAALO",
+   "from": 0.0
+  },
+  "meter": {
+   "label": "DHUAAN",
+   "keys": [
+    [
+     0,
+     75
+    ],
+    [
+     12.83,
+     85
+    ],
+    [
+     23.247999999999998,
+     85
+    ],
+    [
+     24.448,
+     40
+    ],
+    [
+     24.66,
+     20
+    ],
+    [
+     34.444,
+     20
+    ]
+   ]
+  },
+  "options": [
+   {
+    "n": 1,
+    "text": "AAGE KA SHEESHA",
+    "at": 0.0,
+    "mark": {
+     "at": 8.51,
+     "ok": false
+    }
+   },
+   {
+    "n": 2,
+    "text": "SUBAH TAK RUKO",
+    "at": 0.0,
+    "mark": {
+     "at": 11.62,
+     "ok": false
+    }
+   },
+   {
+    "n": 3,
+    "text": "BELT SE BAGAL KA SHEESHA",
+    "at": 0.0,
+    "mark": {
+     "at": 14.11,
+     "ok": true
+    },
+    "hi": [
+     [
+      14.107,
+      15.37
+     ]
+    ]
+   }
+  ],
+  "cards": [
+   {
+    "lines": [
+     "PART 2:",
+     "JAWAAB"
+    ],
+    "accent": "#7ee08a",
+    "from": 0.0,
+    "to": 1.6,
+    "y": 380,
+    "size": 90
+   },
+   {
+    "lines": [
+     "CRACK HUA,",
+     "TOOTA NAHI!"
+    ],
+    "accent": "#ff4d4d",
+    "from": 7.19,
+    "to": 9.33,
+    "y": 380,
+    "size": 80
+   },
+   {
+    "lines": [
+     "SAHI JAWAAB: 3"
+    ],
+    "accent": "#7ee08a",
+    "from": 14.11,
+    "to": 15.37,
+    "y": 380,
+    "size": 90
+   },
+   {
+    "lines": [
+     "KONE PE MAARO"
+    ],
+    "accent": "#ffd23f",
+    "from": 19.88,
+    "to": 20.74,
+    "y": 380,
+    "size": 86
+   },
+   {
+    "lines": [
+     "NAAM:",
+     "PINNED COMMENT"
+    ],
+    "accent": "#7ee08a",
+    "from": 24.66,
+    "to": 26.88,
+    "y": 380,
+    "size": 80
+   }
+  ]
+ }
+}

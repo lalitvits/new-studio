@@ -83,6 +83,62 @@ def tts(text, voice, note, cache_dir):
         return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
 
 
+def transcribe(path):
+    """Speech-to-text with a Gemini flash-lite model (separate, larger free allowance than TTS)."""
+    b64 = base64.b64encode(open(path, "rb").read()).decode()
+    body = {"contents": [{"parts": [{"inline_data": {"mime_type": "audio/wav", "data": b64}},
+                                    {"text": "Transcribe exactly every word spoken in this audio (English words in Latin letters, Hindi in Devanagari). Output only the transcript."}]}]}
+    for m in ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash-lite"]:
+        cmd = ["curl", "-sS", f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", "-H", "Content-Type: application/json", "--data-binary", "@-"]
+        if os.environ.get("GEMINI_API_KEY"):
+            cmd += ["-H", "x-goog-api-key: " + os.environ["GEMINI_API_KEY"]]
+        try:
+            d = json.loads(subprocess.run(cmd, input=json.dumps(body), capture_output=True, text=True).stdout)
+        except json.JSONDecodeError:
+            d = {}
+        if "candidates" in d:
+            return d["candidates"][0]["content"]["parts"][0]["text"].strip()
+        time.sleep(3)
+    return None
+
+
+def note_spoken(transcript, note):
+    t = (transcript or "").lower()
+    words = [w for w in re.findall(r"[a-z]+", note.lower()) if len(w) > 3][:4]
+    deva = ["वॉइस", "वॉयस", "वाइस", "ड्रामैटिक", "ड्रामेटिक", "अर्जेंट", "फ़ास्ट", "फास्ट"]  # the note heard in Devanagari spelling
+    return t.startswith("say") or t.startswith("scene") or sum(w in t for w in words) >= 2 or sum(w in t for w in deva) >= 2
+
+
+def verify_clip(path, note, expected=""):
+    """RULES 5.4: TTS models sometimes read the acting note aloud. Detect it and cut it off at the pause before the line."""
+    if not note:
+        return "no note"
+    tr = transcribe(path)
+    if tr is None:
+        return "not checked (transcriber busy)"
+    if not note_spoken(tr, note):
+        if expected and len(re.sub(r"\W", "", tr)) < 0.6 * len(re.sub(r"\W", "", expected)):
+            return "SHORT: words may be missing → " + tr[:60]
+        return "clean"
+    with wave.open(path) as w:
+        a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+    t = trim(a)
+    segs = segments(t, min_gap=0.08)
+    gaps = [(segs[k][1], segs[k + 1][0]) for k in range(len(segs) - 1) if 1.0 <= segs[k][1] <= 4.0]
+    for g0, g1 in sorted(gaps, key=lambda x: x[0] - x[1]):  # widest pause first
+        cut = t[int((g1 - 0.04) * SR):]
+        tmp = path + ".cut.wav"
+        with wave.open(tmp, "w") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(cut, -1, 1) * 32000).astype(np.int16).tobytes())
+        tr2 = transcribe(tmp)
+        long_enough = len(re.sub(r"\W", "", tr2 or "")) >= 0.6 * len(re.sub(r"\W", "", expected)) if expected else True
+        if tr2 and not note_spoken(tr2, note) and long_enough:
+            os.replace(tmp, path)
+            return f"note was spoken: cut at {g1:.2f}s → {tr2[:60]}"
+        os.remove(tmp)
+    return "NOTE STILL SPOKEN: check by ear"
+
+
 def rms(a, hop=int(SR * 0.01)):
     n = len(a) // hop
     return np.sqrt((a[: n * hop].reshape(n, hop) ** 2).mean(axis=1) + 1e-12), hop
@@ -139,7 +195,13 @@ def main(project_path, out_dir):
     for li, line in enumerate(p["script"]["lines"]):
         toks = line["text"].split()
         voice, note = voices[line["speaker"]]
-        audio = cap_pauses(trim(tts(line.get("voiceText") or line["text"], voice, note, cache)))
+        spoken = line.get("voiceText") or line["text"]
+        tts(spoken, voice, note, cache)
+        if spoken in USED_MODELS:  # a new clip: check it before using it
+            ph = os.path.join(cache, hashlib.sha1(f"{voice}|{(note + ': ') if note else ''}{spoken}".encode()).hexdigest()[:16] + ".wav")
+            if os.path.exists(ph):
+                print(f"    voice check (line {li + 1}):", verify_clip(ph, note, spoken))
+        audio = cap_pauses(trim(tts(spoken, voice, note, cache)))
         groups, cur = [], []
         for i, tok in enumerate(toks):
             cur.append(i)
