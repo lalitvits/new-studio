@@ -1,0 +1,34 @@
+{
+ "room_tone": {
+  "id": 565536,
+  "name": "Room tone Medium living room Apartment suburbia wood floor edlarez vsnr.wav",
+  "username": "visionear",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/visionear/sounds/565536/",
+  "duration": 32.6886
+ },
+ "phone_buzz": {
+  "id": 476836,
+  "name": "phone short buzz",
+  "username": "richwise",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/richwise/sounds/476836/",
+  "duration": 0.655813
+ },
+ "door_knock": {
+  "id": 553297,
+  "name": "Knock on Door/Wood | Knocking 3 Times on Wood.mp3",
+  "username": "sukondi",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/sukondi/sounds/553297/",
+  "duration": 1.6076
+ },
+ "record_scratch": {
+  "id": 74385,
+  "name": "To Hell With Vinyl.wav",
+  "username": "dland",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/dland/sounds/74385/",
+  "duration": 0.8039
+ }
+}
