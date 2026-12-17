@@ -150,7 +150,8 @@ async function master(videoFile, tl, finalFile) {
     const end = s.until ?? (loop ? dur : null);
     const trim = end ? `atrim=0:${Math.max(0.1, end - s.at).toFixed(2)},afade=t=out:st=${Math.max(0, end - s.at - 0.3).toFixed(2)}:d=0.3,` : '';
     const ms = Math.round(s.at * 1000);
-    filters.push(`[${idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,${trim}volume=${gain}dB,adelay=${ms}|${ms}${loop && mute ? ',' + mute : ''}[s${idx}]`);
+    const skip = +s.start > 0 ? `atrim=start=${(+s.start).toFixed(3)},asetpts=PTS-STARTPTS,` : ''; // start partway into the file
+    filters.push(`[${idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,${skip}${trim}volume=${(s.gain ?? gain)}dB,adelay=${ms}|${ms}${loop && mute ? ',' + mute : ''}[s${idx}]`);
     fx.push(`[s${idx}]`);
     idx++;
   }

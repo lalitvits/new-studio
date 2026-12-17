@@ -172,14 +172,29 @@ def main():
                dict(lines=["COMMENT: 1, 2 YA 3", "+ WAJAH"], accent="#7ee08a", **{"from": round(at(8, 0), 2)}, to=round(at(8, 12), 2), y=380, size=70),
                dict(lines=["PART 2 KAL"], accent="#7ee08a", **{"from": round(at(8, 12), 2)}, to=round(end_t + 2, 2), y=380, size=96)],
     )
+    # Real CC0 recordings from Freesound (see sfx/sources.json and CREDITS.md). Times are absolute seconds.
+    src = json.load(open(os.path.join(HERE, "sfx", "sources.json")))
+    flash2 = 7.3 * 4  # renderer's lightning flash nearest the "1, 2 ya 3?" freeze
+
+    def snd(sid, name, kind, at_s, key, until="", **kw):
+        m = src[key]
+        d = {"id": sid, "name": name, "kind": kind, "shot": 0, "offset": round(at_s, 2), "source": f"Freesound: {m['name']} by {m['username']}",
+             "licence": "CC0", "url": m["url"], "until": until if until == "" else round(until, 2), "file": f"sfx/{key}.mp3"}
+        d.update(kw)
+        return d
+
     p["sounds"] = [
-        {"id": "a_rain", "name": "Rain + thunder ambience", "kind": "ambience", "shot": 0, "offset": 0, "source": "generated placeholder",
-         "licence": "generated", "url": "", "until": "", "file": "sfx/rain.wav"},
-        {"id": "a_splash", "name": "Car splash into water", "kind": "cue", "shot": 1, "offset": 0, "source": "generated placeholder",
-         "licence": "generated", "url": "", "until": "", "file": "sfx/splash.wav"},
-        {"id": "a_click", "name": "Ignition click, engine won't start", "kind": "cue", "shot": 2, "offset": L(1, 1, 1, 0),
-         "source": "generated placeholder", "licence": "generated", "url": "", "until": "", "file": "sfx/click.wav"},
+        snd("a_rain", "Heavy rain bed", "ambience", 0, "rain"),
+        snd("a_thunder1", "Thunder on the frame-0 lightning", "cue", 0, "thunder", start=1.1, gain=-10),
+        snd("a_splash", "Car stops in the water", "cue", 2.3, "splash"),
+        snd("a_wipers", "Wipers in the driver's view", "cue", at(1, 0), "wipers", until=at(1, 6), gain=-14),
+        snd("a_ignition", "Key turns, engine won't start", "cue", at(1, 1), "ignition", until=at(1, 1) + 2.3),
+        snd("a_thunder2", "Thunder on the lightning during 1, 2 ya 3", "cue", flash2, "thunder", start=1.1, gain=-10),
     ]
+    credits = ["# CREDITS · Gyan #2 · Baarish aur doobti gaadi", "", "Sound effects (all CC0 1.0, public domain), from Freesound:", ""]
+    credits += [f"- {m['name']} by {m['username']}: {m['url']}" for m in src.values()]
+    credits += ["", "Voice: placeholder made with espeak-ng (render/placeholder_voice.py)."]
+    open(os.path.join(HERE, "CREDITS.md"), "w").write("\n".join(credits) + "\n")
     json.dump(p, open(tmp, "w"), indent=1, ensure_ascii=False)
     print(f"{len(clock)} words, {len(shots)} shots, voice {end_t:.1f}s")
 
