@@ -130,28 +130,28 @@ def main():
     family = [sc("c_papa", x=-1.25, view="three", facing=1, expr="scared"), sc("c_chhotu", x=1.0, view="three", facing=-1, expr="scared"),
               sc("c_mummy", x=1.45, view="three", facing=-1, expr="scared")]
     # line 1: frying → flames on "aag pakad li"
-    shot(0, 0, "medium", "push-in", [TUM(expr="neutral")], camX=-150, camY=-640, zoom=0.85, fx={"shake": round(at(0, 10) - at(0, 0), 2)},
+    shot(0, 0, "medium", "dolly-in", [TUM(expr="neutral")], camX=-150, camY=-400, zoom=0.85, fx={"shake": round(at(0, 10) - at(0, 0), 2), "punch": round(at(0, 10) - at(0, 0), 2)},
          action="Tum frying poori, oil flares up", visual="shaam kitchen poori garam tel aag")
-    shot(1, 0, "low", "rise", [TUM(expr="shocked", arm="head", held="none")], camX=0, zoom=0.9, action="flames climb to the chimney",
+    shot(1, 0, "low", "crane", [TUM(expr="shocked", arm="head", held="none")], camX=0, zoom=0.9, tilt=-4, action="flames climb to the chimney",
          visual="kadhai oonchi laptein chimney")
-    shot(2, 0, "closeup", "push-in", [TUM(expr="scared", arm="head", held="none", view="three")], focus="c_tum",
+    shot(2, 0, "closeup", "dolly-in", [TUM(expr="scared", arm="head", held="none", view="three")], focus="c_tum", tilt=5, fx={"punch": 0.05},
          action="10 seconds", visual="second ghar")
-    shot(3, 0, "medium", "drift", [TUM(expr="scared", held="none", arm="down"), sc("c_papa", x=-1.2, view="three", facing=1, expr="angry", arm="point", enterFrom=-1)],
+    shot(3, 0, "medium", "orbit", [TUM(expr="scared", held="none", arm="down"), sc("c_papa", x=-1.2, view="three", facing=1, expr="angry", arm="point", enterFrom=-1)],
          focus="c_papa", zoom=0.95, action="Papa: water!", visual="papa arre")
     shot(3, 4, "macro", "push-in", [sc("c_papa")], prop=dict(kind="bucket", text=""), action="bucket of water", visual="baalti paani")
     shot(4, 0, "closeup", "push-in", [TUM(expr="scared", held="none"), sc("c_chhotu", x=0.85, view="three", facing=-1, expr="happy", arm="point", enterFrom=1)],
-         focus="c_chhotu", action="Chhotu: to the sink!", visual="chhotu nahi")
+         focus="c_chhotu", tilt=-3, action="Chhotu: to the sink!", visual="chhotu nahi")
     shot(4, 1, "macro", "drift", [], prop=dict(kind="cloth", text="", noHand=True), action="cloth on the burning kadhai handle",
          visual="kapde kadhai pakdo sink phenk")
-    shot(5, 0, "closeup", "push-in", [TUM(expr="scared", held="none"), sc("c_mummy", x=1.0, view="three", facing=-1, expr="angry", arm="point", enterFrom=1)],
+    shot(5, 0, "closeup", "dolly-in", [TUM(expr="scared", held="none"), sc("c_mummy", x=1.0, view="three", facing=-1, expr="angry", arm="point", enterFrom=1)],
          focus="c_mummy", action="Mummy: gas off, cover it", visual="mummy ruko")
     shot(5, 2, "macro", "push-in", [], prop=dict(kind="gasknob", text="", noHand=True), action="gas knob", visual="gas knob band")
     shot(5, 9, "macro", "drift", [sc("c_mummy")], prop=dict(kind="thali", text=""), action="big steel thali", visual="badi steel thali dhak")
-    shot(6, 0, "closeup", "push-in", [TUM(expr="scared", arm="head", held="none", view="three")], focus="c_tum", action="freeze: 1, 2 or 3?",
+    shot(6, 0, "closeup", "dolly-in", [TUM(expr="scared", arm="head", held="none", view="three")], focus="c_tum", tilt=6, fx={"punch": round(at(6, 9) - at(6, 0), 2)}, action="freeze: 1, 2 or 3?",
          visual="aag poore kitchen tum")
-    shot(7, 0, "wide", "pull-out", [TUM(expr="scared", held="none")] + family, camX=0, zoom=0.72, action="whole kitchen in smoke",
+    shot(7, 0, "wide", "crane", [TUM(expr="scared", held="none")] + family, camX=0, zoom=0.72, action="whole kitchen in smoke",
          visual="video mummy doston cooking")
-    shot(8, 0, "top", "pull-out", [TUM(expr="thinking", held="none")] + family, camX=0, zoom=0.75, action="comment card, Part 2 tomorrow",
+    shot(8, 0, "top", "orbit", [TUM(expr="thinking", held="none")] + family, camX=0, zoom=0.75, action="comment card, Part 2 tomorrow",
          visual="sahi jawaab wajah part shoutout")
     shot(8, 13, "medium", "drift", [], place="mascot", offset=round(end_t - at(8, 13) + 0.6, 2), firemeter=False, action="end card", visual="")
 

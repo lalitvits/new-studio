@@ -1,7 +1,7 @@
 // Renders one frame of the animatic at time t. Pure function of (project, timeline, t) → deterministic,
 // so the browser preview, the motion checks and the cloud render all see the same pictures.
 import { drawCharacter, pose, lifeFor, proportions } from './character.js';
-import { drawPlace, drawDog, waterY } from './places.js';
+import { drawPlace, drawDog, waterY, hasFar } from './places.js';
 import { drawProp, setFont, roundRect, FONT } from './props.js';
 import { shotAt, wordAt } from '../analysis.js';
 import { clamp, ease, noise1, lerp } from '../util.js';
@@ -13,7 +13,8 @@ const DISSOLVE = 0.5;
 function camFor(p, entry, lt) {
   const s = entry.shot;
   const dur = Math.max(0.5, entry.dur);
-  const u = ease.inOut(clamp(lt / (dur + DISSOLVE), 0, 1));
+  const sm = (x) => x * x * x * (x * (x * 6 - 15) + 10); // smootherstep: no visible start/stop of the move
+  const u = sm(clamp((lt + DISSOLVE / 2) / (dur + DISSOLVE), 0, 1));
   const main = (s.focus && s.chars.find((c) => c.id === s.focus)) || (s.angle === 'ots' ? s.chars[1] || s.chars[0] : s.chars[0]);
   const mx = main ? charX(main, lt, s) : 0;
   const mc = main ? p.characters.find((c) => c.id === main.id) : null;
@@ -41,8 +42,16 @@ function camFor(p, entry, lt) {
     case 'pan-right': c.cx += 170 * (u - 0.5); break;
     case 'rise': c.cy += 140 * (0.5 - u); break;
     case 'follow': break;
+    case 'dolly-in': c.z *= 1 + 0.26 * u; c.cy += 40 * u; break;                       // strong push toward the subject
+    case 'orbit': c.cx += 320 * (u - 0.5); c.z *= 1.06 + 0.04 * Math.sin(u * Math.PI); break; // sideways arc: layers slide past each other
+    case 'crane': c.cy += 160 - 300 * u; c.z *= 1.12 - 0.14 * u; break;                  // rises and pulls back
     default: c.cx += Math.sin(lt * 0.7) * 22; c.cy += Math.cos(lt * 0.55) * 14; c.z *= 1 + 0.035 * u; // drift
   }
+  // zoom punch on a shock beat (fx.punch: one time or a list, seconds into the shot)
+  const punches = [].concat(s.fx?.punch ?? []);
+  for (const pt of punches) { const d = lt - pt; if (d >= 0 && d < 0.7) c.z *= 1 + 0.13 * (d < 0.08 ? d / 0.08 : Math.exp(-(d - 0.08) * 7)); }
+  // dutch tilt for panic (degrees), eased in
+  c.rot = ((s.tilt || 0) * Math.PI / 180) * ease.out(clamp(lt / 0.8, 0, 1));
   return c;
 }
 
@@ -83,6 +92,8 @@ function layerTransform(ctx, S, cam, d, shake) {
   const zD = Math.pow(cam.z, d);
   const floorY = H / 2 + cam.z * (0 - cam.cy);
   ctx.setTransform(S, 0, 0, S, 0, 0);
+  const rot = (cam.rot || 0) + (shake.r || 0);
+  if (rot) { ctx.translate(W / 2, H / 2); ctx.rotate(rot); ctx.translate(-W / 2, -H / 2); }
   ctx.translate(W / 2 + shake.x * d, floorY + shake.y * d);
   if (cam.low) ctx.transform(1, 0, 0, 1.06, 0, 0);
   if (cam.top) ctx.transform(1, 0, 0, 0.9, 0, 0);
@@ -200,7 +211,12 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
   const since = (k) => (fx[k] === undefined || fx[k] === null ? null : lt - fx[k]);
   let amp = (p.series.shake ?? 0.2) * 22;
   for (const k of ['shake', 'doorbreak', 'kick']) { const d = since(k); if (d !== null && d >= 0 && d < 0.7) amp += 60 * (1 - d / 0.7); } // a shock gets a real shake
-  const shake = { x: noise1(t * 1.6, 1) * amp + (amp > 30 ? Math.sin(t * 60) * amp * 0.4 : 0), y: noise1(t * 1.3, 2) * amp };
+  const hand = (p.series.shake ?? 0.2) / 0.2;           // 1 at the series' default handheld amount
+  const shake = {
+    x: hand * (13 * noise1(t * 0.42, 1) + 4 * noise1(t * 1.9, 3)) + (amp - (p.series.shake ?? 0.2) * 22) * noise1(t * 9, 5) + (amp > 30 ? Math.sin(t * 60) * amp * 0.4 : 0),
+    y: hand * (9 * noise1(t * 0.37, 2) + 3 * noise1(t * 2.3, 4)) + (amp - (p.series.shake ?? 0.2) * 22) * noise1(t * 8, 6),
+    r: hand * 0.006 * noise1(t * 0.33, 7),               // slight roll, like a hand-held phone
+  };
   info.cam = cam;
   const fireD = since('fire');
   const po = { light: s.light, sign: s.sign, signX: s.signX, noSofa: false, doorBreak: since('doorbreak'),
@@ -223,21 +239,22 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
   } else if (s.angle === 'macro') {
     blurLayer(ctx, 10, (b, s2) => {
       layerTransform(b, s2, { z: 1.6, cx: Math.sin(t * 0.4) * 60, cy: -900 }, 0.6, shake);
-      drawPlace(b, s.place, 'bg', t, po); drawPlace(b, s.place, 'mid', t, po);
+      drawPlace(b, s.place, 'far', t, po); drawPlace(b, s.place, 'bg', t, po); drawPlace(b, s.place, 'mid', t, po);
     });
     ctx.setTransform(S, 0, 0, S, 0, 0);
     ctx.fillStyle = 'rgba(20,10,40,0.18)'; ctx.fillRect(0, 0, W, H);
     drawMacro(ctx, p, entry, lt, t, S);
     info.heads.push({ name: 'hand', x: W / 2, y: H * 0.6, r: 100, hand: true });
   } else {
-    layerTransform(ctx, S, cam, 0.55, shake); drawPlace(ctx, s.place, 'bg', t, po);
+    if (hasFar(s.place)) { layerTransform(ctx, S, cam, 0.32, shake); drawPlace(ctx, s.place, 'far', t, po); }
+    layerTransform(ctx, S, cam, hasFar(s.place) ? 0.68 : 0.55, shake); drawPlace(ctx, s.place, 'bg', t, po);
     layerTransform(ctx, S, cam, 1, shake); drawPlace(ctx, s.place, 'mid', t, po);
     drawChars(ctx, p, tl, entry, lt, t, 'mid', { ...opts, S, cam }, info);
     drawPlace(ctx, s.place, 'over', t, po);
     drawChars(ctx, p, tl, entry, lt, t, 'front', { ...opts, S, cam }, info);
     // foreground: drawn small and scaled up = a cheap, soft depth-of-field blur
     blurLayer(ctx, 4, (b, s2) => {
-      layerTransform(b, s2, cam, 1.45, shake); drawPlace(b, s.place, 'fg', t, po);
+      layerTransform(b, s2, cam, hasFar(s.place) ? 1.55 : 1.45, shake); drawPlace(b, s.place, 'fg', t, po);
       drawChars(b, p, tl, entry, lt, t, 'fg', { ...opts, S: s2, cam }, info);
     });
   }

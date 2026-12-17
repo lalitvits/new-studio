@@ -1,7 +1,7 @@
 // Places: 3 depth layers each (bg / mid / fg), 6+ props, and something alive in every one (RULES 4.4, 6.1, 9).
 // World units: floor line y = 0, up is negative, x roughly -900..900.
 import { roundRect, drawProp } from './props.js';
-import { hash } from '../util.js';
+import { hash, noise1 } from '../util.js';
 
 const INK = '#1f1a2e';
 
@@ -582,105 +582,186 @@ function carflood(ctx, layer, t, o) {
 
 // ================= Gyan ChorDas: kitchen fire =================
 export function flames(ctx, x, y, w, hgt, t, k = 1) {
+  // layered fire: soft glow, gradient tongues that flicker on their own, a hot core, rising embers
   if (k <= 0 || hgt <= 0) return;
-  const n = Math.max(5, Math.round(w / 60));
-  for (let i = 0; i < n; i++) {
-    const fx = x - w / 2 + (i + 0.5) * (w / n);
-    const hh = hgt * (0.55 + 0.45 * hash(i + 3)) * (0.82 + 0.18 * Math.sin(t * 9 + i * 1.7));
-    for (const [col, sc] of [['#e63946', 1], ['#f77f00', 0.75], ['#ffd23f', 0.45]]) {
-      const bw = (w / n) * 0.9 * sc;
-      ctx.beginPath(); ctx.moveTo(fx - bw, y);
-      ctx.quadraticCurveTo(fx - bw * 0.7 + Math.sin(t * 7 + i) * bw * 0.4, y - hh * sc * 0.6, fx + Math.sin(t * 5 + i) * bw * 0.5, y - hh * sc);
-      ctx.quadraticCurveTo(fx + bw * 0.7, y - hh * sc * 0.5, fx + bw, y); ctx.closePath();
-      ctx.globalAlpha = k; ctx.fillStyle = col; ctx.fill();
-    }
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  const gl = ctx.createRadialGradient(x, y - hgt * 0.35, 10, x, y - hgt * 0.35, Math.max(w, hgt) * 0.9);
+  gl.addColorStop(0, `rgba(255,170,60,${0.45 * k})`); gl.addColorStop(1, 'rgba(255,120,30,0)');
+  ctx.fillStyle = gl; ctx.fillRect(x - w * 1.5, y - hgt * 1.6, w * 3, hgt * 2);
+  ctx.restore();
+  const n = Math.max(6, Math.round(w / 38));
+  const tongue = (cx, base, tw, th, sway, cols, a) => {
+    const g = ctx.createLinearGradient(0, base, 0, base - th);
+    cols.forEach(([o, c]) => g.addColorStop(o, c));
+    ctx.beginPath(); ctx.moveTo(cx - tw, base);
+    ctx.bezierCurveTo(cx - tw * 1.1, base - th * 0.35, cx - tw * 0.35 + sway * 0.6, base - th * 0.7, cx + sway, base - th);
+    ctx.bezierCurveTo(cx + tw * 0.35 + sway * 0.6, base - th * 0.7, cx + tw * 1.1, base - th * 0.35, cx + tw, base);
+    ctx.closePath(); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fill();
+  };
+  for (let pass = 0; pass < 2; pass++) for (let i = 0; i < n; i++) {
+    const u = (i + 0.5) / n, cx = x - w / 2 + u * w + noise1(t * 2 + i * 3.1, i) * w * 0.04;
+    const edge = Math.sin(u * Math.PI);                                // taller in the middle
+    const th = hgt * (0.45 + 0.55 * edge) * (0.78 + 0.22 * noise1(t * 6.5 + i * 7.3, i + 9)) * (pass ? 0.62 : 1);
+    const sway = noise1(t * 3.2 + i * 1.7, i + 20) * th * 0.18;
+    const tw = (w / n) * (pass ? 0.75 : 1.15);
+    tongue(cx, y, tw, th, sway, pass
+      ? [[0, '#fffbe0'], [0.35, '#ffe066'], [0.8, 'rgba(255,170,40,0.6)'], [1, 'rgba(255,140,0,0)']]
+      : [[0, '#ffb703'], [0.3, '#fb8500'], [0.65, '#e63946'], [1, 'rgba(160,20,20,0)']], k * (pass ? 0.95 : 0.9));
   }
-  for (let i = 0; i < 14; i++) { // sparks
-    const ph = (t * 0.9 + hash(i)) % 1;
-    ctx.globalAlpha = (1 - ph) * k; ctx.fillStyle = '#ffd23f';
-    ctx.beginPath(); ctx.arc(x - w / 2 + hash(i + 5) * w + Math.sin(t * 3 + i) * 30, y - hgt * 0.3 - ph * hgt * 1.1, 5, 0, 7); ctx.fill();
+  for (let i = 0; i < 22; i++) { // embers with short trails
+    const ph = (t * (0.6 + hash(i) * 0.6) + hash(i + 4)) % 1;
+    const ex = x - w / 2 + hash(i + 5) * w + noise1(t * 2 + i, i) * 40, ey = y - hgt * 0.25 - ph * hgt * 1.3;
+    ctx.globalAlpha = (1 - ph) * k; ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex - noise1(t + i, 3) * 6, ey + 14); ctx.stroke();
   }
   ctx.globalAlpha = 1;
 }
 
 function kitchen(ctx, layer, t, o) {
-  const fire = clampK(o.fire || 0);                    // 0..1 from the AAG meter
+  const fire = clampK(o.fire || 0);
   const FH = o.covered ? 0 : fire;
-  if (layer === 'bg') {
-    ctx.fillStyle = '#f4efe4'; ctx.fillRect(-1800, -2600, 3600, 2600);
-    ctx.strokeStyle = 'rgba(80,130,140,0.25)'; ctx.lineWidth = 4;
-    for (let x = -1800; x < 1800; x += 110) { ctx.beginPath(); ctx.moveTo(x, -2600); ctx.lineTo(x, -330); ctx.stroke(); }
-    for (let y = -2600; y < -330; y += 110) { ctx.beginPath(); ctx.moveTo(-1800, y); ctx.lineTo(1800, y); ctx.stroke(); }
-    ctx.fillStyle = '#7fc8c0'; for (let x = -1800; x < 1800; x += 220) ctx.fillRect(x, -800, 110, 110); // accent tile row
-    // window: evening sky
-    box(ctx, -1150, -1500, 460, 420, '#fff', 8, 8);
-    const g = ctx.createLinearGradient(0, -1490, 0, -1090); g.addColorStop(0, '#ff9e5e'); g.addColorStop(1, '#ffd29a');
-    ctx.fillStyle = g; ctx.fillRect(-1136, -1486, 432, 392);
-    ctx.fillStyle = '#fff'; ctx.fillRect(-926, -1486, 12, 392); ctx.fillRect(-1136, -1296, 432, 12);
-    // shelf with jars + hanging utensils
-    box(ctx, 450, -1380, 600, 26, '#8a5a3c', 4, 4);
-    ['#e9c46a', '#e76f51', '#2a9d8f', '#f4a261', '#9b5de5'].forEach((c, i) => { box(ctx, 470 + i * 115, -1500, 80, 118, '#fff', 4, 12); ctx.fillStyle = c; ctx.fillRect(478 + i * 115, -1450, 64, 60); });
-    for (let i = 0; i < 4; i++) { const x = 520 + i * 140, sw = Math.sin(t * 1.3 + i) * 0.05;
-      ctx.save(); ctx.translate(x, -1300); ctx.rotate(sw); ctx.strokeStyle = '#555'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 150); ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(0, 190, 36, 46, 0, 0, 7); ctx.fillStyle = '#c0c6cc'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); }
-    // chimney hood + duct over the stove; catches fire when the flames reach it
-    box(ctx, -90, -2600, 180, 1300, '#adb5bd', 6, 0);
-    ctx.beginPath(); ctx.moveTo(-300, -1150); ctx.lineTo(300, -1150); ctx.lineTo(150, -1320); ctx.lineTo(-150, -1320); ctx.closePath();
-    ctx.fillStyle = '#ced4da'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
-    ctx.fillStyle = '#495057'; ctx.fillRect(-260, -1170, 520, 20);
-    // counter with cabinets
-    box(ctx, -1800, -330, 3600, 50, '#6d6875', 6, 4);
-    box(ctx, -1800, -280, 3600, 280, '#b5838d', 6, 0);
-    for (let x = -1760; x < 1800; x += 300) { box(ctx, x, -260, 270, 240, '#c99aa3', 4, 8); box(ctx, x + 120, -150, 30, 14, '#6d6875', 3, 4); }
-    // floor
-    ctx.fillStyle = '#d6ccc2'; ctx.fillRect(-1800, 0, 3600, 1400);
-    ctx.strokeStyle = 'rgba(0,0,0,0.12)'; ctx.lineWidth = 3; for (let x = -1800; x < 1800; x += 200) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x * 1.3, 1400); ctx.stroke(); }
-  } else if (layer === 'mid') {
-    // gas stove on the counter + knob (turns off on o.knobOff)
-    box(ctx, -260, -380, 520, 50, '#2b2d42', 6, 10);
-    const ka = o.knobOff ? -Math.PI / 2 * Math.min(1, o.knobOff / 0.4) : 0;
-    ctx.save(); ctx.translate(-170, -355); ctx.rotate(ka);
-    ctx.beginPath(); ctx.arc(0, 0, 22, 0, 7); ctx.fillStyle = '#e63946'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.fillRect(-4, -20, 8, 16); ctx.restore();
-    // kadhai with poori (sized to the people: ~0.4 of a person's height across)
-    ctx.save(); ctx.translate(0, -392);
-    ctx.beginPath(); ctx.arc(0, -18, 150, 0.15, Math.PI - 0.15); ctx.fillStyle = '#2b2d42'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
-    for (const sd of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sd * 162, 0, 24, 11, 0, 0, 7); ctx.fillStyle = '#2b2d42'; ctx.fill(); ctx.stroke(); }
-    ctx.beginPath(); ctx.ellipse(0, 0, 148, 24, 0, 0, 7); ctx.fillStyle = fire > 0 ? '#8a4b10' : '#d9a441'; ctx.fill(); ctx.stroke(); // oil
-    for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(-80 + i * 80, -6 + Math.sin(t * 4 + i) * 3, 32, 14, 0, 0, 7); ctx.fillStyle = fire > 0.3 ? '#6b3a10' : '#e9b949'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); }
-    if (o.covered) {
-      ctx.beginPath(); ctx.ellipse(0, -8, 180, 34, 0, 0, 7); const sg = ctx.createLinearGradient(-180, 0, 180, 0); sg.addColorStop(0, '#dee2e6'); sg.addColorStop(0.5, '#ffffff'); sg.addColorStop(1, '#adb5bd');
-      ctx.fillStyle = sg; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+  const flick = 0.85 + 0.15 * noise1(t * 7, 11);                       // firelight flicker
+  if (layer === 'far') {
+    // back wall, lit from the window on the left, darker toward the ceiling
+    const wg = ctx.createLinearGradient(-2600, 0, 2600, 0); wg.addColorStop(0, '#fff4df'); wg.addColorStop(0.45, '#f3e6cf'); wg.addColorStop(1, '#dccbb0');
+    ctx.fillStyle = wg; ctx.fillRect(-2600, -3000, 5200, 3000);
+    const vg = ctx.createLinearGradient(0, -3000, 0, -330); vg.addColorStop(0, 'rgba(60,40,30,0.28)'); vg.addColorStop(0.35, 'rgba(60,40,30,0)'); vg.addColorStop(1, 'rgba(60,40,30,0.05)');
+    ctx.fillStyle = vg; ctx.fillRect(-2600, -3000, 5200, 2700);
+    // tiles with a little colour variation + grout
+    for (let y = -2400; y < -330; y += 120) for (let x = -2600; x < 2600; x += 120) {
+      ctx.fillStyle = `rgba(255,255,255,${0.05 + hash(x * 0.37 + y * 0.11) * 0.08})`; ctx.fillRect(x + 3, y + 3, 114, 114);
     }
+    ctx.strokeStyle = 'rgba(120,100,80,0.18)'; ctx.lineWidth = 3;
+    for (let x = -2600; x < 2600; x += 120) { ctx.beginPath(); ctx.moveTo(x, -2400); ctx.lineTo(x, -330); ctx.stroke(); }
+    for (let y = -2400; y < -330; y += 120) { ctx.beginPath(); ctx.moveTo(-2600, y); ctx.lineTo(2600, y); ctx.stroke(); }
+    // mosaic backsplash band behind the counter
+    for (let x = -2600; x < 2600; x += 60) for (let r = 0; r < 3; r++) { ctx.fillStyle = ['#5fb3a8', '#e9f5f2', '#3d8c80'][(Math.floor(x / 60) + r * 2) % 3]; ctx.fillRect(x + 2, -560 + r * 60 + 2, 56, 56); }
+    // ceiling band + tube light
+    ctx.fillStyle = '#e8dcc6'; ctx.fillRect(-2600, -3000, 5200, 600);
+    box(ctx, -350, -2420, 700, 40, '#fffdf0', 4, 20);
+    const tl = ctx.createLinearGradient(0, -2380, 0, -1700); tl.addColorStop(0, 'rgba(255,255,230,0.35)'); tl.addColorStop(1, 'rgba(255,255,230,0)');
+    ctx.fillStyle = tl; ctx.beginPath(); ctx.moveTo(-350, -2380); ctx.lineTo(350, -2380); ctx.lineTo(700, -1700); ctx.lineTo(-700, -1700); ctx.fill();
+    // window with an evening sky, city silhouette and swaying curtains
+    box(ctx, -1500, -1650, 640, 560, '#ffffff', 10, 10);
+    const sg = ctx.createLinearGradient(0, -1636, 0, -1104); sg.addColorStop(0, '#ff8a5b'); sg.addColorStop(0.6, '#ffc58a'); sg.addColorStop(1, '#ffe3b3');
+    ctx.fillStyle = sg; ctx.fillRect(-1486, -1636, 612, 532);
+    ctx.beginPath(); ctx.arc(-1080, -1260, 60, 0, 7); ctx.fillStyle = '#fff1c1'; ctx.fill();
+    ctx.fillStyle = '#7d5a7a'; for (let i = 0; i < 7; i++) { const hh = 90 + hash(i + 2) * 170; ctx.fillRect(-1486 + i * 88, -1104 - hh, 80, hh); }
+    ctx.fillStyle = '#fff'; ctx.fillRect(-1186, -1636, 12, 532); ctx.fillRect(-1486, -1376, 612, 12);
+    for (const [cx, sd] of [[-1560, 1], [-810, -1]]) {
+      const sw = Math.sin(t * 1.2 + cx) * 12;
+      ctx.beginPath(); ctx.moveTo(cx - 70, -1700); ctx.lineTo(cx + 70, -1700); ctx.quadraticCurveTo(cx + 60 + sw, -1350, cx + 80 * sd + sw * 1.5, -1060); ctx.lineTo(cx - 40 * sd + sw * 1.5, -1060); ctx.quadraticCurveTo(cx - 60 + sw, -1350, cx - 70, -1700);
+      ctx.fillStyle = '#e07a5f'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+    }
+    box(ctx, -1600, -1720, 840, 26, '#8a5a3c', 4, 8); box(ctx, -1530, -1100, 700, 26, '#d9c7a8', 4, 6);
+    // window light falling across the wall
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const lb = ctx.createLinearGradient(-1500, -1600, -300, -400); lb.addColorStop(0, 'rgba(255,200,140,0.18)'); lb.addColorStop(1, 'rgba(255,200,140,0)');
+    ctx.fillStyle = lb; ctx.beginPath(); ctx.moveTo(-1490, -1640); ctx.lineTo(-870, -1640); ctx.lineTo(-100, -340); ctx.lineTo(-900, -340); ctx.fill(); ctx.restore();
+    // upper cabinets with a soft shadow under them
+    for (let i = 0; i < 4; i++) { box(ctx, 420 + i * 280, -1980, 270, 520, '#b98b6a', 6, 10); box(ctx, 440 + i * 280, -1960, 230, 480, '#c79b78', 4, 8); box(ctx, 540 + i * 280, -1520, 40, 14, '#6d4c41', 3, 4); }
+    const sh = ctx.createLinearGradient(0, -1460, 0, -1330); sh.addColorStop(0, 'rgba(40,25,15,0.25)'); sh.addColorStop(1, 'rgba(40,25,15,0)');
+    ctx.fillStyle = sh; ctx.fillRect(420, -1460, 1120, 130);
+    // clock + calendar
+    clock(ctx, 120, -1750, 90, 7, 10);
+    box(ctx, -560, -1900, 200, 240, '#fff', 5, 6); box(ctx, -560, -1900, 200, 60, '#e63946', 5, 6);
+    ctx.fillStyle = '#adb5bd'; for (let r = 0; r < 4; r++) for (let c2 = 0; c2 < 4; c2++) ctx.fillRect(-540 + c2 * 45, -1820 + r * 40, 30, 26);
+    // firelight on the wall
+    if (FH > 0) { const fg = ctx.createRadialGradient(0, -800, 30, 0, -800, 600 + FH * 1400); fg.addColorStop(0, `rgba(255,140,40,${0.42 * FH * flick})`); fg.addColorStop(1, 'rgba(255,120,30,0)');
+      ctx.fillStyle = fg; ctx.fillRect(-2600, -3000, 5200, 3000); }
+  } else if (layer === 'bg') {
+    // floor: perspective tiles + a warm reflection of the fire
+    ctx.fillStyle = '#cfc2b0'; ctx.fillRect(-2600, -40, 5200, 1800);
+    for (let r = 0; r < 9; r++) for (let c2 = -14; c2 < 14; c2++) {
+      const y0 = -40 + r * r * 22 + r * 40, y1 = -40 + (r + 1) * (r + 1) * 22 + (r + 1) * 40;
+      const sx0 = 1 + r * 0.12, sx1 = 1 + (r + 1) * 0.12;
+      if ((r + c2) % 2) { ctx.fillStyle = 'rgba(90,70,50,0.12)'; ctx.beginPath(); ctx.moveTo(c2 * 180 * sx0, y0); ctx.lineTo((c2 + 1) * 180 * sx0, y0); ctx.lineTo((c2 + 1) * 180 * sx1, y1); ctx.lineTo(c2 * 180 * sx1, y1); ctx.fill(); }
+    }
+    if (FH > 0) { const rf = ctx.createRadialGradient(0, 120, 20, 0, 120, 900); rf.addColorStop(0, `rgba(255,150,50,${0.35 * FH * flick})`); rf.addColorStop(1, 'rgba(255,130,40,0)');
+      ctx.fillStyle = rf; ctx.beginPath(); ctx.ellipse(0, 160, 1100, 260, 0, 0, 7); ctx.fill(); }
+    // fridge on the left
+    box(ctx, -1700, -1450, 420, 1450, '#e3f2ef', 7, 24); box(ctx, -1700, -1450, 420, 520, '#d3ebe6', 6, 24);
+    box(ctx, -1340, -1300, 26, 220, '#9aa5b1', 4, 10); box(ctx, -1340, -820, 26, 300, '#9aa5b1', 4, 10);
+    ['#e63946', '#ffd23f', '#4ea8de'].forEach((c, i) => { ctx.beginPath(); ctx.arc(-1600 + i * 70, -1200 + (i % 2) * 40, 18, 0, 7); ctx.fillStyle = c; ctx.fill(); });
+    ctx.fillStyle = 'rgba(0,0,0,0.12)'; ctx.fillRect(-1290, -1450, 30, 1450);
+    // counter: base cabinets, slab with a lit front edge, open door showing the gas cylinder
+    box(ctx, -1280, -300, 3600, 300, '#a8746d', 6, 0);
+    for (let x = -1260; x < 2300; x += 290) { box(ctx, x, -280, 270, 260, '#bf8a82', 4, 8); box(ctx, x + 115, -170, 40, 14, '#5d4037', 3, 4); }
+    box(ctx, 450, -280, 270, 260, '#4a3630', 4, 8);                    // open cabinet with the gas cylinder
+    box(ctx, 500, -250, 160, 230, '#d62828', 5, 40); box(ctx, 550, -275, 60, 30, '#adb5bd', 4, 8); // gas cylinder
+    ctx.strokeStyle = '#ff8c42'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(580, -275); ctx.quadraticCurveTo(420, -320, 260, -345); ctx.stroke(); // pipe up to the stove
+    box(ctx, -1300, -345, 3640, 50, '#5c5470', 6, 6);
+    ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fillRect(-1300, -345, 3640, 10);
+    const ao = ctx.createLinearGradient(0, -300, 0, -230); ao.addColorStop(0, 'rgba(30,20,20,0.35)'); ao.addColorStop(1, 'rgba(30,20,20,0)');
+    ctx.fillStyle = ao; ctx.fillRect(-1280, -300, 3600, 70);
+    // sink with a dripping tap + dish rack + utensil stand
+    ctx.beginPath(); ctx.ellipse(780, -340, 210, 34, 0, 0, 7); ctx.fillStyle = '#9aa5b1'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(780, -336, 180, 24, 0, 0, 7); ctx.fillStyle = '#6c757d'; ctx.fill();
+    ctx.strokeStyle = '#ced4da'; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(780, -360); ctx.lineTo(780, -470); ctx.quadraticCurveTo(780, -520, 840, -520); ctx.lineTo(860, -490); ctx.stroke();
+    const dp = (t * 1.4) % 1; ctx.fillStyle = '#7ec8ff'; ctx.beginPath(); ctx.arc(860, -480 + dp * 130, 7, 0, 7); ctx.fill();
+    for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.ellipse(1150 + i * 34, -420, 12, 70, 0.15, 0, 7); ctx.fillStyle = ['#ffffff', '#e9ecef', '#ffd6a5'][i % 3]; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); }
+    box(ctx, 1120, -360, 210, 20, '#868e96', 4, 6);
+    box(ctx, 420, -470, 120, 130, '#8d6e63', 5, 12);
+    for (let i = 0; i < 4; i++) { ctx.strokeStyle = ['#adb5bd', '#8d6e63', '#ced4da', '#adb5bd'][i]; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(445 + i * 22, -470); ctx.lineTo(430 + i * 30, -600 + (i % 2) * 30); ctx.stroke(); }
+  } else if (layer === 'mid') {
+    // chimney hood + duct above the stove (catches fire when the flames reach it)
+    box(ctx, -90, -2700, 180, 1380, '#b8c0c8', 6, 0); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(-70, -2700, 30, 1380);
+    ctx.beginPath(); ctx.moveTo(-320, -1150); ctx.lineTo(320, -1150); ctx.lineTo(160, -1330); ctx.lineTo(-160, -1330); ctx.closePath();
+    const hg = ctx.createLinearGradient(-320, 0, 320, 0); hg.addColorStop(0, '#dee2e6'); hg.addColorStop(0.4, '#f8f9fa'); hg.addColorStop(1, '#adb5bd');
+    ctx.fillStyle = hg; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.fillStyle = '#495057'; ctx.fillRect(-280, -1172, 560, 22);
+    if (FH > 0.6) { ctx.fillStyle = `rgba(40,30,30,${(FH - 0.6) * 1.4})`; ctx.fillRect(-280, -1330, 560, 180); } // soot
+    // gas stove on the counter + knob (turns off on o.knobOff)
+    box(ctx, -270, -385, 540, 42, '#2b2d42', 6, 10);
+    ctx.fillStyle = '#495057'; ctx.fillRect(-240, -392, 480, 8);
+    const ka = o.knobOff ? -Math.PI / 2 * Math.min(1, o.knobOff / 0.4) : 0;
+    ctx.save(); ctx.translate(-180, -364); ctx.rotate(ka);
+    ctx.beginPath(); ctx.arc(0, 0, 20, 0, 7); ctx.fillStyle = '#e63946'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.fillRect(-4, -18, 8, 14); ctx.restore();
+    // kadhai sitting on the burner, with poori
+    ctx.save(); ctx.translate(0, -420);
+    ctx.beginPath(); ctx.ellipse(0, 0, 160, 62, 0, 0, Math.PI); ctx.closePath();
+    const kg = ctx.createLinearGradient(-160, 0, 160, 0); kg.addColorStop(0, '#1b1d2a'); kg.addColorStop(0.35, '#3b3f55'); kg.addColorStop(1, '#14151f');
+    ctx.fillStyle = kg; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+    for (const sd of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sd * 172, 2, 24, 11, 0, 0, 7); ctx.fillStyle = '#2b2d42'; ctx.fill(); ctx.stroke(); }
+    ctx.beginPath(); ctx.ellipse(0, 0, 158, 22, 0, 0, 7); ctx.fillStyle = fire > 0 ? '#7a3e0c' : '#d9a441'; ctx.fill(); ctx.stroke();
+    for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(-80 + i * 80, -5 + Math.sin(t * 4 + i) * 3, 34, 13, 0, 0, 7); ctx.fillStyle = fire > 0.3 ? '#5c300c' : '#e9b949'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); }
+    if (!fire) for (let i = 0; i < 6; i++) { const ph = (t * 1.5 + i / 6) % 1; ctx.globalAlpha = 1 - ph; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-120 + i * 48, -10 - ph * 40, 4, 0, 7); ctx.fill(); } // bubbling oil
+    ctx.globalAlpha = 1;
+    if (o.covered) { ctx.beginPath(); ctx.ellipse(0, -8, 190, 34, 0, 0, 7); const tg = ctx.createLinearGradient(-190, 0, 190, 0); tg.addColorStop(0, '#dee2e6'); tg.addColorStop(0.5, '#fff'); tg.addColorStop(1, '#adb5bd'); ctx.fillStyle = tg; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); }
     ctx.restore();
     if (FH > 0) {
-      const gl = ctx.createRadialGradient(0, -700, 20, 0, -700, 500 + FH * 900); gl.addColorStop(0, `rgba(255,140,40,${0.55 * FH})`); gl.addColorStop(1, 'rgba(255,120,20,0)');
-      ctx.fillStyle = gl; ctx.fillRect(-1800, -2400, 3600, 2600);
-      flames(ctx, 0, -400, 250 + FH * 110, 160 + FH * 820, t, Math.min(1, FH * 3));
-      if (FH > 0.72) flames(ctx, 0, -1300, 560, 260 * (FH - 0.72) / 0.28 + 60, t + 1.7, (FH - 0.72) / 0.28); // the chimney catches
+      flames(ctx, 0, -425, 260 + FH * 120, 170 + FH * 830, t, Math.min(1, FH * 3));
+      if (FH > 0.72) flames(ctx, 0, -1330, 520, 80 + 300 * (FH - 0.72) / 0.28, t + 1.7, (FH - 0.72) / 0.28);
     }
-    dust(ctx, t, -900, 900, -1600, -400, 10, 'rgba(255,220,150,0.45)');
+    dust(ctx, t, -900, 900, -1700, -450, 10, 'rgba(255,220,150,0.45)');
   } else if (layer === 'over') {
-    // smoke gathering under the ceiling + orange cast on everyone
     const sm = Math.max(fire, o.covered ? 0.3 : 0);
     if (sm > 0) {
-      for (let i = 0; i < 16; i++) {
-        const px = -1500 + ((hash(i) * 3000 + t * (25 + hash(i + 1) * 20)) % 3000), py = -2300 + hash(i + 4) * (500 + sm * 1200);
-        ctx.globalAlpha = 0.35 * sm; ctx.fillStyle = '#5c5c66'; ctx.beginPath(); ctx.arc(px, py, 220 + hash(i + 9) * 160, 0, 7); ctx.fill();
+      for (let i = 0; i < 18; i++) {
+        const px = -1700 + ((hash(i) * 3400 + t * (25 + hash(i + 1) * 20)) % 3400), py = -2500 + hash(i + 4) * (500 + sm * 1300) + noise1(t * 0.5 + i, i) * 40;
+        ctx.globalAlpha = 0.3 * sm; ctx.fillStyle = i % 3 ? '#5c5c66' : '#3d3d46'; ctx.beginPath(); ctx.arc(px, py, 240 + hash(i + 9) * 180, 0, 7); ctx.fill();
       }
       ctx.globalAlpha = 1;
-      ctx.fillStyle = `rgba(255,120,40,${0.12 * FH})`; ctx.fillRect(-1800, -2600, 3600, 4000);
+      ctx.fillStyle = `rgba(255,120,40,${0.13 * FH * flick})`; ctx.fillRect(-2600, -3000, 5200, 4600);
     }
   } else if (layer === 'fg') {
-    box(ctx, 1150, -1200, 500, 1600, '#e9ecef', 8, 30); // fridge edge
-    box(ctx, -1500, 250, 900, 260, '#6d6875', 6, 10);  // table edge
+    // kitchen table edge with a vegetable basket + hanging towel: depth in the bottom of the frame
+    box(ctx, -1900, 300, 1300, 600, '#8d6e63', 8, 20); ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.fillRect(-1900, 300, 1300, 22);
+    ctx.beginPath(); ctx.ellipse(-1100, 300, 230, 70, 0, Math.PI, 0); ctx.fillStyle = '#c49a6c'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+    [['#e63946', -1230, 250], ['#f4a261', -1120, 230], ['#9b2226', -1010, 255], ['#2d6a4f', -1150, 265]].forEach(([c, x, y]) => { ctx.beginPath(); ctx.arc(x, y, 52, 0, 7); ctx.fillStyle = c; ctx.fill(); ctx.stroke(); });
+    box(ctx, 1250, -700, 160, 420, '#ffd23f', 6, 14); ctx.fillStyle = '#e63946'; for (let i = 0; i < 4; i++) ctx.fillRect(1250, -650 + i * 90, 160, 26);
   }
 }
 const clampK = (v) => Math.max(0, Math.min(1, v));
 
 const PLACES = { room, door, street, shop, office, house, village, carside, underpass, carflood, kitchen };
 const WITH_OVER = new Set(['village', 'carside', 'underpass', 'carflood', 'kitchen']);
+const WITH_FAR = new Set(['kitchen']);
+export const hasFar = (place) => WITH_FAR.has(place);
 export function drawPlace(ctx, place, layer, t, o = {}) {
   if (layer === 'over' && !WITH_OVER.has(place)) return;
+  if (layer === 'far' && !WITH_FAR.has(place)) return;
   (PLACES[place] || room)(ctx, layer, t, o);
 }

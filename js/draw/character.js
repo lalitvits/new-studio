@@ -221,7 +221,7 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
     if (withHeld && po.held !== 'none') {
       ctx.save();
       // the fist grips the prop's edge, so fingers never cover the screen / text
-      const size = { paper: 26, sign: 26, laptop: 26, battery: 20, sack: 24, hammer: 20, buckle: 14, lock: 14, jhara: 26, thali: 22, bucket: 22 }[po.held] || 15;
+      const size = { paper: 26, sign: 26, laptop: 26, battery: 20, sack: 24, hammer: 20, buckle: 14, lock: 14, jhara: 18, thali: 22, bucket: 22 }[po.held] || 15;
       const grip = { phone: [3.6, -1], paper: [9.5, -7], sign: [0, -14], laptop: [0, -4], cup: [5, -1], key: [4, 0], router: [5, -2],
         battery: [0, 7], sack: [3, 12], hammer: [2, -7], buckle: [4, -4], lock: [3, -2], jhara: [2, 2], thali: [6, -6], bucket: [0, 9] }[po.held] || [0, 0];
       ctx.translate(hand.x + grip[0] * (po.facing || 1), hand.y + grip[1]);

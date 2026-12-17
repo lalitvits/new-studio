@@ -1554,7 +1554,7 @@
    "offset": 0,
    "place": "kitchen",
    "angle": "medium",
-   "move": "push-in",
+   "move": "dolly-in",
    "chars": [
     {
      "id": "c_tum",
@@ -1581,10 +1581,11 @@
    "light": "day",
    "firemeter": true,
    "camX": -150,
-   "camY": -640,
+   "camY": -400,
    "zoom": 0.85,
    "fx": {
-    "shake": 2.6
+    "shake": 2.6,
+    "punch": 2.6
    }
   },
   {
@@ -1596,7 +1597,7 @@
    "offset": 0,
    "place": "kitchen",
    "angle": "low",
-   "move": "rise",
+   "move": "crane",
    "chars": [
     {
      "id": "c_tum",
@@ -1623,7 +1624,8 @@
    "light": "day",
    "firemeter": true,
    "camX": 0,
-   "zoom": 0.9
+   "zoom": 0.9,
+   "tilt": -4
   },
   {
    "id": "s3",
@@ -1634,7 +1636,7 @@
    "offset": 0,
    "place": "kitchen",
    "angle": "closeup",
-   "move": "push-in",
+   "move": "dolly-in",
    "chars": [
     {
      "id": "c_tum",
@@ -1660,7 +1662,11 @@
    "bg": "",
    "light": "day",
    "firemeter": true,
-   "focus": "c_tum"
+   "focus": "c_tum",
+   "tilt": 5,
+   "fx": {
+    "punch": 0.05
+   }
   },
   {
    "id": "s4",
@@ -1671,7 +1677,7 @@
    "offset": 0,
    "place": "kitchen",
    "angle": "medium",
-   "move": "drift",
+   "move": "orbit",
    "chars": [
     {
      "id": "c_tum",
@@ -1792,7 +1798,8 @@
    "bg": "",
    "light": "day",
    "firemeter": true,
-   "focus": "c_chhotu"
+   "focus": "c_chhotu",
+   "tilt": -3
   },
   {
    "id": "s7",
@@ -1828,7 +1835,7 @@
    "offset": 0,
    "place": "kitchen",
    "angle": "closeup",
-   "move": "push-in",
+   "move": "dolly-in",
    "chars": [
     {
      "id": "c_tum",
@@ -1936,7 +1943,7 @@
    "offset": 0,
    "place": "kitchen",
    "angle": "closeup",
-   "move": "push-in",
+   "move": "dolly-in",
    "chars": [
     {
      "id": "c_tum",
@@ -1962,7 +1969,11 @@
    "bg": "",
    "light": "day",
    "firemeter": true,
-   "focus": "c_tum"
+   "focus": "c_tum",
+   "tilt": 6,
+   "fx": {
+    "punch": 2.59
+   }
   },
   {
    "id": "s12",
@@ -1973,7 +1984,7 @@
    "offset": 0,
    "place": "kitchen",
    "angle": "wide",
-   "move": "pull-out",
+   "move": "crane",
    "chars": [
     {
      "id": "c_tum",
@@ -2044,7 +2055,7 @@
    "offset": 0,
    "place": "kitchen",
    "angle": "top",
-   "move": "pull-out",
+   "move": "orbit",
    "chars": [
     {
      "id": "c_tum",
