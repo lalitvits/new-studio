@@ -8,4 +8,4 @@ Sound effects (all CC0 1.0, public domain), from Freesound:
 - Car not starting.wav by Ika.Komura: https://freesound.org/people/Ika.Komura/sounds/520773/
 - Windshield Wiper Outside 1.mp3 by RutgerMuller: https://freesound.org/people/RutgerMuller/sounds/50769/
 
-Voice: placeholder made with espeak-ng (render/placeholder_voice.py).
+Voice: Gemini text-to-speech (render/gemini_voice.py).

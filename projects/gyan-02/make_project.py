@@ -38,6 +38,13 @@ LINES = [
     ("NARRATOR", "Sabse pehle sahi jawaab aur uski wajah likhne walon ka naam kal Part 2 mein loonga.",
      "सबसे पहले सही जवाब और उसकी वजह लिखने वालों का नाम कल पार्ट टू में लूँगा।"),
 ]
+# Gemini TTS voices + acting notes (used with --voice gemini)
+GEMINI_VOICES = {
+    "NARRATOR": ["Puck", "Say in a fast, urgent, dramatic voice"],
+    "CHACHA": ["Algenib", "Say loudly and overconfidently, like a bossy uncle"],
+    "MUMMY": ["Kore", "Say fast and loud, in a panicked voice"],
+    "BUNTY": ["Leda", "Say excitedly, like a quick-thinking young boy"],
+}
 VOICES = {"NARRATOR": ["hi+m3", 178, 45], "CHACHA": ["hi+m1", 165, 30], "MUMMY": ["hi+f3", 172, 62], "BUNTY": ["hi+f4", 180, 85]}
 
 
@@ -81,7 +88,7 @@ def base_project():
                    "versions": []},
         "score": {k: {"v": 0, "r": ""} for k in ["hook", "open", "escalation", "specific", "twist", "reaction", "ending", "length"]},
         "characters": CHARS,
-        "voice": {"source": "estimate", "clock": [], "heard": [], "audioName": "", "offset": 0, "placeholderVoices": VOICES},
+        "voice": {"source": "estimate", "clock": [], "heard": [], "audioName": "", "offset": 0, "placeholderVoices": VOICES, "geminiVoices": GEMINI_VOICES},
         "shots": [], "sounds": [],
         "post": {"title": "Underpass mein doobti gaadi, tum kiski sunoge?", "description": "1, 2 ya 3? Comment karo wajah ke saath. #gyan #monsoon #shorts",
                  "hashtags": "#gyan #monsoon #survival #shorts", "ask": "Us dost ko bhejo jo baarish mein bhi gaadi bhagata hai", "coverTime": 37.0},
@@ -93,7 +100,8 @@ def main():
     p = base_project()
     tmp = os.path.join(HERE, NAME + ".json")
     json.dump(p, open(tmp, "w"), ensure_ascii=False)
-    subprocess.run([sys.executable, os.path.join(ROOT, "render", "placeholder_voice.py"), tmp, HERE], check=True)
+    engine = "gemini_voice.py" if "--voice" in sys.argv and sys.argv[sys.argv.index("--voice") + 1] == "gemini" else "placeholder_voice.py"
+    subprocess.run([sys.executable, os.path.join(ROOT, "render", engine), tmp, HERE], check=True)
     p = json.load(open(tmp))
     clock = p["voice"]["clock"]
     tokens = [(li, wi) for li, l in enumerate(p["script"]["lines"]) for wi, _ in enumerate(l["text"].split())]
@@ -174,7 +182,9 @@ def main():
     )
     # Real CC0 recordings from Freesound (see sfx/sources.json and CREDITS.md). Times are absolute seconds.
     src = json.load(open(os.path.join(HERE, "sfx", "sources.json")))
-    flash2 = 7.3 * 4  # renderer's lightning flash nearest the "1, 2 ya 3?" freeze
+    import math  # the renderer flashes lightning every 7.3 s in rain shots: use the flash inside the freeze shot
+    lo, hi = at(6, 0), at(7, 0)
+    flash2 = next((7.3 * k for k in range(1, 20) if lo <= 7.3 * k < hi), 7.3 * math.ceil(lo / 7.3))
 
     def snd(sid, name, kind, at_s, key, until="", **kw):
         m = src[key]
@@ -193,7 +203,8 @@ def main():
     ]
     credits = ["# CREDITS · Gyan #2 · Baarish aur doobti gaadi", "", "Sound effects (all CC0 1.0, public domain), from Freesound:", ""]
     credits += [f"- {m['name']} by {m['username']}: {m['url']}" for m in src.values()]
-    credits += ["", "Voice: placeholder made with espeak-ng (render/placeholder_voice.py)."]
+    credits += ["", "Voice: " + ("Gemini text-to-speech (render/gemini_voice.py)." if p["voice"].get("engine", "").startswith("gemini")
+                               else "placeholder made with espeak-ng (render/placeholder_voice.py).")]
     open(os.path.join(HERE, "CREDITS.md"), "w").write("\n".join(credits) + "\n")
     json.dump(p, open(tmp, "w"), indent=1, ensure_ascii=False)
     print(f"{len(clock)} words, {len(shots)} shots, voice {end_t:.1f}s")
