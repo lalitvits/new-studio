@@ -72,6 +72,15 @@ node render/render.mjs --project projects/bunty-01-password.json --out out/bunty
 `projects/sample/sfx/`. Run the *Render Short* action with `projects/sample/bunty-01-password.json` to get the MP4.
 Replace the voice and the sounds with a real voice and CC0 recordings before publishing anything.
 
+## Voice: one Gemini request per video
+
+`render/gemini_voice_batch.py` makes the whole voice track in **one** Gemini TTS request (the free tier allows only a
+few dozen a day). Gemini's multi-speaker mode takes 2 voices, so the cast is mapped onto 2 voices
+(`voice.batch.speakers`), the result is cut at its pauses into one clip per script line (each clip checked by
+speech-to-text, which has its own allowance), and each character gets its own touch with ffmpeg rubberband
+(`voice.batch.cast`: pitch in semitones, tempo, gain). The request is cached, so re-runs are free.
+Example config: `projects/gyan-03/make_project.py` (`BATCH`).
+
 ## Files
 
 | Path | What |

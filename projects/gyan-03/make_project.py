@@ -4,7 +4,8 @@
 Answer (for Part 2, checked): water on burning oil explodes into a fireball; carrying a burning kadhai spills fire
 and burns you; the right move is 3: gas off, then cover the kadhai fully with a metal lid/thali to cut off oxygen.
 
-Run:  python3 projects/gyan-03/make_project.py              (Gemini voice, cached clips reused)
+Run:  python3 projects/gyan-03/make_project.py              (Gemini voice: ONE request for the whole track, cached)
+      python3 projects/gyan-03/make_project.py --voice lines (old way: one request per line)
       python3 projects/gyan-03/make_project.py --voice espeak
 """
 import json
@@ -42,6 +43,16 @@ GEMINI_VOICES = {
     "PAPA": ["Algenib", ""],
     "CHHOTU": ["Leda", ""],
     "MUMMY": ["Kore", ""],
+}
+# One Gemini request for the whole track (render/gemini_voice_batch.py): 2 voices, 4 characters, per-character touch.
+BATCH = {
+    "speakers": {"A": {"name": "Aman", "voice": "Puck"}, "B": {"name": "Riya", "voice": "Kore"}},
+    "cast": {"NARRATOR": {"speaker": "A", "pitch": 0, "tempo": 0.88},
+             "PAPA": {"speaker": "A", "pitch": -3, "tempo": 0.9, "gain": 1},
+             "MUMMY": {"speaker": "B", "pitch": 0, "tempo": 0.88},
+             "CHHOTU": {"speaker": "B", "pitch": 3, "tempo": 0.95}},
+    "style": "Aman speaks fast, urgent and dramatic; his lines that ask for water sound panicked. "
+             "Riya's line that starts with Ruko is calm but firm; her line that starts with Nahi is excited and quick.",
 }
 ESPEAK = {"NARRATOR": ["hi+m3", 178, 45], "PAPA": ["hi+m1", 165, 30], "CHHOTU": ["hi+f4", 180, 85], "MUMMY": ["hi+f3", 172, 62]}
 
@@ -81,7 +92,7 @@ def main():
                    "versions": []},
         "score": {k: {"v": 0, "r": ""} for k in ["hook", "open", "escalation", "specific", "twist", "reaction", "ending", "length"]},
         "characters": chars,
-        "voice": {"source": "estimate", "clock": [], "heard": [], "audioName": "", "offset": 0, "geminiVoices": GEMINI_VOICES, "placeholderVoices": ESPEAK},
+        "voice": {"source": "estimate", "clock": [], "heard": [], "audioName": "", "offset": 0, "geminiVoices": GEMINI_VOICES, "placeholderVoices": ESPEAK, "batch": BATCH},
         "shots": [], "sounds": [],
         "post": {"title": "Kadhai mein aag lagi, tum kya karoge?", "description": "1, 2 ya 3? Comment karo wajah ke saath. #gyan #kitchensafety #shorts",
                  "hashtags": "#gyanchordas #kitchensafety #firesafety #shorts", "ask": "Apni mummy ko bhejo", "coverTime": 0},
@@ -89,7 +100,8 @@ def main():
     }
     tmp = os.path.join(HERE, NAME + ".json")
     json.dump(p, open(tmp, "w"), ensure_ascii=False)
-    engine = "placeholder_voice.py" if "--voice" in sys.argv and sys.argv[sys.argv.index("--voice") + 1] == "espeak" else "gemini_voice.py"
+    mode = sys.argv[sys.argv.index("--voice") + 1] if "--voice" in sys.argv else "batch"
+    engine = {"espeak": "placeholder_voice.py", "lines": "gemini_voice.py"}.get(mode, "gemini_voice_batch.py")  # default: ONE request
     env = dict(os.environ)
     env.setdefault("GEMINI_TTS_MODEL", "gemini-3.8-flash-lite-tts")
     env.setdefault("GEMINI_TTS_FALLBACKS", "gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts,gemini-3.8-flash-tts")

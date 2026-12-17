@@ -176,7 +176,7 @@ async function master(videoFile, tl, finalFile) {
     const m = JSON.parse(log.slice(log.lastIndexOf('{'), log.lastIndexOf('}') + 1));
     // pass 2: linear gain to -14 LUFS, then a limiter so the true peak stays under -1.5 dB
     const ln = `loudnorm=I=-14:TP=-2:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
-    filters.push(`${pre},${ln},aresample=192000,alimiter=limit=0.79:attack=1:release=60:level=false,aresample=48000[aout]`);
+    filters.push(`${pre},${ln},aresample=192000,alimiter=limit=0.72:attack=1:release=60:level=false,aresample=48000[aout]`);
     graph = filters.join(';');
     await run('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', graph, '-map', '0:v', '-map', '[aout]',
       '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', dur.toFixed(3), '-movflags', '+faststart', finalFile]);
