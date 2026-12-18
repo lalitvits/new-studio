@@ -102,3 +102,26 @@ Example config: `projects/gyan-03/make_project.py` (`BATCH`).
   extend `js/draw/character.js`; keep one style per series.
 - The “every noun has a visual” check is a word-match heuristic; it can flag verbs or miss synonyms.
 - Numbers in the checks are RULES.md’s starting bars. Replace them with your own after ~10 videos.
+
+## Posting to Instagram (Post / Draft)
+
+After a video is rendered, Claude offers two buttons: **Post to Instagram** and **Save as draft**. A press packs
+`publish/<name>/` with `render/make_post.py` (video, the 9:16 thumbnail as the Reel cover, the caption with the
+answer, the Part 2 winners as @mentions, the ask, @gyan.chordas and hashtags) and runs the GitHub workflow
+**Instagram (post or draft)** (`.github/workflows/instagram.yml`, which runs `render/instagram_publish.py`).
+You can also run that workflow yourself from the repository's **Actions** tab: pick the video folder and draft/post.
+
+- **draft**: the video is uploaded to Instagram and checked, but not posted. Instagram's API cannot put it in the
+  Instagram app's drafts; post it from the same workflow within 24 hours with the draft id from the run.
+- **post**: uploaded and posted as a Reel now; the run shows the link.
+
+### One-time setup (about 15 minutes, in a browser)
+1. Make @gyan.chordas a **Professional** account (Instagram app → Settings → Account type and tools → Switch to
+   professional account → Creator or Business).
+2. At developers.facebook.com create an app (type **Business**) and add the **Instagram** product
+   ("API setup with Instagram login").
+3. Under *Generate access tokens*, add the @gyan.chordas account and generate a token. It needs the permission
+   `instagram_business_content_publish`. Copy the **token** and the **Instagram user ID** shown next to it.
+4. In GitHub: repository **Settings → Secrets and variables → Actions → New repository secret**:
+   `IG_ACCESS_TOKEN` = the token, `IG_USER_ID` = the user ID. Never paste the token in a chat or a file.
+5. The token lasts 60 days; generate a new one in the same place and update the secret before it runs out.

@@ -476,6 +476,12 @@ function drawMascot(ctx, p, lt, t, S) {
   ctx.font = `900 92px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   ctx.lineWidth = 18; ctx.strokeStyle = '#000'; ctx.strokeText(p.hud?.series || 'Agyani Paheli', W / 2, 1380);
   ctx.fillStyle = p.hud?.mascot === 'bulb' ? '#ffd23f' : '#7ee08a'; ctx.fillText(p.hud?.series || 'Agyani Paheli', W / 2, 1380);
+  if (p.hud?.handle) { // the channel's Instagram handle under the name, in a pill
+    ctx.globalAlpha = clamp((lt - 0.55) / 0.3, 0, 1);
+    ctx.font = `900 64px ${FONT}`; const hw = ctx.measureText(p.hud.handle).width + 90;
+    roundRect(ctx, W / 2 - hw / 2, 1470, hw, 100, 50); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = '#000'; ctx.stroke();
+    ctx.fillStyle = '#1f1a2e'; ctx.fillText(p.hud.handle, W / 2, 1524);
+  }
   ctx.globalAlpha = 1;
 }
 

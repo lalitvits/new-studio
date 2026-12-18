@@ -67,8 +67,8 @@ def main():
         "voice": {"source": "estimate", "clock": [], "heard": [], "audioName": "", "offset": 0, "geminiVoices": GEMINI_VOICES,
                   "placeholderVoices": ESPEAK, "batch": BATCH},
         "shots": [], "sounds": [],
-        "post": {"title": "Kadhai ki aag kaise bujhaayein? Jawaab!", "description": "Part 2: sahi jawaab number 3. #gyan #kitchensafety #shorts",
-                 "hashtags": "#gyan #kitchensafety #firesafety #shorts", "ask": "", "coverTime": 0},
+        "post": {"title": "Kadhai ki aag kaise bujhaayein? Jawaab!", "caption": "Kadhai mein aag lage toh kya karein? Jawaab yahan hai! 🔥🍳\n\n❌ 1. Paani daalna: paani neeche jaata hai, bhaap banta hai aur jalta tel uchhal kar aag ka gola ban jaata hai.\n❌ 2. Kadhai lekar sink ki taraf bhaagna: jalta tel tum par girega aur aag poore ghar mein fail jaayegi.\n✅ 3. Pehle gas band, phir badi steel ki thali se kadhai poori dhak do. Hawa band, toh aag band!",
+                 "description": "Part 2: sahi jawaab number 3. #gyan #kitchensafety #shorts", "hashtags": "#gyan #kitchensafety #firesafety #cookingtips #reels", "ask": "Ye video apni mummy aur un doston ko bhejo jo roz cooking karte hain!", "coverTime": 0},
         "checks": {}, "approvals": {"script": True, "sheets": False},
     }
     tmp = os.path.join(HERE, NAME + ".json")

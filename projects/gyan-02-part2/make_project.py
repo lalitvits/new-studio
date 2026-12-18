@@ -68,8 +68,8 @@ def main():
         "voice": {"source": "estimate", "clock": [], "heard": [], "audioName": "", "offset": 0, "geminiVoices": GEMINI_VOICES,
                   "placeholderVoices": ESPEAK, "batch": BATCH},
         "shots": [], "sounds": [],
-        "post": {"title": "Doobti gaadi se kaise niklein? Jawaab!", "description": "Part 2: sahi jawaab number 3. #gyan #monsoon #shorts",
-                 "hashtags": "#gyan #monsoon #carsafety #shorts", "ask": "", "coverTime": 0},
+        "post": {"title": "Doobti gaadi se kaise niklein? Jawaab!", "caption": "Doobti gaadi se kaise niklein? Jawaab yahan hai! 🚗💦\n\n❌ 1. Engine start karna: engine mein paani ghus jaata hai, gaadi hamesha ke liye band.\n❌ 2. Darwaza dhakka dena: bahar ka paani darwaza dabaye rakhta hai, khulta hi nahi.\n✅ 3. Turant khidki neeche karo: battery thodi der chalti hai, khidki se bahar niklo!",
+                 "description": "Part 2: sahi jawaab number 3. #gyan #monsoon #shorts", "hashtags": "#gyan #monsoonsafety #carsafety #survivaltips #reels", "ask": "Ye video us dost ko bhejo jo baarish mein bhi gaadi bhagata hai!", "coverTime": 0},
         "checks": {}, "approvals": {"script": True, "sheets": False},
     }
     tmp = os.path.join(HERE, NAME + ".json")

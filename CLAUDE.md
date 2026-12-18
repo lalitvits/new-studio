@@ -26,3 +26,17 @@ turnaround sheet, lock it, and only then build scenes (`RULES.md` section 8). Ne
 ## Secrets
 Never write API keys into files or messages. Keys live in the platform's secret store (e.g. repository secrets) or an
 untracked `.env`. If a key is needed, name the secret and say where to add it.
+
+## After every finished video: Post / Draft on Instagram (@gyan.chordas)
+- When a video is rendered and checked, end the turn with two buttons: **Post to Instagram** and **Save as draft**
+  (plus the thumbnail and the caption shown in the message). Never post or draft before the creator presses one.
+- On a press: `python3 render/make_post.py projects/<name>/<name>.json` (packs `publish/<name>/`: video, the 9:16
+  thumbnail as cover, caption with title/answer, the Part 2 winners as @mentions, ask, @gyan.chordas, hashtags),
+  commit + push it, then run the workflow:
+  `gh api -X POST repos/lalitvits/new-studio/actions/workflows/instagram.yml/dispatches -f ref=<branch> -f 'inputs[name]=<name>' -f 'inputs[mode]=post|draft'`.
+  Report the run's result (permalink, or the draft id). A draft is uploaded and checked but not posted (Instagram's
+  API has no app drafts); "Post this draft" within 24 h uses `inputs[draft_id]`.
+- Part 2 videos: put the commenters who answered right in the project (`winners` or the SHOUTOUT card) so they are in
+  the video AND tagged in the caption. Write the answer explanation in `post.caption`.
+- Needs repository secrets `IG_ACCESS_TOKEN` and `IG_USER_ID` (see README, "Posting to Instagram"). Never ask for
+  the key in chat.

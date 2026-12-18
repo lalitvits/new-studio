@@ -158,7 +158,7 @@ def main():
     p["voice"]["audioDuration"] = round(end_t + 2.0, 2)
     ek, do_, teen = at(6, 12), at(6, 13), at(6, 15)
     p["hud"] = dict(
-        series="Gyan ChorDas", tag="Gyan #4", tagIcon="bulb", mascot="bulb",
+        series="Gyan ChorDas", tag="Gyan #4", tagIcon="bulb", mascot="bulb", handle="@gyan.chordas",
         objective=dict(text="BLAST HONE SE BACHAO", **{"from": 0.0}),
         meter=dict(label="GAS", keys=[[0, 15], [at(0, bad), 25], [at(2, 0), 45], [at(3, 0), 55], [at(4, 0), 65], [at(5, 0), 75],
                                       [at(6, 0), 90], [end_t + 3, 90]]),
