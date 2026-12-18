@@ -254,7 +254,7 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
     drawProduct(ctx, p, s, lt, t, S);
     info.heads.push({ name: 'product', x: W / 2, y: H * 0.45, r: 200 });
   } else if (s.place === 'mascot') {
-    drawMascot(ctx, p, lt, t, S);
+    if (p.hud?.endcard === 'v2') drawEndCard2(ctx, p, lt, t, S); else drawMascot(ctx, p, lt, t, S);
     info.heads.push({ name: 'mascot', x: W / 2, y: H * 0.45, r: 200 });
   } else if (s.angle === 'macro') {
     blurLayer(ctx, 10, (b, s2) => {
@@ -458,6 +458,72 @@ function drawProduct(ctx, p, s, lt, t, S) {
 }
 
 // ---------- end sting: the series mascot pops up ----------
+// End card v2 (Gyan ChorDas): the bulb is OFF, clicks ON with a flash ("gyan aaya"), the name, ONE ask, and a follow
+// pill that gets tapped. Everything sits above the bottom 20% where the platforms draw their buttons. Short (~1.4 s).
+function drawEndCard2(ctx, p, lt, t, S) {
+  const hud = p.hud || {}, ink = p.series.ink;
+  ctx.setTransform(S, 0, 0, S, 0, 0);
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1d1640'); g.addColorStop(1, '#4a3591');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 30; i++) { ctx.globalAlpha = 0.3 + 0.5 * Math.abs(Math.sin(t * 2 + i)); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc((i * 211) % W, (i * 397) % 1500, 3, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  const onAt = 0.32, on = clamp((lt - onAt) / 0.08, 0, 1);
+  // the bulb pops in (off), then clicks on
+  const k = ease.antic(clamp(lt / 0.3, 0, 1));
+  ctx.save(); ctx.translate(W / 2, 700); ctx.scale(0.78 * (0.6 + 0.4 * k), 0.78 * (0.6 + 0.4 * k)); ctx.rotate(Math.sin(t * 3) * 0.04);
+  if (on > 0) {
+    const glow = on * (0.8 + 0.2 * Math.sin(t * 5));
+    const gl = ctx.createRadialGradient(0, -60, 40, 0, -60, 620); gl.addColorStop(0, `rgba(255,230,120,${0.6 * glow})`); gl.addColorStop(1, 'rgba(255,230,120,0)');
+    ctx.fillStyle = gl; ctx.fillRect(-700, -760, 1400, 1400);
+    ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 16; ctx.lineCap = 'round';
+    const burst = 1 + 0.5 * Math.exp(-(lt - onAt) * 6);
+    for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + (i - 3.5) * 0.38, r0 = (330 + Math.sin(t * 6 + i) * 12) * burst; ctx.globalAlpha = glow; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r0, -60 + Math.sin(a) * r0); ctx.lineTo(Math.cos(a) * (r0 + 90), -60 + Math.sin(a) * (r0 + 90)); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  }
+  ctx.beginPath(); ctx.moveTo(-120, 170); ctx.bezierCurveTo(-130, 80, -260, 20, -260, -100); ctx.arc(0, -100, 260, Math.PI, 0); ctx.bezierCurveTo(260, 20, 130, 80, 120, 170); ctx.closePath();
+  ctx.fillStyle = on > 0.5 ? '#ffe066' : '#c9ced6'; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = ink; ctx.stroke();
+  for (let i = 0; i < 3; i++) { ctx.beginPath(); roundRect(ctx, -125 + i * 6, 175 + i * 52, 250 - i * 12, 48, 18); ctx.fillStyle = '#adb5bd'; ctx.fill(); ctx.lineWidth = 10; ctx.stroke(); }
+  // face: sleepy while off, wide awake when on
+  for (const sd of [-1, 1]) {
+    if (on < 0.5) { ctx.strokeStyle = '#1b1320'; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(sd * 85, -110, 40, 0.2, Math.PI - 0.2); ctx.stroke(); continue; }
+    const bl = (t % 3) < 0.12;
+    ctx.beginPath(); ctx.ellipse(sd * 85, -110, 50, bl ? 6 : 66, 0, 0, 7); ctx.fillStyle = '#1b1320'; ctx.fill();
+    if (!bl) { ctx.beginPath(); ctx.arc(sd * 85 + 15, -138, 15, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); }
+  }
+  ctx.strokeStyle = ink; ctx.lineWidth = 12; ctx.beginPath();
+  if (on < 0.5) { ctx.moveTo(-40, 10); ctx.lineTo(40, 10); } else ctx.arc(0, -10, 70, 0.2, Math.PI - 0.2);
+  ctx.stroke();
+  if (on > 0.5) { ctx.fillStyle = 'rgba(255,120,120,0.45)'; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sd * 150, -30, 34, 20, 0, 0, 7); ctx.fill(); } }
+  ctx.restore();
+  // the click flash
+  if (lt > onAt && lt < onAt + 0.25) { ctx.globalAlpha = 0.7 * (1 - (lt - onAt) / 0.25); ctx.fillStyle = '#fffbe0'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+  // name, one ask, follow pill (all above 75% of the height)
+  const txt = (s, y, size, fill, a) => { ctx.globalAlpha = a; ctx.font = `900 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = size * 0.2; ctx.strokeStyle = '#000'; ctx.strokeText(s, W / 2, y); ctx.fillStyle = fill; ctx.fillText(s, W / 2, y); ctx.globalAlpha = 1; };
+  txt(hud.series || 'Gyan ChorDas', 1085, 96, '#ffd23f', clamp((lt - 0.38) / 0.2, 0, 1));
+  if (hud.ask) txt(hud.ask, 1195, 60, '#ffffff', clamp((lt - 0.5) / 0.2, 0, 1));
+  if (hud.handle) {
+    const a = clamp((lt - 0.6) / 0.2, 0, 1), tapped = lt > 1.0;
+    ctx.globalAlpha = a; ctx.font = `900 58px ${FONT}`;
+    const label = tapped ? `✓ Following ${hud.handle}` : `+ Follow ${hud.handle}`;
+    const w = ctx.measureText(label).width + 100, y = 1310, sq = lt > 0.95 && lt < 1.05 ? 0.94 : 1;
+    ctx.save(); ctx.translate(W / 2, y); ctx.scale(sq, sq);
+    roundRect(ctx, -w / 2, -52, w, 104, 52); ctx.fillStyle = tapped ? '#2bb673' : '#ffffff'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = '#000'; ctx.stroke();
+    ctx.fillStyle = tapped ? '#ffffff' : '#1f1a2e'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, 3);
+    ctx.restore();
+    // a finger comes in and taps the pill
+    const fk = clamp((lt - 0.7) / 0.3, 0, 1), back = clamp((lt - 1.15) / 0.3, 0, 1);
+    if (fk > 0 && back < 1) {
+      const fx = W / 2 + 140 + (1 - ease.out(fk)) * 300 + back * 300, fy = y + 30 + (1 - ease.out(fk)) * 300 + back * 300;
+      ctx.save(); ctx.translate(fx, fy); ctx.rotate(-0.5);
+      ctx.fillStyle = '#e0a07a'; ctx.strokeStyle = ink; ctx.lineWidth = 8;
+      ctx.beginPath(); roundRect(ctx, -32, -10, 64, 190, 30); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); roundRect(ctx, -60, 110, 120, 140, 40); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+}
+
 function drawMascot(ctx, p, lt, t, S) {
   ctx.setTransform(S, 0, 0, S, 0, 0);
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2a1f5e'); g.addColorStop(1, '#5b3fa0');
@@ -647,7 +713,9 @@ export function renderFrame(ctx, p, tl, t, opts = {}) {
   }
   ctx.setTransform(S, 0, 0, S, 0, 0);
   const curPlace = tl.shots.length ? tl.shots[shotAt(tl, t)].shot.place : '';
-  drawHud(ctx, p, t, ['product', 'mascot'].includes(curPlace));
+  // loop: from hud.loopAt the top bar replays from 0, so the last frame matches frame 0 (seamless replay)
+  const hudT = p.hud?.loopAt !== undefined && t >= p.hud.loopAt ? t - p.hud.loopAt : t;
+  drawHud(ctx, p, hudT, ['product', 'mascot'].includes(curPlace));
   if (opts.captions !== false) drawCaptions(ctx, p, tl, t);
   if (p.script.hookText && t < 3.2) drawHook(ctx, p, t);
   if (opts.safe) drawSafe(ctx);
