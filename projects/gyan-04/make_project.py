@@ -70,8 +70,8 @@ def main():
         "voice": {"source": "estimate", "clock": [], "heard": [], "audioName": "", "offset": 0, "geminiVoices": GEMINI_VOICES,
                   "placeholderVoices": ESPEAK, "batch": BATCH},
         "shots": [], "sounds": [],
-        "post": {"title": "Ghar mein gas leak, tum kiski sunoge?", "description": "1, 2 ya 3? Comment karo wajah ke saath. #gyan #gassafety #shorts",
-                 "hashtags": "#gyan #gassafety #lpg #shorts", "ask": "Family WhatsApp group mein bhejo", "coverTime": 0},
+        "post": {"title": "Ghar mein gas leak, tum kiski sunoge?", "caption": "Raat ko ghar laute aur poore ghar mein LPG gas ki badboo! 😱💨\nAndhera hai, cylinder leak ho raha hai, aur ek chingaari se poora ghar ud sakta hai.\n\n1️⃣ Exhaust fan aur light ON karo\n2️⃣ Andar khade hokar phone se helpline call karo\n3️⃣ Regulator band, khidki-darwaze kholo aur baahar jao\n\nTum kiski sunoge? Comment karo: 1, 2 ya 3 + wajah 👇\nSabse pehle sahi jawaab dene walon ka naam kal Part 2 mein!",
+                 "description": "1, 2 ya 3? Comment karo wajah ke saath. #gyan #gassafety #shorts", "hashtags": "#gyan #gassafety #lpg #homesafety #reels", "ask": "Ye video apni family WhatsApp group mein zaroor bhejo!", "coverTime": 0},
         "checks": {}, "approvals": {"script": True, "sheets": False},
     }
     tmp = os.path.join(HERE, NAME + ".json")
