@@ -278,6 +278,15 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
     ctx.fillStyle = c.accent; ctx.beginPath(); ctx.ellipse(turn * 2, P.shoulderY + 1, tw * 0.45, 4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.rect(tw * 0.1 + turn * 3, P.shoulderY + 2, 4, 12); ctx.fill(); ctx.stroke();
   }
+  if (has(c, 'headphones') && !back) { // headphones resting round the neck: band under the chin, two cups on the collarbones
+    ctx.strokeStyle = '#2b2d42'; ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.moveTo(-tw * 0.34 + turn * 3, P.shoulderY + 2); ctx.quadraticCurveTo(turn * 3, P.shoulderY + 9, tw * 0.34 + turn * 3, P.shoulderY + 2); ctx.stroke();
+    for (const sd of [-1, 1]) {
+      if (turn > 0.6 && sd > 0) continue;
+      ctx.fillStyle = c.accent; ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.8;
+      ctx.beginPath(); ctx.ellipse(sd * tw * 0.36 + turn * 3, P.shoulderY + 2, 4.2, 5.2, sd * 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+  }
   ctx.restore();
 
   // ----- head -----

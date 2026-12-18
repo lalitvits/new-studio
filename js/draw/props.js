@@ -406,6 +406,63 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       if (blast > 0.2) lab('JALTA TEL UCHHLA!', 0, -s * 0.68, '#ff4d4d');
       break;
     }
+    case 'valve': { // top of an LPG cylinder, gas hissing out of the valve (green jets)
+      ctx.beginPath(); ctx.ellipse(0, s * 0.35, s * 0.55, s * 0.18, 0, Math.PI, 0); ctx.lineTo(s * 0.55, s * 0.9); ctx.lineTo(-s * 0.55, s * 0.9); ctx.closePath(); inkFill(ctx, '#c1121f', ink, lw);
+      ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fillRect(-s * 0.4, s * 0.3, s * 0.08, s * 0.6);
+      roundRect(ctx, -s * 0.38, s * 0.0, s * 0.76, s * 0.22, s * 0.05); inkFill(ctx, '#adb5bd', ink, lw); // guard ring
+      roundRect(ctx, -s * 0.1, -s * 0.12, s * 0.2, s * 0.16, s * 0.03); inkFill(ctx, '#868e96', ink, lw);   // valve
+      roundRect(ctx, -s * 0.18, -s * 0.24, s * 0.36, s * 0.14, s * 0.05); inkFill(ctx, '#2b2d42', ink, lw);  // regulator
+      for (let i = 0; i < 14; i++) { const ph = (t * 2.4 + i / 14) % 1, a = -Math.PI / 2 + (i % 5 - 2) * 0.35;
+        ctx.globalAlpha = (1 - ph) * 0.75; ctx.fillStyle = '#9be38a'; ctx.beginPath(); ctx.arc(Math.cos(a) * ph * s * 0.7, -s * 0.2 + Math.sin(a) * ph * s * 0.7, s * (0.03 + ph * 0.12), 0, 7); ctx.fill(); }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#9be38a'; ctx.font = `900 ${s * 0.13}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.02; ctx.strokeStyle = '#000';
+      const hiss = 'SSSSS' + 'S'.repeat(Math.floor((t * 4) % 3));
+      ctx.strokeText(hiss, s * 0.1, -s * 0.72); ctx.fillText(hiss, s * 0.1, -s * 0.72);
+      break;
+    }
+    case 'spark': { // a light switch: a tiny spark in the gas, then the imagined blast (t = seconds into the shot)
+      roundRect(ctx, -s * 0.35, -s * 0.45, s * 0.7, s * 0.9, s * 0.06); inkFill(ctx, '#f1f3f5', ink, lw);
+      roundRect(ctx, -s * 0.13, -s * 0.22, s * 0.26, s * 0.44, s * 0.04); inkFill(ctx, '#dee2e6', ink, lw);
+      const sp = t > 0.6 && t < 1.0;
+      if (sp) { ctx.strokeStyle = '#fff3b0'; ctx.lineWidth = s * 0.02; for (let i = 0; i < 9; i++) { const a = i * 0.7 + t * 30; ctx.beginPath(); ctx.moveTo(0, s * 0.25); ctx.lineTo(Math.cos(a) * s * 0.2, s * 0.25 + Math.sin(a) * s * 0.2); ctx.stroke(); } }
+      if (t > 0.9) { // the imagined blast: flash to white + orange, fades
+        const k = Math.min(1, (t - 0.9) / 0.25), f = 1 - Math.min(1, Math.max(0, (t - 1.5) / 0.8));
+        const g = ctx.createRadialGradient(0, s * 0.2, 5, 0, s * 0.2, s * 2.2 * k);
+        g.addColorStop(0, `rgba(255,255,230,${f})`); g.addColorStop(0.4, `rgba(255,170,50,${0.9 * f})`); g.addColorStop(1, 'rgba(230,57,70,0)');
+        ctx.fillStyle = g; ctx.fillRect(-s * 2.5, -s * 2.5, s * 5, s * 5);
+        ctx.globalAlpha = f; ctx.fillStyle = '#ff4d4d'; ctx.font = `900 ${s * 0.22}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.03; ctx.strokeStyle = '#000';
+        ctx.strokeText('DHAMAKA!', 0, -s * 0.65); ctx.fillText('DHAMAKA!', 0, -s * 0.65); ctx.globalAlpha = 1;
+      } else {
+        ctx.fillStyle = '#ffd23f'; ctx.font = `900 ${s * 0.12}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.02; ctx.strokeStyle = '#000';
+        ctx.strokeText('EK CHINGAARI...', 0, -s * 0.6); ctx.fillText('EK CHINGAARI...', 0, -s * 0.6);
+      }
+      break;
+    }
+    case 'fanswitch': { // switch plate labelled EXHAUST FAN, red warning: a switch makes a spark
+      roundRect(ctx, -s * 0.5, -s * 0.4, s, s * 0.8, s * 0.06); inkFill(ctx, '#f1f3f5', ink, lw);
+      for (let i = 0; i < 2; i++) { roundRect(ctx, -s * 0.38 + i * s * 0.44, -s * 0.22, s * 0.32, s * 0.44, s * 0.04); inkFill(ctx, i ? '#dee2e6' : '#ffe8a3', ink, lw); }
+      ctx.fillStyle = '#495057'; ctx.font = `900 ${s * 0.06}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('LIGHT', -s * 0.22, s * 0.32); ctx.fillText('EXHAUST FAN', s * 0.22, s * 0.32);
+      if (Math.sin(t * 9) > 0) { ctx.strokeStyle = '#fff3b0'; ctx.lineWidth = s * 0.015; for (let i = 0; i < 6; i++) { const a = i * 1.05 + t * 20; ctx.beginPath(); ctx.moveTo(s * 0.22, 0); ctx.lineTo(s * 0.22 + Math.cos(a) * s * 0.12, Math.sin(a) * s * 0.12); ctx.stroke(); } }
+      ctx.beginPath(); ctx.arc(s * 0.42, -s * 0.42, s * 0.16, 0, 7); ctx.fillStyle = '#e63946'; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = `900 ${s * 0.2}px ${FONT}`; ctx.textBaseline = 'middle'; ctx.fillText('!', s * 0.42, -s * 0.41); ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#ff4d4d'; ctx.font = `900 ${s * 0.1}px ${FONT}`; ctx.lineWidth = s * 0.02; ctx.strokeStyle = '#000';
+      ctx.strokeText('SWITCH = CHINGAARI', 0, -s * 0.62); ctx.fillText('SWITCH = CHINGAARI', 0, -s * 0.62);
+      break;
+    }
+    case 'regulator': { // regulator on the cylinder: knob turns OFF, the hiss stops (t = seconds into the shot)
+      const k = Math.min(1, Math.max(0, (t - 0.4) / 0.5));
+      ctx.beginPath(); ctx.ellipse(0, s * 0.45, s * 0.6, s * 0.2, 0, Math.PI, 0); ctx.lineTo(s * 0.6, s * 0.95); ctx.lineTo(-s * 0.6, s * 0.95); ctx.closePath(); inkFill(ctx, '#c1121f', ink, lw);
+      roundRect(ctx, -s * 0.3, -s * 0.05, s * 0.6, s * 0.35, s * 0.08); inkFill(ctx, '#2b2d42', ink, lw);
+      ctx.save(); ctx.translate(0, s * 0.12); ctx.rotate(-Math.PI / 2 * k);
+      roundRect(ctx, -s * 0.06, -s * 0.24, s * 0.12, s * 0.3, s * 0.04); inkFill(ctx, '#ffd23f', ink, lw); ctx.restore();
+      if (k < 1) for (let i = 0; i < 10; i++) { const ph = (((t * 2.4 + i / 10) % 1) + 1) % 1; ctx.globalAlpha = (1 - ph) * 0.7 * (1 - k); ctx.fillStyle = '#9be38a'; ctx.beginPath(); ctx.arc(s * 0.35 + ph * s * 0.5, -s * 0.05 - ph * s * 0.4, s * (0.03 + ph * 0.1), 0, 7); ctx.fill(); }
+      ctx.globalAlpha = 1;
+      ctx.font = `900 ${s * 0.1}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.02; ctx.strokeStyle = '#000';
+      ctx.fillStyle = '#fff'; ctx.strokeText('ON', -s * 0.4, -s * 0.15); ctx.fillText('ON', -s * 0.4, -s * 0.15);
+      ctx.fillStyle = k >= 1 ? '#7ee08a' : '#fff'; ctx.strokeText('OFF', s * 0.42, s * 0.2); ctx.fillText('OFF', s * 0.42, s * 0.2);
+      ctx.fillStyle = '#7ee08a'; ctx.font = `900 ${s * 0.11}px ${FONT}`; ctx.strokeText('REGULATOR BAND', 0, -s * 0.62); ctx.fillText('REGULATOR BAND', 0, -s * 0.62);
+      break;
+    }
     case 'gasknob': { // stove knob panel: ON → OFF
       roundRect(ctx, -s * 0.55, -s * 0.3, s * 1.1, s * 0.6, s * 0.08); inkFill(ctx, '#2b2d42', ink, lw);
       const k = Math.min(1, Math.max(0, (t - 0.5) / 0.5));

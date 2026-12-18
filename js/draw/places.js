@@ -799,9 +799,102 @@ function kitchen(ctx, layer, t, o) {
 }
 const clampK = (v) => Math.max(0, Math.min(1, v));
 
-const PLACES = { room, door, street, shop, office, house, village, carside, underpass, carflood, kitchen };
-const WITH_OVER = new Set(['village', 'carside', 'underpass', 'carflood', 'kitchen']);
-const WITH_FAR = new Set(['kitchen']);
+// ================= Gyan #4 set: a dark flat at night with a gas leak =================
+// o.gas 0-1 (fumes), o.doorOpen (seconds since the front door opens, or true), o.dark 0-1, o.leak (cylinder hissing)
+function gasCloud(ctx, t, k, x0, x1, y0, y1, n = 22) {
+  if (k <= 0) return;
+  for (let i = 0; i < n; i++) {
+    const px = x0 + ((hash(i) * (x1 - x0) + t * (18 + hash(i + 1) * 30) * (i % 2 ? 1 : -1)) % (x1 - x0) + (x1 - x0)) % (x1 - x0);
+    const py = y1 - hash(i + 4) * (y1 - y0) * (0.35 + 0.65 * k) + noise1(t * 0.4 + i, i) * 60;
+    const r = 180 + hash(i + 9) * 220;
+    const g = ctx.createRadialGradient(px, py, 10, px, py, r);
+    g.addColorStop(0, `rgba(140,220,120,${0.32 * k})`); g.addColorStop(1, 'rgba(140,220,120,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.fill();
+  }
+}
+
+function flat(ctx, layer, t, o) {
+  const gas = clampK(o.gas || 0);
+  const open = o.doorOpen === true ? 1 : o.doorOpen === null || o.doorOpen === undefined ? 1 : clampK(o.doorOpen / 1.1);
+  if (layer === 'far') {
+    // back wall: deep blue night, wallpaper stripes, window with the moon, framed photos, clock
+    const wg = ctx.createLinearGradient(0, -3000, 0, 0); wg.addColorStop(0, '#1d2340'); wg.addColorStop(1, '#2e3760');
+    ctx.fillStyle = wg; ctx.fillRect(-2600, -3000, 5200, 3000);
+    ctx.fillStyle = 'rgba(255,255,255,0.035)'; for (let x = -2600; x < 2600; x += 90) ctx.fillRect(x, -3000, 40, 3000);
+    box(ctx, -300, -1900, 620, 640, '#11152b', 10, 10);
+    nightSky(ctx, -290, -1890, 600, 620, t);
+    ctx.beginPath(); ctx.arc(160, -1700, 60, 0, 7); ctx.fillStyle = '#fff6c9'; ctx.fill();
+    ctx.fillStyle = '#3a4270'; ctx.fillRect(4, -1890, 12, 620); ctx.fillRect(-290, -1590, 600, 12);
+    const ow = o.windowsOpen ? 1 : 0; // curtains: drawn closed, pulled open when the windows are opened
+    for (const sd of [-1, 1]) { const cx = 10 + sd * (330 - 140 * (1 - ow)); ctx.fillStyle = '#7b2d42'; ctx.beginPath(); ctx.moveTo(cx - 120, -1960); ctx.lineTo(cx + 120, -1960); ctx.quadraticCurveTo(cx + 100 + Math.sin(t + sd) * 10, -1500, cx + 130, -1180); ctx.lineTo(cx - 130, -1180); ctx.quadraticCurveTo(cx - 100, -1500, cx - 120, -1960); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); }
+    box(ctx, -360, -1985, 740, 26, '#4a3b30', 4, 8);
+    for (const [x, y, w, h, c] of [[-1250, -1800, 220, 170, '#e9c46a'], [-980, -1700, 160, 200, '#e76f51'], [700, -1820, 260, 190, '#8ecae6']]) { box(ctx, x, y, w, h, '#5c4033', 5, 6); ctx.fillStyle = c; ctx.globalAlpha = 0.55; ctx.fillRect(x + 18, y + 18, w - 36, h - 36); ctx.globalAlpha = 1; }
+    clock(ctx, 1250, -1850, 85, 11, 40);
+    // the kitchen doorway on the right, cylinder inside, exhaust fan on its wall
+    box(ctx, 1450, -1700, 900, 1700, '#141a2e', 8, 4);
+    ctx.fillStyle = '#20284a'; ctx.fillRect(1470, -1680, 860, 1680);
+    box(ctx, 1500, -420, 820, 60, '#4a4e69', 5, 4); box(ctx, 1500, -360, 820, 360, '#3a3f5c', 5, 4);
+    ctx.beginPath(); ctx.arc(2100, -1300, 140, 0, 7); ctx.fillStyle = '#9aa5b1'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.save(); ctx.translate(2100, -1300); ctx.rotate(o.fanOn ? t * 12 : 0.3); ctx.fillStyle = '#5c677d'; for (let k = 0; k < 4; k++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.ellipse(0, -60, 30, 60, 0, 0, 7); ctx.fill(); } ctx.restore();
+    box(ctx, 1640, -700, 200, 300, '#c1121f', 6, 50); box(ctx, 1695, -735, 90, 40, '#adb5bd', 5, 10); // cylinder
+    if (o.leak) for (let i = 0; i < 8; i++) { const ph = (t * 1.8 + i / 8) % 1; ctx.globalAlpha = (1 - ph) * 0.7; ctx.fillStyle = '#9be38a'; ctx.beginPath(); ctx.arc(1740 + Math.sin(i * 2 + t * 3) * 40 * ph, -740 - ph * 260, 14 + ph * 50, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    gasCloud(ctx, t, gas, 1470, 2330, -1650, -300, 10);
+  } else if (layer === 'bg') {
+    // floor: dark wooden boards
+    ctx.fillStyle = '#3b2f2a'; ctx.fillRect(-2600, -40, 5200, 1800);
+    ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 4; for (let y = 20, r = 0; y < 1700; y += 70 + r * 6, r++) { ctx.beginPath(); ctx.moveTo(-2600, y); ctx.lineTo(2600, y); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(-2600, -60, 5200, 40); // skirting
+    // sofa, side table with a lamp (off), TV unit
+    box(ctx, -650, -620, 900, 260, '#5e548e', 7, 30); box(ctx, -700, -420, 1000, 330, '#6d62a3', 7, 30);
+    box(ctx, -720, -560, 120, 470, '#5e548e', 6, 30); box(ctx, 200, -560, 120, 470, '#5e548e', 6, 30);
+    box(ctx, -400, -520, 200, 150, '#f4a261', 5, 20); box(ctx, -120, -520, 200, 150, '#2a9d8f', 5, 20); // cushions
+    box(ctx, 450, -420, 260, 380, '#6b4f3a', 6, 8); ctx.fillStyle = '#e9c46a'; ctx.beginPath(); ctx.moveTo(500, -640); ctx.lineTo(660, -640); ctx.lineTo(620, -520); ctx.lineTo(540, -520); ctx.closePath(); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.fillStyle = '#495057'; ctx.fillRect(575, -520, 10, 100);
+    box(ctx, 800, -380, 560, 340, '#4a3b30', 6, 8); box(ctx, 850, -900, 460, 300, '#111', 8, 10);
+    ctx.fillStyle = '#2b2d42'; ctx.fillRect(1060, -600, 40, 220);
+  } else if (layer === 'mid') {
+    // front door on the left: corridor light pours in as it swings open
+    const dx = -1500, dw = 520, dy = -1500;
+    ctx.fillStyle = '#ffdc8a'; ctx.fillRect(dx, dy, dw, 1500); // lit corridor behind
+    ctx.fillStyle = 'rgba(160,110,40,0.35)'; ctx.fillRect(dx, dy + 1100, dw, 400);
+    box(ctx, dx - 40, dy - 40, dw + 80, 1540, 'rgba(0,0,0,0)', 10, 2);
+    ctx.save(); ctx.translate(dx + dw, dy); ctx.scale(Math.max(0.08, 1 - open * 0.92), 1);
+    box(ctx, -dw, 0, dw, 1500, '#7f4f24', 8, 4); box(ctx, -dw + 60, 80, dw - 120, 560, '#6f4518', 5, 4); box(ctx, -dw + 60, 760, dw - 120, 620, '#6f4518', 5, 4);
+    ctx.beginPath(); ctx.arc(-dw + 70, 760, 22, 0, 7); ctx.fillStyle = '#ffd166'; ctx.fill(); ctx.stroke();
+    ctx.restore();
+    // switchboard by the door
+    const sbY = -700; // switchboard at hand height, so a hand can hover over it
+    box(ctx, -800, sbY, 150, 190, '#e9ecef', 5, 10);
+    for (let i = 0; i < 4; i++) { box(ctx, -788 + (i % 2) * 66, sbY + 14 + Math.floor(i / 2) * 82, 56, 72, '#f8f9fa', 3, 8); ctx.fillStyle = '#adb5bd'; ctx.fillRect(-774 + (i % 2) * 66, sbY + 28 + Math.floor(i / 2) * 82, 28, 26); }
+    ctx.beginPath(); ctx.arc(-725, sbY + 176, 7, 0, 7); ctx.fillStyle = '#e63946'; ctx.fill();
+    dust(ctx, t, -1500, -900, -1400, -100, 10, 'rgba(255,230,160,0.6)');
+  } else if (layer === 'over') {
+    // darkness with the corridor beam, then the gas haze on top
+    const dark = o.dark ?? 0.45;
+    ctx.fillStyle = `rgba(8,10,30,${dark})`; // everything dark except the lit corridor (a hole in the darkness)
+    ctx.beginPath(); ctx.rect(-2600, -3000, 5200, 4600); if (open > 0) ctx.rect(-1500, -1500, 520 * Math.min(1, open * 1.2), 1500); ctx.fill('evenodd');
+    if (open > 0) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      const bg2 = ctx.createLinearGradient(-1500, 0, 600, 0); bg2.addColorStop(0, `rgba(255,210,130,${0.35 * open})`); bg2.addColorStop(1, 'rgba(255,210,130,0)');
+      ctx.fillStyle = bg2; ctx.beginPath(); ctx.moveTo(-980, -1500); ctx.lineTo(-980, 0); ctx.lineTo(900 * open, 500); ctx.lineTo(-200, -1500); ctx.closePath(); ctx.fill(); ctx.restore();
+    }
+    if (o.torch) { // phone torch? (unused)
+    }
+    gasCloud(ctx, t, gas, -2400, 2400, -2200, 200, 26);
+  } else if (layer === 'fg') {
+    box(ctx, -1900, 260, 520, 420, '#5c4033', 8, 10); // shoe rack
+    for (let i = 0; i < 4; i++) { ctx.fillStyle = ['#e63946', '#f8f9fa', '#457b9d', '#ffd23f'][i]; ctx.beginPath(); ctx.ellipse(-1800 + i * 110, 250, 45, 22, 0, 0, 7); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); }
+    box(ctx, 1500, 120, 200, 260, '#b5651d', 7, 20); // plant pot
+    ctx.fillStyle = '#2d6a4f'; for (let k = 0; k < 7; k++) { ctx.beginPath(); ctx.ellipse(1600 + Math.cos(k) * 120, -40 + Math.sin(k * 1.7) * 90 + Math.sin(t + k) * 6, 70, 150, k * 0.5, 0, 7); ctx.fill(); }
+    if (gas > 0) { ctx.fillStyle = `rgba(140,220,120,${0.12 * gas})`; ctx.fillRect(-2600, -400, 5200, 1400); }
+  }
+}
+
+
+const PLACES = { room, door, street, shop, office, house, village, carside, underpass, carflood, kitchen, flat };
+const WITH_OVER = new Set(['village', 'carside', 'underpass', 'carflood', 'kitchen', 'flat']);
+const WITH_FAR = new Set(['kitchen', 'flat']);
 export const hasFar = (place) => WITH_FAR.has(place);
 export function drawPlace(ctx, place, layer, t, o = {}) {
   if (layer === 'over' && !WITH_OVER.has(place)) return;
