@@ -467,6 +467,52 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       ctx.fillStyle = '#7ee08a'; ctx.font = `900 ${s * 0.11}px ${FONT}`; ctx.strokeText('REGULATOR BAND', 0, -s * 0.62); ctx.fillText('REGULATOR BAND', 0, -s * 0.62);
       break;
     }
+    case 'liftdisplay': { // floor display: 12, then it dies (t = seconds into the shot); the light above flickers out
+      roundRect(ctx, -s * 0.55, -s * 0.3, s * 1.1, s * 0.6, s * 0.06); inkFill(ctx, '#adb5bd', ink, lw);
+      roundRect(ctx, -s * 0.45, -s * 0.2, s * 0.9, s * 0.4, s * 0.04); inkFill(ctx, '#0b0b0f', ink, lw);
+      const alive = t < 0.5 || (t < 1.1 && Math.sin(t * 40) > 0);
+      if (alive) { ctx.fillStyle = '#ff4d2e'; ctx.font = `900 ${s * 0.3}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('▲ 12', 0, s * 0.01); ctx.textBaseline = 'alphabetic'; }
+      else { ctx.fillStyle = '#ff4d2e'; ctx.globalAlpha = 0.25; ctx.font = `900 ${s * 0.3}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('- -', 0, s * 0.01); ctx.globalAlpha = 1; ctx.textBaseline = 'alphabetic'; }
+      ctx.fillStyle = alive ? '#fff' : '#ff4d4d'; ctx.font = `900 ${s * 0.1}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.02; ctx.strokeStyle = '#000';
+      const lab = alive ? 'LIFT CHAL RAHI HAI...' : 'LIGHT + FAN BAND!'; ctx.strokeText(lab, 0, -s * 0.5); ctx.fillText(lab, 0, -s * 0.5);
+      break;
+    }
+    case 'doorgap': { // lift doors forced apart: the floor slab cuts across the gap, a black drop below it
+      const k = Math.min(1, Math.max(0, t / 0.8)), gw = s * (0.08 + 0.32 * k);
+      ctx.fillStyle = '#0b0b10'; ctx.fillRect(-gw / 2, -s * 0.7, gw, s * 1.4);
+      ctx.fillStyle = '#9c9c9c'; ctx.fillRect(-gw / 2, -s * 0.45, gw, s * 0.18); ctx.fillStyle = '#ffd23f'; ctx.fillRect(-gw / 2, -s * 0.27, gw, s * 0.03);
+      for (const sd of [-1, 1]) { ctx.beginPath(); ctx.rect(sd < 0 ? -s * 0.75 : gw / 2, -s * 0.7, s * 0.75 - gw / 2, s * 1.4); inkFill(ctx, '#adb5bd', ink, lw); }
+      for (const sd of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sd * (gw / 2 + s * 0.05), 0, s * 0.06, s * 0.1, 0, 0, 7); inkFill(ctx, '#e0a07a', ink, lw); } // fingers prying
+      ctx.fillStyle = '#ff4d4d'; ctx.font = `900 ${s * 0.1}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.02; ctx.strokeStyle = '#000';
+      ctx.strokeText('NEECHE KHAALI SHAFT!', 0, s * 0.85); ctx.fillText('NEECHE KHAALI SHAFT!', 0, s * 0.85);
+      break;
+    }
+    case 'hatch': { // looking up at the ceiling: the escape hatch in the lift roof
+      ctx.fillStyle = '#6c757d'; ctx.fillRect(-s, -s, s * 2, s * 2);
+      for (let i = -3; i <= 3; i++) { ctx.strokeStyle = 'rgba(0,0,0,0.2)'; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(i * s * 0.3, -s); ctx.lineTo(i * s * 0.3, s); ctx.stroke(); }
+      roundRect(ctx, -s * 0.38, -s * 0.3, s * 0.76, s * 0.6, s * 0.03); inkFill(ctx, '#495057', ink, lw * 1.4);
+      ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = lw; ctx.strokeRect(-s * 0.3, -s * 0.22, s * 0.6, s * 0.44);
+      for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(sd * s * 0.3, s * 0.22, s * 0.03, 0, 7); inkFill(ctx, '#adb5bd', ink, lw * 0.6); }
+      ctx.fillStyle = '#ffd23f'; ctx.font = `900 ${s * 0.09}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('EMERGENCY HATCH', 0, s * 0.04);
+      ctx.fillStyle = '#ffd23f'; ctx.font = `900 ${s * 0.1}px ${FONT}`; ctx.lineWidth = s * 0.02; ctx.strokeStyle = '#000';
+      ctx.strokeText('UPAR CHHAT PAR?', 0, -s * 0.5); ctx.fillText('UPAR CHHAT PAR?', 0, -s * 0.5);
+      break;
+    }
+    case 'alarm': { // the ALARM bell button + intercom on the panel, pressed and glowing
+      roundRect(ctx, -s * 0.5, -s * 0.45, s, s * 0.9, s * 0.06); inkFill(ctx, '#ced4da', ink, lw);
+      const on = Math.sin(t * 9) > 0;
+      for (const [x, col, label] of [[-s * 0.22, on ? '#ffd23f' : '#f4a261', 'ALARM'], [s * 0.22, on ? '#7ee08a' : '#2a9d8f', 'INTERCOM']]) {
+        if (on) { const g = ctx.createRadialGradient(x, 0, 2, x, 0, s * 0.3); g.addColorStop(0, 'rgba(255,240,150,0.6)'); g.addColorStop(1, 'rgba(255,240,150,0)'); ctx.fillStyle = g; ctx.fillRect(x - s * 0.3, -s * 0.3, s * 0.6, s * 0.6); }
+        ctx.beginPath(); ctx.arc(x, 0, s * 0.15, 0, 7); inkFill(ctx, col, ink, lw);
+        ctx.fillStyle = '#1f1a2e'; ctx.font = `900 ${s * 0.065}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText(label, x, s * 0.28);
+      }
+      // bell icon + speaker grille
+      ctx.fillStyle = '#1f1a2e'; ctx.beginPath(); ctx.arc(-s * 0.22, -s * 0.01, s * 0.06, Math.PI, 0); ctx.lineTo(-s * 0.15, s * 0.04); ctx.lineTo(-s * 0.29, s * 0.04); ctx.closePath(); ctx.fill();
+      for (let i = -2; i <= 2; i++) ctx.fillRect(s * 0.22 - s * 0.07, i * s * 0.025 - s * 0.005, s * 0.14, s * 0.01);
+      ctx.fillStyle = '#7ee08a'; ctx.font = `900 ${s * 0.1}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.02; ctx.strokeStyle = '#000';
+      ctx.strokeText('DABAO AUR RUKO', 0, -s * 0.6); ctx.fillText('DABAO AUR RUKO', 0, -s * 0.6);
+      break;
+    }
     case 'gasknob': { // stove knob panel: ON → OFF
       roundRect(ctx, -s * 0.55, -s * 0.3, s * 1.1, s * 0.6, s * 0.08); inkFill(ctx, '#2b2d42', ink, lw);
       const k = Math.min(1, Math.max(0, (t - 0.5) / 0.5));

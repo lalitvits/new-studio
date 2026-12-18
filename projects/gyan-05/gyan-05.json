@@ -1,0 +1,2834 @@
+{
+ "id": "p_gyan05",
+ "name": "Gyan #5 · 12vein floor par lift band!",
+ "created": "2026-12-18T00:00:00Z",
+ "series": {
+  "name": "Gyan ChorDas",
+  "outline": 5,
+  "ink": "#1f1a2e",
+  "font": "Baloo 2, Arial Rounded MT Bold, Arial Black, sans-serif",
+  "palette": [
+   "#1b1f5e",
+   "#3d4250",
+   "#e63946",
+   "#ffd23f",
+   "#34608c",
+   "#8d99ae",
+   "#2e8b57",
+   "#e5679a",
+   "#7ee08a",
+   "#f8f4e8"
+  ],
+  "captionColors": {
+   "NARRATOR": "#ffffff",
+   "UNCLE": "#e9c46a",
+   "ROHAN": "#ffb347",
+   "PRIYA": "#9ad1ff"
+  },
+  "shake": 0.2
+ },
+ "ideas": [
+  {
+   "title": "Lift stuck between floors 12 and 13: force the door, the roof hatch, or alarm + wait?",
+   "feeling": "suspense",
+   "structure": "situation → 3 advisers → viewer picks",
+   "pain": "everyone in a high-rise uses the lift daily",
+   "sendTo": "friends who use lifts every day",
+   "hero": "you, at the button panel",
+   "twist": "answer in Part 2",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "script": {
+  "title": "Gyan #5 · 12vein floor par lift band!",
+  "limit": 60,
+  "wps": 3.0,
+  "frame0": "Tum by the button panel; the display counts to 12; THUD, the cabin shakes, lights flicker, the display dies",
+  "feeling": "suspense",
+  "hookText": "",
+  "ending": "Freeze over the buttons, 1-2-3 flashing, PART 2 KAL, bulb end card with @gyan.chordas.",
+  "drift": "Script as given by the creator; on-screen 'KOOODO' spelled KOODO. Emoji drawn as plain text and shapes.",
+  "lines": [
+   {
+    "speaker": "NARRATOR",
+    "text": "Tum apni building ki lift mein ja rahe the ki achanak 12vein aur 13vein floor ke beech ek zor ka jhatka laga aur lift ruk gayi!",
+    "voiceText": "तुम अपनी बिल्डिंग की लिफ़्ट में जा रहे थे कि अचानक बारहवें और तेरहवें फ़्लोर के बीच एक ज़ोर का झटका लगा और लिफ़्ट रुक गई!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Light aur fan band ho chuke hain, phone mein network nahi hai, aur andar garmi aur ghutan tezi se badh rahi hai!",
+    "voiceText": "लाइट और फ़ैन बंद हो चुके हैं, फ़ोन में नेटवर्क नहीं है, और अंदर गर्मी और घुटन तेज़ी से बढ़ रही है!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "UNCLE",
+    "text": "Bhai, milkar lift ka darwaza zor se kheench kar kholo! Agar 12vein floor ka gap dikh raha hai toh kood kar baahar nikal jaate hain!",
+    "voiceText": "भाई, मिलकर लिफ़्ट का दरवाज़ा ज़ोर से खींच कर खोलो! अगर बारहवें फ़्लोर का गैप दिख रहा है तो कूद कर बाहर निकल जाते हैं!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "ROHAN",
+    "text": "Nahi! Movies mein dekha hai na? Upar ceiling ka hatch kholo, lift ki chhat par chadho aur shaft se baahar nikal jaate hain!",
+    "voiceText": "नहीं! मूवीज़ में देखा है ना? ऊपर सीलिंग का हैच खोलो, लिफ़्ट की छत पर चढ़ो और शाफ़्ट से बाहर निकल जाते हैं!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "PRIYA",
+    "text": "Paagal ho kya! Kisi bhi cheez ko mat chhedo, bas emergency alarm aur intercom button dabao, shaanti se baitho aur rescue team ka intezaar karo!",
+    "voiceText": "पागल हो क्या! किसी भी चीज़ को मत छेड़ो, बस इमरजेंसी अलार्म और इंटरकॉम बटन दबाओ, शांति से बैठो और रेस्क्यू टीम का इंतज़ार करो!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Andar saans lena mushkil ho raha hai, tum kiski sunoge? 1, 2 ya 3?",
+    "voiceText": "अंदर साँस लेना मुश्किल हो रहा है, तुम किसकी सुनोगे? एक, दो या तीन?",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Yeh video un doston ko zaroor bhejo jo roz high-rise building ki lift use karte hain!",
+    "voiceText": "ये वीडियो उन दोस्तों को ज़रूर भेजो जो रोज़ हाई-राइज़ बिल्डिंग की लिफ़्ट यूज़ करते हैं!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Sabse pehle sahi jawaab aur wajah likhne walon ka naam kal Part 2 mein loonga.",
+    "voiceText": "सबसे पहले सही जवाब और वजह लिखने वालों का नाम कल पार्ट टू में लूँगा।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ],
+  "versions": []
+ },
+ "score": {
+  "hook": {
+   "v": 0,
+   "r": ""
+  },
+  "open": {
+   "v": 0,
+   "r": ""
+  },
+  "escalation": {
+   "v": 0,
+   "r": ""
+  },
+  "specific": {
+   "v": 0,
+   "r": ""
+  },
+  "twist": {
+   "v": 0,
+   "r": ""
+  },
+  "reaction": {
+   "v": 0,
+   "r": ""
+  },
+  "ending": {
+   "v": 0,
+   "r": ""
+  },
+  "length": {
+   "v": 0,
+   "r": ""
+  }
+ },
+ "characters": [
+  {
+   "id": "c_tum",
+   "name": "Tum",
+   "brief": "you (Papa), the driver; hook: grey kurta, hands on the wheel",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d9a07a",
+   "hairColor": "#1c140f",
+   "shirt": "#8d99ae",
+   "pants": "#495057",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_uncle",
+   "name": "Uncle",
+   "brief": "58, neighbour from upstairs, sure he knows best; hook: grey hair, thick white moustache, brown Nehru jacket over a cream kurta, round belly",
+   "age": "adult",
+   "body": "round",
+   "height": 1.0,
+   "head": "round",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#c9906b",
+   "hairColor": "#e3e3e3",
+   "shirt": "#f1e3c6",
+   "pants": "#efe6d2",
+   "accent": "#7a4a2a",
+   "accessory": "mustache+jacket",
+   "captionColor": "#e9c46a",
+   "direction": "loud, bossy, sure of himself",
+   "locked": true
+  },
+  {
+   "id": "c_rohan",
+   "name": "Rohan",
+   "brief": "17, Chacha's son, glued to his phone; hook: orange hoodie, headphones round his neck, phone in hand",
+   "age": "adult",
+   "body": "tall",
+   "height": 0.96,
+   "head": "oval",
+   "hair": "curly",
+   "eyes": "round",
+   "skin": "#c68863",
+   "hairColor": "#2b1d14",
+   "shirt": "#f77f00",
+   "pants": "#3d405b",
+   "accent": "#2ec4b6",
+   "accessory": "headphones",
+   "captionColor": "#ffb347",
+   "direction": "teen, quick, a bit cocky",
+   "locked": true
+  },
+  {
+   "id": "c_priya",
+   "name": "Priya",
+   "brief": "24, calm office-goer; hook: hair in a bun, blue formal shirt, office ID card on a lanyard",
+   "age": "adult",
+   "body": "slim",
+   "height": 0.95,
+   "head": "oval",
+   "hair": "bun",
+   "eyes": "round",
+   "skin": "#dba27c",
+   "hairColor": "#2a1a12",
+   "shirt": "#4f7cc9",
+   "pants": "#2b2d42",
+   "accent": "#1d4ed8",
+   "accessory": "lanyard",
+   "captionColor": "#9ad1ff",
+   "direction": "calm, firm, sensible",
+   "locked": true
+  }
+ ],
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.27,
+    "end": 0.441
+   },
+   {
+    "t": 0.45,
+    "end": 0.656
+   },
+   {
+    "t": 0.667,
+    "end": 1.01
+   },
+   {
+    "t": 1.028,
+    "end": 1.165
+   },
+   {
+    "t": 1.172,
+    "end": 1.378
+   },
+   {
+    "t": 1.388,
+    "end": 1.594
+   },
+   {
+    "t": 1.605,
+    "end": 1.742
+   },
+   {
+    "t": 1.749,
+    "end": 1.955
+   },
+   {
+    "t": 1.966,
+    "end": 2.137
+   },
+   {
+    "t": 2.146,
+    "end": 2.283
+   },
+   {
+    "t": 2.29,
+    "end": 2.599
+   },
+   {
+    "t": 2.615,
+    "end": 2.889
+   },
+   {
+    "t": 2.904,
+    "end": 3.075
+   },
+   {
+    "t": 3.084,
+    "end": 3.358
+   },
+   {
+    "t": 3.373,
+    "end": 3.613
+   },
+   {
+    "t": 3.625,
+    "end": 3.762
+   },
+   {
+    "t": 3.77,
+    "end": 4.01
+   },
+   {
+    "t": 4.022,
+    "end": 4.159
+   },
+   {
+    "t": 4.166,
+    "end": 4.338
+   },
+   {
+    "t": 4.347,
+    "end": 4.484
+   },
+   {
+    "t": 4.491,
+    "end": 4.765
+   },
+   {
+    "t": 4.78,
+    "end": 4.985
+   },
+   {
+    "t": 4.996,
+    "end": 5.168
+   },
+   {
+    "t": 5.177,
+    "end": 5.382
+   },
+   {
+    "t": 5.393,
+    "end": 5.565
+   },
+   {
+    "t": 5.574,
+    "end": 5.779
+   },
+   {
+    "t": 6.013,
+    "end": 6.248
+   },
+   {
+    "t": 6.261,
+    "end": 6.429
+   },
+   {
+    "t": 6.437,
+    "end": 6.605
+   },
+   {
+    "t": 6.614,
+    "end": 6.815
+   },
+   {
+    "t": 6.826,
+    "end": 6.96
+   },
+   {
+    "t": 6.967,
+    "end": 7.202
+   },
+   {
+    "t": 7.215,
+    "end": 7.416
+   },
+   {
+    "t": 7.427,
+    "end": 7.661
+   },
+   {
+    "t": 7.674,
+    "end": 7.875
+   },
+   {
+    "t": 7.886,
+    "end": 8.188
+   },
+   {
+    "t": 8.204,
+    "end": 8.405
+   },
+   {
+    "t": 8.416,
+    "end": 8.583
+   },
+   {
+    "t": 8.592,
+    "end": 8.76
+   },
+   {
+    "t": 8.769,
+    "end": 9.004
+   },
+   {
+    "t": 9.016,
+    "end": 9.251
+   },
+   {
+    "t": 9.263,
+    "end": 9.431
+   },
+   {
+    "t": 9.44,
+    "end": 9.709
+   },
+   {
+    "t": 9.723,
+    "end": 9.924
+   },
+   {
+    "t": 9.935,
+    "end": 10.069
+   },
+   {
+    "t": 10.076,
+    "end": 10.277
+   },
+   {
+    "t": 10.288,
+    "end": 10.489
+   },
+   {
+    "t": 10.5,
+    "end": 10.668
+   },
+   {
+    "t": 10.896,
+    "end": 11.115
+   },
+   {
+    "t": 11.126,
+    "end": 11.418
+   },
+   {
+    "t": 11.433,
+    "end": 11.652
+   },
+   {
+    "t": 11.663,
+    "end": 11.809
+   },
+   {
+    "t": 11.816,
+    "end": 12.144
+   },
+   {
+    "t": 12.161,
+    "end": 12.343
+   },
+   {
+    "t": 12.353,
+    "end": 12.499
+   },
+   {
+    "t": 12.506,
+    "end": 12.834
+   },
+   {
+    "t": 12.851,
+    "end": 13.033
+   },
+   {
+    "t": 13.043,
+    "end": 13.298
+   },
+   {
+    "t": 13.311,
+    "end": 13.529
+   },
+   {
+    "t": 13.541,
+    "end": 13.832
+   },
+   {
+    "t": 13.848,
+    "end": 14.102
+   },
+   {
+    "t": 14.116,
+    "end": 14.262
+   },
+   {
+    "t": 14.269,
+    "end": 14.451
+   },
+   {
+    "t": 14.461,
+    "end": 14.679
+   },
+   {
+    "t": 14.691,
+    "end": 14.909
+   },
+   {
+    "t": 14.921,
+    "end": 15.103
+   },
+   {
+    "t": 15.112,
+    "end": 15.294
+   },
+   {
+    "t": 15.304,
+    "end": 15.522
+   },
+   {
+    "t": 15.534,
+    "end": 15.716
+   },
+   {
+    "t": 15.726,
+    "end": 16.017
+   },
+   {
+    "t": 16.032,
+    "end": 16.287
+   },
+   {
+    "t": 16.3,
+    "end": 16.555
+   },
+   {
+    "t": 16.569,
+    "end": 16.787
+   },
+   {
+    "t": 17.019,
+    "end": 17.273
+   },
+   {
+    "t": 17.286,
+    "end": 17.624
+   },
+   {
+    "t": 17.642,
+    "end": 17.896
+   },
+   {
+    "t": 17.91,
+    "end": 18.206
+   },
+   {
+    "t": 18.221,
+    "end": 18.433
+   },
+   {
+    "t": 18.444,
+    "end": 18.613
+   },
+   {
+    "t": 18.622,
+    "end": 18.876
+   },
+   {
+    "t": 18.89,
+    "end": 19.27
+   },
+   {
+    "t": 19.29,
+    "end": 19.46
+   },
+   {
+    "t": 19.469,
+    "end": 19.765
+   },
+   {
+    "t": 19.78,
+    "end": 20.077
+   },
+   {
+    "t": 20.092,
+    "end": 20.346
+   },
+   {
+    "t": 20.36,
+    "end": 20.529
+   },
+   {
+    "t": 20.538,
+    "end": 20.834
+   },
+   {
+    "t": 20.85,
+    "end": 21.061
+   },
+   {
+    "t": 21.072,
+    "end": 21.411
+   },
+   {
+    "t": 21.429,
+    "end": 21.64
+   },
+   {
+    "t": 21.651,
+    "end": 21.948
+   },
+   {
+    "t": 21.963,
+    "end": 22.132
+   },
+   {
+    "t": 22.141,
+    "end": 22.48
+   },
+   {
+    "t": 22.498,
+    "end": 22.794
+   },
+   {
+    "t": 22.81,
+    "end": 23.106
+   },
+   {
+    "t": 23.121,
+    "end": 23.375
+   },
+   {
+    "t": 23.609,
+    "end": 23.914
+   },
+   {
+    "t": 23.93,
+    "end": 24.083
+   },
+   {
+    "t": 24.091,
+    "end": 24.282
+   },
+   {
+    "t": 24.292,
+    "end": 24.521
+   },
+   {
+    "t": 24.533,
+    "end": 24.724
+   },
+   {
+    "t": 24.734,
+    "end": 25.001
+   },
+   {
+    "t": 25.015,
+    "end": 25.168
+   },
+   {
+    "t": 25.176,
+    "end": 25.367
+   },
+   {
+    "t": 25.377,
+    "end": 25.682
+   },
+   {
+    "t": 25.698,
+    "end": 25.889
+   },
+   {
+    "t": 25.899,
+    "end": 26.319
+   },
+   {
+    "t": 26.341,
+    "end": 26.608
+   },
+   {
+    "t": 26.622,
+    "end": 26.813
+   },
+   {
+    "t": 26.823,
+    "end": 27.205
+   },
+   {
+    "t": 27.225,
+    "end": 27.531
+   },
+   {
+    "t": 27.547,
+    "end": 27.814
+   },
+   {
+    "t": 27.828,
+    "end": 28.172
+   },
+   {
+    "t": 28.19,
+    "end": 28.342
+   },
+   {
+    "t": 28.35,
+    "end": 28.656
+   },
+   {
+    "t": 28.672,
+    "end": 28.863
+   },
+   {
+    "t": 28.873,
+    "end": 29.178
+   },
+   {
+    "t": 29.194,
+    "end": 29.423
+   },
+   {
+    "t": 29.435,
+    "end": 29.588
+   },
+   {
+    "t": 29.596,
+    "end": 29.978
+   },
+   {
+    "t": 29.998,
+    "end": 30.227
+   },
+   {
+    "t": 30.479,
+    "end": 30.484
+   },
+   {
+    "t": 30.484,
+    "end": 30.488
+   },
+   {
+    "t": 30.489,
+    "end": 30.493
+   },
+   {
+    "t": 30.493,
+    "end": 30.499
+   },
+   {
+    "t": 30.499,
+    "end": 30.501
+   },
+   {
+    "t": 30.502,
+    "end": 30.505
+   },
+   {
+    "t": 30.506,
+    "end": 30.509
+   },
+   {
+    "t": 30.639,
+    "end": 31.302
+   },
+   {
+    "t": 31.337,
+    "end": 32.264
+   },
+   {
+    "t": 32.313,
+    "end": 33.373
+   },
+   {
+    "t": 33.569,
+    "end": 33.778
+   },
+   {
+    "t": 33.939,
+    "end": 34.056
+   },
+   {
+    "t": 34.062,
+    "end": 34.218
+   },
+   {
+    "t": 34.226,
+    "end": 34.343
+   },
+   {
+    "t": 34.59,
+    "end": 34.767
+   },
+   {
+    "t": 34.776,
+    "end": 35.023
+   },
+   {
+    "t": 35.036,
+    "end": 35.177
+   },
+   {
+    "t": 35.184,
+    "end": 35.466
+   },
+   {
+    "t": 35.481,
+    "end": 35.622
+   },
+   {
+    "t": 35.629,
+    "end": 35.911
+   },
+   {
+    "t": 35.926,
+    "end": 36.173
+   },
+   {
+    "t": 36.186,
+    "end": 36.327
+   },
+   {
+    "t": 36.334,
+    "end": 36.51
+   },
+   {
+    "t": 36.52,
+    "end": 36.872
+   },
+   {
+    "t": 36.891,
+    "end": 37.243
+   },
+   {
+    "t": 37.262,
+    "end": 37.403
+   },
+   {
+    "t": 37.41,
+    "end": 37.621
+   },
+   {
+    "t": 37.633,
+    "end": 37.809
+   },
+   {
+    "t": 37.818,
+    "end": 38.065
+   },
+   {
+    "t": 38.078,
+    "end": 38.289
+   },
+   {
+    "t": 38.55,
+    "end": 38.798
+   },
+   {
+    "t": 38.811,
+    "end": 39.06
+   },
+   {
+    "t": 39.073,
+    "end": 39.287
+   },
+   {
+    "t": 39.298,
+    "end": 39.582
+   },
+   {
+    "t": 39.597,
+    "end": 39.775
+   },
+   {
+    "t": 39.784,
+    "end": 40.033
+   },
+   {
+    "t": 40.046,
+    "end": 40.331
+   },
+   {
+    "t": 40.346,
+    "end": 40.594
+   },
+   {
+    "t": 40.608,
+    "end": 40.75
+   },
+   {
+    "t": 40.757,
+    "end": 40.971
+   },
+   {
+    "t": 40.982,
+    "end": 41.16
+   },
+   {
+    "t": 41.169,
+    "end": 41.382
+   },
+   {
+    "t": 41.393,
+    "end": 41.5
+   },
+   {
+    "t": 41.506,
+    "end": 41.719
+   },
+   {
+    "t": 41.73,
+    "end": 42.015
+   }
+  ],
+  "heard": [
+   {
+    "w": "Tum",
+    "start": 0.27,
+    "end": 0.441
+   },
+   {
+    "w": "apni",
+    "start": 0.45,
+    "end": 0.656
+   },
+   {
+    "w": "building",
+    "start": 0.667,
+    "end": 1.01
+   },
+   {
+    "w": "ki",
+    "start": 1.028,
+    "end": 1.165
+   },
+   {
+    "w": "lift",
+    "start": 1.172,
+    "end": 1.378
+   },
+   {
+    "w": "mein",
+    "start": 1.388,
+    "end": 1.594
+   },
+   {
+    "w": "ja",
+    "start": 1.605,
+    "end": 1.742
+   },
+   {
+    "w": "rahe",
+    "start": 1.749,
+    "end": 1.955
+   },
+   {
+    "w": "the",
+    "start": 1.966,
+    "end": 2.137
+   },
+   {
+    "w": "ki",
+    "start": 2.146,
+    "end": 2.283
+   },
+   {
+    "w": "achanak",
+    "start": 2.29,
+    "end": 2.599
+   },
+   {
+    "w": "12vein",
+    "start": 2.615,
+    "end": 2.889
+   },
+   {
+    "w": "aur",
+    "start": 2.904,
+    "end": 3.075
+   },
+   {
+    "w": "13vein",
+    "start": 3.084,
+    "end": 3.358
+   },
+   {
+    "w": "floor",
+    "start": 3.373,
+    "end": 3.613
+   },
+   {
+    "w": "ke",
+    "start": 3.625,
+    "end": 3.762
+   },
+   {
+    "w": "beech",
+    "start": 3.77,
+    "end": 4.01
+   },
+   {
+    "w": "ek",
+    "start": 4.022,
+    "end": 4.159
+   },
+   {
+    "w": "zor",
+    "start": 4.166,
+    "end": 4.338
+   },
+   {
+    "w": "ka",
+    "start": 4.347,
+    "end": 4.484
+   },
+   {
+    "w": "jhatka",
+    "start": 4.491,
+    "end": 4.765
+   },
+   {
+    "w": "laga",
+    "start": 4.78,
+    "end": 4.985
+   },
+   {
+    "w": "aur",
+    "start": 4.996,
+    "end": 5.168
+   },
+   {
+    "w": "lift",
+    "start": 5.177,
+    "end": 5.382
+   },
+   {
+    "w": "ruk",
+    "start": 5.393,
+    "end": 5.565
+   },
+   {
+    "w": "gayi",
+    "start": 5.574,
+    "end": 5.779
+   },
+   {
+    "w": "Light",
+    "start": 6.013,
+    "end": 6.248
+   },
+   {
+    "w": "aur",
+    "start": 6.261,
+    "end": 6.429
+   },
+   {
+    "w": "fan",
+    "start": 6.437,
+    "end": 6.605
+   },
+   {
+    "w": "band",
+    "start": 6.614,
+    "end": 6.815
+   },
+   {
+    "w": "ho",
+    "start": 6.826,
+    "end": 6.96
+   },
+   {
+    "w": "chuke",
+    "start": 6.967,
+    "end": 7.202
+   },
+   {
+    "w": "hain",
+    "start": 7.215,
+    "end": 7.416
+   },
+   {
+    "w": "phone",
+    "start": 7.427,
+    "end": 7.661
+   },
+   {
+    "w": "mein",
+    "start": 7.674,
+    "end": 7.875
+   },
+   {
+    "w": "network",
+    "start": 7.886,
+    "end": 8.188
+   },
+   {
+    "w": "nahi",
+    "start": 8.204,
+    "end": 8.405
+   },
+   {
+    "w": "hai",
+    "start": 8.416,
+    "end": 8.583
+   },
+   {
+    "w": "aur",
+    "start": 8.592,
+    "end": 8.76
+   },
+   {
+    "w": "andar",
+    "start": 8.769,
+    "end": 9.004
+   },
+   {
+    "w": "garmi",
+    "start": 9.016,
+    "end": 9.251
+   },
+   {
+    "w": "aur",
+    "start": 9.263,
+    "end": 9.431
+   },
+   {
+    "w": "ghutan",
+    "start": 9.44,
+    "end": 9.709
+   },
+   {
+    "w": "tezi",
+    "start": 9.723,
+    "end": 9.924
+   },
+   {
+    "w": "se",
+    "start": 9.935,
+    "end": 10.069
+   },
+   {
+    "w": "badh",
+    "start": 10.076,
+    "end": 10.277
+   },
+   {
+    "w": "rahi",
+    "start": 10.288,
+    "end": 10.489
+   },
+   {
+    "w": "hai",
+    "start": 10.5,
+    "end": 10.668
+   },
+   {
+    "w": "Bhai",
+    "start": 10.896,
+    "end": 11.115
+   },
+   {
+    "w": "milkar",
+    "start": 11.126,
+    "end": 11.418
+   },
+   {
+    "w": "lift",
+    "start": 11.433,
+    "end": 11.652
+   },
+   {
+    "w": "ka",
+    "start": 11.663,
+    "end": 11.809
+   },
+   {
+    "w": "darwaza",
+    "start": 11.816,
+    "end": 12.144
+   },
+   {
+    "w": "zor",
+    "start": 12.161,
+    "end": 12.343
+   },
+   {
+    "w": "se",
+    "start": 12.353,
+    "end": 12.499
+   },
+   {
+    "w": "kheench",
+    "start": 12.506,
+    "end": 12.834
+   },
+   {
+    "w": "kar",
+    "start": 12.851,
+    "end": 13.033
+   },
+   {
+    "w": "kholo",
+    "start": 13.043,
+    "end": 13.298
+   },
+   {
+    "w": "Agar",
+    "start": 13.311,
+    "end": 13.529
+   },
+   {
+    "w": "12vein",
+    "start": 13.541,
+    "end": 13.832
+   },
+   {
+    "w": "floor",
+    "start": 13.848,
+    "end": 14.102
+   },
+   {
+    "w": "ka",
+    "start": 14.116,
+    "end": 14.262
+   },
+   {
+    "w": "gap",
+    "start": 14.269,
+    "end": 14.451
+   },
+   {
+    "w": "dikh",
+    "start": 14.461,
+    "end": 14.679
+   },
+   {
+    "w": "raha",
+    "start": 14.691,
+    "end": 14.909
+   },
+   {
+    "w": "hai",
+    "start": 14.921,
+    "end": 15.103
+   },
+   {
+    "w": "toh",
+    "start": 15.112,
+    "end": 15.294
+   },
+   {
+    "w": "kood",
+    "start": 15.304,
+    "end": 15.522
+   },
+   {
+    "w": "kar",
+    "start": 15.534,
+    "end": 15.716
+   },
+   {
+    "w": "baahar",
+    "start": 15.726,
+    "end": 16.017
+   },
+   {
+    "w": "nikal",
+    "start": 16.032,
+    "end": 16.287
+   },
+   {
+    "w": "jaate",
+    "start": 16.3,
+    "end": 16.555
+   },
+   {
+    "w": "hain",
+    "start": 16.569,
+    "end": 16.787
+   },
+   {
+    "w": "Nahi",
+    "start": 17.019,
+    "end": 17.273
+   },
+   {
+    "w": "Movies",
+    "start": 17.286,
+    "end": 17.624
+   },
+   {
+    "w": "mein",
+    "start": 17.642,
+    "end": 17.896
+   },
+   {
+    "w": "dekha",
+    "start": 17.91,
+    "end": 18.206
+   },
+   {
+    "w": "hai",
+    "start": 18.221,
+    "end": 18.433
+   },
+   {
+    "w": "na",
+    "start": 18.444,
+    "end": 18.613
+   },
+   {
+    "w": "Upar",
+    "start": 18.622,
+    "end": 18.876
+   },
+   {
+    "w": "ceiling",
+    "start": 18.89,
+    "end": 19.27
+   },
+   {
+    "w": "ka",
+    "start": 19.29,
+    "end": 19.46
+   },
+   {
+    "w": "hatch",
+    "start": 19.469,
+    "end": 19.765
+   },
+   {
+    "w": "kholo",
+    "start": 19.78,
+    "end": 20.077
+   },
+   {
+    "w": "lift",
+    "start": 20.092,
+    "end": 20.346
+   },
+   {
+    "w": "ki",
+    "start": 20.36,
+    "end": 20.529
+   },
+   {
+    "w": "chhat",
+    "start": 20.538,
+    "end": 20.834
+   },
+   {
+    "w": "par",
+    "start": 20.85,
+    "end": 21.061
+   },
+   {
+    "w": "chadho",
+    "start": 21.072,
+    "end": 21.411
+   },
+   {
+    "w": "aur",
+    "start": 21.429,
+    "end": 21.64
+   },
+   {
+    "w": "shaft",
+    "start": 21.651,
+    "end": 21.948
+   },
+   {
+    "w": "se",
+    "start": 21.963,
+    "end": 22.132
+   },
+   {
+    "w": "baahar",
+    "start": 22.141,
+    "end": 22.48
+   },
+   {
+    "w": "nikal",
+    "start": 22.498,
+    "end": 22.794
+   },
+   {
+    "w": "jaate",
+    "start": 22.81,
+    "end": 23.106
+   },
+   {
+    "w": "hain",
+    "start": 23.121,
+    "end": 23.375
+   },
+   {
+    "w": "Paagal",
+    "start": 23.609,
+    "end": 23.914
+   },
+   {
+    "w": "ho",
+    "start": 23.93,
+    "end": 24.083
+   },
+   {
+    "w": "kya",
+    "start": 24.091,
+    "end": 24.282
+   },
+   {
+    "w": "Kisi",
+    "start": 24.292,
+    "end": 24.521
+   },
+   {
+    "w": "bhi",
+    "start": 24.533,
+    "end": 24.724
+   },
+   {
+    "w": "cheez",
+    "start": 24.734,
+    "end": 25.001
+   },
+   {
+    "w": "ko",
+    "start": 25.015,
+    "end": 25.168
+   },
+   {
+    "w": "mat",
+    "start": 25.176,
+    "end": 25.367
+   },
+   {
+    "w": "chhedo",
+    "start": 25.377,
+    "end": 25.682
+   },
+   {
+    "w": "bas",
+    "start": 25.698,
+    "end": 25.889
+   },
+   {
+    "w": "emergency",
+    "start": 25.899,
+    "end": 26.319
+   },
+   {
+    "w": "alarm",
+    "start": 26.341,
+    "end": 26.608
+   },
+   {
+    "w": "aur",
+    "start": 26.622,
+    "end": 26.813
+   },
+   {
+    "w": "intercom",
+    "start": 26.823,
+    "end": 27.205
+   },
+   {
+    "w": "button",
+    "start": 27.225,
+    "end": 27.531
+   },
+   {
+    "w": "dabao",
+    "start": 27.547,
+    "end": 27.814
+   },
+   {
+    "w": "shaanti",
+    "start": 27.828,
+    "end": 28.172
+   },
+   {
+    "w": "se",
+    "start": 28.19,
+    "end": 28.342
+   },
+   {
+    "w": "baitho",
+    "start": 28.35,
+    "end": 28.656
+   },
+   {
+    "w": "aur",
+    "start": 28.672,
+    "end": 28.863
+   },
+   {
+    "w": "rescue",
+    "start": 28.873,
+    "end": 29.178
+   },
+   {
+    "w": "team",
+    "start": 29.194,
+    "end": 29.423
+   },
+   {
+    "w": "ka",
+    "start": 29.435,
+    "end": 29.588
+   },
+   {
+    "w": "intezaar",
+    "start": 29.596,
+    "end": 29.978
+   },
+   {
+    "w": "karo",
+    "start": 29.998,
+    "end": 30.227
+   },
+   {
+    "w": "Andar",
+    "start": 30.479,
+    "end": 30.484
+   },
+   {
+    "w": "saans",
+    "start": 30.484,
+    "end": 30.488
+   },
+   {
+    "w": "lena",
+    "start": 30.489,
+    "end": 30.493
+   },
+   {
+    "w": "mushkil",
+    "start": 30.493,
+    "end": 30.499
+   },
+   {
+    "w": "ho",
+    "start": 30.499,
+    "end": 30.501
+   },
+   {
+    "w": "raha",
+    "start": 30.502,
+    "end": 30.505
+   },
+   {
+    "w": "hai",
+    "start": 30.506,
+    "end": 30.509
+   },
+   {
+    "w": "tum",
+    "start": 30.639,
+    "end": 31.302
+   },
+   {
+    "w": "kiski",
+    "start": 31.337,
+    "end": 32.264
+   },
+   {
+    "w": "sunoge",
+    "start": 32.313,
+    "end": 33.373
+   },
+   {
+    "w": "1",
+    "start": 33.569,
+    "end": 33.778
+   },
+   {
+    "w": "2",
+    "start": 33.939,
+    "end": 34.056
+   },
+   {
+    "w": "ya",
+    "start": 34.062,
+    "end": 34.218
+   },
+   {
+    "w": "3",
+    "start": 34.226,
+    "end": 34.343
+   },
+   {
+    "w": "Yeh",
+    "start": 34.59,
+    "end": 34.767
+   },
+   {
+    "w": "video",
+    "start": 34.776,
+    "end": 35.023
+   },
+   {
+    "w": "un",
+    "start": 35.036,
+    "end": 35.177
+   },
+   {
+    "w": "doston",
+    "start": 35.184,
+    "end": 35.466
+   },
+   {
+    "w": "ko",
+    "start": 35.481,
+    "end": 35.622
+   },
+   {
+    "w": "zaroor",
+    "start": 35.629,
+    "end": 35.911
+   },
+   {
+    "w": "bhejo",
+    "start": 35.926,
+    "end": 36.173
+   },
+   {
+    "w": "jo",
+    "start": 36.186,
+    "end": 36.327
+   },
+   {
+    "w": "roz",
+    "start": 36.334,
+    "end": 36.51
+   },
+   {
+    "w": "high-rise",
+    "start": 36.52,
+    "end": 36.872
+   },
+   {
+    "w": "building",
+    "start": 36.891,
+    "end": 37.243
+   },
+   {
+    "w": "ki",
+    "start": 37.262,
+    "end": 37.403
+   },
+   {
+    "w": "lift",
+    "start": 37.41,
+    "end": 37.621
+   },
+   {
+    "w": "use",
+    "start": 37.633,
+    "end": 37.809
+   },
+   {
+    "w": "karte",
+    "start": 37.818,
+    "end": 38.065
+   },
+   {
+    "w": "hain",
+    "start": 38.078,
+    "end": 38.289
+   },
+   {
+    "w": "Sabse",
+    "start": 38.55,
+    "end": 38.798
+   },
+   {
+    "w": "pehle",
+    "start": 38.811,
+    "end": 39.06
+   },
+   {
+    "w": "sahi",
+    "start": 39.073,
+    "end": 39.287
+   },
+   {
+    "w": "jawaab",
+    "start": 39.298,
+    "end": 39.582
+   },
+   {
+    "w": "aur",
+    "start": 39.597,
+    "end": 39.775
+   },
+   {
+    "w": "wajah",
+    "start": 39.784,
+    "end": 40.033
+   },
+   {
+    "w": "likhne",
+    "start": 40.046,
+    "end": 40.331
+   },
+   {
+    "w": "walon",
+    "start": 40.346,
+    "end": 40.594
+   },
+   {
+    "w": "ka",
+    "start": 40.608,
+    "end": 40.75
+   },
+   {
+    "w": "naam",
+    "start": 40.757,
+    "end": 40.971
+   },
+   {
+    "w": "kal",
+    "start": 40.982,
+    "end": 41.16
+   },
+   {
+    "w": "Part",
+    "start": 41.169,
+    "end": 41.382
+   },
+   {
+    "w": "2",
+    "start": 41.393,
+    "end": 41.5
+   },
+   {
+    "w": "mein",
+    "start": 41.506,
+    "end": 41.719
+   },
+   {
+    "w": "loonga",
+    "start": 41.73,
+    "end": 42.015
+   }
+  ],
+  "audioName": "gyan-05.wav",
+  "offset": 0,
+  "geminiVoices": {
+   "NARRATOR": [
+    "Puck",
+    ""
+   ],
+   "UNCLE": [
+    "Algenib",
+    ""
+   ],
+   "ROHAN": [
+    "Puck",
+    ""
+   ],
+   "PRIYA": [
+    "Kore",
+    ""
+   ]
+  },
+  "placeholderVoices": {
+   "NARRATOR": [
+    "hi+m3",
+    178,
+    45
+   ],
+   "UNCLE": [
+    "hi+m1",
+    165,
+    30
+   ],
+   "ROHAN": [
+    "hi+m2",
+    180,
+    60
+   ],
+   "PRIYA": [
+    "hi+f3",
+    172,
+    62
+   ]
+  },
+  "batch": {
+   "speakers": {
+    "A": {
+     "name": "Aman",
+     "voice": "Puck"
+    },
+    "B": {
+     "name": "Riya",
+     "voice": "Kore"
+    }
+   },
+   "cast": {
+    "NARRATOR": {
+     "speaker": "A",
+     "pitch": 0,
+     "tempo": 0.92
+    },
+    "UNCLE": {
+     "speaker": "A",
+     "pitch": -3,
+     "tempo": 0.92,
+     "gain": 1
+    },
+    "ROHAN": {
+     "speaker": "A",
+     "pitch": 2,
+     "tempo": 1.0
+    },
+    "PRIYA": {
+     "speaker": "B",
+     "pitch": 0,
+     "tempo": 0.92
+    }
+   },
+   "style": "Aman narrates fast, urgent and tense, like a thriller; his line that starts with Bhai is a loud, bossy uncle; his line that starts with Nahi is an excited teenage boy. Riya's line is a young woman who is firm and calm."
+  },
+  "engine": "gemini-batch:1-request",
+  "audioDuration": 44.02
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "lift",
+   "angle": "medium",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_uncle",
+     "x": -1.35,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_rohan",
+     "x": -0.45,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "phone",
+     "held": "phone",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_priya",
+     "x": 0.4,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_tum",
+     "x": 1.05,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Tum at the panel, display counts 10-11-12",
+   "visual": "tum building lift",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "focus": "c_tum",
+   "camX": 640,
+   "camY": -520,
+   "zoom": 0.8,
+   "floorCount": [
+    10,
+    12,
+    1.1
+   ]
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 0,
+    "word": 20
+   },
+   "offset": 0,
+   "place": "lift",
+   "angle": "low",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_uncle",
+     "x": -1.35,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "shocked",
+     "arm": "head",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_rohan",
+     "x": -0.45,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "shocked",
+     "arm": "phone",
+     "held": "phone",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_priya",
+     "x": 0.4,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "shocked",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_tum",
+     "x": 1.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "shocked",
+     "arm": "head",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "THUD, the cabin jolts",
+   "visual": "zor jhatka",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "camX": 0,
+   "zoom": 0.78,
+   "floorText": "12",
+   "fx": {
+    "shake": 0.0,
+    "punch": 0.0
+   },
+   "tilt": -6
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 0,
+    "word": 24
+   },
+   "offset": 0,
+   "place": "shaft",
+   "angle": "wide",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "cabin stuck between floors 12 and 13",
+   "visual": "lift ruk gayi",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "camX": 0,
+   "camY": -1000,
+   "zoom": 0.62
+  },
+  {
+   "id": "s4",
+   "trigger": {
+    "line": 1,
+    "word": 3
+   },
+   "offset": 0,
+   "place": "lift",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "liftdisplay",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "display dies, lights flicker out",
+   "visual": "light fan band",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "fx": {
+    "flicker": 0.4
+   }
+  },
+  {
+   "id": "s5",
+   "trigger": {
+    "line": 1,
+    "word": 7
+   },
+   "offset": 0,
+   "place": "lift",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_rohan",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "phone",
+    "text": "NO NETWORK"
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "phone: no network",
+   "visual": "phone network nahi",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "lightOff": true,
+   "fanOff": true,
+   "heatmeter": true
+  },
+  {
+   "id": "s6",
+   "trigger": {
+    "line": 1,
+    "word": 14
+   },
+   "offset": 0,
+   "place": "lift",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_tum",
+     "x": 1.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "wave",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Tum sweating, fanning himself",
+   "visual": "garmi ghutan badh",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "focus": "c_tum",
+   "tilt": 4,
+   "lightOff": true,
+   "fanOff": true,
+   "heatmeter": true
+  },
+  {
+   "id": "s7",
+   "trigger": {
+    "line": 2,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "lift",
+   "angle": "low",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_uncle",
+     "x": -1.35,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "angry",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_rohan",
+     "x": -0.45,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "phone",
+     "held": "phone",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_priya",
+     "x": 0.4,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_tum",
+     "x": 1.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Uncle: pull the doors open!",
+   "visual": "bhai milkar darwaza kheench",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "focus": "c_uncle",
+   "camX": -500,
+   "tilt": -4,
+   "lightOff": true,
+   "fanOff": true,
+   "heatmeter": true
+  },
+  {
+   "id": "s8",
+   "trigger": {
+    "line": 2,
+    "word": 14
+   },
+   "offset": 0,
+   "place": "lift",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "doorgap",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "door gap: slab and empty shaft below",
+   "visual": "12vein floor gap kood",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "lightOff": true,
+   "fanOff": true,
+   "heatmeter": true
+  },
+  {
+   "id": "s9",
+   "trigger": {
+    "line": 3,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "lift",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_rohan",
+     "x": -0.45,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "wave",
+     "held": "phone",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Rohan: the roof hatch!",
+   "visual": "rohan nahi movies",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "focus": "c_rohan",
+   "tilt": -3,
+   "lightOff": true,
+   "fanOff": true,
+   "heatmeter": true
+  },
+  {
+   "id": "s10",
+   "trigger": {
+    "line": 3,
+    "word": 9
+   },
+   "offset": 0,
+   "place": "lift",
+   "angle": "macro",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "hatch",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "roof hatch",
+   "visual": "ceiling hatch chhat shaft",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "lightOff": true,
+   "fanOff": true,
+   "heatmeter": true
+  },
+  {
+   "id": "s11",
+   "trigger": {
+    "line": 4,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "lift",
+   "angle": "medium",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_uncle",
+     "x": -1.35,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_rohan",
+     "x": -0.45,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "phone",
+     "held": "phone",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_priya",
+     "x": 0.4,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "angry",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_tum",
+     "x": 1.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Priya: touch nothing!",
+   "visual": "priya paagal mat chhedo",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "focus": "c_priya",
+   "camX": 120,
+   "lightOff": true,
+   "fanOff": true,
+   "heatmeter": true
+  },
+  {
+   "id": "s12",
+   "trigger": {
+    "line": 4,
+    "word": 11
+   },
+   "offset": 0,
+   "place": "lift",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "alarm",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "alarm + intercom pressed",
+   "visual": "alarm intercom dabao shaanti rescue",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "lightOff": true,
+   "fanOff": true,
+   "heatmeter": true,
+   "alarmOn": true
+  },
+  {
+   "id": "s13",
+   "trigger": {
+    "line": 5,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "lift",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_tum",
+     "x": 1.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "sweat; 1, 2 or 3",
+   "visual": "saans mushkil tum kiski",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "focus": "c_tum",
+   "camX": 800,
+   "tilt": 5,
+   "lightOff": true,
+   "fanOff": true,
+   "heatmeter": true,
+   "fx": {
+    "punch": 3.09
+   }
+  },
+  {
+   "id": "s14",
+   "trigger": {
+    "line": 6,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "lift",
+   "angle": "wide",
+   "move": "crane",
+   "chars": [
+    {
+     "id": "c_uncle",
+     "x": -1.35,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_rohan",
+     "x": -0.45,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "phone",
+     "held": "phone",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_priya",
+     "x": 0.4,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_tum",
+     "x": 1.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "all four in the dim lift",
+   "visual": "video doston lift",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "camX": 0,
+   "zoom": 0.74,
+   "lightOff": true,
+   "fanOff": true,
+   "heatmeter": true
+  },
+  {
+   "id": "s15",
+   "trigger": {
+    "line": 7,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "lift",
+   "angle": "reaction",
+   "move": "orbit",
+   "chars": [
+    {
+     "id": "c_uncle",
+     "x": -1.35,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_rohan",
+     "x": -0.45,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "thinking",
+     "arm": "phone",
+     "held": "phone",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_priya",
+     "x": 0.4,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_tum",
+     "x": 1.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "comment card, Part 2 tomorrow",
+   "visual": "sahi jawaab wajah part",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "focus": "c_priya",
+   "camX": -100,
+   "zoom": 0.62,
+   "lightOff": true,
+   "fanOff": true,
+   "heatmeter": true
+  },
+  {
+   "id": "s16",
+   "trigger": {
+    "line": 7,
+    "word": 14
+   },
+   "offset": 0.89,
+   "place": "mascot",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "end card",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  }
+ ],
+ "sounds": [
+  {
+   "id": "a_hum",
+   "name": "Lift moving (hum)",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: The Deep Elevator.wav by Arcadium1",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Arcadium1/sounds/316873/",
+   "until": 4.69,
+   "file": "sfx/hum.mp3",
+   "gain": -20.7
+  },
+  {
+   "id": "a_thud",
+   "name": "THUD: the cabin jolts",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 4.44,
+   "source": "Freesound: Heavy Metal Thud on Ground by 7of9Designs",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/7of9Designs/sounds/640204/",
+   "until": "",
+   "file": "sfx/thud.mp3",
+   "gain": -14.1
+  },
+  {
+   "id": "a_stop",
+   "name": "Lift brakes",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 4.59,
+   "source": "Freesound: 3_Lift_STOP.wav by ValentinPetiteau",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/ValentinPetiteau/sounds/564406/",
+   "until": "",
+   "file": "sfx/stop.mp3",
+   "gain": -11.9
+  },
+  {
+   "id": "a_flicker",
+   "name": "Lights flicker out",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 6.91,
+   "source": "Freesound: fluorescent light flickering 1.wav by TemperMode",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/TemperMode/sounds/484157/",
+   "until": 8.41,
+   "file": "sfx/flicker.mp3",
+   "gain": 8.1
+  },
+  {
+   "id": "a_drone",
+   "name": "Low tension drone",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 6.01,
+   "source": "Freesound: Dark Tension Drone by HarmonicMess",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
+   "until": 40.05,
+   "file": "sfx/drone.mp3",
+   "gain": -27.7
+  },
+  {
+   "id": "a_bell",
+   "name": "Alarm bell pressed",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 26.34,
+   "source": "Freesound: fire alarm bell by msx2plus",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/msx2plus/sounds/678345/",
+   "until": 28.14,
+   "file": "sfx/bell.mp3",
+   "gain": -17.9
+  },
+  {
+   "id": "a_breath",
+   "name": "Heavy breathing at 'saans'",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 30.48,
+   "source": "Freesound: Heavy Breathing by Under7dude",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Under7dude/sounds/163383/",
+   "until": 32.68,
+   "file": "sfx/breath.mp3",
+   "gain": -0.6
+  },
+  {
+   "id": "a_sting",
+   "name": "End-card sting",
+   "kind": "gag",
+   "shot": 0,
+   "offset": 42.72,
+   "source": "Freesound: bell ding 1.wav by 5ro4",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/5ro4/sounds/611113/",
+   "until": "",
+   "file": "sfx/sting.mp3",
+   "gain": -8.3
+  }
+ ],
+ "post": {
+  "title": "Lift 12vein floor par phans gayi, tum kiski sunoge?",
+  "caption": "12vein floor par lift achanak ruk gayi! 😱🛗\nLight band, fan band, phone mein network nahi, aur andar ghutan badh rahi hai.\n\n1️⃣ Darwaza kheench kar kholo aur kood kar niklo\n2️⃣ Chhat ke hatch se upar chadh kar niklo\n3️⃣ Alarm + intercom dabao aur rescue ka intezaar karo\n\nTum kiski sunoge? Comment karo: 1, 2 ya 3 + wajah 👇\nSabse pehle sahi jawaab dene walon ka naam kal Part 2 mein!",
+  "description": "1, 2 ya 3? Comment karo wajah ke saath. #gyan #liftsafety #shorts",
+  "hashtags": "#gyan #liftsafety #survivaltips #highrise #reels",
+  "ask": "Ye video un doston ko bhejo jo roz high-rise building ki lift use karte hain!",
+  "coverTime": 0
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ },
+ "hud": {
+  "series": "Gyan ChorDas",
+  "tag": "Gyan #5",
+  "tagIcon": "bulb",
+  "mascot": "bulb",
+  "handle": "@gyan.chordas",
+  "objective": {
+   "text": "LIFT SE SURAKSHIT BAAHAR NIKLO",
+   "from": 0.0
+  },
+  "meter": {
+   "label": "GHUTAN",
+   "keys": [
+    [
+     0,
+     15
+    ],
+    [
+     5.393,
+     20
+    ],
+    [
+     10.896,
+     45
+    ],
+    [
+     23.609,
+     70
+    ],
+    [
+     30.479,
+     85
+    ],
+    [
+     45.015,
+     85
+    ]
+   ]
+  },
+  "options": [
+   {
+    "n": 1,
+    "text": "DARWAZA KHOL KAR KOODO",
+    "at": 11.82,
+    "hi": [
+     [
+      33.569,
+      33.939
+     ]
+    ]
+   },
+   {
+    "n": 2,
+    "text": "CHHAT KE HATCH SE NIKLO",
+    "at": 19.47,
+    "hi": [
+     [
+      33.939,
+      34.226
+     ]
+    ]
+   },
+   {
+    "n": 3,
+    "text": "ALARM DABAO AUR RUKO",
+    "at": 26.34,
+    "hi": [
+     [
+      34.226,
+      35.226
+     ]
+    ]
+   }
+  ],
+  "cards": [
+   {
+    "lines": [
+     "12VEIN FLOOR PAR",
+     "LIFT PHANSI!"
+    ],
+    "accent": "#ff4d4d",
+    "from": 5.39,
+    "to": 6.01,
+    "y": 380,
+    "size": 84
+   },
+   {
+    "lines": [
+     "TUM KISKI SUNOGE?"
+    ],
+    "accent": "#ffd23f",
+    "from": 30.64,
+    "to": 33.57,
+    "y": 380,
+    "size": 80
+   },
+   {
+    "lines": [
+     "1, 2 YA 3?"
+    ],
+    "accent": "#ffd23f",
+    "blink": true,
+    "from": 33.57,
+    "to": 34.59,
+    "y": 380,
+    "size": 110
+   },
+   {
+    "lines": [
+     "COMMENT: 1, 2 YA 3",
+     "+ WAJAH"
+    ],
+    "accent": "#7ee08a",
+    "from": 38.55,
+    "to": 41.17,
+    "y": 380,
+    "size": 70
+   },
+   {
+    "lines": [
+     "PART 2 KAL"
+    ],
+    "accent": "#7ee08a",
+    "from": 41.17,
+    "to": 45.02,
+    "y": 380,
+    "size": 96
+   }
+  ]
+ }
+}

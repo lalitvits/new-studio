@@ -1,0 +1,66 @@
+{
+ "drone": {
+  "id": 826597,
+  "name": "Dark Tension Drone",
+  "username": "HarmonicMess",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
+  "duration": 19.2
+ },
+ "sting": {
+  "id": 611113,
+  "name": "bell ding 1.wav",
+  "username": "5ro4",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/5ro4/sounds/611113/",
+  "duration": 2.51937
+ },
+ "hum": {
+  "id": 316873,
+  "name": "The Deep Elevator.wav",
+  "username": "Arcadium1",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Arcadium1/sounds/316873/",
+  "duration": 6.99603
+ },
+ "stop": {
+  "id": 564406,
+  "name": "3_Lift_STOP.wav",
+  "username": "ValentinPetiteau",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/ValentinPetiteau/sounds/564406/",
+  "duration": 3.86592
+ },
+ "thud": {
+  "id": 640204,
+  "name": "Heavy Metal Thud on Ground",
+  "username": "7of9Designs",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/7of9Designs/sounds/640204/",
+  "duration": 0.748798
+ },
+ "flicker": {
+  "id": 484157,
+  "name": "fluorescent light flickering 1.wav",
+  "username": "TemperMode",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/TemperMode/sounds/484157/",
+  "duration": 5.84387
+ },
+ "bell": {
+  "id": 678345,
+  "name": "fire alarm bell",
+  "username": "msx2plus",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/msx2plus/sounds/678345/",
+  "duration": 7.8487
+ },
+ "breath": {
+  "id": 163383,
+  "name": "Heavy Breathing",
+  "username": "Under7dude",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Under7dude/sounds/163383/",
+  "duration": 4.27
+ }
+}

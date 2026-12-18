@@ -892,9 +892,101 @@ function flat(ctx, layer, t, o) {
 }
 
 
-const PLACES = { room, door, street, shop, office, house, village, carside, underpass, carflood, kitchen, flat };
-const WITH_OVER = new Set(['village', 'carside', 'underpass', 'carflood', 'kitchen', 'flat']);
-const WITH_FAR = new Set(['kitchen', 'flat']);
+
+// ================= Gyan #5 set: inside a stuck lift, and the shaft seen from the side =================
+// lift: o.floorText (display), o.lightOff (dim red emergency light), o.flicker (seconds since the lights start dying),
+//       o.fanOff, o.heat 0-1 (haze + sweat light), o.doorGap 0-1 (doors forced apart)
+function liftLight(o) {
+  if (o.flicker === null || o.flicker === undefined) return o.lightOff ? 0 : 1;
+  const f = o.flicker; if (f < 0) return 1; if (f > 1.2) return 0;
+  return Math.sin(f * 47) > 0.1 ? 1 - f / 1.4 : 0.15;
+}
+function lift(ctx, layer, t, o) {
+  const L = liftLight(o);
+  const heat = clampK(o.heat || 0);
+  if (layer === 'far') {
+    // back wall: brushed steel panels with a mirror and a handrail
+    const g = ctx.createLinearGradient(-1300, 0, 1300, 0); g.addColorStop(0, '#9aa3ad'); g.addColorStop(0.5, '#c9d1d9'); g.addColorStop(1, '#8b939c');
+    ctx.fillStyle = g; ctx.fillRect(-2600, -3000, 5200, 3000);
+    for (let x = -1300; x < 1300; x += 433) { ctx.strokeStyle = 'rgba(40,45,55,0.5)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x, -2300); ctx.lineTo(x, 0); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.08)'; for (let k = 0; k < 30; k++) ctx.fillRect(x + 20 + hash(k + x) * 380, -2300 + hash(k * 3 + x) * 2200, 3, 120); }
+    box(ctx, -520, -1900, 1040, 1150, '#dde8f0', 8, 10); // mirror
+    const mg = ctx.createLinearGradient(-520, -1900, 520, -750); mg.addColorStop(0, 'rgba(255,255,255,0.5)'); mg.addColorStop(0.5, 'rgba(255,255,255,0)'); mg.addColorStop(1, 'rgba(255,255,255,0.25)');
+    ctx.fillStyle = mg; ctx.fillRect(-512, -1892, 1024, 1134);
+    box(ctx, -1250, -760, 2500, 34, '#e9ecef', 5, 16); for (const x of [-1100, 0, 1100]) box(ctx, x - 12, -730, 24, 60, '#adb5bd', 4, 6); // handrail
+    // ceiling with the light panel, fan grille and the escape hatch
+    ctx.fillStyle = '#6c757d'; ctx.fillRect(-2600, -3000, 5200, 700);
+    box(ctx, -700, -2420, 600, 90, L > 0.5 ? '#fffbe6' : '#55524a', 6, 10);
+    ctx.save(); ctx.translate(500, -2380); box(ctx, -110, -50, 220, 100, '#495057', 5, 10);
+    ctx.rotate(o.fanOff ? 0.4 : t * 14); ctx.fillStyle = '#adb5bd'; for (let k = 0; k < 3; k++) { ctx.rotate(Math.PI * 2 / 3); ctx.beginPath(); ctx.ellipse(0, -28, 14, 28, 0, 0, 7); ctx.fill(); } ctx.restore();
+    box(ctx, -1250, -2500, 330, 160, '#5c636a', 5, 6); ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 5; ctx.strokeRect(-1235, -2485, 300, 130);
+  } else if (layer === 'bg') {
+    // floor: dark rubber tiles; side walls in perspective
+    ctx.fillStyle = '#3d4148'; ctx.fillRect(-2600, -40, 5200, 1800);
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 4; for (let x = -2600; x < 2600; x += 120) { ctx.beginPath(); ctx.moveTo(x, -40); ctx.lineTo(x * 1.4, 1700); ctx.stroke(); }
+    for (const sd of [-1, 1]) {
+      ctx.beginPath(); ctx.moveTo(sd * 1300, -2300); ctx.lineTo(sd * 2600, -3000); ctx.lineTo(sd * 2600, 1500); ctx.lineTo(sd * 1300, -40); ctx.closePath();
+      ctx.fillStyle = sd < 0 ? '#7d858f' : '#868e98'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+    }
+  } else if (layer === 'mid') {
+    // button panel + floor display, at the same depth as the people (Tum stands by it)
+    box(ctx, 900, -950, 230, 620, '#ced4da', 6, 10);
+    for (let r = 0; r < 6; r++) for (let k = 0; k < 2; k++) { ctx.beginPath(); ctx.arc(965 + k * 100, -880 + r * 70, 24, 0, 7); ctx.fillStyle = '#f8f9fa'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+      ctx.fillStyle = '#495057'; ctx.font = `900 22px ${'Arial Black'}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(13 - r * 2 - k), 965 + k * 100, -879 + r * 70); }
+    ctx.beginPath(); ctx.arc(965, -430, 32, 0, 7); ctx.fillStyle = o.alarmOn && Math.sin(t * 10) > 0 ? '#ffd23f' : '#f4a261'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.beginPath(); ctx.arc(1065, -430, 32, 0, 7); ctx.fillStyle = '#2a9d8f'; ctx.fill(); ctx.stroke();
+    // floor display above the doors (on the back wall here, in view)
+    box(ctx, 870, -1180, 290, 170, '#111', 6, 12);
+    if (o.floorText) { ctx.fillStyle = '#ff4d2e'; ctx.font = `900 120px ${'Arial Black'}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(o.floorText, 1015, -1095); }
+    // the doors at the front-left edge (seen as the cabin's open side) stay closed: a steel seam on the left wall
+    if (o.doorGap > 0) { // doors forced apart: a dark slit with the floor's concrete edge across it
+      const w = 40 + 300 * clampK(o.doorGap);
+      ctx.fillStyle = '#0b0b10'; ctx.fillRect(-1300 - w / 2, -2000, w, 1960);
+      ctx.fillStyle = '#9c9c9c'; ctx.fillRect(-1300 - w / 2, -900, w, 120);
+    }
+    dust(ctx, t, -1200, 1200, -2200, -200, 10, 'rgba(255,240,200,0.35)');
+  } else if (layer === 'over') {
+    // lights dying: dim + red emergency light, then heat haze
+    const dim = 0.62 * (1 - L);
+    if (dim > 0) { ctx.fillStyle = `rgba(30,5,10,${dim})`; ctx.fillRect(-2600, -3000, 5200, 4600);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; const rg = ctx.createRadialGradient(-1100, -2400, 20, -1100, -2400, 1800);
+      rg.addColorStop(0, `rgba(255,60,40,${0.35 * (1 - L) * (0.85 + 0.15 * Math.sin(t * 3))})`); rg.addColorStop(1, 'rgba(255,60,40,0)'); ctx.fillStyle = rg; ctx.fillRect(-2600, -3000, 5200, 4600); ctx.restore(); }
+    if (heat > 0) { ctx.fillStyle = `rgba(255,140,60,${0.1 * heat})`; ctx.fillRect(-2600, -3000, 5200, 4600);
+      ctx.strokeStyle = `rgba(255,220,180,${0.12 * heat})`; ctx.lineWidth = 6; for (let i = 0; i < 10; i++) { const x = -1800 + i * 380; ctx.beginPath(); for (let y = -2400; y < 0; y += 60) ctx.lineTo(x + Math.sin(y / 120 + t * 4 + i) * 18, y); ctx.stroke(); } }
+  } else if (layer === 'fg') {
+    // door frame edge on the left + a bag on the floor
+    box(ctx, -2400, -3000, 500, 4600, '#6c757d', 8, 0); ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.fillRect(-1950, -3000, 30, 4600);
+    box(ctx, 1500, 160, 380, 260, '#9d4edd', 7, 30); box(ctx, 1600, 100, 180, 80, 'rgba(0,0,0,0)', 7, 30);
+  }
+}
+
+// the shaft from outside: floor slabs 11-14 with their numbers, the cabin stuck between 12 and 13, cables (o.dark)
+function shaft(ctx, layer, t, o) {
+  if (layer === 'bg') {
+    ctx.fillStyle = '#23262d'; ctx.fillRect(-2600, -4000, 5200, 5600);
+    for (let i = 0; i < 4; i++) { const y = 400 - i * 1000, n = 11 + i;
+      box(ctx, -2600, y - 120, 5200, 120, '#6c757d', 6, 0);
+      ctx.fillStyle = '#ffd23f'; ctx.font = `900 170px ${'Arial Black'}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(String(n), -600, y - 330);
+      box(ctx, 700, y - 900, 420, 780, '#3a3f47', 6, 4); // landing door
+    }
+    ctx.strokeStyle = '#adb5bd'; ctx.lineWidth = 10; for (const x of [-120, 0, 120]) { ctx.beginPath(); ctx.moveTo(x, -4000); ctx.lineTo(x, -1350 + Math.sin(t * 2) * 4); ctx.stroke(); }
+  } else if (layer === 'mid') {
+    const sway = Math.sin(t * 1.7) * 6;
+    ctx.save(); ctx.translate(0, sway);
+    box(ctx, -520, -1350, 1040, 1100, '#adb5bd', 8, 10); // the cabin, between the 12 (y=-600) and 13 (y=-1600) slabs
+    box(ctx, -440, -1270, 880, 940, '#1a1c22', 6, 6);
+    ctx.fillStyle = 'rgba(255,60,40,0.35)'; ctx.fillRect(-440, -1270, 880, 940);
+    for (const [x, h] of [[-300, 340], [-110, 300], [90, 330], [270, 360]]) { ctx.beginPath(); ctx.arc(x, -330 - h - 40, 55, 0, 7); ctx.fillStyle = '#0d0e12'; ctx.fill(); ctx.fillRect(x - 60, -330 - h + 20, 120, h); }
+    ctx.restore();
+    ctx.strokeStyle = '#ff4d4d'; ctx.lineWidth = 8; ctx.setLineDash([30, 20]);
+    for (const y of [-600, -1600]) { ctx.beginPath(); ctx.moveTo(-1900, y - 120); ctx.lineTo(1900, y - 120); ctx.stroke(); }
+    ctx.setLineDash([]);
+  }
+}
+
+const PLACES = { room, door, street, shop, office, house, village, carside, underpass, carflood, kitchen, flat, lift, shaft };
+const WITH_OVER = new Set(['village', 'carside', 'underpass', 'carflood', 'kitchen', 'flat', 'lift']);
+const WITH_FAR = new Set(['kitchen', 'flat', 'lift']);
 export const hasFar = (place) => WITH_FAR.has(place);
 export function drawPlace(ctx, place, layer, t, o = {}) {
   if (layer === 'over' && !WITH_OVER.has(place)) return;

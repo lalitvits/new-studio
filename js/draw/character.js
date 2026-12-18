@@ -268,6 +268,14 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
     ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = lw * 0.8;
     ctx.beginPath(); ctx.moveTo(-tw / 2 - 2, P.shoulderY + 4); ctx.lineTo(hw / 2 - 4, P.hipY + 4); ctx.stroke();
   }
+  if (has(c, 'jacket')) { // sleeveless Nehru jacket over the shirt: two front panels in the accent colour, buttons down the middle
+    const gap = back ? 0 : 5;
+    ctx.fillStyle = c.accent;
+    ctx.fillRect(-tw / 2 - 2, P.shoulderY - 2, tw / 2 - gap + 2 + turn * 4, P.torso + 6);
+    ctx.fillRect(gap + turn * 4, P.shoulderY - 2, tw / 2 - gap + 2, P.torso + 6);
+    ctx.fillStyle = shade(c.accent, -0.2); ctx.fillRect(tw / 2 - 7 - turn * 4, P.shoulderY - 2, 9, P.torso + 6);
+    if (!back) { ctx.fillStyle = '#e9c46a'; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(gap + turn * 4 + 1.5, P.shoulderY + 6 + i * 6.5, 1.3, 0, Math.PI * 2); ctx.fill(); } }
+  }
   if (!back) { // hoodie pocket / neckline detail in accent
     ctx.strokeStyle = shade(c.shirt, -0.3); ctx.lineWidth = lw * 0.8;
     ctx.beginPath(); ctx.moveTo(-5 + turn * 4, P.shoulderY + 1); ctx.lineTo(turn * 4, P.shoulderY + 6); ctx.lineTo(5 + turn * 4, P.shoulderY + 1); ctx.stroke();
@@ -277,6 +285,13 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
   if (has(c, 'scarf')) {
     ctx.fillStyle = c.accent; ctx.beginPath(); ctx.ellipse(turn * 2, P.shoulderY + 1, tw * 0.45, 4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.rect(tw * 0.1 + turn * 3, P.shoulderY + 2, 4, 12); ctx.fill(); ctx.stroke();
+  }
+  if (has(c, 'lanyard') && !back) { // office ID card on a lanyard
+    ctx.strokeStyle = '#1d4ed8'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(-tw * 0.22 + turn * 3, P.shoulderY); ctx.lineTo(turn * 4, P.shoulderY + 14); ctx.lineTo(tw * 0.22 + turn * 3, P.shoulderY); ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.6;
+    ctx.beginPath(); ctx.rect(turn * 4 - 4, P.shoulderY + 13, 8, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#1d4ed8'; ctx.fillRect(turn * 4 - 3, P.shoulderY + 14, 6, 2.5);
   }
   if (has(c, 'headphones') && !back) { // headphones resting round the neck: band under the chin, two cups on the collarbones
     ctx.strokeStyle = '#2b2d42'; ctx.lineWidth = 3.2;

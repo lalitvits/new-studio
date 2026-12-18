@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Turnaround · Gyan #5 cast</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap">
+<style>html,body{margin:0;background:#fbf4e8}canvas{display:block}</style></head>
+<body><canvas id="a" width="1200" height="560"></canvas><canvas id="a2" width="1200" height="560"></canvas><canvas id="b" width="1200" height="560"></canvas>
+<script type="module">
+  // Turnarounds of the new characters (front, 3/4, side, back) + the whole Gyan #4 cast side by side, for the style/size audit (RULES 8)
+  import { drawTurnaround } from '../../js/draw/renderer.js';
+  import { drawCharacter, pose } from '../../js/draw/character.js';
+  const p = await (await fetch('cast.json')).json();
+  const ink = p.series.ink, outline = p.series.outline;
+  // the two new characters (Uncle, Priya), then the whole cast
+  drawTurnaround(document.getElementById('a').getContext('2d'), p.characters.find((c) => c.id === 'c_uncle'), ink, outline, 1.0, 'neutral');
+  drawTurnaround(document.getElementById('a2').getContext('2d'), p.characters.find((c) => c.id === 'c_priya'), ink, outline, 1.0, 'neutral');
+  const b = document.getElementById('b').getContext('2d');
+  b.fillStyle = '#fbf4e8'; b.fillRect(0, 0, 1200, 560);
+  p.characters.forEach((c, i) => {
+    const x = 150 + i * 300;
+    drawCharacter(b, c, pose({ view: i % 2 ? 'three' : 'front', facing: 1, expr: 'neutral', t: 1, blink: 0 }), { x, y: 520, height: 430, ink, outline: 3 });
+    b.fillStyle = '#333'; b.font = '800 22px sans-serif'; b.textAlign = 'center'; b.fillText(c.name, x, 550);
+  });
+  window.done = true;
+</script></body></html>
