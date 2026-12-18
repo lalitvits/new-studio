@@ -6,8 +6,10 @@
     python3 render/instagram_publish.py publish/gyan-04 --mode post --draft-id <id>   post a draft made in the last 24 h
 
 Runs in .github/workflows/instagram.yml. Needs two repository secrets (never in files or chat):
-  IG_ACCESS_TOKEN  long-lived Instagram token with instagram_business_content_publish (Instagram API with Instagram Login)
-  IG_USER_ID       the Instagram professional account's user ID
+  IG_ACCESS_TOKEN  either a system-user token from "Instagram API with Unified login" (instagram_content_publish,
+                   never expires; sent to graph.facebook.com) or an Instagram Login token (starts with IG;
+                   instagram_business_content_publish; graph.instagram.com). The host is picked from the token.
+  IG_USER_ID       the Instagram professional account's ID (Business settings → Accounts → Instagram accounts)
 and COVER_URL, a public link to cover.jpg (the workflow builds it from the public repo at the exact commit).
 
 How: Instagram's Content Publishing API. 1) create a REELS container with upload_type=resumable, the caption and
@@ -24,7 +26,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-API = os.environ.get("IG_API", "https://graph.instagram.com/v23.0")
+API = os.environ.get("IG_API", "")  # chosen from the token below when not set
 RUPLOAD = os.environ.get("IG_RUPLOAD", "https://rupload.facebook.com/ig-api-upload/v23.0")
 
 
@@ -62,6 +64,10 @@ def main():
     token, user = os.environ.get("IG_ACCESS_TOKEN", ""), os.environ.get("IG_USER_ID", "")
     if not token or not user:
         sys.exit("Missing secrets: add IG_ACCESS_TOKEN and IG_USER_ID in the repository's Settings → Secrets and variables → Actions.")
+    global API
+    if not API:  # Instagram Login tokens start with "IG"; Facebook Login / Unified login (system user) tokens with "EA"
+        API = "https://graph.instagram.com/v23.0" if token.startswith("IG") else "https://graph.facebook.com/v23.0"
+    print("using", API.split("/")[2])
     meta = json.load(open(os.path.join(folder, "post.json")))
     if meta.get("problems"):
         sys.exit("Fix these first (re-run render/make_post.py): " + "; ".join(meta["problems"]))

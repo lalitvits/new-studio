@@ -115,13 +115,15 @@ You can also run that workflow yourself from the repository's **Actions** tab: p
   Instagram app's drafts; post it from the same workflow within 24 hours with the draft id from the run.
 - **post**: uploaded and posted as a Reel now; the run shows the link.
 
-### One-time setup (about 15 minutes, in a browser)
-1. Make @gyan.chordas a **Professional** account (Instagram app → Settings → Account type and tools → Switch to
-   professional account → Creator or Business).
-2. At developers.facebook.com create an app (type **Business**) and add the **Instagram** product
-   ("API setup with Instagram login").
-3. Under *Generate access tokens*, add the @gyan.chordas account and generate a token. It needs the permission
-   `instagram_business_content_publish`. Copy the **token** and the **Instagram user ID** shown next to it.
-4. In GitHub: repository **Settings → Secrets and variables → Actions → New repository secret**:
-   `IG_ACCESS_TOKEN` = the token, `IG_USER_ID` = the user ID. Never paste the token in a chat or a file.
-5. The token lasts 60 days; generate a new one in the same place and update the secret before it runs out.
+### One-time setup (in a browser, Meta's "Instagram API with Unified login")
+1. @gyan.chordas is a **Professional** account and is added to the business portfolio (business.facebook.com →
+   Settings → Accounts → Instagram accounts).
+2. developers.facebook.com → app **gyan_chordas_ig** (use case "Manage messaging & content on Instagram", business
+   portfolio connected) → Use cases → Customise → **API setup with Unified login**.
+3. **Create new configuration**: system-user access token, expiration **Never**, business asset = the @gyan.chordas
+   Instagram account, permissions incl. `instagram_basic` and `instagram_content_publish`. Generate the token.
+4. GitHub → repository **Settings → Secrets and variables → Actions → New repository secret**:
+   `IG_ACCESS_TOKEN` = the token, `IG_USER_ID` = the Instagram account's ID (Business settings → Accounts →
+   Instagram accounts → @gyan.chordas). Never paste the token in a chat or a file.
+5. The script picks Facebook's or Instagram's API from the token itself, so a 60-day Instagram Login token
+   (starts with "IG") also works; that one must be renewed before it runs out.
