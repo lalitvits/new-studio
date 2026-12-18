@@ -127,3 +127,15 @@ You can also run that workflow yourself from the repository's **Actions** tab: p
    Instagram accounts → @gyan.chordas). Never paste the token in a chat or a file.
 5. The script picks Facebook's or Instagram's API from the token itself, so a 60-day Instagram Login token
    (starts with "IG") also works; that one must be renewed before it runs out.
+
+## Camera paths (learned from a reference Short)
+
+The camera can travel **inside a shot** to whatever is being said, without a cut (face → display, faces → ceiling,
+finger → hatch, hand → button):
+
+- `shot.path = [{x, y, z}, {at, x, y, z, dur}, …]`: world point (x, y) in the frame centre with zoom z; each key is
+  reached over `dur` seconds starting `at` seconds into the shot (smootherstep, light drift between keys).
+- `char.lookUpAt`: from that second the character looks up (pairs with a path that tilts up).
+- `shot.wipe = 'dust'`: a dust / smoke cloud sweeps across instead of the plain dissolve.
+- Keep faces in the lower third when something is about to happen above them; prefer moving the camera to the object
+  over cutting to a separate close-up card.

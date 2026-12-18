@@ -47,6 +47,20 @@ function camFor(p, entry, lt) {
     case 'crane': c.cy += 160 - 300 * u; c.z *= 1.12 - 0.14 * u; break;                  // rises and pulls back
     default: c.cx += Math.sin(lt * 0.7) * 22; c.cy += Math.cos(lt * 0.55) * 14; c.z *= 1 + 0.035 * u; // drift
   }
+  // camera path: the camera travels inside the shot to what is being said (face → ceiling → button), no cut.
+  // s.path = [{at, x, y, z, dur}]: world point (x, y) at the frame centre with zoom z; each key is reached over `dur`
+  // seconds starting at `at` (seconds into the shot), smootherstep; a small drift keeps it alive between keys.
+  if (Array.isArray(s.path) && s.path.length) {
+    const keys = s.path;
+    let v = { x: keys[0].x ?? c.cx, y: keys[0].y ?? c.cy, z: keys[0].z ?? c.z };
+    for (let i = 1; i < keys.length; i++) {
+      const k = keys[i], kk = clamp((lt - (k.at || 0)) / Math.max(0.05, k.dur ?? 0.9), 0, 1);
+      if (kk <= 0) break;
+      const e = sm(kk);
+      v = { x: lerp(v.x, k.x ?? v.x, e), y: lerp(v.y, k.y ?? v.y, e), z: lerp(v.z, k.z ?? v.z, e) };
+    }
+    c.cx = v.x + Math.sin(lt * 0.6) * 14; c.cy = v.y + Math.cos(lt * 0.5) * 10; c.z = v.z * (1 + 0.012 * Math.sin(lt * 0.4));
+  }
   // zoom punch on a shock beat (fx.punch: one time or a list, seconds into the shot)
   const punches = [].concat(s.fx?.punch ?? []);
   for (const pt of punches) { const d = lt - pt; if (d >= 0 && d < 0.7) c.z *= 1 + 0.13 * (d < 0.08 ? d / 0.08 : Math.exp(-(d - 0.08) * 7)); }
@@ -153,7 +167,8 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     const heldText = s.prop.kind === sc.held ? s.prop.text : '';
     const po = pose({
       view: sc.view, facing, expr: sc.expr, arm: sc.arm, armT: sc.arm === 'down' ? 1 : ease.antic(gestT), held: sc.held || 'none',
-      heldText, talk, blink: sc.expr === 'shocked' && lt < 1 ? 0 : life.blink, lookX, lookY: life.lookY,
+      heldText, talk, blink: sc.expr === 'shocked' && lt < 1 ? 0 : life.blink, lookX: sc.lookUpAt !== undefined && lt >= sc.lookUpAt ? lookX * 0.3 : lookX,
+      lookY: sc.lookUpAt !== undefined && lt >= sc.lookUpAt ? -1.8 : life.lookY,
       tilt: life.sway * 0.4 + talk * 0.15, lean: moving ? 0.3 : 0,
       walk: moving ? 1 : 0, walkPhase: lt * (sc.runTo ? 14 : 9), squash, browPop, t,
     });
@@ -265,6 +280,16 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
   }
   ctx.restore();
   if (s.rain) drawRain(ctx, S, t, s.rain === true ? 1 : s.rain);
+  if (s.wipe === 'dust' && lt > -0.35 && lt < 0.7) { // a dust / smoke cloud sweeps across instead of a plain dissolve
+    const k = (lt + 0.35) / 1.05;
+    ctx.setTransform(S, 0, 0, S, 0, 0);
+    for (let i = 0; i < 16; i++) {
+      const px = -500 + k * 2100 + (i % 4) * 160 - i * 40, py = 150 + i * 115 + Math.sin(i * 2.1) * 60, r = 260 + (i % 5) * 60;
+      ctx.globalAlpha = Math.sin(Math.PI * clamp(k, 0, 1)) * 0.95;
+      ctx.fillStyle = i % 2 ? '#d8cbb4' : '#c4b59c'; ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
   // vignette
   ctx.save(); ctx.setTransform(S, 0, 0, S, 0, 0);
   const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.75);

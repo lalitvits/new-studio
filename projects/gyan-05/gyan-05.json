@@ -1824,7 +1824,7 @@
    "offset": 0,
    "place": "lift",
    "angle": "medium",
-   "move": "dolly-in",
+   "move": "drift",
    "chars": [
     {
      "id": "c_uncle",
@@ -1868,7 +1868,8 @@
      "arm": "point",
      "held": "none",
      "look": 0,
-     "facing": 1
+     "facing": 1,
+     "lookUpAt": 0.9
     }
    ],
    "prop": {
@@ -1877,19 +1878,29 @@
    },
    "sign": "",
    "signX": -0.48,
-   "action": "Tum at the panel, display counts 10-11-12",
+   "action": "close on Tum; he looks up, camera tilts up to the display counting",
    "visual": "tum building lift",
    "fg": "",
    "bg": "",
    "light": "day",
-   "focus": "c_tum",
-   "camX": 640,
-   "camY": -520,
-   "zoom": 0.8,
    "floorCount": [
     10,
     12,
     1.1
+   ],
+   "path": [
+    {
+     "x": 560,
+     "y": -600,
+     "z": 1.9
+    },
+    {
+     "at": 0.9,
+     "x": 820,
+     "y": -860,
+     "z": 1.25,
+     "dur": 1.5
+    }
    ]
   },
   {
@@ -1901,7 +1912,7 @@
    "offset": 0,
    "place": "lift",
    "angle": "low",
-   "move": "push-in",
+   "move": "drift",
    "chars": [
     {
      "id": "c_uncle",
@@ -1954,14 +1965,29 @@
    },
    "sign": "",
    "signX": -0.48,
-   "action": "THUD, the cabin jolts",
+   "action": "THUD: the camera drops with the cabin",
    "visual": "zor jhatka",
    "fg": "",
    "bg": "",
    "light": "day",
-   "camX": 0,
-   "zoom": 0.78,
    "floorText": "12",
+   "path": [
+    {
+     "x": 0,
+     "y": -760,
+     "z": 0.95
+    },
+    {
+     "at": 0.04,
+     "y": -430,
+     "dur": 0.16
+    },
+    {
+     "at": 0.35,
+     "y": -600,
+     "dur": 0.6
+    }
+   ],
    "fx": {
     "shake": 0.0,
     "punch": 0.0
@@ -1977,7 +2003,7 @@
    "offset": 0,
    "place": "shaft",
    "angle": "wide",
-   "move": "push-in",
+   "move": "drift",
    "chars": [],
    "prop": {
     "kind": "none",
@@ -1990,42 +2016,114 @@
    "fg": "",
    "bg": "",
    "light": "day",
-   "camX": 0,
-   "camY": -1000,
-   "zoom": 0.62
+   "path": [
+    {
+     "x": 0,
+     "y": -1100,
+     "z": 0.55
+    },
+    {
+     "at": 0.1,
+     "z": 0.72,
+     "dur": 2.5
+    }
+   ]
   },
   {
    "id": "s4",
    "trigger": {
     "line": 1,
-    "word": 3
+    "word": 0
    },
    "offset": 0,
    "place": "lift",
-   "angle": "macro",
-   "move": "push-in",
-   "chars": [],
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_uncle",
+     "x": -1.35,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "lookUpAt": 0.2
+    },
+    {
+     "id": "c_rohan",
+     "x": -0.45,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "phone",
+     "held": "phone",
+     "look": 0,
+     "facing": 1,
+     "lookUpAt": 0.2
+    },
+    {
+     "id": "c_priya",
+     "x": 0.4,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "lookUpAt": 0.2
+    },
+    {
+     "id": "c_tum",
+     "x": 1.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "lookUpAt": 0.2
+    }
+   ],
    "prop": {
-    "kind": "liftdisplay",
-    "text": "",
-    "noHand": true
+    "kind": "none",
+    "text": ""
    },
    "sign": "",
    "signX": -0.48,
-   "action": "display dies, lights flicker out",
+   "action": "tilt up to the ceiling: light dies, fan stops",
    "visual": "light fan band",
    "fg": "",
    "bg": "",
    "light": "day",
+   "heatmeter": true,
+   "path": [
+    {
+     "x": 0,
+     "y": -620,
+     "z": 1.0
+    },
+    {
+     "at": 0.1,
+     "x": 0,
+     "y": -2050,
+     "z": 0.92,
+     "dur": 0.9
+    }
+   ],
    "fx": {
-    "flicker": 0.4
+    "flicker": 0.6
    }
   },
   {
    "id": "s5",
    "trigger": {
     "line": 1,
-    "word": 7
+    "word": 9
    },
    "offset": 0,
    "place": "lift",
@@ -2067,7 +2165,7 @@
    "offset": 0,
    "place": "lift",
    "angle": "closeup",
-   "move": "dolly-in",
+   "move": "drift",
    "chars": [
     {
      "id": "c_tum",
@@ -2087,16 +2185,27 @@
    },
    "sign": "",
    "signX": -0.48,
-   "action": "Tum sweating, fanning himself",
+   "action": "Tum sweating, low in frame",
    "visual": "garmi ghutan badh",
    "fg": "",
    "bg": "",
    "light": "day",
-   "focus": "c_tum",
    "tilt": 4,
    "lightOff": true,
    "fanOff": true,
-   "heatmeter": true
+   "heatmeter": true,
+   "path": [
+    {
+     "x": 650,
+     "y": -900,
+     "z": 1.5
+    },
+    {
+     "at": 0.2,
+     "z": 1.8,
+     "dur": 2.5
+    }
+   ]
   },
   {
    "id": "s7",
@@ -2107,7 +2216,7 @@
    "offset": 0,
    "place": "lift",
    "angle": "low",
-   "move": "push-in",
+   "move": "drift",
    "chars": [
     {
      "id": "c_uncle",
@@ -2160,17 +2269,29 @@
    },
    "sign": "",
    "signX": -0.48,
-   "action": "Uncle: pull the doors open!",
+   "action": "Uncle points; camera follows to the doors",
    "visual": "bhai milkar darwaza kheench",
    "fg": "",
    "bg": "",
    "light": "day",
-   "focus": "c_uncle",
-   "camX": -500,
    "tilt": -4,
    "lightOff": true,
    "fanOff": true,
-   "heatmeter": true
+   "heatmeter": true,
+   "path": [
+    {
+     "x": -600,
+     "y": -640,
+     "z": 1.35
+    },
+    {
+     "at": 0.92,
+     "x": -950,
+     "y": -700,
+     "z": 1.12,
+     "dur": 1.0
+    }
+   ]
   },
   {
    "id": "s8",
@@ -2208,8 +2329,19 @@
    "offset": 0,
    "place": "lift",
    "angle": "closeup",
-   "move": "dolly-in",
+   "move": "drift",
    "chars": [
+    {
+     "id": "c_uncle",
+     "x": -1.35,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
     {
      "id": "c_rohan",
      "x": -0.45,
@@ -2219,7 +2351,30 @@
      "arm": "wave",
      "held": "phone",
      "look": 0,
-     "facing": 1
+     "facing": 1,
+     "lookUpAt": 1.6
+    },
+    {
+     "id": "c_priya",
+     "x": 0.4,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_tum",
+     "x": 1.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
     }
    ],
    "prop": {
@@ -2228,46 +2383,38 @@
    },
    "sign": "",
    "signX": -0.48,
-   "action": "Rohan: the roof hatch!",
-   "visual": "rohan nahi movies",
+   "action": "Rohan points up; camera to the hatch and back",
+   "visual": "rohan nahi movies ceiling hatch chhat shaft",
    "fg": "",
    "bg": "",
    "light": "day",
-   "focus": "c_rohan",
-   "tilt": -3,
    "lightOff": true,
    "fanOff": true,
-   "heatmeter": true
+   "heatmeter": true,
+   "path": [
+    {
+     "x": -234,
+     "y": -620,
+     "z": 1.8
+    },
+    {
+     "at": 1.6,
+     "x": -1000,
+     "y": -2250,
+     "z": 1.25,
+     "dur": 0.9
+    },
+    {
+     "at": 3.07,
+     "x": -350,
+     "y": -700,
+     "z": 1.0,
+     "dur": 1.0
+    }
+   ]
   },
   {
    "id": "s10",
-   "trigger": {
-    "line": 3,
-    "word": 9
-   },
-   "offset": 0,
-   "place": "lift",
-   "angle": "macro",
-   "move": "drift",
-   "chars": [],
-   "prop": {
-    "kind": "hatch",
-    "text": "",
-    "noHand": true
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "roof hatch",
-   "visual": "ceiling hatch chhat shaft",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "lightOff": true,
-   "fanOff": true,
-   "heatmeter": true
-  },
-  {
-   "id": "s11",
    "trigger": {
     "line": 4,
     "word": 0
@@ -2340,24 +2487,46 @@
    "heatmeter": true
   },
   {
-   "id": "s12",
+   "id": "s11",
    "trigger": {
     "line": 4,
-    "word": 11
+    "word": 9
    },
    "offset": 0,
    "place": "lift",
-   "angle": "macro",
-   "move": "push-in",
-   "chars": [],
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_priya",
+     "x": 0.95,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": -0.2,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
    "prop": {
-    "kind": "alarm",
-    "text": "",
-    "noHand": true
+    "kind": "none",
+    "text": ""
    },
    "sign": "",
    "signX": -0.48,
-   "action": "alarm + intercom pressed",
+   "action": "camera follows Priya's hand to the alarm button",
    "visual": "alarm intercom dabao shaanti rescue",
    "fg": "",
    "bg": "",
@@ -2365,10 +2534,24 @@
    "lightOff": true,
    "fanOff": true,
    "heatmeter": true,
-   "alarmOn": true
+   "alarmOn": true,
+   "path": [
+    {
+     "x": 500,
+     "y": -620,
+     "z": 1.35
+    },
+    {
+     "at": 0.24,
+     "x": 800,
+     "y": -520,
+     "z": 1.6,
+     "dur": 0.9
+    }
+   ]
   },
   {
-   "id": "s13",
+   "id": "s12",
    "trigger": {
     "line": 5,
     "word": 0
@@ -2376,7 +2559,7 @@
    "offset": 0,
    "place": "lift",
    "angle": "closeup",
-   "move": "dolly-in",
+   "move": "drift",
    "chars": [
     {
      "id": "c_tum",
@@ -2401,18 +2584,28 @@
    "fg": "",
    "bg": "",
    "light": "day",
-   "focus": "c_tum",
-   "camX": 800,
    "tilt": 5,
    "lightOff": true,
    "fanOff": true,
    "heatmeter": true,
    "fx": {
     "punch": 3.09
-   }
+   },
+   "path": [
+    {
+     "x": 780,
+     "y": -880,
+     "z": 1.35
+    },
+    {
+     "at": 0.1,
+     "z": 1.7,
+     "dur": 3.0
+    }
+   ]
   },
   {
-   "id": "s14",
+   "id": "s13",
    "trigger": {
     "line": 6,
     "word": 0
@@ -2485,7 +2678,7 @@
    "heatmeter": true
   },
   {
-   "id": "s15",
+   "id": "s14",
    "trigger": {
     "line": 7,
     "word": 0
@@ -2559,7 +2752,7 @@
    "heatmeter": true
   },
   {
-   "id": "s16",
+   "id": "s15",
    "trigger": {
     "line": 7,
     "word": 14

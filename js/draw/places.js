@@ -916,10 +916,6 @@ function lift(ctx, layer, t, o) {
     box(ctx, -1250, -760, 2500, 34, '#e9ecef', 5, 16); for (const x of [-1100, 0, 1100]) box(ctx, x - 12, -730, 24, 60, '#adb5bd', 4, 6); // handrail
     // ceiling with the light panel, fan grille and the escape hatch
     ctx.fillStyle = '#6c757d'; ctx.fillRect(-2600, -3000, 5200, 700);
-    box(ctx, -700, -2420, 600, 90, L > 0.5 ? '#fffbe6' : '#55524a', 6, 10);
-    ctx.save(); ctx.translate(500, -2380); box(ctx, -110, -50, 220, 100, '#495057', 5, 10);
-    ctx.rotate(o.fanOff ? 0.4 : t * 14); ctx.fillStyle = '#adb5bd'; for (let k = 0; k < 3; k++) { ctx.rotate(Math.PI * 2 / 3); ctx.beginPath(); ctx.ellipse(0, -28, 14, 28, 0, 0, 7); ctx.fill(); } ctx.restore();
-    box(ctx, -1250, -2500, 330, 160, '#5c636a', 5, 6); ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 5; ctx.strokeRect(-1235, -2485, 300, 130);
   } else if (layer === 'bg') {
     // floor: dark rubber tiles; side walls in perspective
     ctx.fillStyle = '#3d4148'; ctx.fillRect(-2600, -40, 5200, 1800);
@@ -929,6 +925,16 @@ function lift(ctx, layer, t, o) {
       ctx.fillStyle = sd < 0 ? '#7d858f' : '#868e98'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
     }
   } else if (layer === 'mid') {
+    // ceiling: light panel (dies with the lights), fan (stops), the escape hatch; same depth as the people so the
+    // camera can tilt up to them exactly
+    ctx.fillStyle = '#5a6168'; ctx.fillRect(-1300, -2600, 2600, 260);
+    box(ctx, -700, -2420, 600, 90, L > 0.5 ? '#fffbe6' : '#55524a', 6, 10);
+    if (L > 0.5) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const lg = ctx.createLinearGradient(0, -2330, 0, -1700); lg.addColorStop(0, `rgba(255,250,220,${0.35 * L})`); lg.addColorStop(1, 'rgba(255,250,220,0)'); ctx.fillStyle = lg; ctx.beginPath(); ctx.moveTo(-700, -2330); ctx.lineTo(-100, -2330); ctx.lineTo(150, -1700); ctx.lineTo(-950, -1700); ctx.fill(); ctx.restore(); }
+    ctx.save(); ctx.translate(500, -2380); box(ctx, -130, -60, 260, 120, '#495057', 5, 10);
+    const fanStop = o.fanOff || (o.flicker !== null && o.flicker !== undefined && o.flicker > 0.8); // the fan dies with the lights
+    ctx.rotate(fanStop ? 0.4 : t * 14); ctx.fillStyle = '#adb5bd'; for (let k = 0; k < 3; k++) { ctx.rotate(Math.PI * 2 / 3); ctx.beginPath(); ctx.ellipse(0, -32, 16, 32, 0, 0, 7); ctx.fill(); } ctx.restore();
+    box(ctx, -1250, -2520, 360, 180, '#495057', 6, 6); ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 5; ctx.strokeRect(-1232, -2502, 324, 144);
+    ctx.fillStyle = '#ffd23f'; ctx.font = `900 34px ${'Arial Black'}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('HATCH', -1070, -2430);
     // button panel + floor display, at the same depth as the people (Tum stands by it)
     box(ctx, 900, -950, 230, 620, '#ced4da', 6, 10);
     for (let r = 0; r < 6; r++) for (let k = 0; k < 2; k++) { ctx.beginPath(); ctx.arc(965 + k * 100, -880 + r * 70, 24, 0, 7); ctx.fillStyle = '#f8f9fa'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();

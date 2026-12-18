@@ -123,46 +123,63 @@ def main():
 
     dark = dict(lightOff=True, fanOff=True, heatmeter=True)
     jh, ruk = W(0, "jhatka"), W(0, "ruk")
-    # 1 frame 0: Tum by the panel, the display counts up to 12
-    shot(0, 0, "medium", "dolly-in", four("neutral", c_tum={"expr": "neutral", "arm": "point", "facing": 1, "x": 1.05}), focus="c_tum", camX=640, camY=-520, zoom=0.8, floorCount=[10, 12, 1.1],
-         action="Tum at the panel, display counts 10-11-12", visual="tum building lift")
-    # 2 THUD
-    shot(0, jh, "low", "push-in", four("shocked", c_tum={"arm": "head"}, c_uncle={"arm": "head"}), camX=0, zoom=0.78, floorText="12",
-         fx={"shake": 0.0, "punch": 0.0}, tilt=-6, action="THUD, the cabin jolts", visual="zor jhatka")
-    # 3 the shaft cut-away: stuck between 12 and 13
-    shot(0, ruk, "wide", "push-in", [], place="shaft", camX=0, camY=-1000, zoom=0.62, action="cabin stuck between floors 12 and 13", visual="lift ruk gayi")
-    # 4 the display dies, lights go out
-    shot(1, W(1, "band"), "macro", "push-in", [], prop=dict(kind="liftdisplay", text="", noHand=True), fx={"flicker": 0.4}, action="display dies, lights flicker out",
-         visual="light fan band")
+    # Camera language from the reference analysis: the camera travels INSIDE the shot to what is being said
+    # (gaze up → display, lights → ceiling, finger → hatch, hand → alarm), faces low with headroom, few cut-aways.
+    # Key points in the lift (world units): Tum's face (546, -580), display (1015, -1095), alarm (965, -430),
+    # ceiling light (-400, -2375), fan (500, -2380), hatch (-1070, -2430).
+    look = round(at(0, W(0, "lift")) - at(0, 0), 2)
+    # 1 frame 0: close on Tum's face; he looks up and the camera tilts up with him to the display counting 10-11-12
+    shot(0, 0, "medium", "drift", four("neutral", c_tum={"expr": "neutral", "arm": "point", "facing": 1, "x": 1.05, "lookUpAt": look}),
+         floorCount=[10, 12, 1.1], path=[dict(x=560, y=-600, z=1.9), dict(at=look, x=820, y=-860, z=1.25, dur=1.5)],
+         action="close on Tum; he looks up, camera tilts up to the display counting", visual="tum building lift")
+    # 2 THUD: the camera drops with the cabin, shake + punch
+    shot(0, jh, "low", "drift", four("shocked", c_tum={"arm": "head"}, c_uncle={"arm": "head"}), floorText="12",
+         path=[dict(x=0, y=-760, z=0.95), dict(at=0.04, y=-430, dur=0.16), dict(at=0.35, y=-600, dur=0.6)],
+         fx={"shake": 0.0, "punch": 0.0}, tilt=-6, action="THUD: the camera drops with the cabin", visual="zor jhatka")
+    # 3 the shaft cut-away: stuck between 12 and 13 (slow push toward the cabin)
+    shot(0, ruk, "wide", "drift", [], place="shaft", path=[dict(x=0, y=-1100, z=0.55), dict(at=0.1, z=0.72, dur=2.5)],
+         action="cabin stuck between floors 12 and 13", visual="lift ruk gayi")
+    # 4 everyone looks up; the camera tilts up from the faces to the ceiling: the light flickers out, the fan stops
+    band = round(at(1, W(1, "band")) - at(1, 0), 2)
+    shot(1, 0, "medium", "drift", four("scared", **{k: {"lookUpAt": 0.2} for k in ("c_uncle", "c_rohan", "c_priya", "c_tum")}), heatmeter=True,
+         path=[dict(x=0, y=-620, z=1.0), dict(at=0.1, x=0, y=-2050, z=0.92, dur=0.9)], fx={"flicker": band},
+         action="tilt up to the ceiling: light dies, fan stops", visual="light fan band")
     # 5 no network
-    shot(1, W(1, "phone"), "macro", "push-in", [sc("c_rohan")], prop=dict(kind="phone", text="NO NETWORK"), **dark, action="phone: no network",
+    shot(1, W(1, "network"), "macro", "push-in", [sc("c_rohan")], prop=dict(kind="phone", text="NO NETWORK"), **dark, action="phone: no network",
          visual="phone network nahi")
-    # 6 Tum sweating
-    shot(1, W(1, "garmi"), "closeup", "dolly-in", [sc("c_tum", x=1.25, facing=-1, expr="scared", arm="wave")], focus="c_tum", tilt=4, **dark,
-         action="Tum sweating, fanning himself", visual="garmi ghutan badh")
-    # 7 Uncle grabs the doors
-    shot(2, 0, "low", "push-in", four("scared", c_uncle={"expr": "angry", "arm": "point", "facing": -1}), focus="c_uncle", camX=-500, tilt=-4, **dark,
-         action="Uncle: pull the doors open!", visual="bhai milkar darwaza kheench")
+    # 6 Tum sweating: face in the lower third, the dark ceiling above
+    shot(1, W(1, "garmi"), "closeup", "drift", [sc("c_tum", x=1.25, facing=-1, expr="scared", arm="wave")], tilt=4, **dark,
+         path=[dict(x=650, y=-900, z=1.5), dict(at=0.2, z=1.8, dur=2.5)], action="Tum sweating, low in frame", visual="garmi ghutan badh")
+    # 7 Uncle: from his face, the camera follows his point to the door seam
+    darw = round(at(2, W(2, "darwaza")) - at(2, 0), 2)
+    shot(2, 0, "low", "drift", four("scared", c_uncle={"expr": "angry", "arm": "point", "facing": -1}), tilt=-4, **dark,
+         path=[dict(x=-600, y=-640, z=1.35), dict(at=darw, x=-950, y=-700, z=1.12, dur=1.0)], action="Uncle points; camera follows to the doors",
+         visual="bhai milkar darwaza kheench")
     # 8 the gap: floor slab and a black drop
     shot(2, W(2, "gap"), "macro", "push-in", [], prop=dict(kind="doorgap", text="", noHand=True), **dark, action="door gap: slab and empty shaft below",
          visual="12vein floor gap kood")
-    # 9 Rohan points up
-    shot(3, 0, "closeup", "dolly-in", [sc("c_rohan", x=-0.45, facing=1, expr="happy", arm="wave", held="phone")], focus="c_rohan", tilt=-3, **dark,
-         action="Rohan: the roof hatch!", visual="rohan nahi movies")
-    # 10 the hatch
-    shot(3, W(3, "hatch"), "macro", "drift", [], prop=dict(kind="hatch", text="", noHand=True), **dark, action="roof hatch", visual="ceiling hatch chhat shaft")
-    # 11 Priya stops them
+    # 9 Rohan: his finger goes up, the camera follows it to the real hatch in the ceiling, then back down to them
+    up = round(at(3, W(3, "Upar")) - at(3, 0), 2)
+    back = round(at(3, W(3, "lift")) - at(3, 0), 2)
+    shot(3, 0, "closeup", "drift", four("scared", c_rohan={"expr": "happy", "arm": "wave", "lookUpAt": up}), **dark,
+         path=[dict(x=-234, y=-620, z=1.8), dict(at=up, x=-1000, y=-2250, z=1.25, dur=0.9), dict(at=back, x=-350, y=-700, z=1.0, dur=1.0)],
+         action="Rohan points up; camera to the hatch and back", visual="rohan nahi movies ceiling hatch chhat shaft")
+    # 10 Priya stops them
     shot(4, 0, "medium", "push-in", four("scared", c_priya={"expr": "angry", "arm": "point", "facing": -1}), focus="c_priya", camX=120, **dark,
          action="Priya: touch nothing!", visual="priya paagal mat chhedo")
-    # 12 alarm + intercom
-    shot(4, W(4, "alarm"), "macro", "push-in", [], prop=dict(kind="alarm", text="", noHand=True), **dark, alarmOn=True, action="alarm + intercom pressed",
-         visual="alarm intercom dabao shaanti rescue")
-    # 13 the freeze on Tum
-    shot(5, 0, "closeup", "dolly-in", [sc("c_tum", x=1.25, facing=1, expr="scared", arm="point")], focus="c_tum", camX=800, tilt=5, **dark,
-         fx={"punch": rel(5, 10, 5, 0)}, action="sweat; 1, 2 or 3", visual="saans mushkil tum kiski")
-    # 14 the four of them in the dim lift
+    # 11 Priya turns to the panel; the camera follows her hand to the ALARM button, which starts blinking
+    bas = W(4, "bas")
+    alm = round(at(4, W(4, "alarm")) - at(4, bas), 2)
+    shot(4, bas, "medium", "drift", [sc("c_priya", x=0.95, facing=1, expr="neutral", arm="point"), sc("c_tum", x=-0.2, facing=1, expr="scared")], **dark,
+         alarmOn=True, path=[dict(x=500, y=-620, z=1.35), dict(at=max(0.1, alm - 0.4), x=800, y=-520, z=1.6, dur=0.9)],
+         action="camera follows Priya's hand to the alarm button", visual="alarm intercom dabao shaanti rescue")
+    # 12 the freeze on Tum: face low, panel and display above, slow push
+    shot(5, 0, "closeup", "drift", [sc("c_tum", x=1.25, facing=1, expr="scared", arm="point")], tilt=5, **dark,
+         fx={"punch": rel(5, 10, 5, 0)}, path=[dict(x=780, y=-880, z=1.35), dict(at=0.1, z=1.7, dur=3.0)],
+         action="sweat; 1, 2 or 3", visual="saans mushkil tum kiski")
+    # 13 the four of them in the dim lift
     shot(6, 0, "wide", "crane", four("scared"), camX=0, zoom=0.74, **dark, action="all four in the dim lift", visual="video doston lift")
-    # 15 comment card, Part 2
+    # 14 comment card, Part 2
     shot(7, 0, "reaction", "orbit", four("thinking"), focus="c_priya", camX=-100, zoom=0.62, **dark, action="comment card, Part 2 tomorrow", visual="sahi jawaab wajah part")
     shot(7, len(words[7]) - 1, "medium", "drift", [], place="mascot", offset=round(end_t - at(7, len(words[7]) - 1) + 0.6, 2),
          action="end card", visual="")
