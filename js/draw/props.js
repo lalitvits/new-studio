@@ -41,6 +41,24 @@ export function cssFont(f) {
 export function setFont(f) { FONT = cssFont(f); }
 
 // size: overall height in px of the prop at this zoom; t: seconds for little animations
+// small flame tongues for props (a burning kadhai in a hand or a macro)
+function miniFlames(ctx, x, y, w, hgt, t) {
+  if (hgt <= 0) return;
+  const n = 7;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const gl = ctx.createRadialGradient(x, y - hgt * 0.4, 2, x, y - hgt * 0.4, Math.max(w, hgt) * 0.8);
+  gl.addColorStop(0, 'rgba(255,170,60,0.45)'); gl.addColorStop(1, 'rgba(255,120,30,0)'); ctx.fillStyle = gl; ctx.fillRect(x - w * 1.5, y - hgt * 1.6, w * 3, hgt * 2);
+  ctx.restore();
+  for (let pass = 0; pass < 2; pass++) for (let i = 0; i < n; i++) {
+    const u = (i + 0.5) / n, cx = x - w / 2 + u * w, edge = Math.sin(u * Math.PI);
+    const th = hgt * (0.4 + 0.6 * edge) * (0.8 + 0.2 * Math.sin(t * 9 + i * 2.1)) * (pass ? 0.6 : 1), tw = (w / n) * (pass ? 0.7 : 1.1), sw = Math.sin(t * 5 + i) * th * 0.15;
+    const g = ctx.createLinearGradient(0, y, 0, y - th);
+    if (pass) { g.addColorStop(0, '#fffbe0'); g.addColorStop(0.5, '#ffe066'); g.addColorStop(1, 'rgba(255,170,40,0)'); } else { g.addColorStop(0, '#ffb703'); g.addColorStop(0.5, '#fb8500'); g.addColorStop(1, 'rgba(230,57,70,0)'); }
+    ctx.beginPath(); ctx.moveTo(cx - tw, y); ctx.quadraticCurveTo(cx - tw * 0.6 + sw, y - th * 0.6, cx + sw, y - th); ctx.quadraticCurveTo(cx + tw * 0.6 + sw, y - th * 0.6, cx + tw, y); ctx.closePath();
+    ctx.fillStyle = g; ctx.fill();
+  }
+}
+
 export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2e', lw = 4, accent = '#4ea8de' } = {}) {
   ctx.save();
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
@@ -336,6 +354,56 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke();
       ctx.beginPath(); ctx.ellipse(0, 0, s * 0.4, s * 0.4, 0, 0, 7); ctx.lineWidth = lw * 0.6; ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.stroke();
       ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = s * 0.03; ctx.beginPath(); ctx.arc(0, 0, s * 0.3, Math.PI * 1.1 + Math.sin(t) * 0.1, Math.PI * 1.4 + Math.sin(t) * 0.1); ctx.stroke();
+      break;
+    }
+    case 'kadhai': { // burning kadhai carried by its handles (held prop)
+      ctx.beginPath(); ctx.ellipse(0, 0, s * 0.55, s * 0.28, 0, 0, Math.PI); ctx.closePath(); inkFill(ctx, '#23253a', ink, lw);
+      for (const sd of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sd * s * 0.6, s * 0.01, s * 0.09, s * 0.045, 0, 0, 7); inkFill(ctx, '#2b2d42', ink, lw); }
+      ctx.beginPath(); ctx.ellipse(0, 0, s * 0.54, s * 0.08, 0, 0, 7); inkFill(ctx, '#7a3e0c', ink, lw);
+      miniFlames(ctx, 0, -s * 0.02, s * 0.95, s * 0.45, t);
+      break;
+    }
+    case 'spill': { // tilted burning kadhai, oil pouring out and catching fire on the floor (t = seconds into the shot)
+      const k = Math.min(1, Math.max(0, t / 0.8));
+      ctx.save(); ctx.translate(-s * 0.15, -s * 0.25); ctx.rotate(0.15 + 0.45 * k);
+      ctx.beginPath(); ctx.ellipse(0, 0, s * 0.5, s * 0.25, 0, 0, Math.PI); ctx.closePath(); inkFill(ctx, '#23253a', ink, lw);
+      ctx.beginPath(); ctx.ellipse(0, 0, s * 0.49, s * 0.07, 0, 0, 7); inkFill(ctx, '#7a3e0c', ink, lw);
+      miniFlames(ctx, 0, -s * 0.02, s * 0.9, s * 0.7, t);
+      ctx.restore();
+      // the pour: a stream of burning oil + drops, a burning puddle that spreads
+      ctx.save(); ctx.lineCap = 'round';
+      ctx.strokeStyle = '#c96a12'; ctx.lineWidth = s * 0.05; ctx.beginPath(); ctx.moveTo(s * 0.3, -s * 0.05); ctx.quadraticCurveTo(s * 0.45, s * 0.15, s * 0.42, s * 0.5 * k + s * 0.02); ctx.stroke();
+      for (let i = 0; i < 10; i++) { const ph = (t * 1.6 + i / 10) % 1; ctx.fillStyle = '#ffb703'; ctx.beginPath(); ctx.arc(s * 0.38 + Math.sin(i * 7) * s * 0.06, -s * 0.02 + ph * s * 0.55, s * 0.018, 0, 7); ctx.fill(); }
+      ctx.restore();
+      const pw = s * (0.15 + 0.5 * k);
+      ctx.beginPath(); ctx.ellipse(s * 0.42, s * 0.55, pw, s * 0.06, 0, 0, 7); ctx.fillStyle = '#7a3e0c'; ctx.fill();
+      miniFlames(ctx, s * 0.42, s * 0.55, pw * 1.8, s * 0.45 * k, t + 3);
+      ctx.fillStyle = '#ff4d4d'; ctx.font = `900 ${s * 0.1}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.02; ctx.strokeStyle = '#000';
+      ctx.strokeText('JALTA TEL GIRA!', 0, -s * 0.62); ctx.fillText('JALTA TEL GIRA!', 0, -s * 0.62);
+      break;
+    }
+    case 'oilwater': { // cutaway: a splash of water sinks in hot oil, flashes into steam, throws burning oil up (t = seconds into the shot)
+      ctx.save();
+      ctx.beginPath(); ctx.moveTo(-s * 0.62, -s * 0.15); ctx.quadraticCurveTo(-s * 0.6, s * 0.48, 0, s * 0.5); ctx.quadraticCurveTo(s * 0.6, s * 0.48, s * 0.62, -s * 0.15);
+      ctx.lineWidth = s * 0.05; ctx.strokeStyle = ink; ctx.stroke(); ctx.lineWidth = s * 0.035; ctx.strokeStyle = '#3b3f55'; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-s * 0.6, -s * 0.05); ctx.quadraticCurveTo(-s * 0.58, s * 0.45, 0, s * 0.47); ctx.quadraticCurveTo(s * 0.58, s * 0.45, s * 0.6, -s * 0.05); ctx.closePath();
+      ctx.fillStyle = '#d98c1e'; ctx.fill();
+      const drop = Math.min(1, Math.max(0, t / 0.7));         // water falls in and sinks
+      const boil = Math.min(1, Math.max(0, (t - 0.7) / 0.5));  // turns to steam
+      const blast = Math.max(0, t - 1.1);                       // oil thrown out
+      if (boil < 1) { ctx.globalAlpha = 1 - boil; ctx.fillStyle = '#4ea8de'; ctx.beginPath(); ctx.ellipse(0, -s * 0.5 + drop * s * 0.8, s * 0.08, s * 0.1, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+      if (boil > 0) { ctx.fillStyle = 'rgba(255,255,255,0.85)'; for (let i = 0; i < 7; i++) { const r = s * (0.03 + 0.12 * boil) * (0.6 + (i % 3) * 0.2); ctx.beginPath(); ctx.arc(Math.sin(i * 2.4) * s * 0.18 * boil, s * 0.3 - i * s * 0.07 * boil, r, 0, 7); ctx.fill(); } }
+      if (blast > 0) {
+        const b = Math.min(1, blast / 0.5);
+        for (let i = 0; i < 16; i++) { const a = -Math.PI / 2 + (i / 15 - 0.5) * 2.2, d = s * (0.2 + 0.9 * b) * (0.7 + (i % 4) * 0.12);
+          ctx.fillStyle = i % 2 ? '#ffb703' : '#d98c1e'; ctx.beginPath(); ctx.arc(Math.cos(a) * d, -s * 0.05 + Math.sin(a) * d + blast * blast * s * 0.4, s * 0.03, 0, 7); ctx.fill(); }
+        miniFlames(ctx, 0, -s * 0.05, s * 1.2, s * 0.55 * b, t);
+      }
+      ctx.restore();
+      const lab = (txt, x, y, c) => { ctx.font = `900 ${s * 0.08}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.018; ctx.strokeStyle = '#000'; ctx.strokeText(txt, x, y); ctx.fillStyle = c; ctx.fillText(txt, x, y); };
+      lab('PAANI', -s * 0.35, -s * 0.5, '#7ec8ff');
+      if (boil > 0.3) lab('BHAAP!', s * 0.4, s * 0.15, '#ffffff');
+      if (blast > 0.2) lab('JALTA TEL UCHHLA!', 0, -s * 0.68, '#ff4d4d');
       break;
     }
     case 'gasknob': { // stove knob panel: ON → OFF

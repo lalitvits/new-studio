@@ -1,0 +1,2122 @@
+{
+ "id": "p_gyan03b",
+ "name": "Gyan #3 · Part 2 (Jawaab)",
+ "created": "2026-12-18T00:00:00Z",
+ "series": {
+  "name": "Gyan ChorDas",
+  "outline": 5,
+  "ink": "#1f1a2e",
+  "font": "Baloo 2, Arial Rounded MT Bold, Arial Black, sans-serif",
+  "palette": [
+   "#1b1f5e",
+   "#3d4250",
+   "#e63946",
+   "#ffd23f",
+   "#34608c",
+   "#8d99ae",
+   "#2e8b57",
+   "#e5679a",
+   "#7ee08a",
+   "#f8f4e8"
+  ],
+  "captionColors": {
+   "NARRATOR": "#ffffff",
+   "PAPA": "#7ec8ff",
+   "CHHOTU": "#7ee08a",
+   "MUMMY": "#ffa6c9"
+  },
+  "shake": 0.2
+ },
+ "ideas": [
+  {
+   "title": "Answer to Gyan #3: water, sink or cover the burning kadhai",
+   "feeling": "laugh",
+   "structure": "wrong answers fail on screen → right answer → shoutout → tag",
+   "pain": "everyone thinks water puts out any fire",
+   "sendTo": "mummy + friends who cook daily",
+   "hero": "Mummy",
+   "twist": "Papa is still filling buckets",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "script": {
+  "title": "Gyan #3 · Part 2 (Jawaab)",
+  "limit": 45,
+  "wps": 3.0,
+  "frame0": "Papa throws a bucket of water into the burning kadhai; a fireball bursts up",
+  "feeling": "laugh",
+  "hookText": "",
+  "ending": "Family safe; Papa still filling a bucket at the sink (callback to frame 0).",
+  "drift": "Science said in plain words. Winners' handles on screen only. No ad.",
+  "lines": [
+   {
+    "speaker": "NARRATOR",
+    "text": "Papa ki suni? Paani daalte hi aag ka gola phat pada!",
+    "voiceText": "पापा की सुनी? पानी डालते ही आग का गोला फट पड़ा!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "PAPA",
+    "text": "Arre! Ye toh aur badh gayi!",
+    "voiceText": "अरे! ये तो और बढ़ गई!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Paani neeche jaata hai, bhaap banta hai, aur jalta tel uchhal deta hai.",
+    "voiceText": "पानी नीचे जाता है, भाप बनता है, और जलता तेल उछाल देता है।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Chhotu ki suni? Jalti kadhai lekar bhaage, toh tel tum par hi girega.",
+    "voiceText": "छोटू की सुनी? जलती कढ़ाई लेकर भागे, तो तेल तुम पर ही गिरेगा।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "CHHOTU",
+    "text": "Aah! Garam hai, garam hai!",
+    "voiceText": "आह! गरम है, गरम है!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Aur aag poore ghar mein fail jaayegi.",
+    "voiceText": "और आग पूरे घर में फैल जाएगी।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Sahi jawaab: number teen. Mummy ka.",
+    "voiceText": "सही जवाब: नंबर तीन। मम्मी का।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Pehle gas band, phir thali se kadhai dhak do. Hawa band, toh aag band.",
+    "voiceText": "पहले गैस बंद, फिर थाली से कढ़ाई ढक दो। हवा बंद, तो आग बंद।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "MUMMY",
+    "text": "Dekha? Bas ek thali kaafi hai!",
+    "voiceText": "देखा? बस एक थाली काफ़ी है!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Sahi jawaab dene wale teen doston ko shoutout!",
+    "voiceText": "सही जवाब देने वाले तीन दोस्तों को शाउटआउट!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Aur Papa? Wo abhi bhi baalti bhar rahe hain.",
+    "voiceText": "और पापा? वो अभी भी बाल्टी भर रहे हैं।",
+    "punch": true,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ],
+  "versions": []
+ },
+ "score": {
+  "hook": {
+   "v": 0,
+   "r": ""
+  },
+  "open": {
+   "v": 0,
+   "r": ""
+  },
+  "escalation": {
+   "v": 0,
+   "r": ""
+  },
+  "specific": {
+   "v": 0,
+   "r": ""
+  },
+  "twist": {
+   "v": 0,
+   "r": ""
+  },
+  "reaction": {
+   "v": 0,
+   "r": ""
+  },
+  "ending": {
+   "v": 0,
+   "r": ""
+  },
+  "length": {
+   "v": 0,
+   "r": ""
+  }
+ },
+ "characters": [
+  {
+   "id": "c_tum",
+   "name": "Tum",
+   "brief": "you, at the stove with the jhara; hook: grey kurta",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d9a07a",
+   "hairColor": "#1c140f",
+   "shirt": "#8d99ae",
+   "pants": "#495057",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_papa",
+   "name": "Papa",
+   "brief": "50, flustered dad; wants water on it; hook: glasses + moustache, blue shirt",
+   "age": "adult",
+   "body": "stocky",
+   "height": 1,
+   "head": "square",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d49a72",
+   "hairColor": "#5c5c5c",
+   "shirt": "#3a6ea5",
+   "pants": "#2b2d42",
+   "accent": "#ffd23f",
+   "accessory": "glasses+mustache",
+   "captionColor": "#7ec8ff",
+   "direction": "loud, panicky",
+   "locked": true
+  },
+  {
+   "id": "c_chhotu",
+   "name": "Chhotu",
+   "brief": "12, quick kid; wants to run to the sink; hook: red cap, green tee",
+   "age": "child",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "cap",
+   "eyes": "big",
+   "skin": "#c98d68",
+   "hairColor": "#1c140f",
+   "shirt": "#2e8b57",
+   "pants": "#3d5a99",
+   "accent": "#e63946",
+   "accessory": "none",
+   "captionColor": "#7ee08a",
+   "direction": "fast, excited",
+   "locked": true
+  },
+  {
+   "id": "c_mummy",
+   "name": "Mummy",
+   "brief": "40, calm in a crisis; gas off and cover it; hook: long hair, pink saree, bindi",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "long",
+   "eyes": "round",
+   "skin": "#e0a982",
+   "hairColor": "#1c140f",
+   "shirt": "#e5679a",
+   "pants": "#e5679a",
+   "accent": "#ffd23f",
+   "accessory": "sash+bindi",
+   "captionColor": "#ffa6c9",
+   "direction": "panicked, fast",
+   "locked": false
+  }
+ ],
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.27,
+    "end": 0.69
+   },
+   {
+    "t": 0.713,
+    "end": 0.993
+   },
+   {
+    "t": 1.008,
+    "end": 1.428
+   },
+   {
+    "t": 1.82,
+    "end": 2.27
+   },
+   {
+    "t": 2.293,
+    "end": 2.807
+   },
+   {
+    "t": 2.834,
+    "end": 3.091
+   },
+   {
+    "t": 3.105,
+    "end": 3.426
+   },
+   {
+    "t": 3.443,
+    "end": 3.7
+   },
+   {
+    "t": 3.713,
+    "end": 4.098
+   },
+   {
+    "t": 4.119,
+    "end": 4.504
+   },
+   {
+    "t": 4.524,
+    "end": 4.91
+   },
+   {
+    "t": 5.159,
+    "end": 5.471
+   },
+   {
+    "t": 5.487,
+    "end": 5.695
+   },
+   {
+    "t": 5.706,
+    "end": 5.966
+   },
+   {
+    "t": 5.979,
+    "end": 6.239
+   },
+   {
+    "t": 6.253,
+    "end": 6.564
+   },
+   {
+    "t": 6.581,
+    "end": 6.892
+   },
+   {
+    "t": 7.129,
+    "end": 7.515
+   },
+   {
+    "t": 7.536,
+    "end": 7.978
+   },
+   {
+    "t": 8.001,
+    "end": 8.387
+   },
+   {
+    "t": 8.408,
+    "end": 8.684
+   },
+   {
+    "t": 8.698,
+    "end": 9.085
+   },
+   {
+    "t": 9.105,
+    "end": 9.492
+   },
+   {
+    "t": 9.512,
+    "end": 9.788
+   },
+   {
+    "t": 9.803,
+    "end": 10.079
+   },
+   {
+    "t": 10.094,
+    "end": 10.48
+   },
+   {
+    "t": 10.5,
+    "end": 10.777
+   },
+   {
+    "t": 10.791,
+    "end": 11.233
+   },
+   {
+    "t": 11.256,
+    "end": 11.587
+   },
+   {
+    "t": 11.605,
+    "end": 11.881
+   },
+   {
+    "t": 12.136,
+    "end": 12.516
+   },
+   {
+    "t": 12.536,
+    "end": 12.726
+   },
+   {
+    "t": 12.736,
+    "end": 13.021
+   },
+   {
+    "t": 13.446,
+    "end": 13.873
+   },
+   {
+    "t": 13.896,
+    "end": 14.385
+   },
+   {
+    "t": 14.411,
+    "end": 14.838
+   },
+   {
+    "t": 14.861,
+    "end": 15.35
+   },
+   {
+    "t": 15.556,
+    "end": 15.806
+   },
+   {
+    "t": 15.82,
+    "end": 16.07
+   },
+   {
+    "t": 16.084,
+    "end": 16.335
+   },
+   {
+    "t": 16.348,
+    "end": 16.599
+   },
+   {
+    "t": 16.612,
+    "end": 16.812
+   },
+   {
+    "t": 16.823,
+    "end": 17.224
+   },
+   {
+    "t": 17.469,
+    "end": 17.738
+   },
+   {
+    "t": 17.752,
+    "end": 18.129
+   },
+   {
+    "t": 18.148,
+    "end": 18.417
+   },
+   {
+    "t": 18.431,
+    "end": 18.808
+   },
+   {
+    "t": 18.828,
+    "end": 19.097
+   },
+   {
+    "t": 19.351,
+    "end": 19.612
+   },
+   {
+    "t": 19.626,
+    "end": 19.887
+   },
+   {
+    "t": 19.901,
+    "end": 20.267
+   },
+   {
+    "t": 20.286,
+    "end": 20.599
+   },
+   {
+    "t": 20.616,
+    "end": 20.929
+   },
+   {
+    "t": 20.946,
+    "end": 21.259
+   },
+   {
+    "t": 21.276,
+    "end": 21.746
+   },
+   {
+    "t": 22.015,
+    "end": 22.602
+   },
+   {
+    "t": 22.633,
+    "end": 23.414
+   },
+   {
+    "t": 23.605,
+    "end": 23.806
+   },
+   {
+    "t": 23.817,
+    "end": 23.968
+   },
+   {
+    "t": 24.185,
+    "end": 24.639
+   },
+   {
+    "t": 24.663,
+    "end": 24.922
+   },
+   {
+    "t": 25.18,
+    "end": 25.52
+   },
+   {
+    "t": 25.538,
+    "end": 25.78
+   },
+   {
+    "t": 25.793,
+    "end": 26.085
+   },
+   {
+    "t": 26.4,
+    "end": 26.695
+   },
+   {
+    "t": 26.71,
+    "end": 27.054
+   },
+   {
+    "t": 27.072,
+    "end": 27.269
+   },
+   {
+    "t": 27.279,
+    "end": 27.672
+   },
+   {
+    "t": 27.693,
+    "end": 27.988
+   },
+   {
+    "t": 28.003,
+    "end": 28.2
+   },
+   {
+    "t": 28.63,
+    "end": 28.92
+   },
+   {
+    "t": 28.935,
+    "end": 29.225
+   },
+   {
+    "t": 29.43,
+    "end": 29.623
+   },
+   {
+    "t": 29.633,
+    "end": 29.826
+   },
+   {
+    "t": 29.836,
+    "end": 30.068
+   },
+   {
+    "t": 30.322,
+    "end": 30.788
+   },
+   {
+    "t": 31.092,
+    "end": 31.314
+   },
+   {
+    "t": 31.326,
+    "end": 31.504
+   },
+   {
+    "t": 31.513,
+    "end": 31.824
+   },
+   {
+    "t": 31.841,
+    "end": 32.152
+   },
+   {
+    "t": 32.168,
+    "end": 32.39
+   },
+   {
+    "t": 32.642,
+    "end": 33.003
+   },
+   {
+    "t": 33.022,
+    "end": 33.503
+   },
+   {
+    "t": 33.529,
+    "end": 33.89
+   },
+   {
+    "t": 33.909,
+    "end": 34.27
+   },
+   {
+    "t": 34.289,
+    "end": 34.65
+   },
+   {
+    "t": 34.669,
+    "end": 35.15
+   },
+   {
+    "t": 35.175,
+    "end": 35.416
+   },
+   {
+    "t": 35.429,
+    "end": 36.03
+   },
+   {
+    "t": 36.307,
+    "end": 36.6
+   },
+   {
+    "t": 36.616,
+    "end": 36.968
+   },
+   {
+    "t": 37.367,
+    "end": 37.537
+   },
+   {
+    "t": 37.546,
+    "end": 37.802
+   },
+   {
+    "t": 37.815,
+    "end": 38.029
+   },
+   {
+    "t": 38.04,
+    "end": 38.381
+   },
+   {
+    "t": 38.399,
+    "end": 38.655
+   },
+   {
+    "t": 38.668,
+    "end": 38.924
+   },
+   {
+    "t": 38.937,
+    "end": 39.193
+   }
+  ],
+  "heard": [
+   {
+    "w": "Papa",
+    "start": 0.27,
+    "end": 0.69
+   },
+   {
+    "w": "ki",
+    "start": 0.713,
+    "end": 0.993
+   },
+   {
+    "w": "suni",
+    "start": 1.008,
+    "end": 1.428
+   },
+   {
+    "w": "Paani",
+    "start": 1.82,
+    "end": 2.27
+   },
+   {
+    "w": "daalte",
+    "start": 2.293,
+    "end": 2.807
+   },
+   {
+    "w": "hi",
+    "start": 2.834,
+    "end": 3.091
+   },
+   {
+    "w": "aag",
+    "start": 3.105,
+    "end": 3.426
+   },
+   {
+    "w": "ka",
+    "start": 3.443,
+    "end": 3.7
+   },
+   {
+    "w": "gola",
+    "start": 3.713,
+    "end": 4.098
+   },
+   {
+    "w": "phat",
+    "start": 4.119,
+    "end": 4.504
+   },
+   {
+    "w": "pada",
+    "start": 4.524,
+    "end": 4.91
+   },
+   {
+    "w": "Arre",
+    "start": 5.159,
+    "end": 5.471
+   },
+   {
+    "w": "Ye",
+    "start": 5.487,
+    "end": 5.695
+   },
+   {
+    "w": "toh",
+    "start": 5.706,
+    "end": 5.966
+   },
+   {
+    "w": "aur",
+    "start": 5.979,
+    "end": 6.239
+   },
+   {
+    "w": "badh",
+    "start": 6.253,
+    "end": 6.564
+   },
+   {
+    "w": "gayi",
+    "start": 6.581,
+    "end": 6.892
+   },
+   {
+    "w": "Paani",
+    "start": 7.129,
+    "end": 7.515
+   },
+   {
+    "w": "neeche",
+    "start": 7.536,
+    "end": 7.978
+   },
+   {
+    "w": "jaata",
+    "start": 8.001,
+    "end": 8.387
+   },
+   {
+    "w": "hai",
+    "start": 8.408,
+    "end": 8.684
+   },
+   {
+    "w": "bhaap",
+    "start": 8.698,
+    "end": 9.085
+   },
+   {
+    "w": "banta",
+    "start": 9.105,
+    "end": 9.492
+   },
+   {
+    "w": "hai",
+    "start": 9.512,
+    "end": 9.788
+   },
+   {
+    "w": "aur",
+    "start": 9.803,
+    "end": 10.079
+   },
+   {
+    "w": "jalta",
+    "start": 10.094,
+    "end": 10.48
+   },
+   {
+    "w": "tel",
+    "start": 10.5,
+    "end": 10.777
+   },
+   {
+    "w": "uchhal",
+    "start": 10.791,
+    "end": 11.233
+   },
+   {
+    "w": "deta",
+    "start": 11.256,
+    "end": 11.587
+   },
+   {
+    "w": "hai",
+    "start": 11.605,
+    "end": 11.881
+   },
+   {
+    "w": "Chhotu",
+    "start": 12.136,
+    "end": 12.516
+   },
+   {
+    "w": "ki",
+    "start": 12.536,
+    "end": 12.726
+   },
+   {
+    "w": "suni",
+    "start": 12.736,
+    "end": 13.021
+   },
+   {
+    "w": "Jalti",
+    "start": 13.446,
+    "end": 13.873
+   },
+   {
+    "w": "kadhai",
+    "start": 13.896,
+    "end": 14.385
+   },
+   {
+    "w": "lekar",
+    "start": 14.411,
+    "end": 14.838
+   },
+   {
+    "w": "bhaage",
+    "start": 14.861,
+    "end": 15.35
+   },
+   {
+    "w": "toh",
+    "start": 15.556,
+    "end": 15.806
+   },
+   {
+    "w": "tel",
+    "start": 15.82,
+    "end": 16.07
+   },
+   {
+    "w": "tum",
+    "start": 16.084,
+    "end": 16.335
+   },
+   {
+    "w": "par",
+    "start": 16.348,
+    "end": 16.599
+   },
+   {
+    "w": "hi",
+    "start": 16.612,
+    "end": 16.812
+   },
+   {
+    "w": "girega",
+    "start": 16.823,
+    "end": 17.224
+   },
+   {
+    "w": "Aah",
+    "start": 17.469,
+    "end": 17.738
+   },
+   {
+    "w": "Garam",
+    "start": 17.752,
+    "end": 18.129
+   },
+   {
+    "w": "hai",
+    "start": 18.148,
+    "end": 18.417
+   },
+   {
+    "w": "garam",
+    "start": 18.431,
+    "end": 18.808
+   },
+   {
+    "w": "hai",
+    "start": 18.828,
+    "end": 19.097
+   },
+   {
+    "w": "Aur",
+    "start": 19.351,
+    "end": 19.612
+   },
+   {
+    "w": "aag",
+    "start": 19.626,
+    "end": 19.887
+   },
+   {
+    "w": "poore",
+    "start": 19.901,
+    "end": 20.267
+   },
+   {
+    "w": "ghar",
+    "start": 20.286,
+    "end": 20.599
+   },
+   {
+    "w": "mein",
+    "start": 20.616,
+    "end": 20.929
+   },
+   {
+    "w": "fail",
+    "start": 20.946,
+    "end": 21.259
+   },
+   {
+    "w": "jaayegi",
+    "start": 21.276,
+    "end": 21.746
+   },
+   {
+    "w": "Sahi",
+    "start": 22.015,
+    "end": 22.602
+   },
+   {
+    "w": "jawaab",
+    "start": 22.633,
+    "end": 23.414
+   },
+   {
+    "w": "number",
+    "start": 23.605,
+    "end": 23.806
+   },
+   {
+    "w": "teen",
+    "start": 23.817,
+    "end": 23.968
+   },
+   {
+    "w": "Mummy",
+    "start": 24.185,
+    "end": 24.639
+   },
+   {
+    "w": "ka",
+    "start": 24.663,
+    "end": 24.922
+   },
+   {
+    "w": "Pehle",
+    "start": 25.18,
+    "end": 25.52
+   },
+   {
+    "w": "gas",
+    "start": 25.538,
+    "end": 25.78
+   },
+   {
+    "w": "band",
+    "start": 25.793,
+    "end": 26.085
+   },
+   {
+    "w": "phir",
+    "start": 26.4,
+    "end": 26.695
+   },
+   {
+    "w": "thali",
+    "start": 26.71,
+    "end": 27.054
+   },
+   {
+    "w": "se",
+    "start": 27.072,
+    "end": 27.269
+   },
+   {
+    "w": "kadhai",
+    "start": 27.279,
+    "end": 27.672
+   },
+   {
+    "w": "dhak",
+    "start": 27.693,
+    "end": 27.988
+   },
+   {
+    "w": "do",
+    "start": 28.003,
+    "end": 28.2
+   },
+   {
+    "w": "Hawa",
+    "start": 28.63,
+    "end": 28.92
+   },
+   {
+    "w": "band",
+    "start": 28.935,
+    "end": 29.225
+   },
+   {
+    "w": "toh",
+    "start": 29.43,
+    "end": 29.623
+   },
+   {
+    "w": "aag",
+    "start": 29.633,
+    "end": 29.826
+   },
+   {
+    "w": "band",
+    "start": 29.836,
+    "end": 30.068
+   },
+   {
+    "w": "Dekha",
+    "start": 30.322,
+    "end": 30.788
+   },
+   {
+    "w": "Bas",
+    "start": 31.092,
+    "end": 31.314
+   },
+   {
+    "w": "ek",
+    "start": 31.326,
+    "end": 31.504
+   },
+   {
+    "w": "thali",
+    "start": 31.513,
+    "end": 31.824
+   },
+   {
+    "w": "kaafi",
+    "start": 31.841,
+    "end": 32.152
+   },
+   {
+    "w": "hai",
+    "start": 32.168,
+    "end": 32.39
+   },
+   {
+    "w": "Sahi",
+    "start": 32.642,
+    "end": 33.003
+   },
+   {
+    "w": "jawaab",
+    "start": 33.022,
+    "end": 33.503
+   },
+   {
+    "w": "dene",
+    "start": 33.529,
+    "end": 33.89
+   },
+   {
+    "w": "wale",
+    "start": 33.909,
+    "end": 34.27
+   },
+   {
+    "w": "teen",
+    "start": 34.289,
+    "end": 34.65
+   },
+   {
+    "w": "doston",
+    "start": 34.669,
+    "end": 35.15
+   },
+   {
+    "w": "ko",
+    "start": 35.175,
+    "end": 35.416
+   },
+   {
+    "w": "shoutout",
+    "start": 35.429,
+    "end": 36.03
+   },
+   {
+    "w": "Aur",
+    "start": 36.307,
+    "end": 36.6
+   },
+   {
+    "w": "Papa",
+    "start": 36.616,
+    "end": 36.968
+   },
+   {
+    "w": "Wo",
+    "start": 37.367,
+    "end": 37.537
+   },
+   {
+    "w": "abhi",
+    "start": 37.546,
+    "end": 37.802
+   },
+   {
+    "w": "bhi",
+    "start": 37.815,
+    "end": 38.029
+   },
+   {
+    "w": "baalti",
+    "start": 38.04,
+    "end": 38.381
+   },
+   {
+    "w": "bhar",
+    "start": 38.399,
+    "end": 38.655
+   },
+   {
+    "w": "rahe",
+    "start": 38.668,
+    "end": 38.924
+   },
+   {
+    "w": "hain",
+    "start": 38.937,
+    "end": 39.193
+   }
+  ],
+  "audioName": "gyan-03-part2.wav",
+  "offset": 0,
+  "geminiVoices": {
+   "NARRATOR": [
+    "Puck",
+    ""
+   ],
+   "PAPA": [
+    "Algenib",
+    ""
+   ],
+   "CHHOTU": [
+    "Leda",
+    ""
+   ],
+   "MUMMY": [
+    "Kore",
+    ""
+   ]
+  },
+  "placeholderVoices": {
+   "NARRATOR": [
+    "hi+m3",
+    175,
+    45
+   ],
+   "PAPA": [
+    "hi+m1",
+    165,
+    30
+   ],
+   "CHHOTU": [
+    "hi+f4",
+    180,
+    85
+   ],
+   "MUMMY": [
+    "hi+f3",
+    172,
+    62
+   ]
+  },
+  "batch": {
+   "speakers": {
+    "A": {
+     "name": "Aman",
+     "voice": "Puck"
+    },
+    "B": {
+     "name": "Riya",
+     "voice": "Kore"
+    }
+   },
+   "cast": {
+    "NARRATOR": {
+     "speaker": "A",
+     "pitch": 0,
+     "tempo": 0.9
+    },
+    "PAPA": {
+     "speaker": "A",
+     "pitch": -3,
+     "tempo": 0.92,
+     "gain": 1
+    },
+    "MUMMY": {
+     "speaker": "B",
+     "pitch": 0,
+     "tempo": 0.9
+    },
+    "CHHOTU": {
+     "speaker": "B",
+     "pitch": 3,
+     "tempo": 0.95
+    }
+   },
+   "style": "Aman tells the answer like a lively, confident quiz host; his line that starts with Arre is a shocked, panicking dad. Riya's line that starts with Aah is a young boy yelping in pain; her line that starts with Dekha is a calm, proud mother."
+  },
+  "engine": "gemini-batch:1-request",
+  "audioDuration": 40.79
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kitchen",
+   "angle": "medium",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_papa",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "angry",
+     "arm": "carry",
+     "held": "bucket",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": -1.55,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Papa swings the bucket",
+   "visual": "papa suni paani daalte",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "firemeter": true,
+   "focus": "c_papa",
+   "camX": -200
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 0,
+    "word": 8
+   },
+   "offset": 0,
+   "place": "kitchen",
+   "angle": "low",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_papa",
+     "x": -0.85,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "shocked",
+     "arm": "head",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "fireball to the ceiling",
+   "visual": "aag gola phat",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "firemeter": true,
+   "camX": -120,
+   "zoom": 0.82,
+   "tilt": -5,
+   "fx": {
+    "fireball": 0.26,
+    "shake": 0.41,
+    "punch": 0.41
+   }
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 1,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kitchen",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_papa",
+     "x": -0.85,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "shocked",
+     "arm": "head",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Papa shocked",
+   "visual": "arre badh gayi",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "firemeter": true,
+   "focus": "c_papa",
+   "tilt": 4
+  },
+  {
+   "id": "s4",
+   "trigger": {
+    "line": 2,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kitchen",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "oilwater",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "water in hot oil cutaway",
+   "visual": "paani neeche bhaap jalta tel uchhal",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "firemeter": true
+  },
+  {
+   "id": "s5",
+   "trigger": {
+    "line": 3,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kitchen",
+   "angle": "medium",
+   "move": "follow",
+   "chars": [
+    {
+     "id": "c_chhotu",
+     "x": 0.1,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "carry",
+     "held": "kadhai",
+     "look": 0,
+     "facing": 1,
+     "runTo": 0.55,
+     "runAt": 0.6
+    },
+    {
+     "id": "c_tum",
+     "x": -1.1,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "shocked",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Chhotu runs with the kadhai",
+   "visual": "chhotu suni jalti kadhai bhaage",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "firemeter": true,
+   "focus": "c_chhotu",
+   "noKadhai": true,
+   "fgClear": true
+  },
+  {
+   "id": "s6",
+   "trigger": {
+    "line": 3,
+    "word": 8
+   },
+   "offset": 0,
+   "place": "kitchen",
+   "angle": "macro",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "spill",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "burning oil spills",
+   "visual": "tel tum par girega",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "firemeter": true
+  },
+  {
+   "id": "s7",
+   "trigger": {
+    "line": 4,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kitchen",
+   "angle": "closeup",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_chhotu",
+     "x": 1.2,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "shocked",
+     "arm": "head",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Chhotu: garam hai!",
+   "visual": "aah garam",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "firemeter": true,
+   "focus": "c_chhotu",
+   "noKadhai": true,
+   "spread": 0.5,
+   "fx": {
+    "shake": 0.0
+   },
+   "tilt": -4
+  },
+  {
+   "id": "s8",
+   "trigger": {
+    "line": 5,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kitchen",
+   "angle": "wide",
+   "move": "crane",
+   "chars": [
+    {
+     "id": "c_tum",
+     "x": -1.0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_papa",
+     "x": -1.6,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_chhotu",
+     "x": 1.2,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_mummy",
+     "x": 1.75,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "fire spreads through the kitchen",
+   "visual": "aag poore ghar fail",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "firemeter": true,
+   "camX": 0,
+   "zoom": 0.72,
+   "noKadhai": true,
+   "spread": 1.0
+  },
+  {
+   "id": "s9",
+   "trigger": {
+    "line": 6,
+    "word": 3
+   },
+   "offset": 0,
+   "place": "kitchen",
+   "angle": "reaction",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_tum",
+     "x": -0.5,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_mummy",
+     "x": 0.9,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "thali",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Mummy calm with the thali; 3 gets the tick",
+   "visual": "sahi jawaab teen mummy",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "firemeter": true,
+   "focus": "c_mummy"
+  },
+  {
+   "id": "s10",
+   "trigger": {
+    "line": 7,
+    "word": 1
+   },
+   "offset": 0,
+   "place": "kitchen",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "gasknob",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "gas knob off",
+   "visual": "gas band",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "firemeter": true
+  },
+  {
+   "id": "s11",
+   "trigger": {
+    "line": 7,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "kitchen",
+   "angle": "medium",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_mummy",
+     "x": 0.75,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "angry",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_tum",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "thali drops, fire dies",
+   "visual": "thali kadhai dhak hawa band aag band",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "firemeter": true,
+   "focus": "c_mummy",
+   "camX": 230,
+   "fx": {
+    "cover": 0.98,
+    "knob": -1
+   }
+  },
+  {
+   "id": "s12",
+   "trigger": {
+    "line": 8,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kitchen",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_mummy",
+     "x": 0.75,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Mummy proud, AAG 0%",
+   "visual": "dekha thali kaafi",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "firemeter": true,
+   "focus": "c_mummy",
+   "covered": true,
+   "fx": {
+    "knob": -1
+   }
+  },
+  {
+   "id": "s13",
+   "trigger": {
+    "line": 9,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kitchen",
+   "angle": "top",
+   "move": "orbit",
+   "chars": [
+    {
+     "id": "c_papa",
+     "x": -1.5,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "up",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_chhotu",
+     "x": 0.8,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "up",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_mummy",
+     "x": 1.45,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "family safe; shoutout",
+   "visual": "sahi jawaab doston shoutout",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "firemeter": true,
+   "camX": 0,
+   "zoom": 0.7,
+   "covered": true,
+   "fx": {
+    "knob": -1
+   }
+  },
+  {
+   "id": "s14",
+   "trigger": {
+    "line": 10,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kitchen",
+   "angle": "medium",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_papa",
+     "x": 2.75,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "smug",
+     "arm": "carry",
+     "held": "bucket",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Papa still filling a bucket",
+   "visual": "aur papa abhi baalti bhar",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "firemeter": true,
+   "focus": "c_papa",
+   "camX": 1150,
+   "covered": true,
+   "tap": true,
+   "fgClear": true,
+   "fx": {
+    "knob": -1
+   }
+  }
+ ],
+ "sounds": [
+  {
+   "id": "a_fire",
+   "name": "Fire roaring",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Fire Crackle and Flames 002 by TheWoodlandNomad",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/TheWoodlandNomad/sounds/363092/",
+   "until": 28.69,
+   "file": "sfx/fire.mp3",
+   "gain": 8.1
+  },
+  {
+   "id": "a_splash",
+   "name": "Bucket of water thrown",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 3.77,
+   "source": "Freesound: Big Water Splash by qubodup",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/qubodup/sounds/442773/",
+   "until": "",
+   "file": "sfx/splash.mp3",
+   "gain": -9.7
+  },
+  {
+   "id": "a_whoosh",
+   "name": "Fireball",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 4.02,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -8.2
+  },
+  {
+   "id": "a_steam",
+   "name": "Water flashes to steam",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 7.83,
+   "source": "Freesound: Steam/hiss by wubitog",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/wubitog/sounds/234782/",
+   "until": "",
+   "file": "sfx/steam.mp3",
+   "gain": -15.5
+  },
+  {
+   "id": "a_whoosh2",
+   "name": "Oil thrown up",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 8.23,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -12.2
+  },
+  {
+   "id": "a_alarm",
+   "name": "Smoke alarm while the fire spreads",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 17.47,
+   "source": "Freesound: Smoke detector alarm, distant neighboring room perspective.wav by SpliceSound",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/SpliceSound/sounds/369847/",
+   "until": 22.02,
+   "file": "sfx/alarm.mp3",
+   "gain": 10.4
+  },
+  {
+   "id": "a_lid",
+   "name": "Thali clangs onto the kadhai",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 27.99,
+   "source": "Freesound: Metal Clank (Hitting the Lid of the Pan) by Mish7913",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Mish7913/sounds/741357/",
+   "until": "",
+   "file": "sfx/lid.mp3",
+   "gain": 6.8
+  },
+  {
+   "id": "a_tap",
+   "name": "Tap running into the bucket",
+   "kind": "gag",
+   "shot": 0,
+   "offset": 36.31,
+   "source": "Freesound: Tap_Running.wav by ken788",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/ken788/sounds/386749/",
+   "until": 40.69,
+   "file": "sfx/tap.mp3",
+   "gain": 9.2
+  }
+ ],
+ "post": {
+  "title": "Kadhai ki aag kaise bujhaayein? Jawaab!",
+  "description": "Part 2: sahi jawaab number 3. #gyan #kitchensafety #shorts",
+  "hashtags": "#gyan #kitchensafety #firesafety #shorts",
+  "ask": "",
+  "coverTime": 0
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ },
+ "hud": {
+  "series": "Gyan",
+  "tag": "Gyan #3 · Part 2",
+  "tagIcon": "bulb",
+  "objective": {
+   "text": "AAG KO FAILNE SE ROKO",
+   "from": 0.0
+  },
+  "meter": {
+   "label": "AAG",
+   "keys": [
+    [
+     0,
+     80
+    ],
+    [
+     4.069,
+     80
+    ],
+    [
+     4.519,
+     100
+    ],
+    [
+     22.015,
+     100
+    ],
+    [
+     23.817,
+     90
+    ],
+    [
+     27.993000000000002,
+     90
+    ],
+    [
+     28.893,
+     0
+    ],
+    [
+     41.193,
+     0
+    ]
+   ]
+  },
+  "options": [
+   {
+    "n": 1,
+    "text": "PAANI DAALO",
+    "at": 0.0,
+    "mark": {
+     "at": 10.79,
+     "ok": false
+    }
+   },
+   {
+    "n": 2,
+    "text": "SINK MEIN PHENKO",
+    "at": 0.0,
+    "mark": {
+     "at": 20.95,
+     "ok": false
+    }
+   },
+   {
+    "n": 3,
+    "text": "THALI SE DHAK DO",
+    "at": 0.0,
+    "hi": [
+     [
+      23.817,
+      25.017
+     ]
+    ],
+    "mark": {
+     "at": 23.82,
+     "ok": true
+    }
+   }
+  ],
+  "cards": [
+   {
+    "lines": [
+     "PART 2:",
+     "JAWAAB"
+    ],
+    "accent": "#7ee08a",
+    "from": 0.0,
+    "to": 1.6,
+    "y": 380,
+    "size": 90
+   },
+   {
+    "lines": [
+     "AAG KA GOLA!"
+    ],
+    "accent": "#ff4d4d",
+    "from": 4.12,
+    "to": 5.16,
+    "y": 380,
+    "size": 96
+   },
+   {
+    "lines": [
+     "SAHI JAWAAB: 3"
+    ],
+    "accent": "#7ee08a",
+    "from": 23.82,
+    "to": 25.54,
+    "y": 380,
+    "size": 90
+   },
+   {
+    "lines": [
+     "HAWA BAND =",
+     "AAG BAND"
+    ],
+    "accent": "#7ee08a",
+    "from": 28.63,
+    "to": 30.32,
+    "y": 380,
+    "size": 80
+   },
+   {
+    "lines": [
+     "SHOUTOUT!",
+     "@baller_girl.7",
+     "@lucarey_7",
+     "@m.raza_art"
+    ],
+    "accent": "#ffd23f",
+    "from": 32.64,
+    "to": 36.31,
+    "y": 360,
+    "size": 64
+   }
+  ]
+ }
+}

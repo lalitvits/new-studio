@@ -640,7 +640,9 @@ export function flames(ctx, x, y, w, hgt, t, k = 1) {
 
 function kitchen(ctx, layer, t, o) {
   const fire = clampK(o.fire || 0);
-  const FH = o.covered ? 0 : fire;
+  // thali dropped onto the kadhai (o.coverAt = seconds since the drop): lands in 0.35 s, the flames die over 0.6 s
+  const cov = o.coverAt === null || o.coverAt === undefined ? (o.covered ? 1 : -1) : clampK(o.coverAt / 0.35);
+  const FH = (o.noKadhai ? 0 : fire) * (cov < 0 ? 1 : o.coverAt === null || o.coverAt === undefined ? 0 : 1 - clampK((o.coverAt - 0.35) / 0.6));
   const flick = 0.85 + 0.15 * noise1(t * 7, 11);                       // firelight flicker
   if (layer === 'far') {
     // back wall, lit from the window on the left, darker toward the ceiling
@@ -720,6 +722,10 @@ function kitchen(ctx, layer, t, o) {
     ctx.beginPath(); ctx.ellipse(780, -336, 180, 24, 0, 0, 7); ctx.fillStyle = '#6c757d'; ctx.fill();
     ctx.strokeStyle = '#ced4da'; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(780, -360); ctx.lineTo(780, -470); ctx.quadraticCurveTo(780, -520, 840, -520); ctx.lineTo(860, -490); ctx.stroke();
     const dp = (t * 1.4) % 1; ctx.fillStyle = '#7ec8ff'; ctx.beginPath(); ctx.arc(860, -480 + dp * 130, 7, 0, 7); ctx.fill();
+    if (o.tap) { // tap running full into the sink (o.tap), with a splash
+      ctx.save(); ctx.strokeStyle = 'rgba(126,200,255,0.95)'; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(860, -485); ctx.lineTo(860 + Math.sin(t * 20) * 3, -350); ctx.stroke();
+      ctx.fillStyle = 'rgba(200,235,255,0.9)'; for (let i = 0; i < 6; i++) { const ph = (t * 3 + i / 6) % 1; ctx.beginPath(); ctx.arc(860 + (i - 2.5) * 14 * ph * 3, -350 - Math.sin(ph * Math.PI) * 40, 6, 0, 7); ctx.fill(); }
+      ctx.restore(); }
     for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.ellipse(1150 + i * 34, -420, 12, 70, 0.15, 0, 7); ctx.fillStyle = ['#ffffff', '#e9ecef', '#ffd6a5'][i % 3]; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); }
     box(ctx, 1120, -360, 210, 20, '#868e96', 4, 6);
     box(ctx, 420, -470, 120, 130, '#8d6e63', 5, 12);
@@ -739,8 +745,8 @@ function kitchen(ctx, layer, t, o) {
     ctx.save(); ctx.translate(-180, -364); ctx.rotate(ka);
     ctx.beginPath(); ctx.arc(0, 0, 20, 0, 7); ctx.fillStyle = '#e63946'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.fillRect(-4, -18, 8, 14); ctx.restore();
-    // kadhai sitting on the burner, with poori
-    ctx.save(); ctx.translate(0, -420);
+    // kadhai sitting on the burner, with poori (gone when someone carries it off)
+    ctx.save(); ctx.translate(0, -420); if (o.noKadhai) ctx.globalAlpha = 0;
     ctx.beginPath(); ctx.ellipse(0, 0, 160, 62, 0, 0, Math.PI); ctx.closePath();
     const kg = ctx.createLinearGradient(-160, 0, 160, 0); kg.addColorStop(0, '#1b1d2a'); kg.addColorStop(0.35, '#3b3f55'); kg.addColorStop(1, '#14151f');
     ctx.fillStyle = kg; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
@@ -749,12 +755,29 @@ function kitchen(ctx, layer, t, o) {
     for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(-80 + i * 80, -5 + Math.sin(t * 4 + i) * 3, 34, 13, 0, 0, 7); ctx.fillStyle = fire > 0.3 ? '#5c300c' : '#e9b949'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); }
     if (!fire) for (let i = 0; i < 6; i++) { const ph = (t * 1.5 + i / 6) % 1; ctx.globalAlpha = 1 - ph; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-120 + i * 48, -10 - ph * 40, 4, 0, 7); ctx.fill(); } // bubbling oil
     ctx.globalAlpha = 1;
-    if (o.covered) { ctx.beginPath(); ctx.ellipse(0, -8, 190, 34, 0, 0, 7); const tg = ctx.createLinearGradient(-190, 0, 190, 0); tg.addColorStop(0, '#dee2e6'); tg.addColorStop(0.5, '#fff'); tg.addColorStop(1, '#adb5bd'); ctx.fillStyle = tg; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); }
+    if (cov >= 0) { ctx.save(); ctx.translate(0, -420 * (1 - cov * cov)); ctx.beginPath(); ctx.ellipse(0, -8, 190, 34, 0, 0, 7); const tg = ctx.createLinearGradient(-190, 0, 190, 0); tg.addColorStop(0, '#dee2e6'); tg.addColorStop(0.5, '#fff'); tg.addColorStop(1, '#adb5bd'); ctx.fillStyle = tg; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); }
     ctx.restore();
     if (FH > 0) {
       flames(ctx, 0, -425, 260 + FH * 120, 170 + FH * 830, t, Math.min(1, FH * 3));
       if (FH > 0.72) flames(ctx, 0, -1330, 520, 80 + 300 * (FH - 0.72) / 0.28, t + 1.7, (FH - 0.72) / 0.28);
     }
+    // fireball: water thrown on burning oil (o.fireball = seconds since): a ball of fire to the ceiling, then it falls back
+    if (o.fireball !== null && o.fireball !== undefined && o.fireball >= 0 && o.fireball < 2.2) {
+      const fb = o.fireball, up = clampK(fb / 0.35), fade = 1 - clampK((fb - 0.9) / 1.3);
+      const R = 250 + 900 * (1 - Math.pow(1 - up, 3));
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      const bg2 = ctx.createRadialGradient(0, -420 - R * 0.6, 20, 0, -420 - R * 0.6, R);
+      bg2.addColorStop(0, `rgba(255,250,210,${0.95 * fade})`); bg2.addColorStop(0.35, `rgba(255,190,60,${0.85 * fade})`); bg2.addColorStop(0.7, `rgba(240,90,30,${0.6 * fade})`); bg2.addColorStop(1, 'rgba(200,40,20,0)');
+      ctx.fillStyle = bg2; ctx.beginPath(); ctx.arc(0, -420 - R * 0.6, R, 0, 7); ctx.fill(); ctx.restore();
+      flames(ctx, 0, -420, 500 + 700 * up, 1700 * up * fade + 100, t, fade);
+      for (let i = 0; i < 30; i++) { const a = -Math.PI / 2 + (hash(i) - 0.5) * 2.6, d = (300 + hash(i + 3) * 900) * up; // burning drops thrown out
+        ctx.globalAlpha = fade; ctx.fillStyle = i % 2 ? '#ffb703' : '#fb8500'; ctx.beginPath(); ctx.arc(Math.cos(a) * d, -420 + Math.sin(a) * d * 0.8 + fb * fb * 300, 16, 0, 7); ctx.fill(); }
+      ctx.globalAlpha = 1;
+    }
+    // fire spreading through the kitchen (o.spread 0-1): floor puddle, the curtains, the counter
+    if (o.spread > 0) for (const [fx2, fy, fw, fh] of [[-700, 0, 380, 420], [600, 0, 420, 380], [-1180, -1060, 260, 520], [1050, -345, 300, 320]])
+      flames(ctx, fx2, fy, fw * 1.3, fh * 1.7 * o.spread, t + fx2, Math.min(1, o.spread * 1.5));
+
     dust(ctx, t, -900, 900, -1700, -450, 10, 'rgba(255,220,150,0.45)');
   } else if (layer === 'over') {
     const sm = Math.max(fire, o.covered ? 0.3 : 0);
@@ -771,7 +794,7 @@ function kitchen(ctx, layer, t, o) {
     box(ctx, -1900, 300, 1300, 600, '#8d6e63', 8, 20); ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.fillRect(-1900, 300, 1300, 22);
     ctx.beginPath(); ctx.ellipse(-1100, 300, 230, 70, 0, Math.PI, 0); ctx.fillStyle = '#c49a6c'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
     [['#e63946', -1230, 250], ['#f4a261', -1120, 230], ['#9b2226', -1010, 255], ['#2d6a4f', -1150, 265]].forEach(([c, x, y]) => { ctx.beginPath(); ctx.arc(x, y, 52, 0, 7); ctx.fillStyle = c; ctx.fill(); ctx.stroke(); });
-    box(ctx, 1250, -700, 160, 420, '#ffd23f', 6, 14); ctx.fillStyle = '#e63946'; for (let i = 0; i < 4; i++) ctx.fillRect(1250, -650 + i * 90, 160, 26);
+    if (!o.fgClear) { box(ctx, 1250, -700, 160, 420, '#ffd23f', 6, 14); ctx.fillStyle = '#e63946'; for (let i = 0; i < 4; i++) ctx.fillRect(1250, -650 + i * 90, 160, 26); } // hanging towel
   }
 }
 const clampK = (v) => Math.max(0, Math.min(1, v));
