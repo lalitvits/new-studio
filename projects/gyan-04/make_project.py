@@ -124,7 +124,7 @@ def main():
     # 4 the dark room
     shot(1, W(1, "kamre"), "medium", "pan-right", hall("scared"), camX=-900, zoom=0.85, dark=0.6, action="dark room, gas swirling", visual="kamre ghup andhera")
     # 5 one spark
-    shot(2, 0, "macro", "push-in", [], prop=dict(kind="spark", text="", noHand=True), fx={"punch": rel(2, W(2, "chingaari"), 2, 0) + 0.6},
+    shot(2, 0, "macro", "push-in", [], prop=dict(kind="spark", text=str(rel(2, W(2, "ud"), 2, 0)), noHand=True), fx={"punch": rel(2, W(2, "ud"), 2, 0)},
          action="a spark → imagined blast", visual="chhoti chingaari poora ghar ud")
     # 6 Chacha points at the switchboard
     shot(3, 0, "low", "push-in", [sc("c_chacha", x=-1.0, facing=-1, expr="smug", arm="point"), sc("c_rohan", x=-0.2, facing=-1, expr="scared", arm="phone", held="phone")],
@@ -200,8 +200,8 @@ def sounds(at, W, end_t):
         snd("a_door", "Front door opens", "cue", 0.1, "door", under=6),
         snd("a_drone", "Low tension drone", "ambience", 0.5, "drone", until=at(8, 0) + 1.5, under=20),
         snd("a_hiss", "Cylinder hissing", "cue", at(1, 0), "hiss", until=at(1, 0) + 4.0, under=8),
-        snd("a_spark", "Spark at the switch", "cue", chin + 0.55, "spark", until=chin + 1.3, under=8),
-        snd("a_blast", "Imagined blast", "cue", chin + 0.85, "blast", until=chin + 2.6, under=4),
+        snd("a_spark", "Spark crackling in the gas", "cue", at(2, 0) + 0.2, "spark", until=at(2, W(2, "ud")), under=10),
+        snd("a_blast", "Imagined blast on \"ud\"", "cue", at(2, W(2, "ud")) - 0.05, "blast", until=at(2, W(2, "ud")) + 1.8, under=4),
         snd("a_dial", "Phone dialling", "cue", at(4, W(4, "phone")), "dial", until=at(4, W(4, "phone")) + 2.2, under=10),
         snd("a_hiss2", "Hiss under the regulator shot", "cue", at(5, W(5, "regulator")), "hiss", until=at(5, W(5, "regulator")) + 1.2, under=10),
         snd("a_sting", "End-card sting", "gag", end_t + 0.7, "sting", under=3),

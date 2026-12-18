@@ -1843,7 +1843,7 @@
    "chars": [],
    "prop": {
     "kind": "spark",
-    "text": "",
+    "text": "1.94",
     "noHand": true
    },
    "sign": "",
@@ -1855,7 +1855,7 @@
    "light": "night",
    "gasmeter": true,
    "fx": {
-    "punch": 1.29
+    "punch": 1.94
    }
   },
   {
@@ -2336,27 +2336,27 @@
   },
   {
    "id": "a_spark",
-   "name": "Spark at the switch",
+   "name": "Spark crackling in the gas",
    "kind": "cue",
    "shot": 0,
-   "offset": 12.12,
+   "offset": 11.08,
    "source": "Freesound: Electricity by FlashTrauma",
    "licence": "CC0",
    "url": "https://freesound.org/people/FlashTrauma/sounds/398274/",
-   "until": 12.87,
+   "until": 12.82,
    "file": "sfx/spark.mp3",
-   "gain": -22.0
+   "gain": -24.0
   },
   {
    "id": "a_blast",
-   "name": "Imagined blast",
+   "name": "Imagined blast on \"ud\"",
    "kind": "cue",
    "shot": 0,
-   "offset": 12.42,
+   "offset": 12.77,
    "source": "Freesound: Explosion_01.wav by tommccann",
    "licence": "CC0",
    "url": "https://freesound.org/people/tommccann/sounds/235968/",
-   "until": 14.17,
+   "until": 14.62,
    "file": "sfx/blast.mp3",
    "gain": -21.8
   },

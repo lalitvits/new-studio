@@ -421,17 +421,21 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       break;
     }
     case 'spark': { // a light switch: a tiny spark in the gas, then the imagined blast (t = seconds into the shot)
-      roundRect(ctx, -s * 0.35, -s * 0.45, s * 0.7, s * 0.9, s * 0.06); inkFill(ctx, '#f1f3f5', ink, lw);
-      roundRect(ctx, -s * 0.13, -s * 0.22, s * 0.26, s * 0.44, s * 0.04); inkFill(ctx, '#dee2e6', ink, lw);
-      const sp = t > 0.6 && t < 1.0;
-      if (sp) { ctx.strokeStyle = '#fff3b0'; ctx.lineWidth = s * 0.02; for (let i = 0; i < 9; i++) { const a = i * 0.7 + t * 30; ctx.beginPath(); ctx.moveTo(0, s * 0.25); ctx.lineTo(Math.cos(a) * s * 0.2, s * 0.25 + Math.sin(a) * s * 0.2); ctx.stroke(); } }
-      if (t > 0.9) { // the imagined blast: flash to white + orange, fades
-        const k = Math.min(1, (t - 0.9) / 0.25), f = 1 - Math.min(1, Math.max(0, (t - 1.5) / 0.8));
+      // no switch here: just green gas and one tiny spark floating in it
+      for (let i = 0; i < 9; i++) { const a = i * 0.7, r = s * (0.35 + 0.15 * Math.sin(t * 1.5 + i)); const g0 = ctx.createRadialGradient(Math.cos(a) * s * 0.3, Math.sin(a) * s * 0.25, 4, Math.cos(a) * s * 0.3, Math.sin(a) * s * 0.25, r);
+        g0.addColorStop(0, 'rgba(140,220,120,0.35)'); g0.addColorStop(1, 'rgba(140,220,120,0)'); ctx.fillStyle = g0; ctx.fillRect(-s, -s, s * 2, s * 2); }
+      const B = parseFloat(text) || 0.9; // seconds into the shot when the blast hits
+      if (t < B + 0.1) { const fl = 0.7 + 0.3 * Math.sin(t * 40), sr = s * 0.05 * fl * Math.min(1, Math.max(0.2, t / 0.4));
+        const g1 = ctx.createRadialGradient(0, s * 0.2, 1, 0, s * 0.2, sr * 4); g1.addColorStop(0, 'rgba(255,250,210,1)'); g1.addColorStop(0.4, 'rgba(255,200,80,0.8)'); g1.addColorStop(1, 'rgba(255,150,40,0)');
+        ctx.fillStyle = g1; ctx.beginPath(); ctx.arc(0, s * 0.2, sr * 4, 0, 7); ctx.fill();
+        ctx.strokeStyle = '#fff3b0'; ctx.lineWidth = s * 0.012; for (let i = 0; i < 8; i++) { const a = i * 0.79 + t * 25; ctx.beginPath(); ctx.moveTo(Math.cos(a) * sr, s * 0.2 + Math.sin(a) * sr); ctx.lineTo(Math.cos(a) * sr * 3.2, s * 0.2 + Math.sin(a) * sr * 3.2); ctx.stroke(); } }
+      if (t > B) { // the imagined blast: flash to white + orange, fades
+        const k = Math.min(1, (t - B) / 0.25), f = 1 - Math.min(1, Math.max(0, (t - B - 0.6) / 0.8));
         const g = ctx.createRadialGradient(0, s * 0.2, 5, 0, s * 0.2, s * 2.2 * k);
         g.addColorStop(0, `rgba(255,255,230,${f})`); g.addColorStop(0.4, `rgba(255,170,50,${0.9 * f})`); g.addColorStop(1, 'rgba(230,57,70,0)');
         ctx.fillStyle = g; ctx.fillRect(-s * 2.5, -s * 2.5, s * 5, s * 5);
         ctx.globalAlpha = f; ctx.fillStyle = '#ff4d4d'; ctx.font = `900 ${s * 0.22}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.03; ctx.strokeStyle = '#000';
-        ctx.strokeText('DHAMAKA!', 0, -s * 0.65); ctx.fillText('DHAMAKA!', 0, -s * 0.65); ctx.globalAlpha = 1;
+        ctx.strokeText('DHAMAKA!', 0, -s * 0.45); ctx.fillText('DHAMAKA!', 0, -s * 0.45); ctx.globalAlpha = 1;
       } else {
         ctx.fillStyle = '#ffd23f'; ctx.font = `900 ${s * 0.12}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.02; ctx.strokeStyle = '#000';
         ctx.strokeText('EK CHINGAARI...', 0, -s * 0.6); ctx.fillText('EK CHINGAARI...', 0, -s * 0.6);
