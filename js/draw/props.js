@@ -535,6 +535,29 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       ctx.strokeText('PAANI + CURRENT = KHATRA!', 0, -s * 0.55); ctx.fillText('PAANI + CURRENT = KHATRA!', 0, -s * 0.55);
       break;
     }
+    case 'chappal': { // a blue rubber chappal on the wet floor, and a hand grabbing a green shirt to pull (t = seconds)
+      ctx.save(); ctx.scale(0.66, 0.66); // drawn on a wide canvas: fit it inside the 9:16 frame
+      ctx.fillStyle = '#d9c6a3'; ctx.fillRect(-s, s * 0.05, s * 2, s);
+      ctx.fillStyle = 'rgba(110,190,230,0.6)'; ctx.beginPath(); ctx.ellipse(-s * 0.35, s * 0.45, s * 0.5, s * 0.1, 0, 0, 7); ctx.fill();
+      ctx.save(); ctx.translate(-s * 0.4, s * 0.3); ctx.rotate(-0.2);
+      ctx.beginPath(); ctx.ellipse(0, 0, s * 0.18, s * 0.42, Math.PI / 2, 0, 7); inkFill(ctx, '#3a86ff', ink, lw); // sole
+      ctx.beginPath(); ctx.ellipse(0, 0, s * 0.13, s * 0.36, Math.PI / 2, 0, 7); ctx.fillStyle = '#8ecae6'; ctx.fill();
+      ctx.strokeStyle = '#1d3557'; ctx.lineWidth = s * 0.04; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-s * 0.2, -s * 0.1); ctx.lineTo(s * 0.05, 0); ctx.lineTo(-s * 0.2, s * 0.1); ctx.stroke(); // V strap
+      ctx.fillStyle = '#fff'; ctx.font = `900 ${s * 0.06}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('RUBBER', s * 0.22, s * 0.02);
+      ctx.restore();
+      // the shirt (green) gathered in a fist, pulled back with a little tug
+      const tug = Math.sin(Math.min(1, Math.max(0, t / 0.6)) * Math.PI) * s * 0.06;
+      ctx.save(); ctx.translate(s * 0.4 - tug, -s * 0.15);
+      ctx.beginPath(); ctx.moveTo(s * 0.4, -s * 0.4); ctx.quadraticCurveTo(s * 0.1, -s * 0.15, 0, 0); ctx.quadraticCurveTo(s * 0.15, s * 0.2, s * 0.45, s * 0.35); ctx.closePath(); inkFill(ctx, '#2e8b57', ink, lw);
+      for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.ellipse(-s * 0.02, -s * 0.12 + i * s * 0.08, s * 0.07, s * 0.045, 0.2, 0, 7); inkFill(ctx, '#e0a07a', ink, lw); }
+      ctx.lineCap = 'round'; ctx.strokeStyle = ink; ctx.lineWidth = s * 0.14; ctx.beginPath(); ctx.moveTo(-s * 0.08, 0); ctx.lineTo(-s * 0.55, s * 0.1); ctx.stroke();
+      ctx.strokeStyle = '#2a9d8f'; ctx.lineWidth = s * 0.12; ctx.stroke(); // Chachi's sleeve
+      ctx.restore();
+      ctx.restore();
+      ctx.fillStyle = '#ffd23f'; ctx.font = `900 ${s * 0.085}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.018; ctx.strokeStyle = '#000';
+      ctx.strokeText('CHAPPAL + SHIRT SE KHEENCHO?', 0, -s * 0.45); ctx.fillText('CHAPPAL + SHIRT SE KHEENCHO?', 0, -s * 0.45);
+      break;
+    }
     case 'gasknob': { // stove knob panel: ON → OFF
       roundRect(ctx, -s * 0.55, -s * 0.3, s * 1.1, s * 0.6, s * 0.08); inkFill(ctx, '#2b2d42', ink, lw);
       const k = Math.min(1, Math.max(0, (t - 0.5) / 0.5));

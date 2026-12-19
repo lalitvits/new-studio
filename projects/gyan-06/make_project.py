@@ -28,8 +28,8 @@ LINES = [
     ("NARRATOR", "Agar 5 second mein kuch nahi kiya, toh uski jaan ja sakti hai!", "अगर पाँच सेकंड में कुछ नहीं किया, तो उसकी जान जा सकती है!"),
     ("PAPA", "Arre khade kya ho? Bhaag kar jao aur Chhotu ka haath pakad kar zor se peeche kheench lo!",
      "अरे खड़े क्या हो? भाग कर जाओ और छोटू का हाथ पकड़ कर ज़ोर से पीछे खींच लो!"),
-    ("CHACHI", "Nahi! Cooler garam ho gaya hai, jaldi se ek baalti paani daal do, current turant ruk jayega!",
-     "नहीं! कूलर गरम हो गया है, जल्दी से एक बाल्टी पानी डाल दो, करंट तुरंत रुक जाएगा!"),
+    ("CHACHI", "Nahi! Rubber ki chappal pehno, usme current nahi lagta, aur Chhotu ki shirt pakad kar zor se peeche kheench lo!",
+     "नहीं! रबर की चप्पल पहनो, उसमें करंट नहीं लगता, और छोटू की शर्ट पकड़ कर ज़ोर से पीछे खींच लो!"),
     ("MUMMY", "Koi usko haath mat lagana! Pehle main switch ya MCB giraao, aur ek sookhe lakdi ke dande se usko cooler se alag karo!",
      "कोई उसको हाथ मत लगाना! पहले मेन स्विच या एम सी बी गिराओ, और एक सूखे लकड़ी के डंडे से उसको कूलर से अलग करो!"),
     ("NARRATOR", "Ek-ek second bhaari pad raha hai, tum kiski sunoge? 1, 2 ya 3?", "एक-एक सेकंड भारी पड़ रहा है, तुम किसकी सुनोगे? एक, दो या तीन?"),
@@ -51,7 +51,7 @@ BATCH = {
 ESPEAK = {"NARRATOR": ["hi+m3", 178, 45], "PAPA": ["hi+m1", 165, 30], "CHACHI": ["hi+f4", 185, 70], "MUMMY": ["hi+f3", 172, 62]}
 CAPTION = ("Garmi mein cooler chalaate hi Chhotu ko current lag gaya! ⚡😱\n"
            "Geeli farsh, nange pair, aur haath cooler se chipak gaya. Sirf 5 second hain.\n\n"
-           "1️⃣ Haath pakad kar peeche kheencho\n2️⃣ Baalti bhar paani daal do\n3️⃣ Pehle main switch / MCB band, phir sookhi lakdi se alag karo\n\n"
+           "1️⃣ Haath pakad kar peeche kheencho\n2️⃣ Rubber ki chappal pehen kar Chhotu ki shirt se kheencho\n3️⃣ Pehle main switch / MCB band, phir sookhi lakdi se alag karo\n\n"
            "Tum kiski sunoge? Comment karo: 1, 2 ya 3 + wajah 👇\nSabse pehle sahi jawaab dene walon ka naam kal Part 2 mein!")
 
 
@@ -59,7 +59,7 @@ def main():
     p = {
         "id": "p_gyan06", "name": "Gyan #6 · Cooler mein aaya current!", "created": "2026-12-19T00:00:00Z",
         "series": dict(G3["series"], captionColors={"NARRATOR": "#ffffff", "PAPA": "#7ec8ff", "CHACHI": "#9be38a", "MUMMY": "#ffa6c9"}),
-        "ideas": [{"title": "Cooler shock: pull him, throw water, or MCB + dry stick?", "feeling": "suspense",
+        "ideas": [{"title": "Cooler shock: pull his hand, chappal + pull his shirt, or MCB + dry stick?", "feeling": "suspense",
                    "structure": "situation → 3 advisers → viewer picks", "pain": "every home runs a cooler in summer",
                    "sendTo": "family and friends", "hero": "you, at the doorway", "twist": "answer in Part 2", "experiment": False}],
         "chosenIdea": 0,
@@ -143,14 +143,15 @@ def main():
     shot(3, W(3, "haath"), "closeup", "drift", [sc("c_papa", x=-0.15, facing=1, expr="angry", arm="point"), CH()], **live,
          path=[dict(x=40, y=-560, z=1.9), dict(at=rel(3, kh, 3, W(3, "haath")) - 0.2, x=330, y=-500, z=1.7, dur=0.6)], fx={"shake": rel(3, kh, 3, W(3, "haath"))},
          action="Papa's hand toward the sparks", visual="haath pakad kheench")
-    # 8 Chachi with a bucket
-    shot(4, 0, "closeup", "dolly-in", [sc("c_chachi", x=-1.2, facing=1, expr="scared", arm="carry", held="bucket")], focus="c_chachi", **live,
-         action="Chachi with a bucket", visual="chachi nahi garam")
-    # 9 water reaches the live cord
-    shot(4, W(4, "paani"), "macro", "push-in", [], prop=dict(kind="waterplug", text="", noHand=True), **live, action="water + current", visual="baalti paani current")
+    # 8 Chachi: "rubber chappal pehno" (she points down at her feet)
+    shot(4, 0, "closeup", "dolly-in", [sc("c_chachi", x=-1.2, facing=1, expr="scared", arm="point")], focus="c_chachi", **live,
+         action="Chachi: wear rubber chappal", visual="chachi nahi rubber chappal")
+    # 9 the rubber chappal, and a hand grabbing Chhotu's shirt to pull (the idea, not the result)
+    shot(4, W(4, "shirt"), "macro", "push-in", [], prop=dict(kind="chappal", text="", noHand=True), **live, action="rubber chappal + grab the shirt",
+         visual="chhotu shirt pakad kheench")
     # 10 Mummy stops everyone
     shot(5, 0, "medium", "push-in", [sc("c_mummy", x=-0.7, facing=-1, expr="angry", arm="point"), sc("c_papa", x=-1.45, facing=1, expr="scared"),
-                                     sc("c_chachi", x=-1.95, facing=1, expr="scared", arm="carry", held="bucket")], focus="c_mummy", **live,
+                                     sc("c_chachi", x=-1.95, facing=1, expr="scared")], focus="c_mummy", **live,
          action="Mummy: nobody touch him!", visual="koi haath mat lagana")
     # 11 the camera follows her point to the MCB board, then to the dry broom
     mcb, lak = W(5, "MCB"), W(5, "lakdi")
@@ -180,7 +181,7 @@ def main():
         objective=dict(text="CHHOTU KO CURRENT SE BACHAO", **{"from": 0.0}),
         meter=dict(label="SHOCK", keys=[[0, 20], [at(0, sh) - 0.05, 20], [at(0, sh) + 0.3, 30], [at(3, 0), 55], [at(5, 0), 80], [at(6, 0), 95], [end_t + 3, 95]]),
         options=[dict(n=1, text="HAATH PAKAD KAR KHEENCHO", at=round(at(3, W(3, "haath")), 2), hi=[[ek, do_]]),
-                 dict(n=2, text="PAANI DAAL DO", at=round(at(4, W(4, "paani")), 2), hi=[[do_, teen]]),
+                 dict(n=2, text="CHAPPAL PEHEN KAR SHIRT KHEENCHO", at=round(at(4, W(4, "chappal")), 2), hi=[[do_, teen]]),
                  dict(n=3, text="MCB BAND + LAKDI SE HATAO", at=round(at(5, mcb), 2), hi=[[teen, teen + 1.0]])],
         cards=[dict(lines=["COOLER MEIN", "AAYA CURRENT!"], accent="#7ad7ff", **{"from": round(at(0, sh), 2)}, to=round(at(1, 0), 2), y=380, size=88),
                dict(lines=["CHHOTU CHIPAK GAYA!"], accent="#ff4d4d", **{"from": round(at(1, W(1, "chipak")), 2)}, to=round(at(2, 0), 2), y=380, size=78),
