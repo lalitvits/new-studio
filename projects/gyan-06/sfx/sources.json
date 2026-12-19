@@ -1,0 +1,50 @@
+{
+ "spark": {
+  "id": 398274,
+  "name": "Electricity",
+  "username": "FlashTrauma",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/FlashTrauma/sounds/398274/",
+  "duration": 3.28499
+ },
+ "drone": {
+  "id": 826597,
+  "name": "Dark Tension Drone",
+  "username": "HarmonicMess",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
+  "duration": 19.2
+ },
+ "sting": {
+  "id": 611113,
+  "name": "bell ding 1.wav",
+  "username": "5ro4",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/5ro4/sounds/611113/",
+  "duration": 2.51937
+ },
+ "click": {
+  "id": 278204,
+  "name": "Switch Flip #2",
+  "username": "IanStarGem",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+  "duration": 0.477823
+ },
+ "tick": {
+  "id": 450509,
+  "name": "ClockTickSound_01.wav",
+  "username": "abyeditsound",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/abyeditsound/sounds/450509/",
+  "duration": 7.97977
+ },
+ "splash": {
+  "id": 442773,
+  "name": "Big Water Splash",
+  "username": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/qubodup/sounds/442773/",
+  "duration": 2.17225
+ }
+}

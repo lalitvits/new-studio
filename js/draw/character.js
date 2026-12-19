@@ -99,6 +99,12 @@ function drawHair(ctx, c, r, turn, back, front, ink, lw) {
   }
   if (back) {
     if (c.hair === 'long') path(() => { ctx.ellipse(0, 6, r * 1.08, r * 1.25, 0, 0, Math.PI * 2); });
+    if (c.hair === 'braid') { // a long plait hanging behind one shoulder (down the middle in the back view), with a tie
+      const bx = front === 'side' ? r * 0.78 - turn * 4 : 0, by0 = front === 'side' ? r * 0.35 : r * 0.5;
+      for (let i = 0; i < 6; i++) path(() => ctx.ellipse(bx + (i % 2 ? 1.2 : -1.2), by0 + i * r * 0.36, r * 0.26 * (1 - i * 0.06), r * 0.22, i % 2 ? 0.4 : -0.4, 0, Math.PI * 2));
+      ctx.fillStyle = c.accent; path(() => ctx.ellipse(bx, by0 + 6 * r * 0.36 - r * 0.1, r * 0.16, r * 0.1, 0, 0, Math.PI * 2)); ctx.fillStyle = col;
+      if (front !== 'side') path(() => { ctx.ellipse(0, -r * 0.1, r * 1.04, r * 1.02, 0, 0, Math.PI * 2); });
+    }
     return;
   }
   if (!front) return;
@@ -144,6 +150,10 @@ function drawHair(ctx, c, r, turn, back, front, ink, lw) {
       ctx.fillStyle = c.accent;
       path(() => { ctx.ellipse(hx, -r * 0.35, r * 1.05, r * 0.85, 0, Math.PI, 0); ctx.closePath(); });
       path(() => { ctx.ellipse(r * 0.7 * (turn >= 0 ? 1 : -1) + hx, -r * 0.33, r * 0.75, r * 0.16, 0, 0, Math.PI * 2); });
+      break;
+    case 'braid': // hair pulled back flat with a centre parting (the plait itself is drawn behind the head)
+      path(() => { ctx.ellipse(hx, -r * 0.28, r * 1.06, r * 0.84, 0, Math.PI * 1.0, 0); ctx.quadraticCurveTo(r * 0.5 + hx, -r * 0.5, hx, -r * 0.62); ctx.quadraticCurveTo(-r * 0.5 + hx, -r * 0.5, -r * 1.06 + hx, -r * 0.28); ctx.closePath(); });
+      ctx.beginPath(); ctx.moveTo(hx, -r * 1.1); ctx.lineTo(hx, -r * 0.62); ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.stroke(); ctx.strokeStyle = ink;
       break;
     default: // short
       path(() => { ctx.ellipse(hx, -r * 0.3, r * 1.04, r * 0.8, 0, Math.PI * 1.02, -0.02); ctx.quadraticCurveTo(r * 0.3 + hx, -r * 0.62, -r * 0.4 + hx, -r * 0.45); ctx.closePath(); });
@@ -218,6 +228,11 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
     ctx.beginPath(); ctx.arc(hand.x, hand.y, 4.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     const wrist = { x: lerp(a.ex, hand.x, 0.78), y: lerp(a.ey, hand.y, 0.78) };
     stroke2(ctx, [{ x: a.sx, y: a.sy }, { x: a.ex, y: a.ey }, wrist], 7.5, c.shirt, ink, lw);
+    if (has(c, 'bangles')) for (const f of [0.35, 0.6]) { // glass bangles on the wrist
+      ctx.strokeStyle = f < 0.5 ? c.accent : '#ffd23f'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.ellipse(lerp(wrist.x, hand.x, f), lerp(wrist.y, hand.y, f), 4.6, 2.2, Math.atan2(hand.y - wrist.y, hand.x - wrist.x) + Math.PI / 2, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.strokeStyle = ink; ctx.lineWidth = lw;
     if (withHeld && po.held !== 'none') {
       ctx.save();
       // the fist grips the prop's edge, so fingers never cover the screen / text
@@ -310,6 +325,7 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
   ctx.translate(turn * 1.5, P.headY + breath * 0.4);
   ctx.rotate(po.tilt * 0.15 + Math.sin(t * 1.3) * 0.012);
   if (back) drawHair(ctx, c, r, 0, true, false, ink, lw);
+  else if (c.hair === 'braid') drawHair(ctx, c, r, turn, true, 'side', ink, lw); // the plait, behind the head and shoulder
   // ears
   ctx.fillStyle = c.skin; ctx.strokeStyle = ink; ctx.lineWidth = lw;
   const earSides = back ? [-1, 1] : turn > 0.7 ? [-1] : turn > 0.3 ? [-1, 1] : [-1, 1];

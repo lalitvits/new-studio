@@ -513,6 +513,28 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       ctx.strokeText('DABAO AUR RUKO', 0, -s * 0.6); ctx.fillText('DABAO AUR RUKO', 0, -s * 0.6);
       break;
     }
+    case 'timer5': { // a 5-second countdown, ticking (t = seconds into the shot), the ring empties
+      const left = Math.max(1, 5 - Math.floor(t * 1.25)), k = Math.min(0.999, (t * 1.25) % 1);
+      ctx.beginPath(); ctx.arc(0, 0, s * 0.42, 0, 7); inkFill(ctx, '#1f1a2e', ink, lw);
+      ctx.strokeStyle = '#ff4d4d'; ctx.lineWidth = s * 0.06; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, 0, s * 0.36, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (left - k) / 5); ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.font = `900 ${s * 0.4 * (1 + 0.15 * (1 - k))}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(left), 0, s * 0.02); ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#ff4d4d'; ctx.font = `900 ${s * 0.11}px ${FONT}`; ctx.lineWidth = s * 0.02; ctx.strokeStyle = '#000';
+      ctx.strokeText('SIRF 5 SECOND!', 0, -s * 0.6); ctx.fillText('SIRF 5 SECOND!', 0, -s * 0.6);
+      break;
+    }
+    case 'waterplug': { // water thrown on the floor runs to the live cord: current jumps along the puddle (t = seconds into the shot)
+      const k = Math.min(1, Math.max(0, t / 1.0));
+      ctx.fillStyle = '#d9c6a3'; ctx.fillRect(-s, -s * 0.3, s * 2, s * 1.2);
+      ctx.fillStyle = 'rgba(110,190,230,0.8)'; ctx.beginPath(); ctx.ellipse(-s * 0.5 + k * s * 0.35, s * 0.35, s * (0.2 + 0.45 * k), s * (0.08 + 0.12 * k), 0, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#2b2d42'; ctx.lineWidth = s * 0.05; ctx.beginPath(); ctx.moveTo(s * 0.9, -s * 0.2); ctx.quadraticCurveTo(s * 0.5, s * 0.4, s * 0.1, s * 0.33); ctx.stroke();
+      ctx.strokeStyle = '#d4a373'; ctx.lineWidth = s * 0.02; ctx.beginPath(); ctx.moveTo(s * 0.12, s * 0.33); ctx.lineTo(s * 0.06, s * 0.28); ctx.moveTo(s * 0.12, s * 0.33); ctx.lineTo(s * 0.06, s * 0.38); ctx.stroke();
+      if (k > 0.6) for (let i = 0; i < 5; i++) { // current runs through the water
+        ctx.save(); ctx.strokeStyle = '#9be7ff'; ctx.lineWidth = s * 0.012; ctx.shadowColor = '#7ad7ff'; ctx.shadowBlur = 14; ctx.beginPath(); ctx.moveTo(s * 0.08, s * 0.33);
+        for (let j = 1; j <= 6; j++) ctx.lineTo(s * 0.08 - j * s * 0.13 + Math.sin(t * 40 + i * 2 + j) * s * 0.03, s * 0.33 + Math.sin(i * 1.7 + j * 2.3 + t * 30) * s * 0.07); ctx.stroke(); ctx.restore(); }
+      ctx.fillStyle = '#ff4d4d'; ctx.font = `900 ${s * 0.1}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.02; ctx.strokeStyle = '#000';
+      ctx.strokeText('PAANI + CURRENT = KHATRA!', 0, -s * 0.55); ctx.fillText('PAANI + CURRENT = KHATRA!', 0, -s * 0.55);
+      break;
+    }
     case 'gasknob': { // stove knob panel: ON → OFF
       roundRect(ctx, -s * 0.55, -s * 0.3, s * 1.1, s * 0.6, s * 0.08); inkFill(ctx, '#2b2d42', ink, lw);
       const k = Math.min(1, Math.max(0, (t - 0.5) / 0.5));

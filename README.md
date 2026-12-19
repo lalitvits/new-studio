@@ -137,5 +137,6 @@ finger → hatch, hand → button):
   reached over `dur` seconds starting `at` seconds into the shot (smootherstep, light drift between keys).
 - `char.lookUpAt`: from that second the character looks up (pairs with a path that tilts up).
 - `shot.wipe = 'dust'`: a dust / smoke cloud sweeps across instead of the plain dissolve.
-- Keep faces in the lower third when something is about to happen above them; prefer moving the camera to the object
+- Keep faces low with headroom when something is about to happen above them, but ABOVE the caption band (~60% of
+  the height): in this series the captions and the 1-2-3 options sit at 62-80%. Prefer moving the camera to the object
   over cutting to a separate close-up card.

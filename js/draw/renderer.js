@@ -4,7 +4,7 @@ import { drawCharacter, pose, lifeFor, proportions } from './character.js';
 import { drawPlace, drawDog, waterY, hasFar } from './places.js';
 import { drawProp, setFont, roundRect, FONT } from './props.js';
 import { shotAt, wordAt } from '../analysis.js';
-import { clamp, ease, noise1, lerp } from '../util.js';
+import { clamp, ease, noise1, lerp, hash } from '../util.js';
 
 export const W = 1080, H = 1920;
 const CHAR_H = 720;
@@ -142,7 +142,7 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     const ch = p.characters.find((c) => c.id === sc.id);
     if (!ch) return;
     const life = lifeFor(ch, t);
-    const x = charX(sc, lt, s);
+    const x = charX(sc, lt, s) + (sc.electro ? Math.sin(t * 70) * 7 + Math.sin(t * 43) * 4 : 0); // electrocuted: fast shake
     const moving = isMoving(sc, lt);
     const gestT = clamp(lt / 0.36, 0, 1);
     const talk = speakingAmount(p, tl, sc, t, opts);
@@ -176,6 +176,14 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     if (sc.y && !inFg) { const cy = sc.clipY ?? -210; ctx.beginPath(); ctx.rect(x - 900, -4000, 1800, 4000 + cy); ctx.clip(); } // seated in the car: nothing below the sill
     if (inFg) { ctx.translate((opts.cam?.cx || 0) * 1.45 - 330, 560); ctx.scale(1.6, 1.6); }
     const r = drawCharacter(ctx, ch, po, { x: inFg ? 0 : x, y: inFg ? 0 : charY(sc, lt), height: CHAR_H, ink: p0.ink, outline: p0.outline, shadow: !sc.y });
+    if (sc.electro && !inFg) { // blue zig-zag current around the body
+      const top = r.headY - r.headR, cy0 = charY(sc, lt);
+      ctx.save(); ctx.strokeStyle = '#9be7ff'; ctx.lineWidth = 5; ctx.shadowColor = '#7ad7ff'; ctx.shadowBlur = 16;
+      for (let k = 0; k < 4; k++) { const a0 = Math.floor(t * 18) + k * 13; ctx.beginPath();
+        for (let i = 0; i <= 8; i++) { const u = i / 8, side = k % 2 ? 1 : -1; ctx.lineTo(x + side * (90 + noise1(a0 + i, k) * 40), lerp(top - 20, cy0 - 40, u) + (hash(a0 + i) - 0.5) * 30); }
+        ctx.stroke(); }
+      ctx.restore();
+    }
     // where is the head on screen? (frame check: a person in frame)
     const m = ctx.getTransform();
     const hy = r.headY, hx = inFg ? 0 : x;
@@ -197,7 +205,7 @@ function drawMacro(ctx, p, entry, lt, t, S) {
   const kind = s.prop.kind !== 'none' ? s.prop.kind : 'phone';
   const G = { thali: [-330, -60, 700], bucket: [-260, -80, 700], gasknob: null, cloth: null, phone: [-205, 60, 760], battery: [-430, -120, 760], lock: [-300, 20, 620], buckle: [-150, 300, 700], hammer: [-75, 170, 760],
     sack: [-320, -60, 700], paper: [-300, -100, 760], key: [-180, -20, 600], cup: [-240, -60, 700], vent: null }[kind] ?? [-205, 60, 760];
-  if (!G || s.prop.noHand) { drawProp(ctx, kind, { size: kind === 'sign' ? 520 : 760, text: s.prop.text, t: ['cornerhit', 'laminated', 'gasknob', 'engine', 'spill', 'oilwater', 'spark', 'regulator', 'liftdisplay', 'doorgap'].includes(kind) ? lt : t, ink, lw: 9 }); return; }
+  if (!G || s.prop.noHand) { drawProp(ctx, kind, { size: kind === 'sign' ? 520 : 760, text: s.prop.text, t: ['cornerhit', 'laminated', 'gasknob', 'engine', 'spill', 'oilwater', 'spark', 'regulator', 'liftdisplay', 'doorgap', 'timer5', 'waterplug'].includes(kind) ? lt : t, ink, lw: 9 }); return; }
   // arm from the bottom: one jointed drawing (forearm + cuff over the wrist), fist closes over the prop
   ctx.lineCap = 'round';
   ctx.strokeStyle = ink; ctx.lineWidth = 200; ctx.beginPath(); ctx.moveTo(170, 1200); ctx.lineTo(70, 330); ctx.stroke();
@@ -242,7 +250,8 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
     winDown: s.winDown === undefined || s.winDown === null ? 0 : s.winDown === true ? 1 : clamp((lt - s.winDown) / 1.2, 0, 1), pressure: s.pressure,
     fireball: since('fireball'), coverAt: since('cover'), noKadhai: s.noKadhai, spread: s.spread || 0, tap: s.tap, soot: s.soot, fgClear: s.fgClear,
     gas: s.gasmeter ? meterAt(p, t) / 100 : (s.gasLevel || 0), doorOpen: s.doorAt === undefined ? true : lt - s.doorAt, dark: s.dark, leak: s.leak ?? true, fanOn: s.fanOn, windowsOpen: s.windowsOpen,
-    floorText: s.floorCount ? String(Math.min(s.floorCount[1], s.floorCount[0] + Math.floor(Math.max(0, lt) / (s.floorCount[2] || 1)))) : s.floorText, lightOff: s.lightOff, flicker: since('flicker'), fanOff: s.fanOff, heat: s.heatmeter ? meterAt(p, t) / 100 : (s.heat || 0), doorGap: s.doorGap === undefined ? 0 : clamp((lt - s.doorGap) / 0.8, 0, 1) * 0.6, alarmOn: s.alarmOn };
+    floorText: s.floorCount ? String(Math.min(s.floorCount[1], s.floorCount[0] + Math.floor(Math.max(0, lt) / (s.floorCount[2] || 1)))) : s.floorText, lightOff: s.lightOff, flicker: since('flicker'), fanOff: s.fanOff, heat: s.heatmeter ? meterAt(p, t) / 100 : (s.heat || 0), doorGap: s.doorGap === undefined ? 0 : clamp((lt - s.doorGap) / 0.8, 0, 1) * 0.6, alarmOn: s.alarmOn,
+    shock: s.shockmeter ? meterAt(p, t) / 100 : (s.shock || 0), mcbOff: since('mcb'), wet: s.wet };
   if (fireD !== null) po.fire = clamp(fireD / 1.2, 0, 1) + (s.fireLevel || 0);
   if (s.carMove) po.carX = (s.carX || 0) + carOffset(s, lt);
   if (s.carMove && po.tumX !== undefined) po.tumX = s.tumX;
@@ -280,6 +289,15 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
   }
   ctx.restore();
   if (s.rain) drawRain(ctx, S, t, s.rain === true ? 1 : s.rain);
+  if (s.arcs) { // electric arcs flashing across the whole frame (screen space)
+    ctx.setTransform(S, 0, 0, S, 0, 0);
+    const n = Math.floor(t * 12);
+    for (let k = 0; k < 3; k++) { if (hash(n * 7 + k) > s.arcs * 0.9) continue;
+      const x0 = hash(n + k * 3) * W, y0 = hash(n + k * 5 + 1) * H * 0.6, x1 = hash(n + k * 9 + 2) * W, y1 = y0 + 300 + hash(n + k) * 500;
+      ctx.save(); ctx.strokeStyle = '#bff0ff'; ctx.lineWidth = 7; ctx.shadowColor = '#7ad7ff'; ctx.shadowBlur = 24; ctx.beginPath(); ctx.moveTo(x0, y0);
+      for (let i = 1; i <= 8; i++) ctx.lineTo(lerp(x0, x1, i / 8) + (hash(n * 13 + i + k) - 0.5) * 120, lerp(y0, y1, i / 8)); ctx.stroke(); ctx.restore(); }
+    if (hash(n * 3) < 0.25 * s.arcs) { ctx.fillStyle = 'rgba(190,235,255,0.18)'; ctx.fillRect(0, 0, W, H); }
+  }
   if (s.wipe === 'dust' && lt > -0.35 && lt < 0.7) { // a dust / smoke cloud sweeps across instead of a plain dissolve
     const k = (lt + 0.35) / 1.05;
     ctx.setTransform(S, 0, 0, S, 0, 0);
