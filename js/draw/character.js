@@ -60,7 +60,7 @@ function armTargets(P, arm, t, side) {
     case 'chin': return side > 0 ? { x: 9, y: P.headY + P.headR * 1.5 } : { x: -(P.hw / 2 + 3), y: P.hipY - 1 };
     case 'flute': return side > 0 ? { x: 10, y: P.headY + P.headR * 0.78 + Math.sin(t * 5) * 0.5 } : { x: -3.5, y: P.headY + P.headR * 0.95 };
     case 'eat': return side > 0 ? { x: 12, y: P.headY + P.headR * 0.7 } : down;
-    case 'pranam': return { x: side * 2.4, y: chestY - 1 };
+    case 'pranam': return { x: side * 1.3, y: chestY - 5 };
     case 'plant': return side > 0 ? { x: P.sw / 2 + 16, y: P.hipY + 4 } : down;
     case 'give': return side > 0 ? { x: P.sw / 2 + 19, y: chestY + 4 } : down;
     default: return down;
@@ -100,7 +100,7 @@ function drawHair(ctx, c, r, turn, back, front, ink, lw) {
   const hx = -turn * 3; // hair mass shifts to the back of the head when turned
   const path = (fn) => { ctx.beginPath(); fn(); ctx.fill(); ctx.stroke(); };
   if (c.hair === 'bald') {
-    if (!front) return;
+    if (!front || has(c, 'monkey')) return;
     for (const s of [-1, 1]) if (!(turn > 0.6 && s > 0)) path(() => ctx.ellipse(s * r * 0.92 + hx, -2, 3, 6, 0, 0, Math.PI * 2));
     return;
   }
@@ -248,6 +248,10 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
     ctx.beginPath(); ctx.arc(hand.x, hand.y, 4.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     const wrist = { x: lerp(a.ex, hand.x, 0.78), y: lerp(a.ey, hand.y, 0.78) };
     stroke2(ctx, [{ x: a.sx, y: a.sy }, { x: a.ex, y: a.ey }, wrist], 7.5, c.shirt, ink, lw);
+    if (has(c, 'armband')) {
+      stroke2(ctx, [{ x: lerp(a.sx, a.ex, 0.3), y: lerp(a.sy, a.ey, 0.3) }, { x: lerp(a.sx, a.ex, 0.52), y: lerp(a.sy, a.ey, 0.52) }], 7.9, '#ffc83d', ink, lw * 0.8);
+      stroke2(ctx, [{ x: lerp(wrist.x, hand.x, -0.3), y: lerp(wrist.y, hand.y, -0.3) }, { x: lerp(wrist.x, hand.x, -0.05), y: lerp(wrist.y, hand.y, -0.05) }], 7.9, '#ffc83d', ink, lw * 0.8);
+    }
     if (has(c, 'bangles')) for (const f of [0.35, 0.6]) { // glass bangles on the wrist
       ctx.strokeStyle = f < 0.5 ? c.accent : '#ffd23f'; ctx.lineWidth = 2.4;
       ctx.beginPath(); ctx.ellipse(lerp(wrist.x, hand.x, f), lerp(wrist.y, hand.y, f), 4.6, 2.2, Math.atan2(hand.y - wrist.y, hand.x - wrist.x) + Math.PI / 2, 0, Math.PI * 2); ctx.stroke();
@@ -388,6 +392,7 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
   ctx.fillStyle = c.skin; ctx.fill(head);
   ctx.save(); ctx.clip(head);
   ctx.fillStyle = shade(c.skin, -0.12); ctx.beginPath(); ctx.arc(r * 0.9, r * 0.2, r * 0.6, 0, Math.PI * 2); ctx.fill();
+  { const hl = ctx.createRadialGradient(-r * 0.4, -r * 0.5, 1, -r * 0.4, -r * 0.5, r * 0.9); hl.addColorStop(0, 'rgba(255,255,255,0.28)'); hl.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = hl; ctx.fillRect(-r * 1.2, -r * 1.2, r * 2.4, r * 2.4); }
   if (has(c, 'monkey') && !back) { // paler muzzle and brow patch, like a langur / vanara child
     ctx.fillStyle = '#f9e0b0'; ctx.beginPath(); ctx.ellipse(turn * 8, 9.5, r * 0.62, r * 0.46, 0, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.ellipse(-4.2 + turn * 8, -3, 7.6, 6.6, 0, 0, Math.PI * 2); ctx.ellipse(4.2 + turn * 8, -3, 7.6, 6.6, 0, 0, Math.PI * 2); ctx.fill();
@@ -499,12 +504,55 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
     if (has(c, 'bindi')) { ctx.fillStyle = '#d62828'; ctx.beginPath(); ctx.arc(fx * 0.9, -r * 0.42, 2.1, 0, Math.PI * 2); ctx.fill(); }
     drawHair(ctx, c, r, turn, false, true, ink, lw);
   }
+  if (!back) headBefore(ctx, c, r, turn, ink, lw);
   if (has(c, 'mukut')) mukut(ctx, r, turn, back, ink, lw, t);
+  if (!back) headAfter(ctx, c, r, turn, ink, lw);
   ctx.restore();
 
   arms.filter((a) => !behind(a)).forEach((a) => drawArm(a, a === heldArm));
   ctx.restore();
   return { u, P, top: y - P.total * u, headY: y + P.headY * u, headR: P.headR * u };
+}
+
+// Hair details drawn under the crown: Krishna's side curls, Hanuman's fur tuft and cheek fur.
+function headBefore(ctx, c, r, turn, ink, lw) {
+  const sides = turn > 0.7 ? [-1] : [-1, 1];
+  if (has(c, 'curls')) {
+    ctx.fillStyle = c.hairColor; ctx.strokeStyle = ink; ctx.lineWidth = lw;
+    for (const sd of sides) {
+      const bx = sd * r * 0.93 - turn * (sd < 0 ? 3 : 9);
+      ctx.beginPath(); ctx.moveTo(bx - sd * 2, -r * 0.55); ctx.bezierCurveTo(bx + sd * 7, -r * 0.2, bx + sd * 6, r * 0.25, bx + sd * 1, r * 0.34); ctx.bezierCurveTo(bx - sd * 5, r * 0.4, bx - sd * 7, r * 0.05, bx - sd * 3, -r * 0.1); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(bx + sd * 0.5, r * 0.38, 3.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+  }
+  if (has(c, 'furtuft')) {
+    ctx.fillStyle = c.hairColor; ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.lineJoin = 'round';
+    const tx = -turn * 3;
+    ctx.beginPath(); ctx.moveTo(-r * 0.62 + tx, -r * 0.7);
+    const pts = [[-0.5, -1.18], [-0.3, -0.92], [-0.12, -1.42], [0.05, -0.98], [0.26, -1.34], [0.42, -0.95], [0.6, -1.12], [0.64, -0.7]];
+    for (const [px, py] of pts) ctx.lineTo(px * r + tx, py * r);
+    ctx.quadraticCurveTo(0, -r * 0.58, -r * 0.62 + tx, -r * 0.7); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = shade(c.hairColor, 0.25); ctx.beginPath(); ctx.moveTo(-r * 0.1 + tx, -r * 0.98); ctx.lineTo(-r * 0.12 + tx, -r * 1.3); ctx.lineTo(r * 0.12 + tx, -r * 1.0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = shade(c.skin, -0.08); ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.8;
+    for (const sd of sides) for (let k = 0; k < 3; k++) { const bx = sd * r * (0.97 - k * 0.02) - turn * (sd < 0 ? 3 : 9); const by = r * (0.22 + k * 0.2); ctx.beginPath(); ctx.moveTo(bx - sd * 2, by - 3); ctx.lineTo(bx + sd * 5, by + 1.2); ctx.lineTo(bx - sd * 2, by + 3); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  }
+}
+
+// Face details drawn over the crown line: tilak, earrings.
+function headAfter(ctx, c, r, turn, ink, lw) {
+  const fx = turn * 8;
+  if (has(c, 'tilak')) {
+    const krishna = has(c, 'mukut');
+    ctx.save(); ctx.translate(fx * 0.9, -r * 0.5);
+    ctx.fillStyle = krishna ? '#fff3d6' : '#e63946'; ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.6;
+    ctx.beginPath(); ctx.moveTo(-2.4, -3.6); ctx.quadraticCurveTo(0, -5.4, 2.4, -3.6); ctx.lineTo(1.2, 4.6); ctx.quadraticCurveTo(0, 6, -1.2, 4.6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    if (krishna) { ctx.fillStyle = '#d9480f'; ctx.beginPath(); ctx.ellipse(0, 0.4, 0.9, 2.6, 0, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+  }
+  if (has(c, 'earrings')) {
+    const sides = turn > 0.7 ? [-1] : [-1, 1];
+    for (const sd of sides) { const ex = sd * r * 0.99 - turn * (sd < 0 ? 4 : 10); ctx.fillStyle = '#ffc83d'; ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.7; ctx.beginPath(); ctx.arc(ex, 8.2, 2.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+  }
 }
 
 // Krishna's gold crown with a peacock feather (mor-pankh); sits on top of the head, feather sways a little.

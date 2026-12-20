@@ -41,7 +41,7 @@
    "shirt": "#86a8d1",
    "pants": "#f4c430",
    "accent": "#e8590c",
-   "accessory": "mukut+dhoti+mala+barefoot",
+   "accessory": "mukut+dhoti+mala+barefoot+curls+tilak+earrings+armband",
    "captionColor": "#ffffff"
   },
   {
@@ -55,13 +55,13 @@
    "brief": "Earnest chubby vanara child; golden-orange fur, big round ears, curled tail, saffron dhoti, small gada",
    "body": "round",
    "height": 0.96,
-   "hair": "short",
+   "hair": "bald",
    "skin": "#e8a04a",
    "hairColor": "#a8541a",
    "shirt": "#e8a04a",
    "pants": "#d9480f",
    "accent": "#ffc83d",
-   "accessory": "monkey+tail+dhoti+barefoot",
+   "accessory": "monkey+tail+dhoti+barefoot+furtuft+tilak+armband",
    "captionColor": "#ffd9a0"
   }
  ]
