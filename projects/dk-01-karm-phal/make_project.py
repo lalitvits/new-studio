@@ -118,7 +118,7 @@ def lufs(path):
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", out)[-1])
 vl = lufs(os.path.join(HERE, NAME + ".wav"))
 def snd(sid, name, kind, t0, key, until="", under=10, **kw):
-    m = SFX[key]; kw.setdefault("gain", round(vl - under - lufs(os.path.join(HERE, "sfx", key + ".mp3")), 1))
+    m = SFX[key]; kw.setdefault("gain", max(-24, min(6, round(vl - under - lufs(os.path.join(HERE, "sfx", key + ".mp3")), 1))))
     d = {"id": sid, "name": name, "kind": kind, "shot": 0, "offset": round(max(0, t0), 2), "source": f"Freesound: {m['name']} by {m['username']}", "licence": "CC0",
          "url": m["url"], "until": until if until == "" else round(until, 2), "file": f"sfx/{key}.mp3"}; d.update(kw); return d
 t_g = at(4, 0)
@@ -133,7 +133,7 @@ P["sounds"] = [
     snd("a_dig", "Soil patted over the seed", "cue", at(3, 0) + 0.7, "dig", until=at(3, 0) + 2.2, under=12),
     snd("a_pour", "Water poured on the seed", "cue", at(3, 4) + 0.1, "pour", until=at(3, 4) + 2.1, under=12),
     snd("a_grow", "Sparkle: it grows", "cue", at(5, 0) + 0.15, "chime", under=15),
-    snd("a_bite", "A bite of the mango", "cue", at(5, 7) + 0.8, "bite", under=7),
+    snd("a_bite", "A bite of the mango", "cue", at(5, 7) + 0.8, "bite", gain=-3),
     snd("a_sprout", "Sparkle: the sprout", "cue", at(7, 0) + 0.55, "chime", under=17),
     snd("a_bell", "Temple bell, verse card", "cue", card_t + 0.1, "bell", until=card_t + 5.2, under=17),
 ]
