@@ -61,6 +61,11 @@ def build_caption(p, channel):
         problems.append("more than 30 hashtags")
     if len(re.findall(r"@[\w.]+", caption)) > 20:
         problems.append("more than 20 @mentions")
+    first = caption.split("\n")[0]
+    if len(first) > 125:
+        problems.append(f"first line is {len(first)} chars; Instagram cuts it at ~125, put the topic words (e.g. 'lift phans gayi') first")
+    if not re.search(r"[1-3]\b|comment|jawaab|answer", first, re.I):
+        problems.append("first line has no topic/answer hook (RULES 14: topic words and the comment ask first)")
     return caption, problems
 
 
@@ -91,11 +96,14 @@ def main():
     open(os.path.join(out, "caption.txt"), "w").write(caption + "\n")
     meta = {"name": name, "project": os.path.relpath(proj, ROOT), "video": "video.mp4", "cover": "cover.jpg", "coverFrom": cover_src,
             "winners": winners_of(p), "account": channel["instagram"], "sizeMB": round(os.path.getsize(video) / 1e6, 1), "problems": problems}
+    pinned = (p.get("post") or {}).get("pinned") or "Kal ka jawaab chahiye? Follow karo @%s aur apna jawaab (1, 2 ya 3) comment karo 👇" % channel["instagram"].lstrip("@")
+    open(os.path.join(out, "pinned_comment.txt"), "w").write(pinned + "\n")
     json.dump(meta, open(os.path.join(out, "post.json"), "w"), indent=1, ensure_ascii=False)
     print(f"publish/{name}: video {meta['sizeMB']} MB, cover from {cover_src}, caption {len(caption)} chars, winners {meta['winners'] or 'none'}")
     for pr in problems:
         print("PROBLEM:", pr)
     print("\n" + caption)
+    print("\nPinned comment (post it by hand and pin it; also reply to early comments within the hour):\n" + pinned)
 
 
 if __name__ == "__main__":

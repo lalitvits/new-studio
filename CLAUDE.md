@@ -40,3 +40,9 @@ untracked `.env`. If a key is needed, name the secret and say where to add it.
   the video AND tagged in the caption. Write the answer explanation in `post.caption`.
 - Needs repository secrets `IG_ACCESS_TOKEN` and `IG_USER_ID` (see README, "Posting to Instagram"). Never ask for
   the key in chat.
+
+## Growth notes (from the week-1 read of @gyan.chordas, details in `RULES.md` 14.1)
+- Weak spot is **followers (~0.07% of plays) and comments**, not reach. Put the follow ask in the voice before the last line,
+  the "comment 1, 2 ya 3" ask first in the caption, and give the pinned comment from `publish/<name>/pinned_comment.txt`.
+- Post once a day, Part 2 about 2 days after Part 1. Caption first line = topic words, under ~125 characters.
+- vidIQ's Instagram connection is another account (@chintukiduniaofficial): never present its numbers as ours. Our public stats: `vidiq_ig_profile` / `vidiq_ig_profile_reels` with handle `gyan.chordas`.

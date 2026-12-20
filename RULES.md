@@ -351,6 +351,19 @@ Show the sheets and a 5-line summary of findings (what you fixed, what is still 
   videos share (hook type, length, reaction, topic) and run deliberate experiments.
 - Skip rate is the **gate** (don't fall off the cliff in the first 3 s), shares are the **engine** (what makes it travel).
 
+### 14.1 Learnings from week 1 (@gyan.chordas, 11 reels, 16-20 Dec; public stats only)
+- Reach is steady (about 1.2-1.7K plays a reel) but **follow conversion is ~0.07%** (about 14K plays, 10 followers) and comments are 0-6 a reel,
+  so Part 2 often has few or no right answers. Likes are about 1% of plays. No topic stands out; the sinking-car and kadhai-fire
+  pahelis are best so far.
+- **Follow ask:** say it in the voice before the last line ("Kal ka jawaab chahiye? Follow karo"), not only on the end card. Pin a comment with it
+  (`pinned_comment.txt` is written by `make_post.py`).
+- **Comment ask:** "Comment karo 1, 2 ya 3" is the first line of the caption and on screen in the last 3 s. Reply to every early comment within the hour.
+- **Rhythm:** one reel a day at a fixed time (not 4 in a day); Part 2 about 2 days after Part 1.
+- **Caption first line** carries the topic words people search ("lift phans gayi", "gaadi doob rahi hai") and stays under ~125 characters;
+  `make_post.py` warns when it doesn't.
+- Next time pull real insights (reach, shares, saves, retention); vidIQ's connected Instagram is a different account (@chintukiduniaofficial),
+  so use the insights workflow once the token has `instagram_manage_insights`.
+
 ---
 
 ## 15. Common mistakes (stop yourself)
