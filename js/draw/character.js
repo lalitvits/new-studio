@@ -57,6 +57,8 @@ function armTargets(P, arm, t, side) {
     case 'head': return { x: side * P.headR * 0.85, y: P.headY - P.headR * 0.55 };
     case 'knock': return side > 0 ? { x: P.sw / 2 + 22 + Math.max(0, Math.sin(t * 16)) * 3, y: P.shoulderY + 1 } : down;
     case 'shrug': return { x: side * (P.sw / 2 + 15), y: chestY + 2 };
+    case 'burn': return side > 0 ? { x: P.sw / 2 + 17 + Math.sin(t * 21) * 1.8, y: chestY - 4 + Math.cos(t * 17) * 1.4 } // burnt hand held out, shaking
+      : { x: P.sw / 2 + 7, y: chestY + 1 };                                                                      // other hand holds the wrist                                                                      // other hand holds the wrist
     default: return down;
   }
 }
@@ -225,8 +227,20 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
   const drawArm = (a, withHeld) => {
     const hand = { x: a.hx, y: a.hy };
     // hand first, then sleeve over the wrist (cuff over the wrist)
-    ctx.fillStyle = c.skin; ctx.strokeStyle = ink; ctx.lineWidth = lw;
-    ctx.beginPath(); ctx.arc(hand.x, hand.y, 4.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    const burnt = po.arm === 'burn' && a.side > 0;
+    ctx.fillStyle = burnt ? '#ff7a62' : c.skin; ctx.strokeStyle = ink; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.arc(hand.x, hand.y, burnt ? 4.8 : 4.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    if (burnt) { // burnt hand: red glow + steam curling up off it
+      ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = '#ff3b2f'; ctx.beginPath(); ctx.arc(hand.x, hand.y, 9, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1.4;
+      for (let k = 0; k < 3; k++) {
+        const ph = (t * 0.9 + k / 3) % 1, x0 = hand.x + (k - 1) * 2.6;
+        ctx.globalAlpha = Math.sin(ph * Math.PI);
+        ctx.beginPath(); ctx.moveTo(x0, hand.y - 5 - ph * 10);
+        ctx.bezierCurveTo(x0 + 2.5, hand.y - 8 - ph * 10, x0 - 2.5, hand.y - 11 - ph * 10, x0, hand.y - 14 - ph * 10); ctx.stroke();
+      }
+      ctx.restore(); ctx.fillStyle = c.skin; ctx.strokeStyle = ink; ctx.lineWidth = lw;
+    }
     const wrist = { x: lerp(a.ex, hand.x, 0.78), y: lerp(a.ey, hand.y, 0.78) };
     stroke2(ctx, [{ x: a.sx, y: a.sy }, { x: a.ex, y: a.ey }, wrist], 7.5, c.shirt, ink, lw);
     if (has(c, 'bangles')) for (const f of [0.35, 0.6]) { // glass bangles on the wrist
