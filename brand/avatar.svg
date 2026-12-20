@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+<defs>
+<radialGradient id="bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#ff9a1f"/><stop offset="0.55" stop-color="#d9480f"/><stop offset="1" stop-color="#5a0f12"/></radialGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3b0" stop-opacity="0.95"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset="0.5" stop-color="#ffc83d"/><stop offset="1" stop-color="#d98a0b"/></linearGradient>
+<linearGradient id="gold2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#c77a08"/></linearGradient>
+</defs>
+<rect width="1000" height="1000" fill="url(#bg)"/>
+<circle cx="500" cy="430" r="330" fill="url(#glow)"/>
+<g fill="none" stroke="#ffd24a" stroke-opacity="0.55" stroke-width="5">
+<circle cx="500" cy="430" r="300"/><circle cx="500" cy="430" r="330" stroke-dasharray="4 16"/>
+</g>
+<g stroke="#ffd24a" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round">
+<g id="rays"><line x1="500" y1="40" x2="500" y2="90"/></g>
+<use href="#rays" transform="rotate(30 500 430)"/><use href="#rays" transform="rotate(60 500 430)"/><use href="#rays" transform="rotate(90 500 430)"/><use href="#rays" transform="rotate(-30 500 430)"/><use href="#rays" transform="rotate(-60 500 430)"/><use href="#rays" transform="rotate(-90 500 430)"/>
+</g>
+<!-- flame -->
+<path d="M500 230 C 440 320 430 380 500 440 C 570 380 560 320 500 230 Z" fill="url(#gold)"/>
+<path d="M500 300 C 470 350 470 385 500 415 C 530 385 530 350 500 300 Z" fill="#fff8d6"/>
+<!-- lotus petals -->
+<g fill="url(#gold2)" stroke="#7a3a00" stroke-width="4">
+<path d="M500 760 C 330 700 270 560 300 470 C 400 500 470 600 500 760 Z" transform="rotate(-18 500 760) translate(-40 20)"/>
+<path d="M500 760 C 670 700 730 560 700 470 C 600 500 530 600 500 760 Z" transform="rotate(18 500 760) translate(40 20)"/>
+<path d="M500 760 C 360 700 330 580 370 490 C 450 530 495 620 500 760 Z"/>
+<path d="M500 760 C 640 700 670 580 630 490 C 550 530 505 620 500 760 Z"/>
+</g>
+<g fill="url(#gold)" stroke="#7a3a00" stroke-width="4">
+<path d="M500 770 C 420 700 410 560 500 450 C 590 560 580 700 500 770 Z"/>
+</g>
+<path d="M500 500 C 480 580 485 660 500 720" fill="none" stroke="#c77a08" stroke-width="4"/>
+<!-- water -->
+<g fill="none" stroke="#ffe9a8" stroke-width="7" stroke-linecap="round" stroke-opacity="0.85">
+<path d="M220 800 q40 -26 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+<path d="M280 850 q40 -26 80 0 t80 0 t80 0 t80 0 t80 0"/>
+</g>
+</svg>
