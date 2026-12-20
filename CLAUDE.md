@@ -46,3 +46,7 @@ untracked `.env`. If a key is needed, name the secret and say where to add it.
   the "comment 1, 2 ya 3" ask first in the caption, and give the pinned comment from `publish/<name>/pinned_comment.txt`.
 - Post once a day, Part 2 about 2 days after Part 1. Caption first line = topic words, under ~125 characters.
 - vidIQ's Instagram connection is another account (@chintukiduniaofficial): never present its numbers as ours. Our public stats: `vidiq_ig_profile` / `vidiq_ig_profile_reels` with handle `gyan.chordas`.
+
+## Page dharma.katha (Hindu gods, Gita, dharma)
+For any video of the page **@dharma.katha**, read `RULES-DHARMA.md` as well as `RULES.md`; where they differ, `RULES-DHARMA.md` wins
+(no comedy, source for every verse, respect and timeline checks, own palette, own secrets `DK_IG_*`). Never post it to @gyan.chordas.
