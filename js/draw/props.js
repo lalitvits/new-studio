@@ -1,5 +1,7 @@
 // Props that matter to the gag: drawn large and readable (RULES 9). Origin = where the hand holds it.
 
+const hashp = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
 export function roundRect(ctx, x, y, w, hgt, r) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -64,6 +66,57 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   const s = size;
   switch (kind) {
+    case 'flute': { // bamboo bansuri, held at the right fist, hanging down at the side
+      ctx.rotate(-1.38);
+      roundRect(ctx, -s * 2.15, -s * 0.11, s * 2.3, s * 0.22, s * 0.1); inkFill(ctx, '#d9a441', ink, lw);
+      ctx.fillStyle = '#7a4a12'; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(-s * 1.7 + i * s * 0.28, 0, s * 0.045, 0, 7); ctx.fill(); }
+      ctx.fillStyle = '#c4553f'; ctx.fillRect(-s * 2.1, -s * 0.11, s * 0.08, s * 0.22); ctx.fillRect(s * 0.04, -s * 0.11, s * 0.08, s * 0.22);
+      break;
+    }
+    case 'gada': { // small mace: round head up, handle in the fist
+      ctx.rotate(0.12);
+      roundRect(ctx, -s * 0.08, -s * 0.9, s * 0.16, s * 1.5, s * 0.06); inkFill(ctx, '#8a5a34', ink, lw);
+      ctx.beginPath(); ctx.ellipse(0, -s * 1.15, s * 0.42, s * 0.5, 0, 0, 7); inkFill(ctx, '#ffc83d', ink, lw);
+      ctx.fillStyle = '#e0a010'; for (const [x, y] of [[-0.16, -1.3], [0.14, -1.25], [0, -1.0], [-0.1, -0.95]]) { ctx.beginPath(); ctx.arc(x * s, y * s, s * 0.06, 0, 7); ctx.fill(); }
+      break;
+    }
+    case 'mango': { // ripe mango; text 'bite' shows a bite taken
+      ctx.beginPath(); ctx.ellipse(0, 0, s * 0.82, s * 1.05, 0.35, 0, 7);
+      const gr = ctx.createLinearGradient(-s, -s, s, s); gr.addColorStop(0, '#9bc53d'); gr.addColorStop(0.45, '#ffc83d'); gr.addColorStop(1, '#f28c28'); inkFill(ctx, gr, ink, lw);
+      ctx.strokeStyle = '#4a6b2a'; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(-s * 0.1, -s * 1.0); ctx.lineTo(-s * 0.2, -s * 1.35); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(s * 0.05, -s * 1.3, s * 0.3, s * 0.13, -0.5, 0, 7); inkFill(ctx, '#4f9a3a', ink, lw);
+      if (text === 'bite') { ctx.fillStyle = '#ffe9a8'; ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.8; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(-s * 0.7, -s * 0.35 + i * s * 0.38, s * 0.3, 0, 7); ctx.fill(); ctx.stroke(); } }
+      break;
+    }
+    case 'seedpalm': { // macro: an open palm, a mango seed glowing in it
+      const sk = '#86a8d1';
+      ctx.save(); ctx.translate(0, s * 0.18);
+      for (const [fx, fy, fa, fl] of [[-0.3, -0.12, -0.28, 0.5], [-0.1, -0.2, -0.08, 0.58], [0.12, -0.2, 0.1, 0.55], [0.32, -0.12, 0.3, 0.45]]) { ctx.save(); ctx.translate(s * fx, s * fy); ctx.rotate(fa); roundRect(ctx, -s * 0.085, -s * fl, s * 0.17, s * fl, s * 0.085); inkFill(ctx, sk, ink, lw * 1.2); ctx.restore(); }
+      ctx.save(); ctx.translate(-s * 0.42, s * 0.05); ctx.rotate(-0.9); roundRect(ctx, -s * 0.09, -s * 0.42, s * 0.18, s * 0.42, s * 0.09); inkFill(ctx, sk, ink, lw * 1.2); ctx.restore();
+      ctx.beginPath(); ctx.ellipse(0, s * 0.18, s * 0.43, s * 0.4, 0, 0, 7); inkFill(ctx, sk, ink, lw * 1.2);
+      ctx.strokeStyle = 'rgba(30,50,90,0.35)'; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(-s * 0.25, s * 0.12); ctx.quadraticCurveTo(0, s * 0.3, s * 0.26, s * 0.1); ctx.stroke();
+      ctx.restore();
+      const gl = ctx.createRadialGradient(0, -s * 0.02, 4, 0, -s * 0.02, s * 0.42); gl.addColorStop(0, 'rgba(255,240,170,0.95)'); gl.addColorStop(1, 'rgba(255,240,170,0)'); ctx.fillStyle = gl; ctx.fillRect(-s * 0.5, -s * 0.5, s, s);
+      ctx.save(); ctx.translate(0, -s * 0.04 + Math.sin(t * 2) * s * 0.01); ctx.rotate(0.3); ctx.beginPath(); ctx.ellipse(0, 0, s * 0.11, s * 0.17, 0, 0, 7); inkFill(ctx, '#e3c58a', ink, lw * 1.2);
+      ctx.strokeStyle = '#a8814a'; ctx.lineWidth = lw * 0.7; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(i * s * 0.03, -s * 0.13); ctx.lineTo(i * s * 0.035, s * 0.13); ctx.stroke(); } ctx.restore();
+      for (let i = 0; i < 10; i++) { const k = (t * 0.5 + hashp(i)) % 1; ctx.globalAlpha = Math.sin(Math.PI * k); ctx.fillStyle = '#fff0a8'; ctx.beginPath(); ctx.arc((hashp(i + 3) - 0.5) * s * 0.9, -k * s * 0.7, s * 0.012 + hashp(i + 7) * s * 0.012, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
+      break;
+    }
+    case 'soilwater': { // macro, top-down: soil, the seed, water poured from a clay pot, a sprout (t = seconds in the shot)
+      const pour = Math.min(1, t / 0.7);
+      ctx.beginPath(); ctx.ellipse(0, s * 0.12, s * 0.62, s * 0.5, 0, 0, 7); inkFill(ctx, '#5b3a21', ink, lw * 1.3);
+      ctx.beginPath(); ctx.ellipse(0, s * 0.12, s * 0.5, s * 0.38, 0, 0, 7); const wet = Math.min(1, Math.max(0, (t - 0.5) / 1.5)); ctx.fillStyle = `rgb(${Math.round(138 - 70 * wet)},${Math.round(90 - 45 * wet)},${Math.round(52 - 25 * wet)})`; ctx.fill();
+      ctx.strokeStyle = 'rgba(40,20,10,0.4)'; ctx.lineWidth = lw; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(i * s * 0.12, -s * 0.12); ctx.lineTo(i * s * 0.12 + s * 0.04, s * 0.36); ctx.stroke(); }
+      const sp = Math.min(1, Math.max(0, (t - 1.7) / 1.0));
+      if (sp <= 0) { ctx.beginPath(); ctx.ellipse(0, s * 0.12, s * 0.07, s * 0.045, 0.3, 0, 7); inkFill(ctx, '#e3c58a', ink, lw); }
+      else { ctx.strokeStyle = ink; ctx.lineWidth = s * 0.05; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, s * 0.12); ctx.lineTo(0, s * 0.12 - s * 0.26 * sp); ctx.stroke(); ctx.strokeStyle = '#7bc24f'; ctx.lineWidth = s * 0.03; ctx.stroke();
+        for (const sd of [-1, 1]) { ctx.save(); ctx.translate(0, s * 0.12 - s * 0.24 * sp); ctx.rotate(sd * 0.9); ctx.scale(sp, sp); ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(s * 0.1, -s * 0.08, s * 0.22, 0); ctx.quadraticCurveTo(s * 0.1, s * 0.07, 0, 0); inkFill(ctx, '#7bc24f', ink, lw); ctx.restore(); } }
+      // the clay pot tips from the top-right; a stream of water falls on the seed
+      ctx.save(); ctx.translate(s * 0.42, -s * 0.5); ctx.rotate(-0.85 - Math.sin(t * 3) * 0.02);
+      ctx.beginPath(); ctx.moveTo(-s * 0.16, -s * 0.2); ctx.quadraticCurveTo(-s * 0.4, s * 0.0, -s * 0.2, s * 0.22); ctx.lineTo(s * 0.2, s * 0.22); ctx.quadraticCurveTo(s * 0.4, 0, s * 0.16, -s * 0.2); ctx.closePath(); inkFill(ctx, '#c4553f', ink, lw * 1.2); ctx.restore();
+      if (t < 2.4) { ctx.strokeStyle = 'rgba(120,200,240,0.9)'; ctx.lineWidth = s * 0.03; ctx.lineCap = 'round'; ctx.setLineDash([s * 0.05, s * 0.035]); ctx.lineDashOffset = -t * s * 0.5; ctx.globalAlpha = pour; ctx.beginPath(); ctx.moveTo(s * 0.2, -s * 0.36); ctx.quadraticCurveTo(s * 0.05, -s * 0.1, 0, s * 0.1); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; }
+      break;
+    }
     case 'phone': {
       const w = s * 0.52;
       roundRect(ctx, -w / 2, -s / 2, w, s, s * 0.08); inkFill(ctx, '#2b2d42', ink, lw);

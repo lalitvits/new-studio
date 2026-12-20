@@ -22,7 +22,7 @@ export const ANGLE_NAMES = {
   macro: 'Macro insert (prop)', low: 'Low angle', top: 'Top-down / high', reaction: 'Reaction pan',
 };
 export const MOVES = ['push-in', 'pull-out', 'pan-left', 'pan-right', 'drift', 'follow', 'rise'];
-export const PLACES = ['room', 'street', 'door', 'shop', 'office', 'house', 'village', 'carside', 'underpass', 'carflood', 'kitchen', 'flat', 'lift', 'shaft', 'coolerroom', 'dining', 'dash', 'mascot'];
+export const PLACES = ['room', 'street', 'door', 'shop', 'office', 'house', 'village', 'carside', 'underpass', 'carflood', 'kitchen', 'flat', 'lift', 'shaft', 'coolerroom', 'dining', 'dash', 'mascot', 'banyan', 'verse'];
 export const EXPRESSIONS = ['neutral', 'happy', 'angry', 'shocked', 'sad', 'smug', 'scared', 'thinking', 'laugh'];
 export const ARMS = ['down', 'phone', 'wave', 'point', 'head', 'knock', 'shrug', 'type', 'carry', 'throat'];
 export const VIEWS = ['front', 'three', 'side', 'back'];

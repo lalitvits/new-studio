@@ -175,7 +175,7 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     });
     ctx.save();
     if (sc.y && !inFg) { const cy = sc.clipY ?? -210; ctx.beginPath(); ctx.rect(x - 900, -4000, 1800, 4000 + cy); ctx.clip(); } // seated in the car: nothing below the sill
-    if (inFg) { ctx.translate((opts.cam?.cx || 0) * 1.45 - 330, 560); ctx.scale(1.6, 1.6); }
+    if (inFg) { ctx.translate((opts.cam?.cx || 0) * 1.45 + (sc.fgX ?? -330), sc.fgY ?? 560); const k = sc.fgS ?? 1.6; ctx.scale(k, k); }
     const r = drawCharacter(ctx, ch, po, { x: inFg ? 0 : x, y: inFg ? 0 : charY(sc, lt), height: CHAR_H, ink: p0.ink, outline: p0.outline, shadow: !sc.y });
     if (sc.soot && !inFg) { // after a blast: soot smudges on the face, frizzled smoking hair
       const hx2 = x, hy2 = r.headY, hr = r.headR;
@@ -224,7 +224,7 @@ function drawMacro(ctx, p, entry, lt, t, S) {
   const kind = s.prop.kind !== 'none' ? s.prop.kind : 'phone';
   const G = { thali: [-330, -60, 700], bucket: [-260, -80, 700], gasknob: null, cloth: null, phone: [-205, 60, 760], battery: [-430, -120, 760], lock: [-300, 20, 620], buckle: [-150, 300, 700], hammer: [-75, 170, 760],
     sack: [-320, -60, 700], paper: [-300, -100, 760], key: [-180, -20, 600], cup: [-240, -60, 700], vent: null }[kind] ?? [-205, 60, 760];
-  if (!G || s.prop.noHand) { drawProp(ctx, kind, { size: kind === 'sign' ? 520 : 760, text: s.prop.text, t: ['cornerhit', 'laminated', 'gasknob', 'engine', 'spill', 'oilwater', 'spark', 'regulator', 'liftdisplay', 'doorgap', 'timer5', 'waterplug', 'gapfall', 'shaftroof', 'glass', 'fingermouth', 'heimlich'].includes(kind) ? lt : t, ink, lw: 9 }); return; }
+  if (!G || s.prop.noHand) { drawProp(ctx, kind, { size: kind === 'sign' ? 520 : 760, text: s.prop.text, t: ['cornerhit', 'laminated', 'gasknob', 'engine', 'spill', 'oilwater', 'spark', 'regulator', 'liftdisplay', 'doorgap', 'timer5', 'waterplug', 'gapfall', 'shaftroof', 'glass', 'fingermouth', 'heimlich', 'soilwater', 'seedpalm'].includes(kind) ? lt : t, ink, lw: 9 }); return; }
   // arm from the bottom: one jointed drawing (forearm + cuff over the wrist), fist closes over the prop
   ctx.lineCap = 'round';
   ctx.strokeStyle = ink; ctx.lineWidth = 200; ctx.beginPath(); ctx.moveTo(170, 1200); ctx.lineTo(70, 330); ctx.stroke();
@@ -270,7 +270,8 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
     fireball: since('fireball'), coverAt: since('cover'), noKadhai: s.noKadhai, spread: s.spread || 0, tap: s.tap, soot: s.soot, fgClear: s.fgClear,
     gas: s.gasmeter ? meterAt(p, t) / 100 : (s.gasLevel || 0), doorOpen: s.doorAt === undefined ? true : lt - s.doorAt, dark: s.dark, leak: s.leak ?? true, fanOn: s.fanOn, windowsOpen: s.windowsOpen,
     floorText: s.floorCount ? String(Math.min(s.floorCount[1], s.floorCount[0] + Math.floor(Math.max(0, lt) / (s.floorCount[2] || 1)))) : s.floorText, lightOff: s.lightOff, flicker: since('flicker'), fanOff: s.fanOff, heat: s.heatmeter ? meterAt(p, t) / 100 : (s.heat || 0), doorGap: s.doorGap === undefined ? 0 : clamp((lt - s.doorGap) / 0.8, 0, 1) * 0.6, alarmOn: s.alarmOn,
-    shock: s.shockmeter ? meterAt(p, t) / 100 : (s.shock || 0), mcbOff: since('mcb'), wet: s.wet, blast: since('blast'), doorsLevel: s.doorsLevel, airflow: s.airflow, o2: s.o2meter ? meterAt(p, t) / 100 : undefined, glassX: s.glassX, spoon: s.spoon };
+    shock: s.shockmeter ? meterAt(p, t) / 100 : (s.shock || 0), mcbOff: since('mcb'), wet: s.wet, blast: since('blast'), doorsLevel: s.doorsLevel, airflow: s.airflow, o2: s.o2meter ? meterAt(p, t) / 100 : undefined, glassX: s.glassX, spoon: s.spoon,
+    grow: s.growAnim ? clamp((lt - s.growAnim.from) / s.growAnim.dur, 0, 1) * (s.growAnim.to ?? 1) + (s.growAnim.base || 0) : (s.grow || 0), sprout: s.sproutAnim ? clamp((lt - s.sproutAnim.from) / s.sproutAnim.dur, 0, 1) : (s.sprout || 0), planted: s.planted, seedDown: s.seedDown, petals: s.petals, fireflies: s.fireflies, gada: s.gada };
   if (fireD !== null) po.fire = clamp(fireD / 1.2, 0, 1) + (s.fireLevel || 0);
   if (s.carMove) po.carX = (s.carX || 0) + carOffset(s, lt);
   if (s.carMove && po.tumX !== undefined) po.tumX = s.tumX;
@@ -281,6 +282,9 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
   } else if (s.place === 'product') {
     drawProduct(ctx, p, s, lt, t, S);
     info.heads.push({ name: 'product', x: W / 2, y: H * 0.45, r: 200 });
+  } else if (s.place === 'verse') {
+    drawVerseCard(ctx, p, lt, t, S);
+    info.heads.push({ name: 'verse', x: W / 2, y: H * 0.45, r: 200 });
   } else if (s.place === 'mascot') {
     if (p.hud?.endcard === 'v2') drawEndCard2(ctx, p, lt, t, S); else drawMascot(ctx, p, lt, t, S);
     info.heads.push({ name: 'mascot', x: W / 2, y: H * 0.45, r: 200 });
@@ -494,6 +498,34 @@ function drawProduct(ctx, p, s, lt, t, S) {
   }
 }
 
+
+// ---------- dharma.katha verse card: the shloka, its source and a one-line meaning, flute-quiet, petals drifting ----------
+function drawVerseCard(ctx, p, lt, t, S) {
+  const v = (p.hud && p.hud.verse) || {};
+  ctx.setTransform(S, 0, 0, S, 0, 0);
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5a0f12'); g.addColorStop(0.55, '#8a2a14'); g.addColorStop(1, '#d9480f');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const gl = ctx.createRadialGradient(W / 2, 760, 40, W / 2, 760, 900); gl.addColorStop(0, `rgba(255,214,120,${0.55 + 0.08 * Math.sin(t * 1.6)})`); gl.addColorStop(1, 'rgba(255,200,90,0)');
+  ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(W / 2, 760); ctx.rotate(t * 0.04); ctx.strokeStyle = 'rgba(255,214,120,0.16)'; ctx.lineWidth = 6; for (let i = 0; i < 16; i++) { ctx.rotate(Math.PI / 8); ctx.beginPath(); ctx.moveTo(300, 0); ctx.lineTo(1100, 0); ctx.stroke(); } ctx.restore();
+  for (let i = 0; i < 26; i++) { const x = (i * 211 + t * (24 + (i % 5) * 9)) % (W + 200) - 100, y = ((i * 397 + t * (50 + (i % 4) * 18)) % (H + 200)) - 100; ctx.save(); ctx.translate(x, y); ctx.rotate(t * (0.8 + (i % 3) * 0.4) + i); ctx.beginPath(); ctx.ellipse(0, 0, 15, 7, 0, 0, 7); ctx.fillStyle = i % 3 ? '#ffb000' : '#f28c28'; ctx.globalAlpha = 0.85; ctx.fill(); ctx.restore(); }
+  ctx.globalAlpha = 1;
+  const a = clamp(lt / 0.6, 0, 1);
+  const FONTD = '"DK Deva", "Baloo 2", sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  const line = (txt, y, size, col, w = 900, ow = 0) => { let sz = size; ctx.font = `${w} ${sz}px ${FONTD}`; while (ctx.measureText(txt).width > 900 && sz > 20) { sz *= 0.95; ctx.font = `${w} ${sz}px ${FONTD}`; }
+    if (ow) { ctx.lineWidth = ow; ctx.strokeStyle = '#3a0d0a'; ctx.strokeText(txt, W / 2, y); } ctx.fillStyle = col; ctx.fillText(txt, W / 2, y); };
+  ctx.globalAlpha = a;
+  line('ॐ', 330, 150, '#ffd24a', 900);
+  line(v.title || '', 480, 54, '#ffe9a8', 900, 8);
+  (v.lines || []).forEach((l, i) => { ctx.globalAlpha = clamp((lt - 0.35 - i * 0.3) / 0.5, 0, 1); line(l, 700 + i * 125, 78, '#fff3d6', 900, 12); });
+  ctx.globalAlpha = clamp((lt - 1.7) / 0.6, 0, 1);
+  line(v.meaning || '', 1290, 52, '#ffd9b0', 700, 8);
+  ctx.globalAlpha = clamp((lt - 2.2) / 0.5, 0, 1);
+  line(v.handle || '', 1420, 48, '#ffc83d', 900, 8);
+  ctx.globalAlpha = 1;
+}
+
 // ---------- end sting: the series mascot pops up ----------
 // End card v2 (Gyan ChorDas): the bulb is OFF, clicks ON with a flash ("gyan aaya"), the name, ONE ask, and a follow
 // pill that gets tapped. Everything sits above the bottom 20% where the platforms draw their buttons. Short (~1.4 s).
@@ -674,7 +706,7 @@ export function drawHud(ctx, p, t, minimal = false) {
     ctx.font = `900 ${c.size || 78}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     (c.lines || [c.text]).forEach((ln, i, arr) => {
       const y = (i - (arr.length - 1) / 2) * (c.size || 78) * 1.1;
-      ctx.lineWidth = 20; ctx.strokeStyle = '#000'; ctx.strokeText(ln, 0, y);
+      ctx.lineWidth = 20; ctx.strokeStyle = c.stroke || '#000'; ctx.strokeText(ln, 0, y);
       ctx.fillStyle = i === arr.length - 1 && c.accent ? c.accent : '#fff'; ctx.fillText(ln, 0, y);
     });
     ctx.restore();
@@ -752,7 +784,7 @@ export function renderFrame(ctx, p, tl, t, opts = {}) {
   const curPlace = tl.shots.length ? tl.shots[shotAt(tl, t)].shot.place : '';
   // loop: from hud.loopAt the top bar replays from 0, so the last frame matches frame 0 (seamless replay)
   const hudT = p.hud?.loopAt !== undefined && t >= p.hud.loopAt ? t - p.hud.loopAt : t;
-  drawHud(ctx, p, hudT, ['product', 'mascot'].includes(curPlace));
+  drawHud(ctx, p, hudT, ['product', 'mascot', 'verse'].includes(curPlace));
   if (opts.captions !== false) drawCaptions(ctx, p, tl, t);
   if (p.script.hookText && t < 3.2) drawHook(ctx, p, t);
   if (opts.safe) drawSafe(ctx);

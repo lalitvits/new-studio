@@ -2,7 +2,7 @@
  "id": "p_dk01",
  "name": "dharma.katha #1 · कर्म का फल",
  "script": {
-  "title": "dharma.katha #1",
+  "title": "dharma.katha #1 · कर्म का फल",
   "limit": 40,
   "wps": 2.4,
   "lines": [
@@ -35,7 +35,7 @@
     "text": "काम है बीज बोना, और प्यार से सींचना।",
     "voiceText": "काम है बीज बोना, और प्यार से सींचना।",
     "punch": false,
-    "beatAfter": 0,
+    "beatAfter": 0.35,
     "gap": ""
    },
    {
@@ -51,7 +51,7 @@
     "text": "सच्चे मन से करो, मीठा फल ज़रूर आएगा।",
     "voiceText": "सच्चे मन से करो, मीठा फल ज़रूर आएगा।",
     "punch": false,
-    "beatAfter": 0,
+    "beatAfter": 0.9,
     "gap": ""
    },
    {
@@ -70,7 +70,12 @@
     "beatAfter": 0,
     "gap": ""
    }
-  ]
+  ],
+  "frame0": "Bal Hanuman slumped by a bare patch of soil, chin on hand; Bal Krishna walks in with his flute. Problem: effort, but no fruit.",
+  "feeling": "warmth",
+  "hookText": "",
+  "ending": "Pull-out: Hanuman's own bare patch has a tiny sprout. Verse card Gita 2.47.",
+  "drift": "Source script ~103 words → 56. Added the bare patch (setup) and the sprout (return). Follow ask in the voice. Verse card has the source. Imagined story (Bal Krishna + Bal Hanuman)."
  },
  "voice": {
   "source": "whisper",
@@ -184,120 +189,120 @@
     "end": 15.656
    },
    {
-    "t": 15.929,
-    "end": 16.378
+    "t": 16.279,
+    "end": 16.728
    },
    {
-    "t": 16.402,
-    "end": 16.964
+    "t": 16.752,
+    "end": 17.314
    },
    {
-    "t": 16.994,
-    "end": 17.331
+    "t": 17.344,
+    "end": 17.681
    },
    {
-    "t": 17.739,
-    "end": 18.119
+    "t": 18.089,
+    "end": 18.469
    },
    {
-    "t": 18.139,
-    "end": 18.443
+    "t": 18.489,
+    "end": 18.793
    },
    {
-    "t": 18.459,
-    "end": 18.915
+    "t": 18.809,
+    "end": 19.265
    },
    {
-    "t": 18.939,
-    "end": 19.167
+    "t": 19.289,
+    "end": 19.517
    },
    {
-    "t": 19.589,
-    "end": 19.877
+    "t": 19.939,
+    "end": 20.227
    },
    {
-    "t": 19.892,
-    "end": 20.18
+    "t": 20.242,
+    "end": 20.53
    },
    {
-    "t": 20.195,
-    "end": 20.484
+    "t": 20.545,
+    "end": 20.834
    },
    {
-    "t": 20.747,
-    "end": 21.186
+    "t": 21.097,
+    "end": 21.536
    },
    {
-    "t": 21.209,
-    "end": 21.561
+    "t": 21.559,
+    "end": 21.911
    },
    {
-    "t": 21.579,
-    "end": 21.843
+    "t": 21.929,
+    "end": 22.193
    },
    {
-    "t": 21.857,
-    "end": 22.208
+    "t": 22.207,
+    "end": 22.558
    },
    {
-    "t": 22.617,
-    "end": 23.016
+    "t": 22.967,
+    "end": 23.366
    },
    {
-    "t": 23.037,
-    "end": 23.436
+    "t": 23.387,
+    "end": 23.786
    },
    {
-    "t": 23.457,
-    "end": 23.955
+    "t": 23.807,
+    "end": 24.305
    },
    {
-    "t": 23.982,
-    "end": 24.48
+    "t": 24.332,
+    "end": 24.83
    },
    {
-    "t": 24.749,
-    "end": 25.132
+    "t": 25.999,
+    "end": 26.382
    },
    {
-    "t": 25.152,
-    "end": 25.536
+    "t": 26.402,
+    "end": 26.786
    },
    {
-    "t": 25.556,
-    "end": 25.939
+    "t": 26.806,
+    "end": 27.189
    },
    {
-    "t": 26.349,
-    "end": 26.686
+    "t": 27.599,
+    "end": 27.936
    },
    {
-    "t": 26.704,
-    "end": 27.041
+    "t": 27.954,
+    "end": 28.291
    },
    {
-    "t": 27.306,
-    "end": 27.69
+    "t": 28.556,
+    "end": 28.94
    },
    {
-    "t": 27.71,
-    "end": 27.941
+    "t": 28.96,
+    "end": 29.191
    },
    {
-    "t": 27.953,
-    "end": 28.26
+    "t": 29.203,
+    "end": 29.51
    },
    {
-    "t": 28.646,
-    "end": 28.991
+    "t": 29.896,
+    "end": 30.241
    },
    {
-    "t": 29.009,
-    "end": 29.354
+    "t": 30.259,
+    "end": 30.604
    },
    {
-    "t": 29.372,
-    "end": 29.803
+    "t": 30.622,
+    "end": 31.053
    }
   ],
   "heard": [
@@ -438,148 +443,148 @@
    },
    {
     "w": "गीता",
-    "start": 15.929,
-    "end": 16.378
+    "start": 16.279,
+    "end": 16.728
    },
    {
     "w": "कहती",
-    "start": 16.402,
-    "end": 16.964
+    "start": 16.752,
+    "end": 17.314
    },
    {
     "w": "है",
-    "start": 16.994,
-    "end": 17.331
+    "start": 17.344,
+    "end": 17.681
    },
    {
     "w": "कर्म",
-    "start": 17.739,
-    "end": 18.119
+    "start": 18.089,
+    "end": 18.469
    },
    {
     "w": "पर",
-    "start": 18.139,
-    "end": 18.443
+    "start": 18.489,
+    "end": 18.793
    },
    {
     "w": "अधिकार",
-    "start": 18.459,
-    "end": 18.915
+    "start": 18.809,
+    "end": 19.265
    },
    {
     "w": "है",
-    "start": 18.939,
-    "end": 19.167
+    "start": 19.289,
+    "end": 19.517
    },
    {
     "w": "फल",
-    "start": 19.589,
-    "end": 19.877
+    "start": 19.939,
+    "end": 20.227
    },
    {
     "w": "पर",
-    "start": 19.892,
-    "end": 20.18
+    "start": 20.242,
+    "end": 20.53
    },
    {
     "w": "नहीं।",
-    "start": 20.195,
-    "end": 20.484
+    "start": 20.545,
+    "end": 20.834
    },
    {
     "w": "सच्चे",
-    "start": 20.747,
-    "end": 21.186
+    "start": 21.097,
+    "end": 21.536
    },
    {
     "w": "मन",
-    "start": 21.209,
-    "end": 21.561
+    "start": 21.559,
+    "end": 21.911
    },
    {
     "w": "से",
-    "start": 21.579,
-    "end": 21.843
+    "start": 21.929,
+    "end": 22.193
    },
    {
     "w": "करो",
-    "start": 21.857,
-    "end": 22.208
+    "start": 22.207,
+    "end": 22.558
    },
    {
     "w": "मीठा",
-    "start": 22.617,
-    "end": 23.016
+    "start": 22.967,
+    "end": 23.366
    },
    {
     "w": "फल",
-    "start": 23.037,
-    "end": 23.436
+    "start": 23.387,
+    "end": 23.786
    },
    {
     "w": "ज़रूर",
-    "start": 23.457,
-    "end": 23.955
+    "start": 23.807,
+    "end": 24.305
    },
    {
     "w": "आएगा।",
-    "start": 23.982,
-    "end": 24.48
+    "start": 24.332,
+    "end": 24.83
    },
    {
     "w": "रोज़",
-    "start": 24.749,
-    "end": 25.132
+    "start": 25.999,
+    "end": 26.382
    },
    {
     "w": "ऐसी",
-    "start": 25.152,
-    "end": 25.536
+    "start": 26.402,
+    "end": 26.786
    },
    {
     "w": "कथा",
-    "start": 25.556,
-    "end": 25.939
+    "start": 26.806,
+    "end": 27.189
    },
    {
     "w": "फ़ॉलो",
-    "start": 26.349,
-    "end": 26.686
+    "start": 27.599,
+    "end": 27.936
    },
    {
     "w": "करो",
-    "start": 26.704,
-    "end": 27.041
+    "start": 27.954,
+    "end": 28.291
    },
    {
     "w": "कमेंट",
-    "start": 27.306,
-    "end": 27.69
+    "start": 28.556,
+    "end": 28.94
    },
    {
     "w": "में",
-    "start": 27.71,
-    "end": 27.941
+    "start": 28.96,
+    "end": 29.191
    },
    {
     "w": "लिखो",
-    "start": 27.953,
-    "end": 28.26
+    "start": 29.203,
+    "end": 29.51
    },
    {
     "w": "जय",
-    "start": 28.646,
-    "end": 28.991
+    "start": 29.896,
+    "end": 30.241
    },
    {
     "w": "श्री",
-    "start": 29.009,
-    "end": 29.354
+    "start": 30.259,
+    "end": 30.604
    },
    {
     "w": "कृष्ण",
-    "start": 29.372,
-    "end": 29.803
+    "start": 30.622,
+    "end": 31.053
    }
   ],
   "audioName": "dk-01-karm-phal.wav",
@@ -619,6 +624,1177 @@
    },
    "style": "Hanu is a small, earnest, sad-then-hopeful child. Kanha is a gentle, smiling, warm, calm child teacher who speaks slowly and kindly. Slow, soft, devotional storytelling pace with short pauses between lines. Say each line only once."
   },
-  "engine": "gemini-batch:1-request"
- }
+  "engine": "gemini-batch:1-request",
+  "audioDuration": 37.0
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "banyan",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": -0.62,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "sad",
+     "arm": "chin",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_krishna",
+     "x": 0.0,
+     "enterFrom": 1.5,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "flute",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Hanuman sad by his bare patch; Krishna walks in",
+   "visual": "kanha mehnat",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "gada": true,
+   "petals": 0.1,
+   "path": [
+    {
+     "x": -250,
+     "y": -290,
+     "z": 1.22
+    },
+    {
+     "at": 0.2,
+     "x": -215,
+     "y": -290,
+     "z": 1.4,
+     "dur": 3.2
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 0,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "banyan",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": -0.72,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "sad",
+     "arm": "chin",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "phal kuch nahi mila",
+   "visual": "phal",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "gada": true,
+   "path": [
+    {
+     "x": -374,
+     "y": -345,
+     "z": 3.0
+    },
+    {
+     "at": 0.1,
+     "z": 3.35,
+     "dur": 3.2
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 1,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "banyan",
+   "angle": "ots",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": -0.9,
+     "enterFrom": 0,
+     "view": "back",
+     "expr": "sad",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "fgX": -120,
+     "fgY": 434,
+     "fgS": 1.6
+    },
+    {
+     "id": "c_krishna",
+     "x": 0.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "give",
+     "held": "flute",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Krishna asks gently",
+   "visual": "hanuman beej",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "path": [
+    {
+     "x": 40,
+     "y": -330,
+     "z": 1.9
+    },
+    {
+     "at": 0.2,
+     "x": 90,
+     "y": -330,
+     "z": 2.15,
+     "dur": 2.0
+    }
+   ],
+   "focus": "c_krishna"
+  },
+  {
+   "id": "s4",
+   "trigger": {
+    "line": 1,
+    "word": 1
+   },
+   "offset": 0,
+   "place": "banyan",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "seedpalm",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "a seed in the palm",
+   "visual": "beej",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  },
+  {
+   "id": "s5",
+   "trigger": {
+    "line": 1,
+    "word": 6
+   },
+   "offset": 0,
+   "place": "banyan",
+   "angle": "low",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_krishna",
+     "x": 0.15,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "give",
+     "held": "mango",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "aam: not the same day",
+   "visual": "aam khate",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "path": [
+    {
+     "x": 78,
+     "y": -300,
+     "z": 1.9
+    },
+    {
+     "at": 0.1,
+     "x": 78,
+     "y": -330,
+     "z": 2.1,
+     "dur": 1.6
+    }
+   ],
+   "petals": 0.3
+  },
+  {
+   "id": "s6",
+   "trigger": {
+    "line": 2,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "banyan",
+   "angle": "reaction",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": -0.5,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "chin",
+     "held": "none",
+     "look": 0,
+     "lookUpAt": 0.5
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "nahin kanha",
+   "visual": "nahin",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "path": [
+    {
+     "x": -260,
+     "y": -345,
+     "z": 2.8
+    },
+    {
+     "at": 0.1,
+     "z": 3.2,
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "trigger": {
+    "line": 3,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "banyan",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0.3,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_krishna",
+     "x": 0.98,
+     "enterFrom": -0.7,
+     "view": "three",
+     "expr": "happy",
+     "arm": "plant",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Krishna plants the seed",
+   "visual": "kaam beej bona",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "seedDown": true,
+   "planted": true,
+   "path": [
+    {
+     "x": 300,
+     "y": -270,
+     "z": 1.3
+    },
+    {
+     "at": 0.3,
+     "x": 345,
+     "y": -270,
+     "z": 1.45,
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "trigger": {
+    "line": 3,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "banyan",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "soilwater",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "water the seed with love",
+   "visual": "pyaar sinchna",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  },
+  {
+   "id": "s9",
+   "trigger": {
+    "line": 4,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "banyan",
+   "angle": "low",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_krishna",
+     "x": 0.1,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "give",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Gita kehti hai",
+   "visual": "geeta karm adhikar",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "petals": 0.6,
+   "path": [
+    {
+     "x": 52,
+     "y": -300,
+     "z": 1.8
+    },
+    {
+     "at": 0.1,
+     "x": 52,
+     "y": -340,
+     "z": 2.1,
+     "dur": 4.0
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "trigger": {
+    "line": 4,
+    "word": 7
+   },
+   "offset": 0,
+   "place": "banyan",
+   "angle": "medium",
+   "move": "pan-right",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": -0.35,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_krishna",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Hanuman listens",
+   "visual": "phal par nahin",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "path": [
+    {
+     "x": 40,
+     "y": -280,
+     "z": 1.65
+    },
+    {
+     "at": 0.2,
+     "x": 70,
+     "y": -280,
+     "z": 1.8,
+     "dur": 1.8
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "trigger": {
+    "line": 5,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "banyan",
+   "angle": "wide",
+   "move": "crane",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0.2,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "lookUpAt": 0.4
+    },
+    {
+     "id": "c_krishna",
+     "x": -0.3,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the seed grows into a mango tree",
+   "visual": "sachche man meetha phal",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "growAnim": {
+    "from": 0.2,
+    "dur": 2.98
+   },
+   "seedDown": true,
+   "planted": true,
+   "petals": 0.5,
+   "path": [
+    {
+     "x": 130,
+     "y": -300,
+     "z": 1.0
+    },
+    {
+     "at": 0.3,
+     "x": 250,
+     "y": -620,
+     "z": 0.58,
+     "dur": 2.68
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "trigger": {
+    "line": 5,
+    "word": 7
+   },
+   "offset": 0.2,
+   "place": "banyan",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0.35,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "eat",
+     "held": "mango",
+     "look": 0,
+     "facing": -1,
+     "lookUpAt": 99
+    },
+    {
+     "id": "c_krishna",
+     "x": -0.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Hanuman eats the sweet mango; reaction beat",
+   "visual": "mitha phal",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grow": 1,
+   "petals": 0.4,
+   "path": [
+    {
+     "x": 70,
+     "y": -300,
+     "z": 1.95
+    },
+    {
+     "at": 0.2,
+     "x": 110,
+     "y": -300,
+     "z": 2.2,
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "trigger": {
+    "line": 6,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "banyan",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_krishna",
+     "x": 0.0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "down",
+     "held": "flute",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "follow karo",
+   "visual": "katha follow",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grow": 1,
+   "petals": 0.5,
+   "path": [
+    {
+     "x": 0,
+     "y": -345,
+     "z": 2.7
+    },
+    {
+     "at": 0.1,
+     "z": 3.1,
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "trigger": {
+    "line": 7,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "banyan",
+   "angle": "wide",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": -0.55,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_krishna",
+     "x": 0.15,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "flute",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "pull out; a sprout on Hanuman's patch",
+   "visual": "comment",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grow": 1,
+   "petals": 0.8,
+   "fireflies": true,
+   "sproutAnim": {
+    "from": 0.5,
+    "dur": 1.5
+   },
+   "path": [
+    {
+     "x": -330,
+     "y": -290,
+     "z": 1.15
+    },
+    {
+     "at": 0.2,
+     "x": -250,
+     "y": -330,
+     "z": 0.88,
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "trigger": {
+    "line": 7,
+    "word": 3
+   },
+   "offset": 0,
+   "place": "banyan",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": -0.35,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0
+    },
+    {
+     "id": "c_krishna",
+     "x": 0.4,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "flute",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "jai shri krishna",
+   "visual": "jai shri krishna",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grow": 1,
+   "sprout": 1,
+   "petals": 1.0,
+   "fireflies": true,
+   "path": [
+    {
+     "x": 40,
+     "y": -290,
+     "z": 1.6
+    },
+    {
+     "at": 0.2,
+     "x": 20,
+     "y": -290,
+     "z": 1.75,
+     "dur": 2.2
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "trigger": {
+    "line": 7,
+    "word": 5
+   },
+   "offset": 1.18,
+   "place": "verse",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Gita 2.47",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  }
+ ],
+ "series": {
+  "name": "dharma.katha",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "HANUMAN": "#ffd9a0",
+   "KRISHNA": "#ffffff",
+   "NARRATOR": "#ffffff"
+  },
+  "shake": 0.12
+ },
+ "characters": [
+  {
+   "age": "child",
+   "eyes": "big",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "id": "c_krishna",
+   "name": "Krishna",
+   "brief": "Gentle, smiling child teacher; mor-pankh crown, bansuri, peetambar dhoti, soft blue-grey skin",
+   "body": "slim",
+   "height": 1,
+   "hair": "bun",
+   "skin": "#86a8d1",
+   "hairColor": "#1c140f",
+   "shirt": "#86a8d1",
+   "pants": "#f4c430",
+   "accent": "#e8590c",
+   "accessory": "mukut+dhoti+mala+barefoot",
+   "captionColor": "#ffffff"
+  },
+  {
+   "age": "child",
+   "eyes": "big",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "id": "c_hanuman",
+   "name": "Hanuman",
+   "brief": "Earnest chubby vanara child; golden-orange fur, big round ears, curled tail, saffron dhoti, small gada",
+   "body": "round",
+   "height": 0.96,
+   "hair": "short",
+   "skin": "#e8a04a",
+   "hairColor": "#a8541a",
+   "shirt": "#e8a04a",
+   "pants": "#d9480f",
+   "accent": "#ffc83d",
+   "accessory": "monkey+tail+dhoti+barefoot",
+   "captionColor": "#ffd9a0"
+  }
+ ],
+ "ideas": [
+  {
+   "title": "कर्म का फल",
+   "feeling": "warmth",
+   "structure": "problem → question → teaching → growth → verse",
+   "pain": "everyone has worked hard and seen no result",
+   "sendTo": "a stressed friend, or माँ",
+   "hero": "a child who is tired",
+   "twist": "the sprout on his own patch",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "score": {
+  "hook": {
+   "v": 2,
+   "r": ""
+  },
+  "open": {
+   "v": 1,
+   "r": ""
+  },
+  "escalation": {
+   "v": 1,
+   "r": ""
+  },
+  "specific": {
+   "v": 1,
+   "r": ""
+  },
+  "twist": {
+   "v": 1,
+   "r": ""
+  },
+  "reaction": {
+   "v": 1,
+   "r": ""
+  },
+  "ending": {
+   "v": 2,
+   "r": ""
+  },
+  "length": {
+   "v": 1,
+   "r": ""
+  }
+ },
+ "hud": {
+  "loopAt": 42.0,
+  "verse": {
+   "title": "भगवद्गीता · अध्याय 2 · श्लोक 47",
+   "lines": [
+    "कर्मण्येवाधिकारस्ते",
+    "मा फलेषु कदाचन।",
+    "मा कर्मफलहेतुर्भूर्मा",
+    "ते सङ्गोऽस्त्वकर्मणि॥"
+   ],
+   "meaning": "कर्म करना तुम्हारा अधिकार है, फल पर नहीं।",
+   "handle": "@dharma.katha"
+  },
+  "cards": [
+   {
+    "lines": [
+     "मेहनत के बाद भी",
+     "फल नहीं?"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 84,
+    "y": 420,
+    "from": 0.15,
+    "to": 3.55
+   },
+   {
+    "lines": [
+     "FOLLOW",
+     "@dharma.katha"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 84,
+    "y": 420,
+    "from": 27.6,
+    "to": 28.41
+   },
+   {
+    "lines": [
+     "कमेंट करें:",
+     "जय श्री कृष्ण"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 84,
+    "y": 420,
+    "from": 28.66,
+    "to": 31.6
+   }
+  ]
+ },
+ "post": {
+  "title": "मेहनत का फल नहीं मिले तो? गीता 2.47 · श्रीकृष्ण की सीख",
+  "caption": "मेहनत का फल नहीं मिले तो? गीता 2.47 · कर्म का फल | श्रीकृष्ण की सीख\n\nबीज बोकर क्या उसी दिन आम खाते हैं? काम है बीज बोना और प्यार से सींचना, फल अपने समय पर आता है। 🌱🥭\n\n📖 भगवद्गीता 2.47\nकर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥\nअर्थ: कर्म करने पर ही तुम्हारा अधिकार है, उसके फलों पर कभी नहीं।\n\nकमेंट में लिखें: जय श्री कृष्ण 🙏  और ऐसी कथाओं के लिए @dharma.katha को Follow करें।\n(यह एक काल्पनिक कथा है: बाल कृष्ण और बाल हनुमान की कल्पना।)\n\n#BhagavadGita #GitaGyan #ShriKrishna #SanatanDharma #DharmaKatha #KarmaYoga",
+  "description": "कर्म का फल | गीता 2.47",
+  "hashtags": "#BhagavadGita #GitaGyan #ShriKrishna #SanatanDharma #DharmaKatha #KarmaYoga",
+  "ask": "कमेंट में लिखें: जय श्री कृष्ण",
+  "pinned": "कौन-सा काम आज पूरे मन से करोगे? कमेंट में लिखो, और ऐसी कथाओं के लिए Follow करो 🙏",
+  "coverTime": 3.75
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ },
+ "sounds": [
+  {
+   "id": "a_river",
+   "name": "River, gentle",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: The sound of a babbling brook by hoshisato",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hoshisato/sounds/853672/",
+   "until": 15.78,
+   "file": "sfx/river.mp3",
+   "gain": -11.7
+  },
+  {
+   "id": "a_river2",
+   "name": "River, gentle (after the pause)",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 16.38,
+   "source": "Freesound: The sound of a babbling brook by hoshisato",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hoshisato/sounds/853672/",
+   "until": 32.8,
+   "file": "sfx/river.mp3",
+   "gain": -11.7
+  },
+  {
+   "id": "a_birds",
+   "name": "Morning birds",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Australian Bush Morning Bird Atmos by theauteurist",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/theauteurist/sounds/669105/",
+   "until": 15.78,
+   "file": "sfx/birds.mp3",
+   "gain": -7.6
+  },
+  {
+   "id": "a_birds2",
+   "name": "Morning birds (after the pause)",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 16.38,
+   "source": "Freesound: Australian Bush Morning Bird Atmos by theauteurist",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/theauteurist/sounds/669105/",
+   "until": 32.8,
+   "file": "sfx/birds.mp3",
+   "gain": -7.6
+  },
+  {
+   "id": "a_flute1",
+   "name": "Bansuri, soft",
+   "kind": "music",
+   "shot": 0,
+   "offset": 0.4,
+   "source": "Freesound: Flute Sargams by roguentropy",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/roguentropy/sounds/844538/",
+   "until": 15.83,
+   "file": "sfx/flute.mp3",
+   "gain": -22.7
+  },
+  {
+   "id": "a_flute2",
+   "name": "Bansuri, soft (the sweet fruit)",
+   "kind": "music",
+   "shot": 0,
+   "offset": 24.48,
+   "source": "Freesound: Flute Sargams by roguentropy",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/roguentropy/sounds/844538/",
+   "until": 37.0,
+   "file": "sfx/flute.mp3",
+   "gain": -20.7
+  },
+  {
+   "id": "a_walk",
+   "name": "Krishna's bare steps",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 0.05,
+   "source": "Freesound: Footsteps_Gravel+Dirt_4 by Joao_Janz",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Joao_Janz/sounds/571952/",
+   "until": 2.6,
+   "file": "sfx/grass.mp3",
+   "gain": 5.3
+  },
+  {
+   "id": "a_dig",
+   "name": "Soil patted over the seed",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 11.94,
+   "source": "Freesound: S04-30 Digging with shovel; poking ground.wav by craigsmith",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/craigsmith/sounds/675977/",
+   "until": 13.44,
+   "file": "sfx/dig.mp3",
+   "gain": -3.2
+  },
+  {
+   "id": "a_pour",
+   "name": "Water poured on the seed",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 14.06,
+   "source": "Freesound: pouring_water.mp3 by Mullnet",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Mullnet/sounds/164050/",
+   "until": 16.06,
+   "file": "sfx/pour.mp3",
+   "gain": -4.4
+  },
+  {
+   "id": "a_grow",
+   "name": "Sparkle: it grows",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 21.25,
+   "source": "Freesound: Shine Chime by Qvantor",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Qvantor/sounds/879797/",
+   "until": "",
+   "file": "sfx/chime.mp3",
+   "gain": -17.3
+  },
+  {
+   "id": "a_bite",
+   "name": "A bite of the mango",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 25.13,
+   "source": "Freesound: Bite 1.wav by HenKonen",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/HenKonen/sounds/682094/",
+   "until": "",
+   "file": "sfx/bite.mp3",
+   "gain": 40.8
+  },
+  {
+   "id": "a_sprout",
+   "name": "Sparkle: the sprout",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 29.11,
+   "source": "Freesound: Shine Chime by Qvantor",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Qvantor/sounds/879797/",
+   "until": "",
+   "file": "sfx/chime.mp3",
+   "gain": -19.3
+  },
+  {
+   "id": "a_bell",
+   "name": "Temple bell, verse card",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 31.9,
+   "source": "Freesound: BELLS 05 by ganapataye",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/ganapataye/sounds/390203/",
+   "until": 37.0,
+   "file": "sfx/bell.mp3",
+   "gain": -8.7
+  }
+ ]
 }

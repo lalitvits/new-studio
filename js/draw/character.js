@@ -57,6 +57,12 @@ function armTargets(P, arm, t, side) {
     case 'head': return { x: side * P.headR * 0.85, y: P.headY - P.headR * 0.55 };
     case 'knock': return side > 0 ? { x: P.sw / 2 + 22 + Math.max(0, Math.sin(t * 16)) * 3, y: P.shoulderY + 1 } : down;
     case 'shrug': return { x: side * (P.sw / 2 + 15), y: chestY + 2 };
+    case 'chin': return side > 0 ? { x: 9, y: P.headY + P.headR * 1.5 } : { x: -(P.hw / 2 + 3), y: P.hipY - 1 };
+    case 'flute': return side > 0 ? { x: 10, y: P.headY + P.headR * 0.78 + Math.sin(t * 5) * 0.5 } : { x: -3.5, y: P.headY + P.headR * 0.95 };
+    case 'eat': return side > 0 ? { x: 12, y: P.headY + P.headR * 0.7 } : down;
+    case 'pranam': return { x: side * 2.4, y: chestY - 1 };
+    case 'plant': return side > 0 ? { x: P.sw / 2 + 16, y: P.hipY + 4 } : down;
+    case 'give': return side > 0 ? { x: P.sw / 2 + 19, y: chestY + 4 } : down;
     default: return down;
   }
 }
@@ -190,6 +196,19 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
   ctx.rotate(po.lean * 0.12);
 
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  // ----- tail (Hanuman): a thick, gently waving curl behind the body -----
+  if (has(c, 'tail')) {
+    const wag = Math.sin(t * 2.1) * 3;
+    const side = turn > 0.7 ? -1 : -1;
+    const bx = side * (P.hw / 2 - 2) * (1 - turn * 0.2), by = P.hipY - 1;
+    const tp = new Path2D();
+    tp.moveTo(bx, by);
+    tp.bezierCurveTo(bx + side * 20, by + 4, bx + side * 26 + wag, by - 20, bx + side * 15 + wag, by - 36);
+    tp.bezierCurveTo(bx + side * 9 + wag, by - 46, bx + side * 20 + wag * 1.3, by - 54, bx + side * 27 + wag * 1.3, by - 49);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = ink; ctx.lineWidth = 5.6 + lw * 2; ctx.stroke(tp);
+    ctx.strokeStyle = c.skin; ctx.lineWidth = 5.6; ctx.stroke(tp);
+  }
   // ----- legs -----
   const legW = c.body === 'round' ? 10 : 8.5;
   for (const s of [-1, 1]) {
@@ -198,7 +217,7 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
     const hipX = s * (P.hw / 2 - legW / 2 + (turn ? -turn * s * 3 : 0));
     const footX = hipX + swing + (turn ? turn * 3 : 0);
     stroke2(ctx, [{ x: hipX, y: P.hipY + 2 }, { x: footX, y: -legW / 2 - lift }], legW, c.pants, ink, lw);
-    ctx.fillStyle = '#2b2118';
+    ctx.fillStyle = has(c, 'barefoot') ? shade(c.skin, -0.05) : '#2b2118';
     ctx.beginPath(); ctx.ellipse(footX + (turn ? 3 : 0), -2.2 - lift, legW * 0.7 + turn * 2, 3, 0, 0, Math.PI * 2); ctx.fill();
     ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke();
   }
@@ -216,7 +235,7 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
     const k = po.armT;
     const tx = lerp(rest.x, tgt.x, k), ty = lerp(rest.y, tgt.y, k);
     const res = ik(sx, sy, tx, ty, L1, L2, (a, b) => {
-      if (po.arm === 'head' || po.arm === 'shrug' || po.arm === 'throat') return Math.abs(a.x) > Math.abs(b.x) ? a : b;
+      if (po.arm === 'head' || po.arm === 'shrug' || po.arm === 'throat' || po.arm === 'chin' || po.arm === 'flute' || po.arm === 'eat' || po.arm === 'pranam') return Math.abs(a.x) > Math.abs(b.x) ? a : b;
       return a.y > b.y ? (Math.sign(a.x - sx) === side || Math.abs(a.x - b.x) < 2 ? a : b) : (Math.sign(b.x - sx) === side ? b : a);
     });
     return { side, sx, sy, ...res };
@@ -237,9 +256,9 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
     if (withHeld && po.held !== 'none') {
       ctx.save();
       // the fist grips the prop's edge, so fingers never cover the screen / text
-      const size = { paper: 26, sign: 26, laptop: 26, battery: 20, sack: 24, hammer: 20, buckle: 14, lock: 14, jhara: 18, thali: 22, bucket: 22, kadhai: 22 }[po.held] || 15;
+      const size = { paper: 26, sign: 26, laptop: 26, battery: 20, sack: 24, hammer: 20, buckle: 14, lock: 14, jhara: 18, thali: 22, bucket: 22, kadhai: 22, flute: 11, gada: 24, mango: 8.5 }[po.held] || 15;
       const grip = { phone: [3.6, -1], paper: [9.5, -7], sign: [0, -14], laptop: [0, -4], cup: [5, -1], key: [4, 0], router: [5, -2],
-        battery: [0, 7], sack: [3, 12], hammer: [2, -7], buckle: [4, -4], lock: [3, -2], jhara: [2, 2], thali: [6, -6], bucket: [0, 9], kadhai: [0, -2] }[po.held] || [0, 0];
+        battery: [0, 7], sack: [3, 12], hammer: [2, -7], buckle: [4, -4], lock: [3, -2], jhara: [2, 2], thali: [6, -6], bucket: [0, 9], kadhai: [0, -2], flute: [-1, 0], gada: [0, 0], mango: [0, -3] }[po.held] || [0, 0];
       ctx.translate(hand.x + grip[0] * (po.facing || 1), hand.y + grip[1]);
       ctx.scale(1 / (po.facing || 1), 1); // text stays readable when flipped
       drawProp(ctx, po.held, { size, text: po.heldText, t, ink, lw });
@@ -298,6 +317,25 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
   }
   ctx.restore();
   ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke(torso);
+  if (has(c, 'dhoti')) { // wrapped waist cloth down over the thighs, a knotted band at the waist, a few folds
+    const wTop = hw + 2, wBot = hw + 8;
+    const dh = new Path2D();
+    dh.moveTo(-wTop / 2, P.hipY - 3); dh.lineTo(wTop / 2, P.hipY - 3);
+    dh.quadraticCurveTo(wBot / 2 + 2, P.hipY + P.leg * 0.35, wBot / 2, P.hipY + P.leg * 0.72);
+    dh.quadraticCurveTo(0, P.hipY + P.leg * 0.8, -wBot / 2, P.hipY + P.leg * 0.72);
+    dh.quadraticCurveTo(-wBot / 2 - 2, P.hipY + P.leg * 0.35, -wTop / 2, P.hipY - 3); dh.closePath();
+    ctx.fillStyle = c.pants; ctx.fill(dh); ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke(dh);
+    ctx.strokeStyle = shade(c.pants, -0.25); ctx.lineWidth = lw * 0.8;
+    for (const k of [-0.28, 0.05, 0.3]) { ctx.beginPath(); ctx.moveTo(k * wTop + turn * 2, P.hipY + 1); ctx.quadraticCurveTo(k * wBot * 1.1, P.hipY + P.leg * 0.4, k * wBot * 1.2, P.hipY + P.leg * 0.7); ctx.stroke(); }
+    ctx.fillStyle = c.accent; ctx.beginPath(); ctx.rect(-wTop / 2 - 0.5, P.hipY - 5, wTop + 1, 5.5); ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke();
+  }
+  if (has(c, 'mala') && !back) { // flower garland on the chest
+    const gx = turn * 3;
+    ctx.strokeStyle = '#3f7d3a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-tw * 0.34 + gx, P.shoulderY + 1.5); ctx.quadraticCurveTo(gx, P.shoulderY + 17, tw * 0.34 + gx, P.shoulderY + 1.5); ctx.stroke();
+    for (let i = 0; i < 7; i++) { const k = i / 6; const px = lerp(-tw * 0.34, tw * 0.34, k) + gx; const py = P.shoulderY + 1.5 + Math.sin(k * Math.PI) * 8.5 + 0.5;
+      ctx.fillStyle = i % 2 ? '#fff3d6' : '#ffc83d'; ctx.beginPath(); ctx.arc(px, py, 2.3, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = lw * 0.6; ctx.strokeStyle = ink; ctx.stroke(); }
+    ctx.fillStyle = '#ffc83d'; ctx.beginPath(); ctx.arc(gx, P.shoulderY + 10.5, 2.6, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = lw * 0.7; ctx.strokeStyle = ink; ctx.stroke();
+  }
   if (has(c, 'scarf')) {
     ctx.fillStyle = c.accent; ctx.beginPath(); ctx.ellipse(turn * 2, P.shoulderY + 1, tw * 0.45, 4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.rect(tw * 0.1 + turn * 3, P.shoulderY + 2, 4, 12); ctx.fill(); ctx.stroke();
@@ -333,6 +371,11 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
   for (const s of earSides) {
     const exx = s * r * 0.98 - turn * (s < 0 ? 4 : 10);
     if (turn > 0.3 && s > 0) continue;
+    if (has(c, 'monkey')) { // big round monkey ears with a pink inside
+      ctx.beginPath(); ctx.ellipse(exx + s * 2.5, -1, 6.6, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f2a1a1'; ctx.beginPath(); ctx.ellipse(exx + s * 2.7, -1, 3.4, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = c.skin; continue;
+    }
     ctx.beginPath(); ctx.ellipse(exx, 1, 3.6, 5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
   const head = new Path2D();
@@ -345,6 +388,10 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
   ctx.fillStyle = c.skin; ctx.fill(head);
   ctx.save(); ctx.clip(head);
   ctx.fillStyle = shade(c.skin, -0.12); ctx.beginPath(); ctx.arc(r * 0.9, r * 0.2, r * 0.6, 0, Math.PI * 2); ctx.fill();
+  if (has(c, 'monkey') && !back) { // paler muzzle and brow patch, like a langur / vanara child
+    ctx.fillStyle = '#f9e0b0'; ctx.beginPath(); ctx.ellipse(turn * 8, 9.5, r * 0.62, r * 0.46, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-4.2 + turn * 8, -3, 7.6, 6.6, 0, 0, Math.PI * 2); ctx.ellipse(4.2 + turn * 8, -3, 7.6, 6.6, 0, 0, Math.PI * 2); ctx.fill();
+  }
   if (!back) { ctx.fillStyle = 'rgba(255,120,120,0.28)'; for (const s of [-1, 1]) { if (turn > 0.7 && s < 0) continue; ctx.beginPath(); ctx.ellipse(s * r * 0.55 + turn * 7, r * 0.35, 3.5, 2.2, 0, 0, Math.PI * 2); ctx.fill(); } }
   ctx.restore();
   ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke(head);
@@ -452,11 +499,35 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
     if (has(c, 'bindi')) { ctx.fillStyle = '#d62828'; ctx.beginPath(); ctx.arc(fx * 0.9, -r * 0.42, 2.1, 0, Math.PI * 2); ctx.fill(); }
     drawHair(ctx, c, r, turn, false, true, ink, lw);
   }
+  if (has(c, 'mukut')) mukut(ctx, r, turn, back, ink, lw, t);
   ctx.restore();
 
   arms.filter((a) => !behind(a)).forEach((a) => drawArm(a, a === heldArm));
   ctx.restore();
   return { u, P, top: y - P.total * u, headY: y + P.headY * u, headR: P.headR * u };
+}
+
+// Krishna's gold crown with a peacock feather (mor-pankh); sits on top of the head, feather sways a little.
+function mukut(ctx, r, turn, back, ink, lw, t) {
+  const sx = -turn * 2.5 + (turn > 0.7 ? -2 : 0);
+  ctx.save(); ctx.translate(sx, 0);
+  const sway = Math.sin(t * 1.7) * 2.2;
+  // feather: stalk + eye
+  ctx.strokeStyle = '#2f6b3a'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(r * 0.1, -r * 1.05); ctx.quadraticCurveTo(r * 0.6 + sway, -r * 1.55, r * 0.5 + sway * 1.5, -r * 2.05); ctx.stroke();
+  ctx.save(); ctx.translate(r * 0.5 + sway * 1.5, -r * 2.15); ctx.rotate(0.35 + sway * 0.03);
+  ctx.fillStyle = '#2e8a8f'; ctx.beginPath(); ctx.ellipse(0, 0, 5.4, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = lw * 0.9; ctx.strokeStyle = ink; ctx.stroke();
+  ctx.fillStyle = '#1f5f8b'; ctx.beginPath(); ctx.ellipse(0, 0.5, 3.4, 5.6, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ffc83d'; ctx.beginPath(); ctx.ellipse(0, 1, 1.9, 3, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  // crown band with three points
+  const b = new Path2D();
+  b.moveTo(-r * 0.78, -r * 0.5); b.lineTo(-r * 0.7, -r * 0.98); b.lineTo(-r * 0.38, -r * 0.8); b.lineTo(-r * 0.18, -r * 1.2); b.lineTo(r * 0.1, -r * 0.84);
+  b.lineTo(r * 0.38, -r * 1.14); b.lineTo(r * 0.56, -r * 0.8); b.lineTo(r * 0.78, -r * 0.98); b.lineTo(r * 0.8, -r * 0.5);
+  b.quadraticCurveTo(0, -r * 0.62, -r * 0.78, -r * 0.5); b.closePath();
+  const g = ctx.createLinearGradient(0, -r * 1.2, 0, -r * 0.5); g.addColorStop(0, '#fff0a8'); g.addColorStop(1, '#e0a010');
+  ctx.fillStyle = g; ctx.fill(b); ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke(b);
+  if (!back) { ctx.fillStyle = '#d9480f'; for (const k of [-0.45, 0, 0.45]) { ctx.beginPath(); ctx.arc(k * r, -r * 0.68, 1.9, 0, Math.PI * 2); ctx.fill(); } }
+  ctx.restore();
 }
 
 // Seeded, deterministic "life": blinks every ~2-5 s, eye darts every ~1-2 s (RULES 7.2)
