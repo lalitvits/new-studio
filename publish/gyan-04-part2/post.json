@@ -1,0 +1,15 @@
+{
+ "name": "gyan-04-part2",
+ "project": "projects/gyan-04-part2/gyan-04-part2.json",
+ "video": "video.mp4",
+ "cover": "cover.jpg",
+ "coverFrom": "projects/gyan-04-part2/gyan-04-part2_cover_9x16.png",
+ "winners": [
+  "@dilli_kid",
+  "@m.raza_art",
+  "@dance_diaries22"
+ ],
+ "account": "gyan.chordas",
+ "sizeMB": 25.8,
+ "problems": []
+}
