@@ -10,7 +10,7 @@ LINES = [
  ("KRISHNA", "काम है बीज बोना, और प्यार से सींचना।"),
  ("KRISHNA", "गीता कहती है: कर्म पर अधिकार है, फल पर नहीं।"),
  ("KRISHNA", "सच्चे मन से करो, मीठा फल ज़रूर आएगा।"),
- ("KRISHNA", "रोज़ ऐसी कथा? फ़ॉलो करो!"),
+ ("SUTRADHAR", "रोज़ ऐसी कथा? फ़ॉलो करो!"),
  ("KRISHNA", "कमेंट में लिखो: जय श्री कृष्ण!"),
 ]
 BEAT = {3: 0.3, 5: 0.8}   # silence before the teaching line; reaction beat after the last word of the lesson
@@ -20,8 +20,8 @@ p = {"id": "p_dk01", "name": "dharma.katha #1 · कर्म का फल",
  "voice": {"source": "estimate", "clock": [], "heard": [], "audioName": "", "offset": 0,
    "geminiVoices": {"HANUMAN": ["Puck", ""], "KRISHNA": ["Achird", ""]},
    "batch": {"speakers": {"A": {"name": "Hanu", "voice": "Puck"}, "B": {"name": "Kanha", "voice": "Achird"}},
-     "cast": {"HANUMAN": {"speaker": "A", "pitch": 2, "tempo": 1.1}, "KRISHNA": {"speaker": "B", "pitch": 0, "tempo": 1.07}},
-     "style": "Hanu is a small, earnest, sad-then-hopeful child. Kanha is a gentle, smiling, warm, calm child teacher who speaks slowly and kindly. Slow, soft, devotional storytelling pace with short pauses between lines. Say each line only once."}}}
+     "cast": {"HANUMAN": {"speaker": "A", "pitch": 2, "tempo": 1.1}, "KRISHNA": {"speaker": "B", "pitch": 0, "tempo": 1.07}, "SUTRADHAR": {"speaker": "A", "pitch": -5, "tempo": 0.98}},
+     "style": "Hanu is a small, earnest, sad-then-hopeful child. Kanha is a gentle, smiling, warm, calm child teacher who speaks slowly and kindly. Slow, soft, devotional storytelling pace with short pauses between lines. The line \"रोज़ ऐसी कथा? फ़ॉलो करो!\" is said by Hanu but as a deep, warm, grown-up storyteller (a Sutradhar narrator), not a child. Say each line only once."}}}
 tmp = os.path.join(HERE, NAME + ".json"); json.dump(p, open(tmp, "w"), ensure_ascii=False)
 env = dict(os.environ)
 env.setdefault("GEMINI_TTS_BATCH_MODELS", "gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts")
