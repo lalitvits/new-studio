@@ -958,7 +958,12 @@ function lift(ctx, layer, t, o) {
     box(ctx, 870, -1180, 290, 170, '#111', 6, 12);
     if (o.floorText) { ctx.fillStyle = '#ff4d2e'; ctx.font = `900 120px ${'Arial Black'}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(o.floorText, 1015, -1095); }
     // the doors at the front-left edge (seen as the cabin's open side) stay closed: a steel seam on the left wall
-    if (o.doorGap > 0) { // doors forced apart: a dark slit with the floor's concrete edge across it
+    if (o.doorGap > 0 && o.doorsLevel) { // rescued: the doors open wide, level with a lit landing on floor 12
+      const w = 900 * clampK(o.doorGap / 0.6);
+      ctx.fillStyle = '#f1e3c6'; ctx.fillRect(-1300 - w / 2, -2000, w, 1960);
+      ctx.fillStyle = '#c9b38f'; ctx.fillRect(-1300 - w / 2, -300, w, 260);
+      ctx.fillStyle = '#ffd23f'; ctx.font = `900 90px ${'Arial Black'}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; if (w > 300) ctx.fillText('12', -1300, -1500);
+    } else if (o.doorGap > 0) { // doors forced apart: a dark slit with the floor's concrete edge across it
       const w = 40 + 300 * clampK(o.doorGap);
       ctx.fillStyle = '#0b0b10'; ctx.fillRect(-1300 - w / 2, -2000, w, 1960);
       ctx.fillStyle = '#9c9c9c'; ctx.fillRect(-1300 - w / 2, -900, w, 120);
@@ -970,11 +975,20 @@ function lift(ctx, layer, t, o) {
     if (dim > 0) { ctx.fillStyle = `rgba(30,5,10,${dim})`; ctx.fillRect(-2600, -3000, 5200, 4600);
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; const rg = ctx.createRadialGradient(-1100, -2400, 20, -1100, -2400, 1800);
       rg.addColorStop(0, `rgba(255,60,40,${0.35 * (1 - L) * (0.85 + 0.15 * Math.sin(t * 3))})`); rg.addColorStop(1, 'rgba(255,60,40,0)'); ctx.fillStyle = rg; ctx.fillRect(-2600, -3000, 5200, 4600); ctx.restore(); }
+    if (o.airflow) { // air keeps coming in: little arrows through the door seam and the fan grille
+      ctx.save(); ctx.strokeStyle = 'rgba(160,225,255,0.9)'; ctx.fillStyle = 'rgba(160,225,255,0.9)'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+      const arrow = (x0, y0, dx, dy, ph) => { const k = (t * 0.8 + ph) % 1, x = x0 + dx * k, y = y0 + dy * k; ctx.globalAlpha = Math.sin(k * Math.PI);
+        ctx.beginPath(); ctx.moveTo(x - dx * 0.25, y - dy * 0.25); ctx.lineTo(x, y); ctx.stroke(); const a = Math.atan2(dy, dx);
+        ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * 26, y + Math.sin(a) * 26); ctx.lineTo(x + Math.cos(a + 2.4) * 26, y + Math.sin(a + 2.4) * 26); ctx.lineTo(x + Math.cos(a - 2.4) * 26, y + Math.sin(a - 2.4) * 26); ctx.fill(); };
+      for (let i = 0; i < 5; i++) arrow(-1300, -1800 + i * 340, 520, 0, i * 0.2);
+      for (let i = 0; i < 4; i++) arrow(380 + i * 70, -2300, 0, 520, i * 0.25 + 0.1);
+      ctx.restore(); ctx.globalAlpha = 1;
+    }
     if (heat > 0) { ctx.fillStyle = `rgba(255,140,60,${0.1 * heat})`; ctx.fillRect(-2600, -3000, 5200, 4600);
       ctx.strokeStyle = `rgba(255,220,180,${0.12 * heat})`; ctx.lineWidth = 6; for (let i = 0; i < 10; i++) { const x = -1800 + i * 380; ctx.beginPath(); for (let y = -2400; y < 0; y += 60) ctx.lineTo(x + Math.sin(y / 120 + t * 4 + i) * 18, y); ctx.stroke(); } }
   } else if (layer === 'fg') {
     // door frame edge on the left + a bag on the floor
-    box(ctx, -2400, -3000, 500, 4600, '#6c757d', 8, 0); ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.fillRect(-1950, -3000, 30, 4600);
+    if (!o.fgClear) { box(ctx, -2400, -3000, 500, 4600, '#6c757d', 8, 0); ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.fillRect(-1950, -3000, 30, 4600); }
     box(ctx, 1500, 160, 380, 260, '#9d4edd', 7, 30); box(ctx, 1600, 100, 180, 80, 'rgba(0,0,0,0)', 7, 30);
   }
 }

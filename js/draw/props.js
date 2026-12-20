@@ -484,7 +484,7 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       for (const sd of [-1, 1]) { ctx.beginPath(); ctx.rect(sd < 0 ? -s * 0.75 : gw / 2, -s * 0.7, s * 0.75 - gw / 2, s * 1.4); inkFill(ctx, '#adb5bd', ink, lw); }
       for (const sd of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sd * (gw / 2 + s * 0.05), 0, s * 0.06, s * 0.1, 0, 0, 7); inkFill(ctx, '#e0a07a', ink, lw); } // fingers prying
       ctx.fillStyle = '#ff4d4d'; ctx.font = `900 ${s * 0.1}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.02; ctx.strokeStyle = '#000';
-      ctx.strokeText('NEECHE KHAALI SHAFT!', 0, s * 0.85); ctx.fillText('NEECHE KHAALI SHAFT!', 0, s * 0.85);
+      ctx.strokeText('NEECHE KHAALI SHAFT!', 0, -s * 0.66); ctx.fillText('NEECHE KHAALI SHAFT!', 0, -s * 0.66);
       break;
     }
     case 'hatch': { // looking up at the ceiling: the escape hatch in the lift roof
@@ -556,6 +556,30 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       ctx.restore();
       ctx.fillStyle = '#ffd23f'; ctx.font = `900 ${s * 0.085}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.018; ctx.strokeStyle = '#000';
       ctx.strokeText('CHAPPAL + SHIRT SE KHEENCHO?', 0, -s * 0.45); ctx.fillText('CHAPPAL + SHIRT SE KHEENCHO?', 0, -s * 0.45);
+      break;
+    }
+    case 'gapfall': { // looking down through the forced door gap: the dark shaft, a chappal tumbling away (t = seconds)
+      ctx.fillStyle = '#0b0b10'; ctx.fillRect(-s * 0.32, -s * 0.8, s * 0.64, s * 1.6);
+      ctx.strokeStyle = '#3a3f47'; ctx.lineWidth = s * 0.012; for (const x of [-0.18, 0.18]) { ctx.beginPath(); ctx.moveTo(s * x, -s * 0.8); ctx.lineTo(s * x * 0.6, s * 0.8); ctx.stroke(); }
+      ctx.fillStyle = '#9c9c9c'; ctx.fillRect(-s * 0.32, -s * 0.75, s * 0.64, s * 0.1);
+      for (const sd of [-1, 1]) { ctx.beginPath(); ctx.rect(sd < 0 ? -s * 0.7 : s * 0.32, -s * 0.8, s * 0.38, s * 1.6); inkFill(ctx, '#adb5bd', ink, lw); }
+      const k = Math.min(1, Math.max(0, t / 1.4)), sz = s * 0.16 * (1 - 0.8 * k);
+      ctx.save(); ctx.translate(Math.sin(t * 3) * s * 0.05, -s * 0.5 + k * k * s * 1.1); ctx.rotate(t * 5);
+      ctx.beginPath(); ctx.ellipse(0, 0, sz * 0.45, sz, 0, 0, 7); inkFill(ctx, '#3a86ff', ink, lw * (1 - 0.6 * k)); ctx.restore();
+      ctx.fillStyle = '#ff4d4d'; ctx.font = `900 ${s * 0.09}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.018; ctx.strokeStyle = '#000';
+      ctx.strokeText('CHAPPAL GAYI SHAFT MEIN!', 0, -s * 0.66); ctx.fillText('CHAPPAL GAYI SHAFT MEIN!', 0, -s * 0.66);
+      break;
+    }
+    case 'shaftroof': { // the dark lift roof in the shaft: cables, a heavy counterweight sliding past, no light (t = seconds)
+      ctx.fillStyle = '#121419'; ctx.fillRect(-s * 0.7, -s * 0.85, s * 1.4, s * 1.7);
+      roundRect(ctx, -s * 0.6, s * 0.35, s * 1.2, s * 0.2, s * 0.03); inkFill(ctx, '#4a4e57', ink, lw); // cabin roof
+      ctx.strokeStyle = '#9aa0a6'; ctx.lineWidth = s * 0.02; for (const x of [-0.08, 0, 0.08]) { ctx.beginPath(); ctx.moveTo(s * x, -s * 0.85); ctx.lineTo(s * x, s * 0.36); ctx.stroke(); }
+      const cy = -s * 0.9 + ((t * 0.5) % 1) * s * 1.3; // counterweight sliding down past the roof
+      roundRect(ctx, s * 0.35, cy, s * 0.22, s * 0.45, s * 0.02); inkFill(ctx, '#6c4a2b', ink, lw);
+      for (let i = 0; i < 4; i++) { ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(s * 0.37, cy + s * 0.04 + i * s * 0.1, s * 0.18, s * 0.03); }
+      ctx.fillStyle = '#ffd23f'; ctx.font = `900 ${s * 0.05}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('COUNTERWEIGHT', s * 0.46, cy - s * 0.03);
+      ctx.fillStyle = '#ff4d4d'; ctx.font = `900 ${s * 0.09}px ${FONT}`; ctx.lineWidth = s * 0.018; ctx.strokeStyle = '#000';
+      ctx.strokeText('SIRF RESCUE TEAM!', 0, -s * 0.66); ctx.fillText('SIRF RESCUE TEAM!', 0, -s * 0.66);
       break;
     }
     case 'gasknob': { // stove knob panel: ON → OFF
