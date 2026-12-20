@@ -9,6 +9,7 @@ import { clamp, ease, noise1, lerp, hash } from '../util.js';
 export const W = 1080, H = 1920;
 const CHAR_H = 720;
 const DISSOLVE = 0.5;
+const WHIP = 0.42; // seconds of a whip-pan transition, centred on the cut
 
 function camFor(p, entry, lt) {
   const s = entry.shot;
@@ -289,13 +290,21 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
     if (p.hud?.endcard === 'v2') drawEndCard2(ctx, p, lt, t, S); else drawMascot(ctx, p, lt, t, S);
     info.heads.push({ name: 'mascot', x: W / 2, y: H * 0.45, r: 200 });
   } else if (s.angle === 'macro') {
-    blurLayer(ctx, 10, (b, s2) => {
-      layerTransform(b, s2, { z: 1.6, cx: Math.sin(t * 0.4) * 60, cy: -900 }, 0.6, shake);
+    // rack focus: s.rack = {from:'bg'|'prop', at, dur}; k 0 = background sharp, 1 = prop sharp
+    const rk = s.rack ? ease.inOut(clamp((lt - (s.rack.at || 0)) / (s.rack.dur || 0.9), 0, 1)) : 1;
+    const k = s.rack && s.rack.from === 'prop' ? 1 - rk : rk;     // 1 = focus on the prop (bg blurred)
+    const bgDraw = (b, s2, zz) => {
+      layerTransform(b, s2, { z: zz, cx: Math.sin(t * 0.4) * 60, cy: -900 }, 0.6, shake);
       drawPlace(b, s.place, 'far', t, po); drawPlace(b, s.place, 'bg', t, po); drawPlace(b, s.place, 'mid', t, po);
-    });
+    };
+    blurLayer(ctx, 10, (b, s2) => bgDraw(b, s2, 1.6));
+    if (k < 0.999) { ctx.save(); ctx.globalAlpha = 1 - k; bgDraw(ctx, S, 1.6); ctx.restore(); }
     ctx.setTransform(S, 0, 0, S, 0, 0);
     ctx.fillStyle = 'rgba(20,10,40,0.18)'; ctx.fillRect(0, 0, W, H);
-    drawMacro(ctx, p, entry, lt, t, S);
+    if (k < 0.999 && s.rack) { // prop soft while the background is in focus
+      ctx.save(); ctx.globalAlpha = 1 - k; blurLayer(ctx, 9, (b, s2) => drawMacro(b, p, entry, lt, t, s2)); ctx.restore();
+      ctx.save(); ctx.globalAlpha = k; drawMacro(ctx, p, entry, lt, t, S); ctx.restore();
+    } else drawMacro(ctx, p, entry, lt, t, S);
     info.heads.push({ name: 'hand', x: W / 2, y: H * 0.6, r: 100, hand: true });
   } else {
     if (hasFar(s.place)) { layerTransform(ctx, S, cam, 0.32, shake); drawPlace(ctx, s.place, 'far', t, po); }
@@ -733,6 +742,85 @@ function blurLayer(ctx, factor, draw) {
   ctx.restore();
 }
 
+// ---------- whip-pan: directional smear of a rendered frame (src) onto ctx; amt 0..1 ----------
+let whipTmp = null;
+function whipSmear(ctx, src, amt, dir, t) {
+  const cw = ctx.canvas.width, chh = ctx.canvas.height;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  ctx.drawImage(src, 0, 0);
+  const N = 16, span = cw * 0.55 * amt;
+  if (span > 2) {
+    for (let i = 1; i < N; i++) { // running average of N shifted copies = uniform horizontal blur
+      ctx.globalAlpha = 1 / (i + 1);
+      const off = ((i / (N - 1)) - 0.5) * span * dir;
+      ctx.drawImage(src, off, 0);
+    }
+    // a little vertical stretch gives the speed feel; light streaks on top
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'screen';
+    for (let i = 0; i < 9; i++) {
+      const y = hash(i * 5 + 1) * chh, hh = (3 + hash(i * 3 + 2) * 10) * (cw / W), x = ((hash(i + 7) + t * 3 * dir) % 1 + 1) % 1;
+      const len = cw * (0.35 + hash(i * 11) * 0.5) * amt;
+      const g = ctx.createLinearGradient(x * cw - len * dir, 0, x * cw, 0);
+      g.addColorStop(0, 'rgba(255,230,170,0)'); g.addColorStop(1, `rgba(255,236,190,${0.35 * amt})`);
+      ctx.fillStyle = g; ctx.fillRect(Math.min(x * cw, x * cw - len * dir), y, len, hh);
+    }
+  }
+  ctx.restore();
+}
+
+// ---------- colour grade: warm light / cool shade split, bloom, light shafts, dust, vignette ----------
+// p.series.grade = { warm:'#ffb25a', cool:'#2a2f6b', bloom:0.3, shafts:0.1, dust:30, vignette:0.45, sat:1.08 }
+let bloomC = null;
+function colorGrade(ctx, g, t) {
+  const cw = ctx.canvas.width, chh = ctx.canvas.height, S = cw / W;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (g.bloom) { // blurred, brightened copy added back with 'screen'
+    const bw = Math.ceil(cw / 8), bh = Math.ceil(chh / 8);
+    if (!bloomC || bloomC.width !== bw) bloomC = makeCanvas(bw, bh);
+    const b = bloomC.getContext('2d'); b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, bw, bh);
+    b.filter = 'brightness(1.15) contrast(1.7) saturate(1.2) blur(2px)'; b.drawImage(ctx.canvas, 0, 0, bw, bh); b.filter = 'none';
+    ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = g.bloom; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(bloomC, 0, 0, cw, chh);
+  }
+  ctx.globalAlpha = 1;
+  if (g.warm) { // warm key light from the upper left
+    const gr = ctx.createRadialGradient(cw * 0.25, chh * 0.18, 0, cw * 0.25, chh * 0.18, chh * 0.85);
+    gr.addColorStop(0, g.warm); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = g.warmAmt ?? 0.85; ctx.fillStyle = gr; ctx.fillRect(0, 0, cw, chh);
+  }
+  if (g.cool) { // cool shade pools in the lower right and the bottom
+    const gr = ctx.createLinearGradient(cw * 0.2, chh * 0.45, cw * 0.9, chh);
+    gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, g.cool);
+    ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = g.coolAmt ?? 0.38; ctx.fillStyle = gr; ctx.fillRect(0, 0, cw, chh);
+  }
+  if (g.shafts) { // slow light shafts slanting down from the top left
+    ctx.globalCompositeOperation = 'screen';
+    for (let i = 0; i < 4; i++) {
+      const x0 = (0.05 + i * 0.22 + 0.03 * Math.sin(t * 0.3 + i)) * cw, wdt = (0.07 + 0.03 * i % 2) * cw;
+      const gr = ctx.createLinearGradient(x0, 0, x0 + chh * 0.35, chh * 0.75);
+      gr.addColorStop(0, `rgba(255,225,150,${g.shafts})`); gr.addColorStop(1, 'rgba(255,225,150,0)');
+      ctx.globalAlpha = 0.75 + 0.25 * Math.sin(t * 0.7 + i * 2); ctx.fillStyle = gr;
+      ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0 + wdt, 0); ctx.lineTo(x0 + wdt + chh * 0.38, chh * 0.78); ctx.lineTo(x0 + chh * 0.3, chh * 0.78); ctx.closePath(); ctx.fill();
+    }
+  }
+  if (g.dust) { // drifting golden motes
+    ctx.globalCompositeOperation = 'screen';
+    for (let i = 0; i < g.dust; i++) {
+      const x = ((hash(i * 3 + 1) + t * (0.012 + hash(i) * 0.02) + 0.02 * Math.sin(t + i)) % 1 + 1) % 1, y = ((hash(i * 7 + 2) - t * (0.01 + hash(i + 4) * 0.02)) % 1 + 1) % 1;
+      const r = (2 + hash(i * 5) * 4.5) * S;
+      ctx.globalAlpha = (0.25 + 0.5 * hash(i * 9)) * (0.6 + 0.4 * Math.sin(t * 2 + i * 1.7));
+      ctx.fillStyle = '#ffe8b0'; ctx.beginPath(); ctx.arc(x * cw, y * chh, r, 0, 7); ctx.fill();
+    }
+  }
+  if (g.vignette) {
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    const gr = ctx.createRadialGradient(cw / 2, chh / 2, chh * 0.3, cw / 2, chh / 2, chh * 0.78);
+    gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(30,8,10,${g.vignette})`);
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, cw, chh);
+  }
+  ctx.restore();
+}
+
 let scratch = null;
 function scratchCanvas(w, h) {
   if (!scratch) scratch = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(w, h) : Object.assign(document.createElement('canvas'), { width: w, height: h });
@@ -759,7 +847,16 @@ export function renderFrame(ctx, p, tl, t, opts = {}) {
   // dissolve: centered on the cut, so the new picture is half-in exactly on its word
   const next = tl.shots[k + 1];
   const prev = tl.shots[k - 1];
-  if (prev && t - cur.start < DISSOLVE / 2) {
+  const wj = tl.shots.findIndex((x, j) => j > 0 && x.shot.wipe === 'whip' && Math.abs(t - x.start) < WHIP / 2);
+  if (wj > 0) { // whip-pan: the picture smears sideways, the cut hides in the blur
+    const wsh = tl.shots[wj], u = clamp((t - wsh.start) / WHIP + 0.5, 0, 1);
+    const src = scratchCanvas(ctx.canvas.width, ctx.canvas.height), sctx = src.getContext('2d');
+    sctx.setTransform(1, 0, 0, 1, 0, 0);
+    const inf2 = { heads: [] };
+    drawShot(sctx, p, tl, u < 0.5 ? tl.shots[wj - 1] : wsh, t, opts, inf2);
+    whipSmear(ctx, src, Math.pow(Math.sin(Math.PI * u), 1.3), wsh.shot.whipDir === 'right' ? -1 : 1, t);
+    info.heads = inf2.heads;
+  } else if (prev && t - cur.start < DISSOLVE / 2) {
     drawShot(ctx, p, tl, prev, t, opts, { heads: [] });
     const sc = scratchCanvas(ctx.canvas.width, ctx.canvas.height);
     const sctx = sc.getContext('2d');
@@ -780,8 +877,9 @@ export function renderFrame(ctx, p, tl, t, opts = {}) {
   } else {
     drawShot(ctx, p, tl, cur, t, opts, info);
   }
-  ctx.setTransform(S, 0, 0, S, 0, 0);
   const curPlace = tl.shots.length ? tl.shots[shotAt(tl, t)].shot.place : '';
+  if (p.series.grade && !['product', 'mascot', 'verse', 'dash'].includes(curPlace)) colorGrade(ctx, p.series.grade, t);
+  ctx.setTransform(S, 0, 0, S, 0, 0);
   // loop: from hud.loopAt the top bar replays from 0, so the last frame matches frame 0 (seamless replay)
   const hudT = p.hud?.loopAt !== undefined && t >= p.hud.loopAt ? t - p.hud.loopAt : t;
   drawHud(ctx, p, hudT, ['product', 'mascot', 'verse'].includes(curPlace));

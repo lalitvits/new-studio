@@ -80,10 +80,16 @@ shot(7, 5, "medium", "drift", [], place="verse", offset=card_off, action="Gita 2
 card_t = at(7, 5) + card_off
 total = round(card_t + 5.2, 2)
 
+# camera polish (reference-style): whip-pan on the big jumps, rack focus in the macros, warm/cool grade over everything
+for i in (3, 7, 10, 15):
+    shots[i]["wipe"] = "whip"
+shots[10]["whipDir"] = "right"
+shots[3]["rack"] = {"from": "bg", "at": 0.7, "dur": 0.9}
+shots[7]["rack"] = {"from": "bg", "at": 0.5, "dur": 0.9}
 P["shots"] = shots
 P["voice"]["audioDuration"] = total
 P["name"] = "dharma.katha #1 · कर्म का फल"
-P["series"] = CAST["series"]
+P["series"] = dict(CAST["series"], grade=dict(warm="#ffb25a", cool="#1f2f6b", coolAmt=0.3, bloom=0.28, shafts=0.07, dust=34, vignette=0.42))
 P["characters"] = CAST["characters"]
 P["script"].update(title="dharma.katha #1 · कर्म का फल", limit=40, wps=2.4,
     frame0="Bal Hanuman slumped by a bare patch of soil, chin on hand; Bal Krishna walks in with his flute. Problem: effort, but no fruit.",
