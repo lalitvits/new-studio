@@ -53,6 +53,7 @@ function armTargets(P, arm, t, side) {
     case 'carry': return side > 0 ? { x: P.sw / 2 + 5, y: P.shoulderY - 3 } : down;
     case 'wave': return side > 0 ? { x: P.sw / 2 + 12 + Math.sin(t * 14) * 4, y: P.headY - 12 } : down;
     case 'point': return side > 0 ? { x: P.sw / 2 + 25, y: P.shoulderY + 5 } : { x: -(P.hw / 2 + 1), y: P.hipY - 5 };
+    case 'throat': return { x: side * P.headR * 0.36, y: P.headY + P.headR * 0.98 + Math.sin(t * 9) * 1.2 };
     case 'head': return { x: side * P.headR * 0.85, y: P.headY - P.headR * 0.55 };
     case 'knock': return side > 0 ? { x: P.sw / 2 + 22 + Math.max(0, Math.sin(t * 16)) * 3, y: P.shoulderY + 1 } : down;
     case 'shrug': return { x: side * (P.sw / 2 + 15), y: chestY + 2 };
@@ -215,7 +216,7 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
     const k = po.armT;
     const tx = lerp(rest.x, tgt.x, k), ty = lerp(rest.y, tgt.y, k);
     const res = ik(sx, sy, tx, ty, L1, L2, (a, b) => {
-      if (po.arm === 'head' || po.arm === 'shrug') return Math.abs(a.x) > Math.abs(b.x) ? a : b;
+      if (po.arm === 'head' || po.arm === 'shrug' || po.arm === 'throat') return Math.abs(a.x) > Math.abs(b.x) ? a : b;
       return a.y > b.y ? (Math.sign(a.x - sx) === side || Math.abs(a.x - b.x) < 2 ? a : b) : (Math.sign(b.x - sx) === side ? b : a);
     });
     return { side, sx, sy, ...res };

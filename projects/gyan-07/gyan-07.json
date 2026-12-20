@@ -1,0 +1,2350 @@
+{
+ "id": "p_gyan07",
+ "name": "Gyan #7 · Gale mein khana atak gaya!",
+ "created": "2026-12-21T00:00:00Z",
+ "series": {
+  "name": "Gyan ChorDas",
+  "outline": 5,
+  "ink": "#1f1a2e",
+  "font": "Baloo 2, Arial Rounded MT Bold, Arial Black, sans-serif",
+  "palette": [
+   "#1b1f5e",
+   "#3d4250",
+   "#e63946",
+   "#ffd23f",
+   "#34608c",
+   "#8d99ae",
+   "#2e8b57",
+   "#e5679a",
+   "#7ee08a",
+   "#f8f4e8"
+  ],
+  "captionColors": {
+   "NARRATOR": "#ffffff",
+   "PAPA": "#7ec8ff",
+   "MUMMY": "#ffa6c9",
+   "DIDI": "#ffe08a",
+   "CHHOTU": "#7ee08a"
+  },
+  "shake": 0.2
+ },
+ "ideas": [
+  {
+   "title": "Choking: water, finger, or thrusts from behind?",
+   "feeling": "panic",
+   "structure": "situation → 3 advisers → viewer picks",
+   "pain": "every family eats together",
+   "sendTo": "family",
+   "hero": "you, at the table",
+   "twist": "answer in Part 2",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "script": {
+  "title": "Gyan #7 · Gale mein khana atak gaya!",
+  "limit": 45,
+  "wps": 3.0,
+  "frame0": "Dinner table: Chhotu drops his spoon, grabs his throat, eyes wide, face red, no sound",
+  "feeling": "panic",
+  "hookText": "",
+  "ending": "Freeze on Tum's face, 1-2-3, COMMENT KARO 1, 2 YA 3, end card, loop to frame 0.",
+  "drift": "Script as given by the creator. '90% log' softened to 'Zyaadatar log' (no source). Emoji drawn as plain text and shapes.",
+  "lines": [
+   {
+    "speaker": "NARRATOR",
+    "text": "Khana khaate-khaate achanak Chhotu ke gale mein roti ka tukda atak gaya!",
+    "voiceText": "खाना खाते-खाते अचानक छोटू के गले में रोटी का टुकड़ा अटक गया!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Woh bol nahi pa raha, khaans nahi pa raha, uske paas sirf 30 second hain!",
+    "voiceText": "वो बोल नहीं पा रहा, खांस नहीं पा रहा, उसके पास सिर्फ़ तीस सेकंड हैं!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "PAPA",
+    "text": "Arre jaldi ek gilaas paani pilao aur uska sar peeche karo! Tukda seedha neeche utar jayega!",
+    "voiceText": "अरे जल्दी एक गिलास पानी पिलाओ और उसका सर पीछे करो! टुकड़ा सीधा नीचे उतर जाएगा!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "MUMMY",
+    "text": "Paani mat do! Uska muh khulwao aur ungli daal kar gale se tukda baahar kheench lo!",
+    "voiceText": "पानी मत दो! उसका मुँह खुलवाओ और उंगली डाल कर गले से टुकड़ा बाहर खींच लो!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "DIDI",
+    "text": "Koi uske muh mein haath mat daalo! Peeche khade ho, naabhi ke upar mutthi rakho aur andar-upar ki taraf zor se jhatke do!",
+    "voiceText": "कोई उसके मुँह में हाथ मत डालो! पीछे खड़े हो, नाभि के ऊपर मुट्ठी रखो और अंदर-ऊपर की तरफ़ ज़ोर से झटके दो!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Zyaadatar log yahan galat option chunte hain! Tum kiski sunoge?",
+    "voiceText": "ज़्यादातर लोग यहाँ गलत ऑप्शन चुनते हैं! तुम किसकी सुनोगे?",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Kal ka jawaab chahiye? Follow karo! Aur jaldi comment karo, 1, 2 ya 3!",
+    "voiceText": "कल का जवाब चाहिए? फ़ॉलो करो! और जल्दी कमेंट करो, एक, दो या तीन!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ],
+  "versions": []
+ },
+ "score": {
+  "hook": {
+   "v": 0,
+   "r": ""
+  },
+  "open": {
+   "v": 0,
+   "r": ""
+  },
+  "escalation": {
+   "v": 0,
+   "r": ""
+  },
+  "specific": {
+   "v": 0,
+   "r": ""
+  },
+  "twist": {
+   "v": 0,
+   "r": ""
+  },
+  "reaction": {
+   "v": 0,
+   "r": ""
+  },
+  "ending": {
+   "v": 0,
+   "r": ""
+  },
+  "length": {
+   "v": 0,
+   "r": ""
+  }
+ },
+ "characters": [
+  {
+   "id": "c_tum",
+   "name": "Tum",
+   "brief": "you, at the stove with the jhara; hook: grey kurta",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d9a07a",
+   "hairColor": "#1c140f",
+   "shirt": "#8d99ae",
+   "pants": "#495057",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_chhotu",
+   "name": "Chhotu",
+   "brief": "12, quick kid; wants to run to the sink; hook: red cap, green tee",
+   "age": "child",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "cap",
+   "eyes": "big",
+   "skin": "#c98d68",
+   "hairColor": "#1c140f",
+   "shirt": "#2e8b57",
+   "pants": "#3d5a99",
+   "accent": "#e63946",
+   "accessory": "none",
+   "captionColor": "#7ee08a",
+   "direction": "fast, excited",
+   "locked": true
+  },
+  {
+   "id": "c_papa",
+   "name": "Papa",
+   "brief": "50, flustered dad; wants water on it; hook: glasses + moustache, blue shirt",
+   "age": "adult",
+   "body": "stocky",
+   "height": 1,
+   "head": "square",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d49a72",
+   "hairColor": "#5c5c5c",
+   "shirt": "#3a6ea5",
+   "pants": "#2b2d42",
+   "accent": "#ffd23f",
+   "accessory": "glasses+mustache",
+   "captionColor": "#7ec8ff",
+   "direction": "loud, panicky",
+   "locked": true
+  },
+  {
+   "id": "c_mummy",
+   "name": "Mummy",
+   "brief": "40, calm in a crisis; gas off and cover it; hook: long hair, pink saree, bindi",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "long",
+   "eyes": "round",
+   "skin": "#e0a982",
+   "hairColor": "#1c140f",
+   "shirt": "#e5679a",
+   "pants": "#e5679a",
+   "accent": "#ffd23f",
+   "accessory": "sash+bindi",
+   "captionColor": "#ffa6c9",
+   "direction": "panicked, fast",
+   "locked": true
+  },
+  {
+   "id": "c_didi",
+   "name": "Didi",
+   "brief": "17, sharp school-topper; learnt first aid in class; hook: long braid, yellow kurti, headphones round her neck",
+   "age": "teen",
+   "body": "slim",
+   "height": 0.97,
+   "head": "oval",
+   "hair": "braid",
+   "eyes": "round",
+   "skin": "#d49a72",
+   "hairColor": "#1c140f",
+   "shirt": "#f2b134",
+   "pants": "#3d5a99",
+   "accent": "#2a9d8f",
+   "accessory": "headphones",
+   "captionColor": "#ffe08a",
+   "direction": "calm, clear, commanding",
+   "locked": true
+  }
+ ],
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.27,
+    "end": 0.509
+   },
+   {
+    "t": 0.521,
+    "end": 0.999
+   },
+   {
+    "t": 1.024,
+    "end": 1.331
+   },
+   {
+    "t": 1.347,
+    "end": 1.62
+   },
+   {
+    "t": 1.634,
+    "end": 1.771
+   },
+   {
+    "t": 1.778,
+    "end": 1.983
+   },
+   {
+    "t": 1.993,
+    "end": 2.198
+   },
+   {
+    "t": 2.209,
+    "end": 2.413
+   },
+   {
+    "t": 2.424,
+    "end": 2.561
+   },
+   {
+    "t": 2.568,
+    "end": 2.807
+   },
+   {
+    "t": 2.819,
+    "end": 3.024
+   },
+   {
+    "t": 3.035,
+    "end": 3.239
+   },
+   {
+    "t": 3.47,
+    "end": 3.639
+   },
+   {
+    "t": 3.648,
+    "end": 3.817
+   },
+   {
+    "t": 3.826,
+    "end": 4.029
+   },
+   {
+    "t": 4.04,
+    "end": 4.175
+   },
+   {
+    "t": 4.182,
+    "end": 4.385
+   },
+   {
+    "t": 4.396,
+    "end": 4.667
+   },
+   {
+    "t": 4.681,
+    "end": 4.884
+   },
+   {
+    "t": 4.895,
+    "end": 5.03
+   },
+   {
+    "t": 5.037,
+    "end": 5.24
+   },
+   {
+    "t": 5.251,
+    "end": 5.454
+   },
+   {
+    "t": 5.465,
+    "end": 5.668
+   },
+   {
+    "t": 5.678,
+    "end": 5.881
+   },
+   {
+    "t": 5.892,
+    "end": 6.027
+   },
+   {
+    "t": 6.035,
+    "end": 6.305
+   },
+   {
+    "t": 6.319,
+    "end": 6.522
+   },
+   {
+    "t": 6.753,
+    "end": 6.939
+   },
+   {
+    "t": 6.949,
+    "end": 7.166
+   },
+   {
+    "t": 7.178,
+    "end": 7.302
+   },
+   {
+    "t": 7.309,
+    "end": 7.557
+   },
+   {
+    "t": 7.57,
+    "end": 7.787
+   },
+   {
+    "t": 7.799,
+    "end": 8.016
+   },
+   {
+    "t": 8.027,
+    "end": 8.183
+   },
+   {
+    "t": 8.191,
+    "end": 8.377
+   },
+   {
+    "t": 8.387,
+    "end": 8.542
+   },
+   {
+    "t": 8.55,
+    "end": 8.798
+   },
+   {
+    "t": 8.811,
+    "end": 8.998
+   },
+   {
+    "t": 9.007,
+    "end": 9.225
+   },
+   {
+    "t": 9.236,
+    "end": 9.484
+   },
+   {
+    "t": 9.498,
+    "end": 9.746
+   },
+   {
+    "t": 9.759,
+    "end": 9.945
+   },
+   {
+    "t": 9.955,
+    "end": 10.203
+   },
+   {
+    "t": 10.436,
+    "end": 10.703
+   },
+   {
+    "t": 10.717,
+    "end": 10.908
+   },
+   {
+    "t": 10.918,
+    "end": 11.071
+   },
+   {
+    "t": 11.079,
+    "end": 11.308
+   },
+   {
+    "t": 11.32,
+    "end": 11.51
+   },
+   {
+    "t": 11.52,
+    "end": 11.864
+   },
+   {
+    "t": 11.882,
+    "end": 12.073
+   },
+   {
+    "t": 12.083,
+    "end": 12.35
+   },
+   {
+    "t": 12.364,
+    "end": 12.592
+   },
+   {
+    "t": 12.605,
+    "end": 12.795
+   },
+   {
+    "t": 12.805,
+    "end": 13.034
+   },
+   {
+    "t": 13.046,
+    "end": 13.199
+   },
+   {
+    "t": 13.207,
+    "end": 13.474
+   },
+   {
+    "t": 13.488,
+    "end": 13.793
+   },
+   {
+    "t": 13.809,
+    "end": 14.152
+   },
+   {
+    "t": 14.17,
+    "end": 14.323
+   },
+   {
+    "t": 14.551,
+    "end": 14.748
+   },
+   {
+    "t": 14.759,
+    "end": 14.995
+   },
+   {
+    "t": 15.007,
+    "end": 15.205
+   },
+   {
+    "t": 15.215,
+    "end": 15.451
+   },
+   {
+    "t": 15.464,
+    "end": 15.74
+   },
+   {
+    "t": 15.754,
+    "end": 15.951
+   },
+   {
+    "t": 15.962,
+    "end": 16.238
+   },
+   {
+    "t": 16.252,
+    "end": 16.567
+   },
+   {
+    "t": 16.584,
+    "end": 16.86
+   },
+   {
+    "t": 16.874,
+    "end": 17.032
+   },
+   {
+    "t": 17.04,
+    "end": 17.356
+   },
+   {
+    "t": 17.372,
+    "end": 17.53
+   },
+   {
+    "t": 17.538,
+    "end": 17.775
+   },
+   {
+    "t": 17.787,
+    "end": 18.103
+   },
+   {
+    "t": 18.119,
+    "end": 18.395
+   },
+   {
+    "t": 18.41,
+    "end": 18.607
+   },
+   {
+    "t": 18.617,
+    "end": 19.051
+   },
+   {
+    "t": 19.073,
+    "end": 19.231
+   },
+   {
+    "t": 19.239,
+    "end": 19.515
+   },
+   {
+    "t": 19.53,
+    "end": 19.727
+   },
+   {
+    "t": 19.737,
+    "end": 19.895
+   },
+   {
+    "t": 19.903,
+    "end": 20.219
+   },
+   {
+    "t": 20.235,
+    "end": 20.393
+   },
+   {
+    "t": 20.641,
+    "end": 21.043
+   },
+   {
+    "t": 21.064,
+    "end": 21.247
+   },
+   {
+    "t": 21.256,
+    "end": 21.512
+   },
+   {
+    "t": 21.526,
+    "end": 21.781
+   },
+   {
+    "t": 21.795,
+    "end": 22.087
+   },
+   {
+    "t": 22.103,
+    "end": 22.395
+   },
+   {
+    "t": 22.41,
+    "end": 22.63
+   },
+   {
+    "t": 22.931,
+    "end": 23.121
+   },
+   {
+    "t": 23.131,
+    "end": 23.397
+   },
+   {
+    "t": 23.411,
+    "end": 23.715
+   },
+   {
+    "t": 23.957,
+    "end": 24.212
+   },
+   {
+    "t": 24.225,
+    "end": 24.429
+   },
+   {
+    "t": 24.44,
+    "end": 24.848
+   },
+   {
+    "t": 24.87,
+    "end": 25.329
+   },
+   {
+    "t": 25.353,
+    "end": 25.761
+   },
+   {
+    "t": 25.782,
+    "end": 26.088
+   },
+   {
+    "t": 26.104,
+    "end": 26.359
+   },
+   {
+    "t": 26.373,
+    "end": 26.73
+   },
+   {
+    "t": 26.748,
+    "end": 27.207
+   },
+   {
+    "t": 27.232,
+    "end": 27.538
+   },
+   {
+    "t": 27.554,
+    "end": 27.707
+   },
+   {
+    "t": 27.715,
+    "end": 27.868
+   },
+   {
+    "t": 27.876,
+    "end": 28.08
+   },
+   {
+    "t": 28.091,
+    "end": 28.244
+   }
+  ],
+  "heard": [
+   {
+    "w": "Khana",
+    "start": 0.27,
+    "end": 0.509
+   },
+   {
+    "w": "khaate-khaate",
+    "start": 0.521,
+    "end": 0.999
+   },
+   {
+    "w": "achanak",
+    "start": 1.024,
+    "end": 1.331
+   },
+   {
+    "w": "Chhotu",
+    "start": 1.347,
+    "end": 1.62
+   },
+   {
+    "w": "ke",
+    "start": 1.634,
+    "end": 1.771
+   },
+   {
+    "w": "gale",
+    "start": 1.778,
+    "end": 1.983
+   },
+   {
+    "w": "mein",
+    "start": 1.993,
+    "end": 2.198
+   },
+   {
+    "w": "roti",
+    "start": 2.209,
+    "end": 2.413
+   },
+   {
+    "w": "ka",
+    "start": 2.424,
+    "end": 2.561
+   },
+   {
+    "w": "tukda",
+    "start": 2.568,
+    "end": 2.807
+   },
+   {
+    "w": "atak",
+    "start": 2.819,
+    "end": 3.024
+   },
+   {
+    "w": "gaya",
+    "start": 3.035,
+    "end": 3.239
+   },
+   {
+    "w": "Woh",
+    "start": 3.47,
+    "end": 3.639
+   },
+   {
+    "w": "bol",
+    "start": 3.648,
+    "end": 3.817
+   },
+   {
+    "w": "nahi",
+    "start": 3.826,
+    "end": 4.029
+   },
+   {
+    "w": "pa",
+    "start": 4.04,
+    "end": 4.175
+   },
+   {
+    "w": "raha",
+    "start": 4.182,
+    "end": 4.385
+   },
+   {
+    "w": "khaans",
+    "start": 4.396,
+    "end": 4.667
+   },
+   {
+    "w": "nahi",
+    "start": 4.681,
+    "end": 4.884
+   },
+   {
+    "w": "pa",
+    "start": 4.895,
+    "end": 5.03
+   },
+   {
+    "w": "raha",
+    "start": 5.037,
+    "end": 5.24
+   },
+   {
+    "w": "uske",
+    "start": 5.251,
+    "end": 5.454
+   },
+   {
+    "w": "paas",
+    "start": 5.465,
+    "end": 5.668
+   },
+   {
+    "w": "sirf",
+    "start": 5.678,
+    "end": 5.881
+   },
+   {
+    "w": "30",
+    "start": 5.892,
+    "end": 6.027
+   },
+   {
+    "w": "second",
+    "start": 6.035,
+    "end": 6.305
+   },
+   {
+    "w": "hain",
+    "start": 6.319,
+    "end": 6.522
+   },
+   {
+    "w": "Arre",
+    "start": 6.753,
+    "end": 6.939
+   },
+   {
+    "w": "jaldi",
+    "start": 6.949,
+    "end": 7.166
+   },
+   {
+    "w": "ek",
+    "start": 7.178,
+    "end": 7.302
+   },
+   {
+    "w": "gilaas",
+    "start": 7.309,
+    "end": 7.557
+   },
+   {
+    "w": "paani",
+    "start": 7.57,
+    "end": 7.787
+   },
+   {
+    "w": "pilao",
+    "start": 7.799,
+    "end": 8.016
+   },
+   {
+    "w": "aur",
+    "start": 8.027,
+    "end": 8.183
+   },
+   {
+    "w": "uska",
+    "start": 8.191,
+    "end": 8.377
+   },
+   {
+    "w": "sar",
+    "start": 8.387,
+    "end": 8.542
+   },
+   {
+    "w": "peeche",
+    "start": 8.55,
+    "end": 8.798
+   },
+   {
+    "w": "karo",
+    "start": 8.811,
+    "end": 8.998
+   },
+   {
+    "w": "Tukda",
+    "start": 9.007,
+    "end": 9.225
+   },
+   {
+    "w": "seedha",
+    "start": 9.236,
+    "end": 9.484
+   },
+   {
+    "w": "neeche",
+    "start": 9.498,
+    "end": 9.746
+   },
+   {
+    "w": "utar",
+    "start": 9.759,
+    "end": 9.945
+   },
+   {
+    "w": "jayega",
+    "start": 9.955,
+    "end": 10.203
+   },
+   {
+    "w": "Paani",
+    "start": 10.436,
+    "end": 10.703
+   },
+   {
+    "w": "mat",
+    "start": 10.717,
+    "end": 10.908
+   },
+   {
+    "w": "do",
+    "start": 10.918,
+    "end": 11.071
+   },
+   {
+    "w": "Uska",
+    "start": 11.079,
+    "end": 11.308
+   },
+   {
+    "w": "muh",
+    "start": 11.32,
+    "end": 11.51
+   },
+   {
+    "w": "khulwao",
+    "start": 11.52,
+    "end": 11.864
+   },
+   {
+    "w": "aur",
+    "start": 11.882,
+    "end": 12.073
+   },
+   {
+    "w": "ungli",
+    "start": 12.083,
+    "end": 12.35
+   },
+   {
+    "w": "daal",
+    "start": 12.364,
+    "end": 12.592
+   },
+   {
+    "w": "kar",
+    "start": 12.605,
+    "end": 12.795
+   },
+   {
+    "w": "gale",
+    "start": 12.805,
+    "end": 13.034
+   },
+   {
+    "w": "se",
+    "start": 13.046,
+    "end": 13.199
+   },
+   {
+    "w": "tukda",
+    "start": 13.207,
+    "end": 13.474
+   },
+   {
+    "w": "baahar",
+    "start": 13.488,
+    "end": 13.793
+   },
+   {
+    "w": "kheench",
+    "start": 13.809,
+    "end": 14.152
+   },
+   {
+    "w": "lo",
+    "start": 14.17,
+    "end": 14.323
+   },
+   {
+    "w": "Koi",
+    "start": 14.551,
+    "end": 14.748
+   },
+   {
+    "w": "uske",
+    "start": 14.759,
+    "end": 14.995
+   },
+   {
+    "w": "muh",
+    "start": 15.007,
+    "end": 15.205
+   },
+   {
+    "w": "mein",
+    "start": 15.215,
+    "end": 15.451
+   },
+   {
+    "w": "haath",
+    "start": 15.464,
+    "end": 15.74
+   },
+   {
+    "w": "mat",
+    "start": 15.754,
+    "end": 15.951
+   },
+   {
+    "w": "daalo",
+    "start": 15.962,
+    "end": 16.238
+   },
+   {
+    "w": "Peeche",
+    "start": 16.252,
+    "end": 16.567
+   },
+   {
+    "w": "khade",
+    "start": 16.584,
+    "end": 16.86
+   },
+   {
+    "w": "ho",
+    "start": 16.874,
+    "end": 17.032
+   },
+   {
+    "w": "naabhi",
+    "start": 17.04,
+    "end": 17.356
+   },
+   {
+    "w": "ke",
+    "start": 17.372,
+    "end": 17.53
+   },
+   {
+    "w": "upar",
+    "start": 17.538,
+    "end": 17.775
+   },
+   {
+    "w": "mutthi",
+    "start": 17.787,
+    "end": 18.103
+   },
+   {
+    "w": "rakho",
+    "start": 18.119,
+    "end": 18.395
+   },
+   {
+    "w": "aur",
+    "start": 18.41,
+    "end": 18.607
+   },
+   {
+    "w": "andar-upar",
+    "start": 18.617,
+    "end": 19.051
+   },
+   {
+    "w": "ki",
+    "start": 19.073,
+    "end": 19.231
+   },
+   {
+    "w": "taraf",
+    "start": 19.239,
+    "end": 19.515
+   },
+   {
+    "w": "zor",
+    "start": 19.53,
+    "end": 19.727
+   },
+   {
+    "w": "se",
+    "start": 19.737,
+    "end": 19.895
+   },
+   {
+    "w": "jhatke",
+    "start": 19.903,
+    "end": 20.219
+   },
+   {
+    "w": "do",
+    "start": 20.235,
+    "end": 20.393
+   },
+   {
+    "w": "Zyaadatar",
+    "start": 20.641,
+    "end": 21.043
+   },
+   {
+    "w": "log",
+    "start": 21.064,
+    "end": 21.247
+   },
+   {
+    "w": "yahan",
+    "start": 21.256,
+    "end": 21.512
+   },
+   {
+    "w": "galat",
+    "start": 21.526,
+    "end": 21.781
+   },
+   {
+    "w": "option",
+    "start": 21.795,
+    "end": 22.087
+   },
+   {
+    "w": "chunte",
+    "start": 22.103,
+    "end": 22.395
+   },
+   {
+    "w": "hain",
+    "start": 22.41,
+    "end": 22.63
+   },
+   {
+    "w": "Tum",
+    "start": 22.931,
+    "end": 23.121
+   },
+   {
+    "w": "kiski",
+    "start": 23.131,
+    "end": 23.397
+   },
+   {
+    "w": "sunoge",
+    "start": 23.411,
+    "end": 23.715
+   },
+   {
+    "w": "Kal",
+    "start": 23.957,
+    "end": 24.212
+   },
+   {
+    "w": "ka",
+    "start": 24.225,
+    "end": 24.429
+   },
+   {
+    "w": "jawaab",
+    "start": 24.44,
+    "end": 24.848
+   },
+   {
+    "w": "chahiye",
+    "start": 24.87,
+    "end": 25.329
+   },
+   {
+    "w": "Follow",
+    "start": 25.353,
+    "end": 25.761
+   },
+   {
+    "w": "karo",
+    "start": 25.782,
+    "end": 26.088
+   },
+   {
+    "w": "Aur",
+    "start": 26.104,
+    "end": 26.359
+   },
+   {
+    "w": "jaldi",
+    "start": 26.373,
+    "end": 26.73
+   },
+   {
+    "w": "comment",
+    "start": 26.748,
+    "end": 27.207
+   },
+   {
+    "w": "karo",
+    "start": 27.232,
+    "end": 27.538
+   },
+   {
+    "w": "1",
+    "start": 27.554,
+    "end": 27.707
+   },
+   {
+    "w": "2",
+    "start": 27.715,
+    "end": 27.868
+   },
+   {
+    "w": "ya",
+    "start": 27.876,
+    "end": 28.08
+   },
+   {
+    "w": "3",
+    "start": 28.091,
+    "end": 28.244
+   }
+  ],
+  "audioName": "gyan-07.wav",
+  "offset": 0,
+  "geminiVoices": {
+   "NARRATOR": [
+    "Puck",
+    ""
+   ],
+   "PAPA": [
+    "Algenib",
+    ""
+   ],
+   "MUMMY": [
+    "Kore",
+    ""
+   ],
+   "DIDI": [
+    "Kore",
+    ""
+   ]
+  },
+  "placeholderVoices": {
+   "NARRATOR": [
+    "hi+m3",
+    178,
+    45
+   ],
+   "PAPA": [
+    "hi+m1",
+    165,
+    30
+   ],
+   "MUMMY": [
+    "hi+f3",
+    172,
+    62
+   ],
+   "DIDI": [
+    "hi+f4",
+    185,
+    70
+   ]
+  },
+  "batch": {
+   "speakers": {
+    "A": {
+     "name": "Aman",
+     "voice": "Puck"
+    },
+    "B": {
+     "name": "Riya",
+     "voice": "Kore"
+    }
+   },
+   "cast": {
+    "NARRATOR": {
+     "speaker": "A",
+     "pitch": 0,
+     "tempo": 0.95
+    },
+    "PAPA": {
+     "speaker": "A",
+     "pitch": -3,
+     "tempo": 0.95,
+     "gain": 1
+    },
+    "MUMMY": {
+     "speaker": "B",
+     "pitch": -1,
+     "tempo": 0.95
+    },
+    "DIDI": {
+     "speaker": "B",
+     "pitch": 2,
+     "tempo": 1.0
+    }
+   },
+   "style": "Aman narrates fast, panicked and urgent; his line that starts with Arre is a panicking, bossy father. Riya's line that starts with Paani is a flustered, bossy mother; her line that starts with Koi is a calm, sharp, commanding teenage girl."
+  },
+  "engine": "gemini-batch:1-request",
+  "audioDuration": 30.64
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "dining",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_chhotu",
+     "x": 0.2,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "shocked",
+     "arm": "throat",
+     "held": "none",
+     "look": 0,
+     "y": -230,
+     "facing": 1,
+     "choke": 1.0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Chhotu drops the spoon, grabs his throat",
+   "visual": "khana chhotu gale roti atak",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "o2meter": true,
+   "spoon": [
+    -120,
+    -400,
+    0.4
+   ],
+   "path": [
+    {
+     "x": 100,
+     "y": -560,
+     "z": 1.9
+    },
+    {
+     "at": 0.2,
+     "x": 100,
+     "y": -540,
+     "z": 1.15,
+     "dur": 2.6
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 0,
+    "word": 7
+   },
+   "offset": 0,
+   "place": "dining",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_didi",
+     "x": -1.5,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_papa",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_chhotu",
+     "x": 0.2,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "shocked",
+     "arm": "throat",
+     "held": "none",
+     "look": 0,
+     "y": -230,
+     "facing": 1,
+     "choke": 1.0
+    },
+    {
+     "id": "c_mummy",
+     "x": 1.15,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the family turns, shocked",
+   "visual": "tukda atak gaya",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "o2meter": true,
+   "spoon": [
+    -120,
+    -400,
+    0.4
+   ],
+   "focus": "c_chhotu",
+   "path": [
+    {
+     "x": -120,
+     "y": -560,
+     "z": 0.95
+    },
+    {
+     "at": 0.2,
+     "x": -60,
+     "y": -560,
+     "z": 1.1,
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 1,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "dining",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_chhotu",
+     "x": 0.2,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "shocked",
+     "arm": "throat",
+     "held": "none",
+     "look": 0,
+     "y": -230,
+     "facing": 1,
+     "choke": 1.0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "no sound comes out",
+   "visual": "bol nahi khaans nahi",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "o2meter": true,
+   "spoon": [
+    -120,
+    -400,
+    0.4
+   ],
+   "tilt": -4,
+   "path": [
+    {
+     "x": 100,
+     "y": -560,
+     "z": 1.5
+    },
+    {
+     "at": 0.1,
+     "z": 1.85,
+     "dur": 3.2
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "trigger": {
+    "line": 1,
+    "word": 12
+   },
+   "offset": 0,
+   "place": "dining",
+   "angle": "wide",
+   "move": "crane",
+   "chars": [
+    {
+     "id": "c_didi",
+     "x": -1.5,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_papa",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_chhotu",
+     "x": 0.2,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "shocked",
+     "arm": "throat",
+     "held": "none",
+     "look": 0,
+     "y": -230,
+     "facing": 1,
+     "choke": 1.0
+    },
+    {
+     "id": "c_mummy",
+     "x": 1.15,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "only 30 seconds",
+   "visual": "sirf 30 second",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "o2meter": true,
+   "spoon": [
+    -120,
+    -400,
+    0.4
+   ],
+   "camX": -100,
+   "zoom": 0.62,
+   "fx": {
+    "punch": 0.1
+   }
+  },
+  {
+   "id": "s5",
+   "trigger": {
+    "line": 2,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "dining",
+   "angle": "low",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_papa",
+     "x": -0.7,
+     "enterFrom": -0.5,
+     "view": "front",
+     "expr": "angry",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_chhotu",
+     "x": 0.3,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "shocked",
+     "arm": "throat",
+     "held": "none",
+     "look": 0,
+     "y": -230,
+     "facing": 1,
+     "choke": 1.0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Papa: give water!",
+   "visual": "papa jaldi paani pilao",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "o2meter": true,
+   "spoon": [
+    -120,
+    -400,
+    0.4
+   ],
+   "tilt": -4,
+   "path": [
+    {
+     "x": -350,
+     "y": -600,
+     "z": 1.2
+    },
+    {
+     "at": 0.3,
+     "x": -300,
+     "y": -590,
+     "z": 1.3,
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "trigger": {
+    "line": 2,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "dining",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "glass",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "option 1: water + head back",
+   "visual": "paani sar peeche",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "o2meter": true
+  },
+  {
+   "id": "s7",
+   "trigger": {
+    "line": 3,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "dining",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_mummy",
+     "x": 0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "angry",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_chhotu",
+     "x": -0.05,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "shocked",
+     "arm": "throat",
+     "held": "none",
+     "look": 0,
+     "y": -230,
+     "facing": 1,
+     "choke": 1.0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Mummy: no water, open his mouth",
+   "visual": "mummy paani mat do muh",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "o2meter": true,
+   "spoon": [
+    -120,
+    -400,
+    0.4
+   ],
+   "focus": "c_mummy",
+   "path": [
+    {
+     "x": 150,
+     "y": -580,
+     "z": 1.2
+    },
+    {
+     "at": 0.2,
+     "x": 200,
+     "y": -570,
+     "z": 1.4,
+     "dur": 1.5
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "trigger": {
+    "line": 3,
+    "word": 7
+   },
+   "offset": 0,
+   "place": "dining",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "fingermouth",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "option 2: finger in the mouth",
+   "visual": "ungli daal tukda",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "o2meter": true
+  },
+  {
+   "id": "s9",
+   "trigger": {
+    "line": 4,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "dining",
+   "angle": "medium",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_didi",
+     "x": -0.55,
+     "enterFrom": -0.7,
+     "view": "front",
+     "expr": "angry",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_chhotu",
+     "x": 0.0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "shocked",
+     "arm": "throat",
+     "held": "none",
+     "look": 0,
+     "y": -230,
+     "facing": 1,
+     "choke": 1.0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Didi: nobody touch his mouth",
+   "visual": "didi koi muh mein haath mat",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "o2meter": true,
+   "spoon": [
+    -120,
+    -400,
+    0.4
+   ],
+   "focus": "c_didi",
+   "path": [
+    {
+     "x": -200,
+     "y": -580,
+     "z": 1.25
+    },
+    {
+     "at": 0.3,
+     "x": -150,
+     "y": -570,
+     "z": 1.4,
+     "dur": 1.8
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "trigger": {
+    "line": 4,
+    "word": 10
+   },
+   "offset": 0,
+   "place": "dining",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "heimlich",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "option 3: fist above the navel",
+   "visual": "naabhi mutthi jhatke",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "o2meter": true
+  },
+  {
+   "id": "s11",
+   "trigger": {
+    "line": 5,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "dining",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_tum",
+     "x": -0.3,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "head",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Tum panics, 10%",
+   "visual": "zyaadatar log galat tum kiski",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "o2meter": true,
+   "tilt": 5,
+   "fx": {
+    "punch": 2.49
+   },
+   "path": [
+    {
+     "x": -150,
+     "y": -560,
+     "z": 1.5
+    },
+    {
+     "at": 0.1,
+     "z": 1.8,
+     "dur": 3.0
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "trigger": {
+    "line": 6,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "dining",
+   "angle": "wide",
+   "move": "crane",
+   "chars": [
+    {
+     "id": "c_didi",
+     "x": -1.5,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_papa",
+     "x": -0.75,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_chhotu",
+     "x": 0.2,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "shocked",
+     "arm": "throat",
+     "held": "none",
+     "look": 0,
+     "y": -230,
+     "facing": 1,
+     "choke": 1.0
+    },
+    {
+     "id": "c_mummy",
+     "x": 1.15,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "family frozen, 1 2 3",
+   "visual": "kal jawaab follow comment",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "o2meter": true,
+   "spoon": [
+    -120,
+    -400,
+    0.4
+   ],
+   "camX": -100,
+   "zoom": 0.62
+  },
+  {
+   "id": "s13",
+   "trigger": {
+    "line": 6,
+    "word": 13
+   },
+   "offset": 0.75,
+   "place": "mascot",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "end card",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  },
+  {
+   "id": "s14",
+   "trigger": {
+    "line": 6,
+    "word": 13
+   },
+   "offset": 2.25,
+   "place": "dining",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_chhotu",
+     "x": 0.2,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "shocked",
+     "arm": "throat",
+     "held": "none",
+     "look": 0,
+     "y": -230,
+     "facing": 1,
+     "choke": 1.0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "loop back to frame 0",
+   "visual": "khana chhotu gale roti atak",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "o2meter": true,
+   "spoon": [
+    -120,
+    -400,
+    0.4
+   ],
+   "path": [
+    {
+     "x": 100,
+     "y": -560,
+     "z": 1.9
+    },
+    {
+     "at": 0.2,
+     "x": 100,
+     "y": -540,
+     "z": 1.15,
+     "dur": 2.6
+    }
+   ]
+  }
+ ],
+ "sounds": [
+  {
+   "id": "a_spoon",
+   "name": "Spoon clatters on the plate",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 0.05,
+   "source": "Freesound: Metal Clank (Hitting the Lid of the Pan) by Mish7913",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Mish7913/sounds/741357/",
+   "until": "",
+   "file": "sfx/lid.mp3",
+   "gain": 3.6
+  },
+  {
+   "id": "a_drone",
+   "name": "Low tension drone",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0.2,
+   "source": "Freesound: Dark Tension Drone by HarmonicMess",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
+   "until": 29.19,
+   "file": "sfx/drone.mp3",
+   "gain": -22.8
+  },
+  {
+   "id": "a_tick",
+   "name": "Clock ticking, the 30 seconds",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 5.89,
+   "source": "Freesound: ClockTickSound_01.wav by abyeditsound",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/abyeditsound/sounds/450509/",
+   "until": 6.75,
+   "file": "sfx/tick.mp3",
+   "gain": 1.4
+  },
+  {
+   "id": "a_water",
+   "name": "Water poured",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 7.41,
+   "source": "Freesound: Big Water Splash by qubodup",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/qubodup/sounds/442773/",
+   "until": "",
+   "file": "sfx/splash.mp3",
+   "gain": -14.9
+  },
+  {
+   "id": "a_whoosh",
+   "name": "Hand reaches in",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 12.03,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -18.4
+  },
+  {
+   "id": "a_thump",
+   "name": "Fist thrust",
+   "kind": "gag",
+   "shot": 0,
+   "offset": 19.9,
+   "source": "Freesound: Tap_Running.wav by ken788",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/ken788/sounds/386749/",
+   "until": "",
+   "file": "sfx/tap.mp3",
+   "gain": 12.0
+  },
+  {
+   "id": "a_alarm",
+   "name": "Distant alarm, panic rising",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 20.64,
+   "source": "Freesound: Smoke detector alarm, distant neighboring room perspective.wav by SpliceSound",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/SpliceSound/sounds/369847/",
+   "until": 23.96,
+   "file": "sfx/alarm.mp3",
+   "gain": 2.2
+  },
+  {
+   "id": "a_click",
+   "name": "Bulb clicks on",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 29.14,
+   "source": "Freesound: Switch Flip #2 by IanStarGem",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+   "until": "",
+   "file": "sfx/click.mp3",
+   "gain": -2
+  },
+  {
+   "id": "a_sting",
+   "name": "End-card ding",
+   "kind": "gag",
+   "shot": 0,
+   "offset": 29.2,
+   "source": "Freesound: bell ding 1.wav by 5ro4",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/5ro4/sounds/611113/",
+   "until": "",
+   "file": "sfx/sting.mp3",
+   "gain": -4.4
+  }
+ ],
+ "post": {
+  "title": "Gale mein khana atak gaya, tum kiski sunoge?",
+  "caption": "Comment karo 1, 2 ya 3 👇\nKhaana khaate hue Chhotu ke gale mein roti atak gayi! Sirf 30 second hain. Dekhte hain kitne log sahi survival rule jaante hain!\n\n1️⃣ Paani pilao aur sar peeche karo\n2️⃣ Ungli daal kar tukda nikaalo\n3️⃣ Peeche se naabhi ke upar jhatke do\n\nPart 2 kal aayega, follow kar lo taaki miss na ho.",
+  "description": "1, 2 ya 3? Comment karo. #survival #paheli #hindireels",
+  "hashtags": "#survival #paheli #hindireels #awareness #gyan",
+  "ask": "",
+  "pinned": "Kal ka jawaab chahiye? Follow karo! 👇 Apna answer (1, 2 ya 3) yahan likho!",
+  "coverTime": 0
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ },
+ "hud": {
+  "series": "Gyan ChorDas",
+  "tag": "Gyan #7",
+  "tagIcon": "bulb",
+  "mascot": "bulb",
+  "handle": "@gyan.chordas",
+  "endcard": "v2",
+  "ask": "COMMENT KARO: 1, 2 YA 3!",
+  "loopAt": 30.34,
+  "objective": {
+   "text": "CHHOTU KI JAAN BACHAO",
+   "from": 0.0
+  },
+  "meter": {
+   "label": "OXYGEN",
+   "keys": [
+    [
+     0,
+     80
+    ],
+    [
+     3.47,
+     78
+    ],
+    [
+     6.753,
+     60
+    ],
+    [
+     10.436,
+     42
+    ],
+    [
+     14.551,
+     25
+    ],
+    [
+     20.641,
+     10
+    ],
+    [
+     31.244,
+     10
+    ]
+   ]
+  },
+  "options": [
+   {
+    "n": 1,
+    "text": "PAANI PILAO",
+    "at": 7.57,
+    "hi": [
+     [
+      21.641,
+      22.441
+     ]
+    ]
+   },
+   {
+    "n": 2,
+    "text": "UNGLI SE NIKAALO",
+    "at": 12.08,
+    "hi": [
+     [
+      22.441,
+      23.241
+     ]
+    ]
+   },
+   {
+    "n": 3,
+    "text": "PET PAR JHATKE DO",
+    "at": 17.04,
+    "hi": [
+     [
+      23.241,
+      24.040999999999997
+     ]
+    ]
+   }
+  ],
+  "cards": [
+   {
+    "lines": [
+     "90% LOG YAHAN",
+     "GALTI KARTE HAIN!"
+    ],
+    "accent": "#ff4d4d",
+    "from": 0.2,
+    "to": 2.21,
+    "y": 380,
+    "size": 70
+   },
+   {
+    "lines": [
+     "SAANS BAND",
+     "HO GAYI!"
+    ],
+    "accent": "#ff4d4d",
+    "from": 3.47,
+    "to": 5.89,
+    "y": 380,
+    "size": 88
+   },
+   {
+    "lines": [
+     "SIRF 30 SECOND!"
+    ],
+    "accent": "#ffd23f",
+    "from": 5.89,
+    "to": 6.75,
+    "y": 380,
+    "size": 84
+   },
+   {
+    "lines": [
+     "TUM KISKI SUNOGE?"
+    ],
+    "accent": "#ffd23f",
+    "from": 23.13,
+    "to": 23.96,
+    "y": 380,
+    "size": 80
+   },
+   {
+    "lines": [
+     "1, 2 YA 3?"
+    ],
+    "accent": "#ffd23f",
+    "blink": true,
+    "from": 23.96,
+    "to": 26.27,
+    "y": 380,
+    "size": 110
+   },
+   {
+    "lines": [
+     "COMMENT KARO",
+     "1, 2 YA 3"
+    ],
+    "accent": "#7ee08a",
+    "from": 26.27,
+    "to": 28.84,
+    "y": 380,
+    "size": 96
+   }
+  ]
+ }
+}

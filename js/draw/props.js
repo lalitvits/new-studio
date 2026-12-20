@@ -558,6 +558,50 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       ctx.strokeText('CHAPPAL + SHIRT SE KHEENCHO?', 0, -s * 0.45); ctx.fillText('CHAPPAL + SHIRT SE KHEENCHO?', 0, -s * 0.45);
       break;
     }
+    case 'glass': { // option 1: a glass of water tipped up, head tilted back (t = seconds)
+      ctx.save(); ctx.scale(0.8, 0.8);
+      ctx.fillStyle = '#f2e3c4'; ctx.fillRect(-s, s * 0.12, s * 2, s);
+      const tip = -0.35 - Math.min(1, t / 0.8) * 0.5;
+      ctx.save(); ctx.translate(-s * 0.1, -s * 0.1); ctx.rotate(tip);
+      ctx.beginPath(); ctx.moveTo(-s * 0.2, -s * 0.38); ctx.lineTo(s * 0.2, -s * 0.38); ctx.lineTo(s * 0.15, s * 0.32); ctx.lineTo(-s * 0.15, s * 0.32); ctx.closePath(); inkFill(ctx, 'rgba(190,230,250,0.75)', ink, lw);
+      ctx.fillStyle = 'rgba(80,160,230,0.8)'; ctx.beginPath(); ctx.moveTo(-s * 0.185, -s * 0.1); ctx.lineTo(s * 0.185, -s * 0.1); ctx.lineTo(s * 0.15, s * 0.3); ctx.lineTo(-s * 0.15, s * 0.3); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = 'rgba(80,160,230,0.85)'; for (let i = 0; i < 6; i++) { const ph = (t * 1.4 + i / 6) % 1; ctx.beginPath(); ctx.ellipse(s * 0.2 + Math.sin(i) * s * 0.03, -s * 0.42 + ph * s * 0.9, s * 0.025, s * 0.045, 0, 0, 7); ctx.fill(); }
+      ctx.restore();
+      ctx.fillStyle = '#ffd23f'; ctx.font = `900 ${s * 0.09}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.018; ctx.strokeStyle = '#000';
+      ctx.strokeText('PAANI + SAR PEECHE?', 0, -s * 0.55); ctx.fillText('PAANI + SAR PEECHE?', 0, -s * 0.55);
+      break;
+    }
+    case 'fingermouth': { // option 2: wide open mouth, a lump stuck far back, a finger pushing in (t = seconds)
+      ctx.save(); ctx.scale(0.82, 0.82);
+      ctx.beginPath(); ctx.ellipse(0, s * 0.05, s * 0.55, s * 0.42, 0, 0, 7); inkFill(ctx, '#7a1f2b', ink, lw);
+      ctx.beginPath(); ctx.ellipse(0, s * 0.28, s * 0.3, s * 0.12, 0, 0, 7); inkFill(ctx, '#ef7f93', ink, lw);   // tongue
+      ctx.beginPath(); ctx.ellipse(0, -s * 0.12, s * 0.15, s * 0.1, 0, 0, 7); inkFill(ctx, '#e0b46a', ink, lw);   // the roti lump
+      for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.roundRect(sx * (s * 0.1 + i * s * 0.14) - s * 0.05, -s * 0.37 + i * s * 0.015, s * 0.1, s * 0.09, 6); inkFill(ctx, '#fff', ink, lw * 0.6); }
+      const push = Math.min(1, t / 0.9);
+      ctx.save(); ctx.translate(s * 0.7 - push * s * 0.62, s * 0.52 - push * s * 0.6); ctx.rotate(-0.65);
+      ctx.lineCap = 'round'; ctx.strokeStyle = ink; ctx.lineWidth = s * 0.2; ctx.beginPath(); ctx.moveTo(s * 0.5, 0); ctx.lineTo(0, 0); ctx.stroke();
+      ctx.strokeStyle = '#e0a07a'; ctx.lineWidth = s * 0.16; ctx.stroke(); ctx.restore();
+      ctx.restore();
+      ctx.fillStyle = '#ffd23f'; ctx.font = `900 ${s * 0.09}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.018; ctx.strokeStyle = '#000';
+      ctx.strokeText('UNGLI DAAL KE NIKAALO?', 0, -s * 0.62); ctx.fillText('UNGLI DAAL KE NIKAALO?', 0, -s * 0.62);
+      break;
+    }
+    case 'heimlich': { // option 3: from behind, a fist above the navel, thrust in and up (t = seconds)
+      ctx.save(); ctx.scale(0.8, 0.8);
+      ctx.beginPath(); ctx.moveTo(-s * 0.32, -s * 0.5); ctx.quadraticCurveTo(-s * 0.4, s * 0.1, -s * 0.3, s * 0.7); ctx.lineTo(s * 0.3, s * 0.7); ctx.quadraticCurveTo(s * 0.4, s * 0.1, s * 0.32, -s * 0.5); ctx.closePath(); inkFill(ctx, '#2e8b57', ink, lw);
+      ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.arc(0, s * 0.18, s * 0.025, 0, 7); ctx.fill();                       // navel
+      const th = Math.max(0, Math.sin(t * 5)) ;
+      ctx.save(); ctx.translate(0, s * 0.02 - th * s * 0.06);
+      ctx.strokeStyle = ink; ctx.lineWidth = s * 0.17; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-s * 0.5, s * 0.25); ctx.lineTo(-s * 0.08, s * 0.05); ctx.moveTo(s * 0.5, s * 0.25); ctx.lineTo(s * 0.08, s * 0.05); ctx.stroke();
+      ctx.strokeStyle = '#e0a07a'; ctx.lineWidth = s * 0.13; ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0, s * 0.05, s * 0.13, s * 0.1, 0, 0, 7); inkFill(ctx, '#e0a07a', ink, lw); ctx.restore();
+      ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = s * 0.03; ctx.setLineDash([s * 0.05, s * 0.04]); ctx.beginPath(); ctx.moveTo(-s * 0.15, s * 0.45); ctx.quadraticCurveTo(0, s * 0.1, s * 0.15, -s * 0.2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+      ctx.fillStyle = '#ffd23f'; ctx.font = `900 ${s * 0.085}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.018; ctx.strokeStyle = '#000';
+      ctx.strokeText('NAABHI KE UPAR, JHATKE?', 0, -s * 0.62); ctx.fillText('NAABHI KE UPAR, JHATKE?', 0, -s * 0.62);
+      break;
+    }
     case 'gapfall': { // looking down through the forced door gap: the dark shaft, a chappal tumbling away (t = seconds)
       ctx.fillStyle = '#0b0b10'; ctx.fillRect(-s * 0.32, -s * 0.8, s * 0.64, s * 1.6);
       ctx.strokeStyle = '#3a3f47'; ctx.lineWidth = s * 0.012; for (const x of [-0.18, 0.18]) { ctx.beginPath(); ctx.moveTo(s * x, -s * 0.8); ctx.lineTo(s * x * 0.6, s * 0.8); ctx.stroke(); }
