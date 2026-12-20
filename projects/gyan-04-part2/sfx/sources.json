@@ -1,0 +1,66 @@
+{
+ "sting": {
+  "id": 611113,
+  "name": "bell ding 1.wav",
+  "username": "5ro4",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/5ro4/sounds/611113/",
+  "duration": 2.51937
+ },
+ "door": {
+  "id": 104533,
+  "name": "Door_Open_02.wav",
+  "username": "skyumori",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/skyumori/sounds/104533/",
+  "duration": 0.808667
+ },
+ "hiss": {
+  "id": 615668,
+  "name": "FOL-gas-leak-01.wav",
+  "username": "henrikcederblad",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/henrikcederblad/sounds/615668/",
+  "duration": 7.86077
+ },
+ "spark": {
+  "id": 398274,
+  "name": "Electricity",
+  "username": "FlashTrauma",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/FlashTrauma/sounds/398274/",
+  "duration": 3.28499
+ },
+ "blast": {
+  "id": 235968,
+  "name": "Explosion_01.wav",
+  "username": "tommccann",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/tommccann/sounds/235968/",
+  "duration": 7.8019
+ },
+ "drone": {
+  "id": 826597,
+  "name": "Dark Tension Drone",
+  "username": "HarmonicMess",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
+  "duration": 19.2
+ },
+ "dial": {
+  "id": 76927,
+  "name": "cell phone dial 0-9_bip.wav",
+  "username": "iggy1345",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/iggy1345/sounds/76927/",
+  "duration": 10.24
+ },
+ "click": {
+  "id": 278204,
+  "name": "Switch Flip #2",
+  "username": "IanStarGem",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+  "duration": 0.477823
+ }
+}

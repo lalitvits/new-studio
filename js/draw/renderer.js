@@ -176,6 +176,14 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     if (sc.y && !inFg) { const cy = sc.clipY ?? -210; ctx.beginPath(); ctx.rect(x - 900, -4000, 1800, 4000 + cy); ctx.clip(); } // seated in the car: nothing below the sill
     if (inFg) { ctx.translate((opts.cam?.cx || 0) * 1.45 - 330, 560); ctx.scale(1.6, 1.6); }
     const r = drawCharacter(ctx, ch, po, { x: inFg ? 0 : x, y: inFg ? 0 : charY(sc, lt), height: CHAR_H, ink: p0.ink, outline: p0.outline, shadow: !sc.y });
+    if (sc.soot && !inFg) { // after a blast: soot smudges on the face, frizzled smoking hair
+      const hx2 = x, hy2 = r.headY, hr = r.headR;
+      ctx.save(); ctx.fillStyle = 'rgba(40,35,35,0.55)';
+      for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.ellipse(hx2 + (hash(k + 3) - 0.5) * hr * 1.4, hy2 + (hash(k + 7) - 0.3) * hr * 1.0, hr * (0.12 + hash(k) * 0.12), hr * 0.08, hash(k + 1) * 3, 0, 7); ctx.fill(); }
+      for (let k = 0; k < 4; k++) { const ph = (t * 0.7 + k / 4) % 1; ctx.globalAlpha = (1 - ph) * 0.55; ctx.fillStyle = '#6c6c70';
+        ctx.beginPath(); ctx.arc(hx2 + (k - 1.5) * hr * 0.4 + Math.sin(t * 2 + k) * 8, hy2 - hr * 1.1 - ph * hr * 1.6, hr * (0.15 + ph * 0.3), 0, 7); ctx.fill(); }
+      ctx.restore();
+    }
     if (sc.electro && !inFg) { // blue zig-zag current around the body
       const top = r.headY - r.headR, cy0 = charY(sc, lt);
       ctx.save(); ctx.strokeStyle = '#9be7ff'; ctx.lineWidth = 5; ctx.shadowColor = '#7ad7ff'; ctx.shadowBlur = 16;
@@ -251,7 +259,7 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
     fireball: since('fireball'), coverAt: since('cover'), noKadhai: s.noKadhai, spread: s.spread || 0, tap: s.tap, soot: s.soot, fgClear: s.fgClear,
     gas: s.gasmeter ? meterAt(p, t) / 100 : (s.gasLevel || 0), doorOpen: s.doorAt === undefined ? true : lt - s.doorAt, dark: s.dark, leak: s.leak ?? true, fanOn: s.fanOn, windowsOpen: s.windowsOpen,
     floorText: s.floorCount ? String(Math.min(s.floorCount[1], s.floorCount[0] + Math.floor(Math.max(0, lt) / (s.floorCount[2] || 1)))) : s.floorText, lightOff: s.lightOff, flicker: since('flicker'), fanOff: s.fanOff, heat: s.heatmeter ? meterAt(p, t) / 100 : (s.heat || 0), doorGap: s.doorGap === undefined ? 0 : clamp((lt - s.doorGap) / 0.8, 0, 1) * 0.6, alarmOn: s.alarmOn,
-    shock: s.shockmeter ? meterAt(p, t) / 100 : (s.shock || 0), mcbOff: since('mcb'), wet: s.wet };
+    shock: s.shockmeter ? meterAt(p, t) / 100 : (s.shock || 0), mcbOff: since('mcb'), wet: s.wet, blast: since('blast') };
   if (fireD !== null) po.fire = clamp(fireD / 1.2, 0, 1) + (s.fireLevel || 0);
   if (s.carMove) po.carX = (s.carX || 0) + carOffset(s, lt);
   if (s.carMove && po.tumX !== undefined) po.tumX = s.tumX;

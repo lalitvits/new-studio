@@ -882,6 +882,19 @@ function flat(ctx, layer, t, o) {
     if (o.torch) { // phone torch? (unused)
     }
     gasCloud(ctx, t, gas, -2400, 2400, -2200, 200, 26);
+    if (o.blast !== null && o.blast !== undefined && o.blast >= 0 && o.blast < 2.2) { // the gas ignites: a cartoon blast
+      const b = o.blast, k = clampK(b / 0.35), f = 1 - clampK((b - 0.6) / 1.4), R = 300 + 2600 * (1 - Math.pow(1 - k, 3));
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      const g = ctx.createRadialGradient(-700, -800, 30, -700, -800, R);
+      g.addColorStop(0, `rgba(255,255,230,${f})`); g.addColorStop(0.3, `rgba(255,200,80,${0.9 * f})`); g.addColorStop(0.65, `rgba(240,90,30,${0.7 * f})`); g.addColorStop(1, 'rgba(200,40,20,0)');
+      ctx.fillStyle = g; ctx.fillRect(-2600, -3000, 5200, 4600); ctx.restore();
+      ctx.strokeStyle = `rgba(255,240,180,${0.8 * f})`; ctx.lineWidth = 14; ctx.lineCap = 'round';
+      for (let i = 0; i < 16; i++) { const a = i * 0.39, r0 = R * 0.35, r1 = R * 0.55; ctx.beginPath(); ctx.moveTo(-700 + Math.cos(a) * r0, -800 + Math.sin(a) * r0); ctx.lineTo(-700 + Math.cos(a) * r1, -800 + Math.sin(a) * r1); ctx.stroke(); }
+      for (let i = 0; i < 24; i++) { const a = hash(i) * 6.28, d = (200 + hash(i + 5) * 1400) * k; ctx.globalAlpha = f; ctx.fillStyle = i % 2 ? '#5c4033' : '#adb5bd';
+        ctx.fillRect(-700 + Math.cos(a) * d, -800 + Math.sin(a) * d + b * b * 400, 26, 18); }
+      ctx.globalAlpha = 1;
+      if (b > 0.9) { ctx.fillStyle = `rgba(60,55,55,${0.45 * clampK((b - 0.9) / 0.6)})`; ctx.fillRect(-2600, -3000, 5200, 4600); } // smoke after
+    }
   } else if (layer === 'fg') {
     box(ctx, -1900, 260, 520, 420, '#5c4033', 8, 10); // shoe rack
     for (let i = 0; i < 4; i++) { ctx.fillStyle = ['#e63946', '#f8f9fa', '#457b9d', '#ffd23f'][i]; ctx.beginPath(); ctx.ellipse(-1800 + i * 110, 250, 45, 22, 0, 0, 7); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); }

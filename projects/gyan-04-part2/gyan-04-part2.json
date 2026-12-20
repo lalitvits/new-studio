@@ -1,0 +1,2115 @@
+{
+ "id": "p_gyan04b",
+ "name": "Gyan #4 · Part 2 (Jawaab)",
+ "created": "2026-12-20T00:00:00Z",
+ "series": {
+  "name": "Gyan ChorDas",
+  "outline": 5,
+  "ink": "#1f1a2e",
+  "font": "Baloo 2, Arial Rounded MT Bold, Arial Black, sans-serif",
+  "palette": [
+   "#1b1f5e",
+   "#3d4250",
+   "#e63946",
+   "#ffd23f",
+   "#34608c",
+   "#8d99ae",
+   "#2e8b57",
+   "#e5679a",
+   "#7ee08a",
+   "#f8f4e8"
+  ],
+  "captionColors": {
+   "NARRATOR": "#ffffff",
+   "CHACHA": "#7ee08a",
+   "ROHAN": "#ffb347",
+   "MUMMY": "#ffa6c9"
+  },
+  "shake": 0.2
+ },
+ "ideas": [
+  {
+   "title": "Answer to Gyan #4: fan switch, phone inside, or regulator off + windows + out",
+   "feeling": "laugh",
+   "structure": "wrong answers fail on screen → right answer → shoutout → tag",
+   "pain": "every home has an LPG cylinder",
+   "sendTo": "the family WhatsApp group",
+   "hero": "Mummy",
+   "twist": "Chacha is still looking for the switch",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "script": {
+  "title": "Gyan #4 · Part 2 (Jawaab)",
+  "limit": 45,
+  "wps": 3.0,
+  "frame0": "In the gas-filled flat, Chacha's finger presses the fan switch: a spark, then a cartoon blast",
+  "feeling": "laugh",
+  "hookText": "",
+  "ending": "Sooty Chacha still feeling for the switch (callback), new end card, loop to frame 0.",
+  "drift": "Same set and locked cast as Gyan #4. Winners on screen only. No ad.",
+  "lines": [
+   {
+    "speaker": "NARRATOR",
+    "text": "Chacha ki suni? Switch dabaate hi ek chingaari, aur dhamaka!",
+    "voiceText": "चाचा की सुनी? स्विच दबाते ही एक चिंगारी, और धमाका!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "CHACHA",
+    "text": "Arre! Fan toh gas nikaalne wala tha!",
+    "voiceText": "अरे! फ़ैन तो गैस निकालने वाला था!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Gas se bhare kamre mein switch ki chhoti si chingaari bhi aag laga deti hai.",
+    "voiceText": "गैस से भरे कमरे में स्विच की छोटी सी चिंगारी भी आग लगा देती है।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Rohan ki suni? Gas ke beech khade hokar phone chalana bhi khatra hai, aur tum andar hi phanse ho.",
+    "voiceText": "रोहन की सुनी? गैस के बीच खड़े होकर फ़ोन चलाना भी ख़तरा है, और तुम अंदर ही फँसे हो।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Sahi jawaab: number teen. Mummy ka.",
+    "voiceText": "सही जवाब: नंबर तीन। मम्मी का।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Koi switch nahi, regulator band, saari khidkiyan kholo, aur baahar jaakar 1906 par call karo.",
+    "voiceText": "कोई स्विच नहीं, रेगुलेटर बंद, सारी खिड़कियाँ खोलो, और बाहर जाकर एक नौ शून्य छह पर कॉल करो।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "MUMMY",
+    "text": "Pehle jaan bachao, phir phone uthao!",
+    "voiceText": "पहले जान बचाओ, फिर फ़ोन उठाओ!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Sahi jawaab dene wale teen doston ko shoutout!",
+    "voiceText": "सही जवाब देने वाले तीन दोस्तों को शाउटआउट!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Aur Chacha? Wo abhi bhi switch dhoondh rahe hain.",
+    "voiceText": "और चाचा? वो अभी भी स्विच ढूँढ रहे हैं।",
+    "punch": true,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ],
+  "versions": []
+ },
+ "score": {
+  "hook": {
+   "v": 0,
+   "r": ""
+  },
+  "open": {
+   "v": 0,
+   "r": ""
+  },
+  "escalation": {
+   "v": 0,
+   "r": ""
+  },
+  "specific": {
+   "v": 0,
+   "r": ""
+  },
+  "twist": {
+   "v": 0,
+   "r": ""
+  },
+  "reaction": {
+   "v": 0,
+   "r": ""
+  },
+  "ending": {
+   "v": 0,
+   "r": ""
+  },
+  "length": {
+   "v": 0,
+   "r": ""
+  }
+ },
+ "characters": [
+  {
+   "id": "c_tum",
+   "name": "Tum",
+   "brief": "you (Papa), the driver; hook: grey kurta, hands on the wheel",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d9a07a",
+   "hairColor": "#1c140f",
+   "shirt": "#8d99ae",
+   "pants": "#495057",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_chacha",
+   "name": "Chacha",
+   "brief": "45, overconfident uncle; wants to drive out; hook: bald head, big moustache, green kurta",
+   "age": "adult",
+   "body": "round",
+   "height": 1,
+   "head": "round",
+   "hair": "bald",
+   "eyes": "round",
+   "skin": "#c98d68",
+   "hairColor": "#2b2118",
+   "shirt": "#2e8b57",
+   "pants": "#f8f4e8",
+   "accent": "#ffd23f",
+   "accessory": "mustache",
+   "captionColor": "#7ee08a",
+   "direction": "loud, sure of himself",
+   "locked": true
+  },
+  {
+   "id": "c_mummy",
+   "name": "Mummy",
+   "brief": "40, quick and practical; wants to push the door; hook: long hair, pink saree, bindi",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "long",
+   "eyes": "round",
+   "skin": "#e0a982",
+   "hairColor": "#1c140f",
+   "shirt": "#e5679a",
+   "pants": "#e5679a",
+   "accent": "#ffd23f",
+   "accessory": "sash+bindi",
+   "captionColor": "#ffa6c9",
+   "direction": "panicked, fast",
+   "locked": true
+  },
+  {
+   "id": "c_rohan",
+   "name": "Rohan",
+   "brief": "17, Chacha's son, glued to his phone; hook: orange hoodie, headphones round his neck, phone in hand",
+   "age": "adult",
+   "body": "tall",
+   "height": 0.96,
+   "head": "oval",
+   "hair": "curly",
+   "eyes": "round",
+   "skin": "#c68863",
+   "hairColor": "#2b1d14",
+   "shirt": "#f77f00",
+   "pants": "#3d405b",
+   "accent": "#2ec4b6",
+   "accessory": "headphones",
+   "captionColor": "#ffb347",
+   "direction": "teen, quick, a bit cocky",
+   "locked": true
+  }
+ ],
+ "winners": [
+  "@dilli_kid",
+  "@m.raza_art",
+  "@dance_diaries22"
+ ],
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.27,
+    "end": 0.73
+   },
+   {
+    "t": 0.754,
+    "end": 0.985
+   },
+   {
+    "t": 0.997,
+    "end": 1.342
+   },
+   {
+    "t": 1.62,
+    "end": 1.924
+   },
+   {
+    "t": 1.94,
+    "end": 2.282
+   },
+   {
+    "t": 2.3,
+    "end": 2.452
+   },
+   {
+    "t": 2.46,
+    "end": 2.612
+   },
+   {
+    "t": 2.62,
+    "end": 3.038
+   },
+   {
+    "t": 3.22,
+    "end": 4.129
+   },
+   {
+    "t": 4.177,
+    "end": 5.814
+   },
+   {
+    "t": 6.142,
+    "end": 6.921
+   },
+   {
+    "t": 7.342,
+    "end": 7.742
+   },
+   {
+    "t": 7.763,
+    "end": 8.163
+   },
+   {
+    "t": 8.184,
+    "end": 8.584
+   },
+   {
+    "t": 8.605,
+    "end": 9.404
+   },
+   {
+    "t": 9.446,
+    "end": 9.926
+   },
+   {
+    "t": 9.951,
+    "end": 10.351
+   },
+   {
+    "t": 10.612,
+    "end": 10.86
+   },
+   {
+    "t": 10.873,
+    "end": 11.072
+   },
+   {
+    "t": 11.082,
+    "end": 11.429
+   },
+   {
+    "t": 11.447,
+    "end": 11.794
+   },
+   {
+    "t": 11.813,
+    "end": 12.11
+   },
+   {
+    "t": 12.126,
+    "end": 12.523
+   },
+   {
+    "t": 12.543,
+    "end": 12.742
+   },
+   {
+    "t": 12.752,
+    "end": 13.149
+   },
+   {
+    "t": 13.17,
+    "end": 13.368
+   },
+   {
+    "t": 13.379,
+    "end": 13.924
+   },
+   {
+    "t": 13.953,
+    "end": 14.201
+   },
+   {
+    "t": 14.214,
+    "end": 14.462
+   },
+   {
+    "t": 14.475,
+    "end": 14.772
+   },
+   {
+    "t": 14.788,
+    "end": 15.086
+   },
+   {
+    "t": 15.101,
+    "end": 15.349
+   },
+   {
+    "t": 15.604,
+    "end": 15.944
+   },
+   {
+    "t": 15.962,
+    "end": 16.157
+   },
+   {
+    "t": 16.167,
+    "end": 16.459
+   },
+   {
+    "t": 16.854,
+    "end": 17.074
+   },
+   {
+    "t": 17.085,
+    "end": 17.261
+   },
+   {
+    "t": 17.27,
+    "end": 17.578
+   },
+   {
+    "t": 17.594,
+    "end": 17.901
+   },
+   {
+    "t": 17.918,
+    "end": 18.225
+   },
+   {
+    "t": 18.241,
+    "end": 18.549
+   },
+   {
+    "t": 18.565,
+    "end": 18.961
+   },
+   {
+    "t": 18.981,
+    "end": 19.201
+   },
+   {
+    "t": 19.213,
+    "end": 19.564
+   },
+   {
+    "t": 19.583,
+    "end": 19.802
+   },
+   {
+    "t": 20.044,
+    "end": 20.268
+   },
+   {
+    "t": 20.28,
+    "end": 20.505
+   },
+   {
+    "t": 20.517,
+    "end": 20.831
+   },
+   {
+    "t": 20.848,
+    "end": 21.027
+   },
+   {
+    "t": 21.037,
+    "end": 21.396
+   },
+   {
+    "t": 21.415,
+    "end": 21.594
+   },
+   {
+    "t": 21.846,
+    "end": 22.277
+   },
+   {
+    "t": 22.3,
+    "end": 22.875
+   },
+   {
+    "t": 23.116,
+    "end": 23.659
+   },
+   {
+    "t": 23.687,
+    "end": 24.094
+   },
+   {
+    "t": 24.306,
+    "end": 24.838
+   },
+   {
+    "t": 24.866,
+    "end": 25.17
+   },
+   {
+    "t": 25.435,
+    "end": 25.628
+   },
+   {
+    "t": 25.638,
+    "end": 25.946
+   },
+   {
+    "t": 25.962,
+    "end": 26.193
+   },
+   {
+    "t": 26.495,
+    "end": 27.092
+   },
+   {
+    "t": 27.123,
+    "end": 27.448
+   },
+   {
+    "t": 27.745,
+    "end": 28.112
+   },
+   {
+    "t": 28.132,
+    "end": 28.708
+   },
+   {
+    "t": 28.739,
+    "end": 29.106
+   },
+   {
+    "t": 29.345,
+    "end": 29.706
+   },
+   {
+    "t": 29.725,
+    "end": 30.302
+   },
+   {
+    "t": 30.332,
+    "end": 30.909
+   },
+   {
+    "t": 30.939,
+    "end": 31.372
+   },
+   {
+    "t": 31.395,
+    "end": 31.755
+   },
+   {
+    "t": 31.774,
+    "end": 32.207
+   },
+   {
+    "t": 32.23,
+    "end": 32.662
+   },
+   {
+    "t": 32.927,
+    "end": 33.339
+   },
+   {
+    "t": 33.36,
+    "end": 33.713
+   },
+   {
+    "t": 33.732,
+    "end": 34.202
+   },
+   {
+    "t": 34.607,
+    "end": 34.878
+   },
+   {
+    "t": 34.892,
+    "end": 35.208
+   },
+   {
+    "t": 35.224,
+    "end": 35.54
+   },
+   {
+    "t": 35.799,
+    "end": 36.136
+   },
+   {
+    "t": 36.154,
+    "end": 36.603
+   },
+   {
+    "t": 36.626,
+    "end": 36.963
+   },
+   {
+    "t": 36.981,
+    "end": 37.317
+   },
+   {
+    "t": 37.335,
+    "end": 37.672
+   },
+   {
+    "t": 37.69,
+    "end": 38.139
+   },
+   {
+    "t": 38.162,
+    "end": 38.387
+   },
+   {
+    "t": 38.398,
+    "end": 38.96
+   },
+   {
+    "t": 39.227,
+    "end": 39.621
+   },
+   {
+    "t": 39.642,
+    "end": 40.273
+   },
+   {
+    "t": 40.697,
+    "end": 40.861
+   },
+   {
+    "t": 40.87,
+    "end": 41.118
+   },
+   {
+    "t": 41.131,
+    "end": 41.337
+   },
+   {
+    "t": 41.348,
+    "end": 41.678
+   },
+   {
+    "t": 41.695,
+    "end": 42.066
+   },
+   {
+    "t": 42.086,
+    "end": 42.333
+   },
+   {
+    "t": 42.346,
+    "end": 42.594
+   }
+  ],
+  "heard": [
+   {
+    "w": "Chacha",
+    "start": 0.27,
+    "end": 0.73
+   },
+   {
+    "w": "ki",
+    "start": 0.754,
+    "end": 0.985
+   },
+   {
+    "w": "suni",
+    "start": 0.997,
+    "end": 1.342
+   },
+   {
+    "w": "Switch",
+    "start": 1.62,
+    "end": 1.924
+   },
+   {
+    "w": "dabaate",
+    "start": 1.94,
+    "end": 2.282
+   },
+   {
+    "w": "hi",
+    "start": 2.3,
+    "end": 2.452
+   },
+   {
+    "w": "ek",
+    "start": 2.46,
+    "end": 2.612
+   },
+   {
+    "w": "chingaari",
+    "start": 2.62,
+    "end": 3.038
+   },
+   {
+    "w": "aur",
+    "start": 3.22,
+    "end": 4.129
+   },
+   {
+    "w": "dhamaka",
+    "start": 4.177,
+    "end": 5.814
+   },
+   {
+    "w": "Arre",
+    "start": 6.142,
+    "end": 6.921
+   },
+   {
+    "w": "Fan",
+    "start": 7.342,
+    "end": 7.742
+   },
+   {
+    "w": "toh",
+    "start": 7.763,
+    "end": 8.163
+   },
+   {
+    "w": "gas",
+    "start": 8.184,
+    "end": 8.584
+   },
+   {
+    "w": "nikaalne",
+    "start": 8.605,
+    "end": 9.404
+   },
+   {
+    "w": "wala",
+    "start": 9.446,
+    "end": 9.926
+   },
+   {
+    "w": "tha",
+    "start": 9.951,
+    "end": 10.351
+   },
+   {
+    "w": "Gas",
+    "start": 10.612,
+    "end": 10.86
+   },
+   {
+    "w": "se",
+    "start": 10.873,
+    "end": 11.072
+   },
+   {
+    "w": "bhare",
+    "start": 11.082,
+    "end": 11.429
+   },
+   {
+    "w": "kamre",
+    "start": 11.447,
+    "end": 11.794
+   },
+   {
+    "w": "mein",
+    "start": 11.813,
+    "end": 12.11
+   },
+   {
+    "w": "switch",
+    "start": 12.126,
+    "end": 12.523
+   },
+   {
+    "w": "ki",
+    "start": 12.543,
+    "end": 12.742
+   },
+   {
+    "w": "chhoti",
+    "start": 12.752,
+    "end": 13.149
+   },
+   {
+    "w": "si",
+    "start": 13.17,
+    "end": 13.368
+   },
+   {
+    "w": "chingaari",
+    "start": 13.379,
+    "end": 13.924
+   },
+   {
+    "w": "bhi",
+    "start": 13.953,
+    "end": 14.201
+   },
+   {
+    "w": "aag",
+    "start": 14.214,
+    "end": 14.462
+   },
+   {
+    "w": "laga",
+    "start": 14.475,
+    "end": 14.772
+   },
+   {
+    "w": "deti",
+    "start": 14.788,
+    "end": 15.086
+   },
+   {
+    "w": "hai",
+    "start": 15.101,
+    "end": 15.349
+   },
+   {
+    "w": "Rohan",
+    "start": 15.604,
+    "end": 15.944
+   },
+   {
+    "w": "ki",
+    "start": 15.962,
+    "end": 16.157
+   },
+   {
+    "w": "suni",
+    "start": 16.167,
+    "end": 16.459
+   },
+   {
+    "w": "Gas",
+    "start": 16.854,
+    "end": 17.074
+   },
+   {
+    "w": "ke",
+    "start": 17.085,
+    "end": 17.261
+   },
+   {
+    "w": "beech",
+    "start": 17.27,
+    "end": 17.578
+   },
+   {
+    "w": "khade",
+    "start": 17.594,
+    "end": 17.901
+   },
+   {
+    "w": "hokar",
+    "start": 17.918,
+    "end": 18.225
+   },
+   {
+    "w": "phone",
+    "start": 18.241,
+    "end": 18.549
+   },
+   {
+    "w": "chalana",
+    "start": 18.565,
+    "end": 18.961
+   },
+   {
+    "w": "bhi",
+    "start": 18.981,
+    "end": 19.201
+   },
+   {
+    "w": "khatra",
+    "start": 19.213,
+    "end": 19.564
+   },
+   {
+    "w": "hai",
+    "start": 19.583,
+    "end": 19.802
+   },
+   {
+    "w": "aur",
+    "start": 20.044,
+    "end": 20.268
+   },
+   {
+    "w": "tum",
+    "start": 20.28,
+    "end": 20.505
+   },
+   {
+    "w": "andar",
+    "start": 20.517,
+    "end": 20.831
+   },
+   {
+    "w": "hi",
+    "start": 20.848,
+    "end": 21.027
+   },
+   {
+    "w": "phanse",
+    "start": 21.037,
+    "end": 21.396
+   },
+   {
+    "w": "ho",
+    "start": 21.415,
+    "end": 21.594
+   },
+   {
+    "w": "Sahi",
+    "start": 21.846,
+    "end": 22.277
+   },
+   {
+    "w": "jawaab",
+    "start": 22.3,
+    "end": 22.875
+   },
+   {
+    "w": "number",
+    "start": 23.116,
+    "end": 23.659
+   },
+   {
+    "w": "teen",
+    "start": 23.687,
+    "end": 24.094
+   },
+   {
+    "w": "Mummy",
+    "start": 24.306,
+    "end": 24.838
+   },
+   {
+    "w": "ka",
+    "start": 24.866,
+    "end": 25.17
+   },
+   {
+    "w": "Koi",
+    "start": 25.435,
+    "end": 25.628
+   },
+   {
+    "w": "switch",
+    "start": 25.638,
+    "end": 25.946
+   },
+   {
+    "w": "nahi",
+    "start": 25.962,
+    "end": 26.193
+   },
+   {
+    "w": "regulator",
+    "start": 26.495,
+    "end": 27.092
+   },
+   {
+    "w": "band",
+    "start": 27.123,
+    "end": 27.448
+   },
+   {
+    "w": "saari",
+    "start": 27.745,
+    "end": 28.112
+   },
+   {
+    "w": "khidkiyan",
+    "start": 28.132,
+    "end": 28.708
+   },
+   {
+    "w": "kholo",
+    "start": 28.739,
+    "end": 29.106
+   },
+   {
+    "w": "aur",
+    "start": 29.345,
+    "end": 29.706
+   },
+   {
+    "w": "baahar",
+    "start": 29.725,
+    "end": 30.302
+   },
+   {
+    "w": "jaakar",
+    "start": 30.332,
+    "end": 30.909
+   },
+   {
+    "w": "1906",
+    "start": 30.939,
+    "end": 31.372
+   },
+   {
+    "w": "par",
+    "start": 31.395,
+    "end": 31.755
+   },
+   {
+    "w": "call",
+    "start": 31.774,
+    "end": 32.207
+   },
+   {
+    "w": "karo",
+    "start": 32.23,
+    "end": 32.662
+   },
+   {
+    "w": "Pehle",
+    "start": 32.927,
+    "end": 33.339
+   },
+   {
+    "w": "jaan",
+    "start": 33.36,
+    "end": 33.713
+   },
+   {
+    "w": "bachao",
+    "start": 33.732,
+    "end": 34.202
+   },
+   {
+    "w": "phir",
+    "start": 34.607,
+    "end": 34.878
+   },
+   {
+    "w": "phone",
+    "start": 34.892,
+    "end": 35.208
+   },
+   {
+    "w": "uthao",
+    "start": 35.224,
+    "end": 35.54
+   },
+   {
+    "w": "Sahi",
+    "start": 35.799,
+    "end": 36.136
+   },
+   {
+    "w": "jawaab",
+    "start": 36.154,
+    "end": 36.603
+   },
+   {
+    "w": "dene",
+    "start": 36.626,
+    "end": 36.963
+   },
+   {
+    "w": "wale",
+    "start": 36.981,
+    "end": 37.317
+   },
+   {
+    "w": "teen",
+    "start": 37.335,
+    "end": 37.672
+   },
+   {
+    "w": "doston",
+    "start": 37.69,
+    "end": 38.139
+   },
+   {
+    "w": "ko",
+    "start": 38.162,
+    "end": 38.387
+   },
+   {
+    "w": "shoutout",
+    "start": 38.398,
+    "end": 38.96
+   },
+   {
+    "w": "Aur",
+    "start": 39.227,
+    "end": 39.621
+   },
+   {
+    "w": "Chacha",
+    "start": 39.642,
+    "end": 40.273
+   },
+   {
+    "w": "Wo",
+    "start": 40.697,
+    "end": 40.861
+   },
+   {
+    "w": "abhi",
+    "start": 40.87,
+    "end": 41.118
+   },
+   {
+    "w": "bhi",
+    "start": 41.131,
+    "end": 41.337
+   },
+   {
+    "w": "switch",
+    "start": 41.348,
+    "end": 41.678
+   },
+   {
+    "w": "dhoondh",
+    "start": 41.695,
+    "end": 42.066
+   },
+   {
+    "w": "rahe",
+    "start": 42.086,
+    "end": 42.333
+   },
+   {
+    "w": "hain",
+    "start": 42.346,
+    "end": 42.594
+   }
+  ],
+  "audioName": "gyan-04-part2.wav",
+  "offset": 0,
+  "geminiVoices": {
+   "NARRATOR": [
+    "Puck",
+    ""
+   ],
+   "CHACHA": [
+    "Algenib",
+    ""
+   ],
+   "MUMMY": [
+    "Kore",
+    ""
+   ]
+  },
+  "placeholderVoices": {
+   "NARRATOR": [
+    "hi+m3",
+    178,
+    45
+   ],
+   "CHACHA": [
+    "hi+m1",
+    165,
+    30
+   ],
+   "MUMMY": [
+    "hi+f3",
+    172,
+    62
+   ]
+  },
+  "batch": {
+   "speakers": {
+    "A": {
+     "name": "Aman",
+     "voice": "Puck"
+    },
+    "B": {
+     "name": "Riya",
+     "voice": "Kore"
+    }
+   },
+   "cast": {
+    "NARRATOR": {
+     "speaker": "A",
+     "pitch": 0,
+     "tempo": 0.92
+    },
+    "CHACHA": {
+     "speaker": "A",
+     "pitch": -3,
+     "tempo": 0.92,
+     "gain": 1
+    },
+    "MUMMY": {
+     "speaker": "B",
+     "pitch": 0,
+     "tempo": 0.92
+    }
+   },
+   "style": "Aman tells the answer like a lively, confident quiz host; his line that starts with Arre is a dazed, coughing uncle who just got blown up. Riya's line is a calm, firm mother."
+  },
+  "engine": "gemini-batch:1-request",
+  "audioDuration": 45.0
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "flat",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_chacha",
+     "x": -0.95,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "smug",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_rohan",
+     "x": -0.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "phone",
+     "held": "phone",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Chacha presses the fan switch: spark, DHAMAKA",
+   "visual": "chacha suni switch dabaate chingaari dhamaka",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "gasmeter": true,
+   "dark": 0.4,
+   "path": [
+    {
+     "x": -560,
+     "y": -640,
+     "z": 1.7
+    },
+    {
+     "at": 0.2,
+     "x": -680,
+     "y": -620,
+     "z": 2.1,
+     "dur": 1.2
+    }
+   ],
+   "fx": {
+    "blast": 3.91,
+    "shake": 3.91,
+    "punch": 3.91
+   }
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 1,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "flat",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_chacha",
+     "x": -0.95,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "shocked",
+     "arm": "head",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "soot": true
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "sooty Chacha: Arre!",
+   "visual": "arre fan gas",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "gasmeter": true,
+   "dark": 0.45,
+   "tilt": -5,
+   "path": [
+    {
+     "x": -500,
+     "y": -600,
+     "z": 1.8
+    },
+    {
+     "at": 0.1,
+     "z": 2.0,
+     "dur": 2.0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 2,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "flat",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "spark",
+    "text": "3.6",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "a spark in the gas → fire",
+   "visual": "gas kamre switch chingaari aag",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "gasmeter": true
+  },
+  {
+   "id": "s4",
+   "trigger": {
+    "line": 3,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "flat",
+   "angle": "medium",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_rohan",
+     "x": -0.3,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "phone",
+     "held": "phone",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Rohan's phone glowing in the gas",
+   "visual": "rohan suni gas phone khatra phanse",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "gasmeter": true,
+   "focus": "c_rohan",
+   "dark": 0.45
+  },
+  {
+   "id": "s5",
+   "trigger": {
+    "line": 4,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "flat",
+   "angle": "reaction",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_mummy",
+     "x": 0.9,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.1,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Mummy calm; 3 gets the tick",
+   "visual": "sahi jawaab teen mummy",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "gasmeter": true,
+   "focus": "c_mummy",
+   "dark": 0.4
+  },
+  {
+   "id": "s6",
+   "trigger": {
+    "line": 5,
+    "word": 3
+   },
+   "offset": 0,
+   "place": "flat",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "regulator",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "regulator off",
+   "visual": "koi switch regulator band",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "gasmeter": true
+  },
+  {
+   "id": "s7",
+   "trigger": {
+    "line": 5,
+    "word": 6
+   },
+   "offset": 0,
+   "place": "flat",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_mummy",
+     "x": 0.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "windows open, gas drifts out",
+   "visual": "saari khidkiyan kholo",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "gasmeter": true,
+   "dark": 0.3,
+   "windowsOpen": true,
+   "path": [
+    {
+     "x": 150,
+     "y": -800,
+     "z": 1.2
+    },
+    {
+     "at": 0.15,
+     "x": 60,
+     "y": -1350,
+     "z": 0.95,
+     "dur": 0.9
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "trigger": {
+    "line": 5,
+    "word": 9
+   },
+   "offset": 0,
+   "place": "flat",
+   "angle": "wide",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_mummy",
+     "x": -2.75,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_chacha",
+     "x": -2.45,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "soot": true
+    },
+    {
+     "id": "c_rohan",
+     "x": -2.15,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": -1.85,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "phone",
+     "held": "phone",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "family outside; Tum calls 1906",
+   "visual": "baahar jaakar 1906 call",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "gasmeter": true,
+   "dark": 0.35,
+   "windowsOpen": true,
+   "path": [
+    {
+     "x": -1250,
+     "y": -420,
+     "z": 0.95
+    },
+    {
+     "at": 0.2,
+     "z": 1.05,
+     "dur": 2.5
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "trigger": {
+    "line": 6,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "flat",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_mummy",
+     "x": -2.75,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "angry",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Mummy: save your life first",
+   "visual": "pehle jaan bachao phone",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "gasmeter": true,
+   "focus": "c_mummy",
+   "dark": 0.3,
+   "windowsOpen": true
+  },
+  {
+   "id": "s10",
+   "trigger": {
+    "line": 7,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "flat",
+   "angle": "top",
+   "move": "orbit",
+   "chars": [
+    {
+     "id": "c_chacha",
+     "x": -1.0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "shocked",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "soot": true
+    },
+    {
+     "id": "c_rohan",
+     "x": -0.3,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.35,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_mummy",
+     "x": 1.0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "family safe; shoutout card",
+   "visual": "sahi jawaab doston shoutout",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "gasmeter": true,
+   "dark": 0.2,
+   "windowsOpen": true,
+   "camX": 0,
+   "camY": -280,
+   "zoom": 0.8
+  },
+  {
+   "id": "s11",
+   "trigger": {
+    "line": 8,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "flat",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_chacha",
+     "x": -1.05,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "smug",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "soot": true
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "sooty Chacha still looking for the switch",
+   "visual": "aur chacha abhi switch dhoondh",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "gasmeter": true,
+   "dark": 0.55,
+   "path": [
+    {
+     "x": -650,
+     "y": -420,
+     "z": 1.4
+    },
+    {
+     "at": 0.2,
+     "x": -700,
+     "z": 1.6,
+     "dur": 2.0
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "trigger": {
+    "line": 8,
+    "word": 8
+   },
+   "offset": 0.85,
+   "place": "mascot",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "end card",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "gasmeter": false
+  },
+  {
+   "id": "s13",
+   "trigger": {
+    "line": 8,
+    "word": 8
+   },
+   "offset": 2.35,
+   "place": "flat",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_chacha",
+     "x": -0.95,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "smug",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_rohan",
+     "x": -0.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "phone",
+     "held": "phone",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "loop back to frame 0",
+   "visual": "chacha suni switch dabaate chingaari dhamaka",
+   "fg": "",
+   "bg": "",
+   "light": "night",
+   "gasmeter": true,
+   "dark": 0.4,
+   "path": [
+    {
+     "x": -560,
+     "y": -640,
+     "z": 1.7
+    },
+    {
+     "at": 0.2,
+     "x": -680,
+     "y": -620,
+     "z": 2.1,
+     "dur": 1.2
+    }
+   ],
+   "fx": {}
+  }
+ ],
+ "sounds": [
+  {
+   "id": "a_drone",
+   "name": "Low tension drone",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Dark Tension Drone by HarmonicMess",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
+   "until": 43.55,
+   "file": "sfx/drone.mp3",
+   "gain": -25.8
+  },
+  {
+   "id": "a_spark1",
+   "name": "Switch spark",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 3.68,
+   "source": "Freesound: Electricity by FlashTrauma",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/FlashTrauma/sounds/398274/",
+   "until": 4.18,
+   "file": "sfx/spark.mp3",
+   "gain": -18.8
+  },
+  {
+   "id": "a_blast",
+   "name": "DHAMAKA",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 4.13,
+   "source": "Freesound: Explosion_01.wav by tommccann",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/tommccann/sounds/235968/",
+   "until": 6.38,
+   "file": "sfx/blast.mp3",
+   "gain": -14.6
+  },
+  {
+   "id": "a_spark2",
+   "name": "Spark in the gas",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 10.81,
+   "source": "Freesound: Electricity by FlashTrauma",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/FlashTrauma/sounds/398274/",
+   "until": 14.21,
+   "file": "sfx/spark.mp3",
+   "gain": -20.8
+  },
+  {
+   "id": "a_hiss",
+   "name": "Hiss stops at the regulator",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 26.5,
+   "source": "Freesound: FOL-gas-leak-01.wav by henrikcederblad",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/henrikcederblad/sounds/615668/",
+   "until": 27.39,
+   "file": "sfx/hiss.mp3",
+   "gain": 3.5
+  },
+  {
+   "id": "a_door",
+   "name": "Front door, everyone out",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 29.53,
+   "source": "Freesound: Door_Open_02.wav by skyumori",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/skyumori/sounds/104533/",
+   "until": "",
+   "file": "sfx/door.mp3",
+   "gain": -1.4
+  },
+  {
+   "id": "a_dial",
+   "name": "Calling 1906",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 30.33,
+   "source": "Freesound: cell phone dial 0-9_bip.wav by iggy1345",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/iggy1345/sounds/76927/",
+   "until": 32.93,
+   "file": "sfx/dial.mp3",
+   "gain": 2.9
+  },
+  {
+   "id": "a_click",
+   "name": "Bulb clicks on",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 43.5,
+   "source": "Freesound: Switch Flip #2 by IanStarGem",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+   "until": "",
+   "file": "sfx/click.mp3",
+   "gain": -2
+  },
+  {
+   "id": "a_sting",
+   "name": "End-card ding",
+   "kind": "gag",
+   "shot": 0,
+   "offset": 43.56,
+   "source": "Freesound: bell ding 1.wav by 5ro4",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/5ro4/sounds/611113/",
+   "until": "",
+   "file": "sfx/sting.mp3",
+   "gain": -6.4
+  }
+ ],
+ "post": {
+  "title": "Gas leak mein kya karein? Jawaab!",
+  "caption": "Ghar mein gas leak ho toh kya karein? Jawaab yahan hai! 💨⚠️\n\n❌ 1. Exhaust fan / light ON karna: switch ki ek chingaari se gas mein aag lag sakti hai.\n❌ 2. Andar khade hokar phone se call: phone bhi chingaari bana sakta hai, aur tum gas mein hi phanse rehte ho.\n✅ 3. Koi switch ya phone nahi, regulator band, saari khidkiyan-darwaze kholo, baahar jaakar 1906 par call karo!",
+  "description": "Part 2: sahi jawaab number 3. #gyan #gassafety #shorts",
+  "hashtags": "#gyan #gassafety #lpg #homesafety #reels",
+  "ask": "Ye video apni family WhatsApp group mein zaroor bhejo!",
+  "coverTime": 0
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ },
+ "hud": {
+  "series": "Gyan ChorDas",
+  "tag": "Gyan #4 · Part 2",
+  "tagIcon": "bulb",
+  "mascot": "bulb",
+  "handle": "@gyan.chordas",
+  "endcard": "v2",
+  "ask": "KAL NAYI PAHELI!",
+  "loopAt": 44.7,
+  "objective": {
+   "text": "BLAST HONE SE BACHAO",
+   "from": 0.0
+  },
+  "meter": {
+   "label": "GAS",
+   "keys": [
+    [
+     0,
+     90
+    ],
+    [
+     28.132,
+     90
+    ],
+    [
+     30.132,
+     40
+    ],
+    [
+     35.799,
+     10
+    ],
+    [
+     44.690000000000005,
+     10
+    ],
+    [
+     44.7,
+     90
+    ],
+    [
+     49.7,
+     90
+    ]
+   ]
+  },
+  "options": [
+   {
+    "n": 1,
+    "text": "EXHAUST FAN CHALAO",
+    "at": 0.0,
+    "mark": {
+     "at": 14.21,
+     "ok": false
+    }
+   },
+   {
+    "n": 2,
+    "text": "PHONE SE CALL KARO",
+    "at": 0.0,
+    "mark": {
+     "at": 19.21,
+     "ok": false
+    }
+   },
+   {
+    "n": 3,
+    "text": "KHIDKI KHOLO + BAAHAR JAO",
+    "at": 0.0,
+    "hi": [
+     [
+      23.687,
+      24.887
+     ]
+    ],
+    "mark": {
+     "at": 23.69,
+     "ok": true
+    }
+   }
+  ],
+  "cards": [
+   {
+    "lines": [
+     "PART 2:",
+     "JAWAAB"
+    ],
+    "accent": "#7ee08a",
+    "from": 0.0,
+    "to": 1.4,
+    "y": 380,
+    "size": 90
+   },
+   {
+    "lines": [
+     "DHAMAKA!"
+    ],
+    "accent": "#ff4d4d",
+    "from": 4.18,
+    "to": 6.14,
+    "y": 380,
+    "size": 120
+   },
+   {
+    "lines": [
+     "PHONE BHI",
+     "CHINGAARI!"
+    ],
+    "accent": "#ff4d4d",
+    "from": 18.24,
+    "to": 21.85,
+    "y": 380,
+    "size": 80
+   },
+   {
+    "lines": [
+     "SAHI JAWAAB: 3"
+    ],
+    "accent": "#7ee08a",
+    "from": 23.69,
+    "to": 26.5,
+    "y": 380,
+    "size": 90
+   },
+   {
+    "lines": [
+     "BAAHAR SE",
+     "1906 PAR CALL"
+    ],
+    "accent": "#7ee08a",
+    "from": 29.73,
+    "to": 32.93,
+    "y": 380,
+    "size": 80
+   },
+   {
+    "lines": [
+     "SHOUTOUT!",
+     "@dilli_kid",
+     "@m.raza_art",
+     "@dance_diaries22"
+    ],
+    "accent": "#ffd23f",
+    "from": 35.8,
+    "to": 39.23,
+    "y": 360,
+    "size": 64
+   }
+  ]
+ }
+}
