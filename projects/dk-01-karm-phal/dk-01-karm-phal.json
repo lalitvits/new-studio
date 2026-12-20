@@ -35,7 +35,7 @@
     "text": "काम है बीज बोना, और प्यार से सींचना।",
     "voiceText": "काम है बीज बोना, और प्यार से सींचना।",
     "punch": false,
-    "beatAfter": 0.35,
+    "beatAfter": 0.3,
     "gap": ""
    },
    {
@@ -51,7 +51,7 @@
     "text": "सच्चे मन से करो, मीठा फल ज़रूर आएगा।",
     "voiceText": "सच्चे मन से करो, मीठा फल ज़रूर आएगा।",
     "punch": false,
-    "beatAfter": 0.9,
+    "beatAfter": 0.8,
     "gap": ""
    },
    {
@@ -82,509 +82,509 @@
   "clock": [
    {
     "t": 0.27,
-    "end": 2.559
+    "end": 2.255
    },
    {
-    "t": 3.07,
-    "end": 3.3
+    "t": 2.69,
+    "end": 2.888
    },
    {
-    "t": 3.312,
-    "end": 3.587
+    "t": 2.898,
+    "end": 3.136
    },
    {
-    "t": 3.602,
-    "end": 3.739
+    "t": 3.148,
+    "end": 3.267
    },
    {
-    "t": 3.747,
-    "end": 3.93
+    "t": 3.273,
+    "end": 3.432
    },
    {
-    "t": 3.94,
-    "end": 4.124
+    "t": 3.44,
+    "end": 3.598
    },
    {
-    "t": 4.133,
-    "end": 4.317
+    "t": 3.607,
+    "end": 3.765
    },
    {
-    "t": 4.327,
-    "end": 4.51
+    "t": 3.773,
+    "end": 3.932
    },
    {
-    "t": 4.754,
-    "end": 5.742
+    "t": 4.171,
+    "end": 5.016
    },
    {
-    "t": 6.164,
-    "end": 6.571
+    "t": 5.391,
+    "end": 5.74
    },
    {
-    "t": 6.592,
-    "end": 7.102
+    "t": 5.758,
+    "end": 6.195
    },
    {
-    "t": 7.128,
-    "end": 7.536
+    "t": 6.218,
+    "end": 6.567
    },
    {
-    "t": 7.557,
-    "end": 7.964
+    "t": 6.585,
+    "end": 6.934
    },
    {
-    "t": 7.986,
-    "end": 8.393
+    "t": 6.953,
+    "end": 7.302
    },
    {
-    "t": 8.415,
-    "end": 8.822
+    "t": 7.32,
+    "end": 7.669
    },
    {
-    "t": 8.843,
-    "end": 9.251
+    "t": 7.688,
+    "end": 8.037
    },
    {
-    "t": 9.272,
-    "end": 9.578
+    "t": 8.055,
+    "end": 8.317
    },
    {
-    "t": 9.842,
+    "t": 8.579,
+    "end": 8.996
+   },
+   {
+    "t": 9.019,
+    "end": 9.541
+   },
+   {
+    "t": 9.817,
     "end": 10.328
    },
    {
-    "t": 10.353,
-    "end": 10.96
+    "t": 10.355,
+    "end": 10.739
    },
    {
-    "t": 11.241,
-    "end": 11.834
+    "t": 10.759,
+    "end": 11.271
    },
    {
-    "t": 11.865,
-    "end": 12.31
+    "t": 11.298,
+    "end": 11.81
    },
    {
-    "t": 12.333,
-    "end": 12.926
+    "t": 12.157,
+    "end": 12.487
    },
    {
-    "t": 12.957,
-    "end": 13.55
+    "t": 12.505,
+    "end": 12.918
    },
    {
-    "t": 13.961,
-    "end": 14.346
+    "t": 12.94,
+    "end": 13.188
    },
    {
-    "t": 14.366,
-    "end": 14.847
+    "t": 13.201,
+    "end": 13.615
    },
    {
-    "t": 14.872,
-    "end": 15.16
+    "t": 14.178,
+    "end": 14.561
    },
    {
-    "t": 15.175,
-    "end": 15.656
+    "t": 14.581,
+    "end": 15.06
    },
    {
-    "t": 16.279,
-    "end": 16.728
+    "t": 15.085,
+    "end": 15.373
    },
    {
-    "t": 16.752,
-    "end": 17.314
+    "t": 15.738,
+    "end": 16.073
    },
    {
-    "t": 17.344,
-    "end": 17.681
+    "t": 16.091,
+    "end": 16.359
    },
    {
-    "t": 18.089,
-    "end": 18.469
+    "t": 16.373,
+    "end": 16.775
    },
    {
-    "t": 18.489,
-    "end": 18.793
+    "t": 16.796,
+    "end": 16.997
    },
    {
-    "t": 18.809,
-    "end": 19.265
+    "t": 17.328,
+    "end": 17.575
    },
    {
-    "t": 19.289,
-    "end": 19.517
+    "t": 17.588,
+    "end": 17.835
    },
    {
-    "t": 19.939,
-    "end": 20.227
+    "t": 17.848,
+    "end": 18.095
    },
    {
-    "t": 20.242,
-    "end": 20.53
+    "t": 18.351,
+    "end": 18.734
    },
    {
-    "t": 20.545,
-    "end": 20.834
+    "t": 18.754,
+    "end": 19.061
    },
    {
-    "t": 21.097,
-    "end": 21.536
+    "t": 19.077,
+    "end": 19.306
    },
    {
-    "t": 21.559,
-    "end": 21.911
+    "t": 19.319,
+    "end": 19.625
    },
    {
-    "t": 21.929,
-    "end": 22.193
+    "t": 19.961,
+    "end": 20.303
    },
    {
-    "t": 22.207,
-    "end": 22.558
+    "t": 20.321,
+    "end": 20.663
    },
    {
-    "t": 22.967,
-    "end": 23.366
+    "t": 20.681,
+    "end": 21.109
    },
    {
-    "t": 23.387,
-    "end": 23.786
+    "t": 21.131,
+    "end": 21.559
    },
    {
-    "t": 23.807,
-    "end": 24.305
+    "t": 22.623,
+    "end": 22.956
    },
    {
-    "t": 24.332,
-    "end": 24.83
+    "t": 22.973,
+    "end": 23.306
    },
    {
-    "t": 25.999,
-    "end": 26.382
+    "t": 23.323,
+    "end": 23.656
    },
    {
-    "t": 26.402,
-    "end": 26.786
+    "t": 24.073,
+    "end": 24.325
    },
    {
-    "t": 26.806,
-    "end": 27.189
+    "t": 24.338,
+    "end": 24.59
    },
    {
-    "t": 27.599,
-    "end": 27.936
+    "t": 24.853,
+    "end": 25.185
    },
    {
-    "t": 27.954,
-    "end": 28.291
+    "t": 25.203,
+    "end": 25.402
    },
    {
-    "t": 28.556,
-    "end": 28.94
+    "t": 25.413,
+    "end": 25.679
    },
    {
-    "t": 28.96,
-    "end": 29.191
+    "t": 26.003,
+    "end": 26.298
    },
    {
-    "t": 29.203,
-    "end": 29.51
+    "t": 26.314,
+    "end": 26.609
    },
    {
-    "t": 29.896,
-    "end": 30.241
-   },
-   {
-    "t": 30.259,
-    "end": 30.604
-   },
-   {
-    "t": 30.622,
-    "end": 31.053
+    "t": 26.624,
+    "end": 26.993
    }
   ],
   "heard": [
    {
     "w": "कान्हा",
     "start": 0.27,
-    "end": 2.559
+    "end": 2.255
    },
    {
     "w": "इतनी",
-    "start": 3.07,
-    "end": 3.3
+    "start": 2.69,
+    "end": 2.888
    },
    {
     "w": "मेहनत",
-    "start": 3.312,
-    "end": 3.587
+    "start": 2.898,
+    "end": 3.136
    },
    {
     "w": "की…",
-    "start": 3.602,
-    "end": 3.739
+    "start": 3.148,
+    "end": 3.267
    },
    {
     "w": "फल",
-    "start": 3.747,
-    "end": 3.93
+    "start": 3.273,
+    "end": 3.432
    },
    {
     "w": "कुछ",
-    "start": 3.94,
-    "end": 4.124
+    "start": 3.44,
+    "end": 3.598
    },
    {
     "w": "नहीं",
-    "start": 4.133,
-    "end": 4.317
+    "start": 3.607,
+    "end": 3.765
    },
    {
     "w": "मिला",
-    "start": 4.327,
-    "end": 4.51
+    "start": 3.773,
+    "end": 3.932
    },
    {
     "w": "हनुमान",
-    "start": 4.754,
-    "end": 5.742
+    "start": 4.171,
+    "end": 5.016
    },
    {
     "w": "बीज",
-    "start": 6.164,
-    "end": 6.571
+    "start": 5.391,
+    "end": 5.74
    },
    {
     "w": "बोकर",
-    "start": 6.592,
-    "end": 7.102
+    "start": 5.758,
+    "end": 6.195
    },
    {
     "w": "क्या",
-    "start": 7.128,
-    "end": 7.536
+    "start": 6.218,
+    "end": 6.567
    },
    {
     "w": "उसी",
-    "start": 7.557,
-    "end": 7.964
+    "start": 6.585,
+    "end": 6.934
    },
    {
     "w": "दिन",
-    "start": 7.986,
-    "end": 8.393
+    "start": 6.953,
+    "end": 7.302
    },
    {
     "w": "आम",
-    "start": 8.415,
-    "end": 8.822
+    "start": 7.32,
+    "end": 7.669
    },
    {
     "w": "खाते",
-    "start": 8.843,
-    "end": 9.251
+    "start": 7.688,
+    "end": 8.037
    },
    {
     "w": "हैं",
-    "start": 9.272,
-    "end": 9.578
+    "start": 8.055,
+    "end": 8.317
    },
    {
     "w": "नहीं",
-    "start": 9.842,
-    "end": 10.328
+    "start": 8.579,
+    "end": 8.996
    },
    {
     "w": "कान्हा",
-    "start": 10.353,
-    "end": 10.96
+    "start": 9.019,
+    "end": 9.541
    },
    {
     "w": "काम",
-    "start": 11.241,
-    "end": 11.834
+    "start": 9.817,
+    "end": 10.328
    },
    {
     "w": "है",
-    "start": 11.865,
-    "end": 12.31
+    "start": 10.355,
+    "end": 10.739
    },
    {
     "w": "बीज",
-    "start": 12.333,
-    "end": 12.926
+    "start": 10.759,
+    "end": 11.271
    },
    {
     "w": "बोना",
-    "start": 12.957,
-    "end": 13.55
+    "start": 11.298,
+    "end": 11.81
    },
    {
     "w": "और",
-    "start": 13.961,
-    "end": 14.346
+    "start": 12.157,
+    "end": 12.487
    },
    {
     "w": "प्यार",
-    "start": 14.366,
-    "end": 14.847
+    "start": 12.505,
+    "end": 12.918
    },
    {
     "w": "से",
-    "start": 14.872,
-    "end": 15.16
+    "start": 12.94,
+    "end": 13.188
    },
    {
     "w": "सींचना।",
-    "start": 15.175,
-    "end": 15.656
+    "start": 13.201,
+    "end": 13.615
    },
    {
     "w": "गीता",
-    "start": 16.279,
-    "end": 16.728
+    "start": 14.178,
+    "end": 14.561
    },
    {
     "w": "कहती",
-    "start": 16.752,
-    "end": 17.314
+    "start": 14.581,
+    "end": 15.06
    },
    {
     "w": "है",
-    "start": 17.344,
-    "end": 17.681
+    "start": 15.085,
+    "end": 15.373
    },
    {
     "w": "कर्म",
-    "start": 18.089,
-    "end": 18.469
+    "start": 15.738,
+    "end": 16.073
    },
    {
     "w": "पर",
-    "start": 18.489,
-    "end": 18.793
+    "start": 16.091,
+    "end": 16.359
    },
    {
     "w": "अधिकार",
-    "start": 18.809,
-    "end": 19.265
+    "start": 16.373,
+    "end": 16.775
    },
    {
     "w": "है",
-    "start": 19.289,
-    "end": 19.517
+    "start": 16.796,
+    "end": 16.997
    },
    {
     "w": "फल",
-    "start": 19.939,
-    "end": 20.227
+    "start": 17.328,
+    "end": 17.575
    },
    {
     "w": "पर",
-    "start": 20.242,
-    "end": 20.53
+    "start": 17.588,
+    "end": 17.835
    },
    {
     "w": "नहीं।",
-    "start": 20.545,
-    "end": 20.834
+    "start": 17.848,
+    "end": 18.095
    },
    {
     "w": "सच्चे",
-    "start": 21.097,
-    "end": 21.536
+    "start": 18.351,
+    "end": 18.734
    },
    {
     "w": "मन",
-    "start": 21.559,
-    "end": 21.911
+    "start": 18.754,
+    "end": 19.061
    },
    {
     "w": "से",
-    "start": 21.929,
-    "end": 22.193
+    "start": 19.077,
+    "end": 19.306
    },
    {
     "w": "करो",
-    "start": 22.207,
-    "end": 22.558
+    "start": 19.319,
+    "end": 19.625
    },
    {
     "w": "मीठा",
-    "start": 22.967,
-    "end": 23.366
+    "start": 19.961,
+    "end": 20.303
    },
    {
     "w": "फल",
-    "start": 23.387,
-    "end": 23.786
+    "start": 20.321,
+    "end": 20.663
    },
    {
     "w": "ज़रूर",
-    "start": 23.807,
-    "end": 24.305
+    "start": 20.681,
+    "end": 21.109
    },
    {
     "w": "आएगा।",
-    "start": 24.332,
-    "end": 24.83
+    "start": 21.131,
+    "end": 21.559
    },
    {
     "w": "रोज़",
-    "start": 25.999,
-    "end": 26.382
+    "start": 22.623,
+    "end": 22.956
    },
    {
     "w": "ऐसी",
-    "start": 26.402,
-    "end": 26.786
+    "start": 22.973,
+    "end": 23.306
    },
    {
     "w": "कथा",
-    "start": 26.806,
-    "end": 27.189
+    "start": 23.323,
+    "end": 23.656
    },
    {
     "w": "फ़ॉलो",
-    "start": 27.599,
-    "end": 27.936
+    "start": 24.073,
+    "end": 24.325
    },
    {
     "w": "करो",
-    "start": 27.954,
-    "end": 28.291
+    "start": 24.338,
+    "end": 24.59
    },
    {
     "w": "कमेंट",
-    "start": 28.556,
-    "end": 28.94
+    "start": 24.853,
+    "end": 25.185
    },
    {
     "w": "में",
-    "start": 28.96,
-    "end": 29.191
+    "start": 25.203,
+    "end": 25.402
    },
    {
     "w": "लिखो",
-    "start": 29.203,
-    "end": 29.51
+    "start": 25.413,
+    "end": 25.679
    },
    {
     "w": "जय",
-    "start": 29.896,
-    "end": 30.241
+    "start": 26.003,
+    "end": 26.298
    },
    {
     "w": "श्री",
-    "start": 30.259,
-    "end": 30.604
+    "start": 26.314,
+    "end": 26.609
    },
    {
     "w": "कृष्ण",
-    "start": 30.622,
-    "end": 31.053
+    "start": 26.624,
+    "end": 26.993
    }
   ],
   "audioName": "dk-01-karm-phal.wav",
@@ -614,18 +614,18 @@
     "HANUMAN": {
      "speaker": "A",
      "pitch": 2,
-     "tempo": 0.95
+     "tempo": 1.1
     },
     "KRISHNA": {
      "speaker": "B",
      "pitch": 0,
-     "tempo": 0.92
+     "tempo": 1.07
     }
    },
    "style": "Hanu is a small, earnest, sad-then-hopeful child. Kanha is a gentle, smiling, warm, calm child teacher who speaks slowly and kindly. Slow, soft, devotional storytelling pace with short pauses between lines. Say each line only once."
   },
   "engine": "gemini-batch:1-request",
-  "audioDuration": 37.0
+  "audioDuration": 32.94
  },
  "shots": [
   {
@@ -1162,7 +1162,7 @@
    "light": "day",
    "growAnim": {
     "from": 0.2,
-    "dur": 2.98
+    "dur": 2.53
    },
    "seedDown": true,
    "planted": true,
@@ -1178,7 +1178,7 @@
      "x": 250,
      "y": -620,
      "z": 0.58,
-     "dur": 2.68
+     "dur": 2.23
     }
    ]
   },
@@ -1429,7 +1429,7 @@
     "line": 7,
     "word": 5
    },
-   "offset": 1.18,
+   "offset": 1.12,
    "place": "verse",
    "angle": "medium",
    "move": "drift",
@@ -1561,7 +1561,7 @@
   }
  },
  "hud": {
-  "loopAt": 42.0,
+  "loopAt": 37.94,
   "verse": {
    "title": "भगवद्गीता · अध्याय 2 · श्लोक 47",
    "lines": [
@@ -1584,7 +1584,7 @@
     "size": 84,
     "y": 420,
     "from": 0.15,
-    "to": 3.55
+    "to": 3.07
    },
    {
     "lines": [
@@ -1595,8 +1595,8 @@
     "stroke": "#3a0d0a",
     "size": 84,
     "y": 420,
-    "from": 27.6,
-    "to": 28.41
+    "from": 24.07,
+    "to": 24.7
    },
    {
     "lines": [
@@ -1607,8 +1607,8 @@
     "stroke": "#3a0d0a",
     "size": 84,
     "y": 420,
-    "from": 28.66,
-    "to": 31.6
+    "from": 24.95,
+    "to": 27.54
    }
   ]
  },
@@ -1619,7 +1619,7 @@
   "hashtags": "#BhagavadGita #GitaGyan #ShriKrishna #SanatanDharma #DharmaKatha #KarmaYoga",
   "ask": "कमेंट में लिखें: जय श्री कृष्ण",
   "pinned": "कौन-सा काम आज पूरे मन से करोगे? कमेंट में लिखो, और ऐसी कथाओं के लिए Follow करो 🙏",
-  "coverTime": 3.75
+  "coverTime": 3.27
  },
  "checks": {},
  "approvals": {
@@ -1636,22 +1636,22 @@
    "source": "Freesound: The sound of a babbling brook by hoshisato",
    "licence": "CC0",
    "url": "https://freesound.org/people/hoshisato/sounds/853672/",
-   "until": 15.78,
+   "until": 13.68,
    "file": "sfx/river.mp3",
-   "gain": -11.7
+   "gain": -11.3
   },
   {
    "id": "a_river2",
    "name": "River, gentle (after the pause)",
    "kind": "ambience",
    "shot": 0,
-   "offset": 16.38,
+   "offset": 14.28,
    "source": "Freesound: The sound of a babbling brook by hoshisato",
    "licence": "CC0",
    "url": "https://freesound.org/people/hoshisato/sounds/853672/",
-   "until": 32.8,
+   "until": 28.74,
    "file": "sfx/river.mp3",
-   "gain": -11.7
+   "gain": -11.3
   },
   {
    "id": "a_birds",
@@ -1662,22 +1662,22 @@
    "source": "Freesound: Australian Bush Morning Bird Atmos by theauteurist",
    "licence": "CC0",
    "url": "https://freesound.org/people/theauteurist/sounds/669105/",
-   "until": 15.78,
+   "until": 13.68,
    "file": "sfx/birds.mp3",
-   "gain": -7.6
+   "gain": -7.2
   },
   {
    "id": "a_birds2",
    "name": "Morning birds (after the pause)",
    "kind": "ambience",
    "shot": 0,
-   "offset": 16.38,
+   "offset": 14.28,
    "source": "Freesound: Australian Bush Morning Bird Atmos by theauteurist",
    "licence": "CC0",
    "url": "https://freesound.org/people/theauteurist/sounds/669105/",
-   "until": 32.8,
+   "until": 28.74,
    "file": "sfx/birds.mp3",
-   "gain": -7.6
+   "gain": -7.2
   },
   {
    "id": "a_flute1",
@@ -1688,22 +1688,22 @@
    "source": "Freesound: Flute Sargams by roguentropy",
    "licence": "CC0",
    "url": "https://freesound.org/people/roguentropy/sounds/844538/",
-   "until": 15.83,
+   "until": 13.73,
    "file": "sfx/flute.mp3",
-   "gain": -22.7
+   "gain": -22.3
   },
   {
    "id": "a_flute2",
    "name": "Bansuri, soft (the sweet fruit)",
    "kind": "music",
    "shot": 0,
-   "offset": 24.48,
+   "offset": 21.28,
    "source": "Freesound: Flute Sargams by roguentropy",
    "licence": "CC0",
    "url": "https://freesound.org/people/roguentropy/sounds/844538/",
-   "until": 37.0,
+   "until": 32.94,
    "file": "sfx/flute.mp3",
-   "gain": -20.7
+   "gain": -20.3
   },
   {
    "id": "a_walk",
@@ -1716,53 +1716,53 @@
    "url": "https://freesound.org/people/Joao_Janz/sounds/571952/",
    "until": 2.6,
    "file": "sfx/grass.mp3",
-   "gain": 5.3
+   "gain": 5.7
   },
   {
    "id": "a_dig",
    "name": "Soil patted over the seed",
    "kind": "cue",
    "shot": 0,
-   "offset": 11.94,
+   "offset": 10.52,
    "source": "Freesound: S04-30 Digging with shovel; poking ground.wav by craigsmith",
    "licence": "CC0",
    "url": "https://freesound.org/people/craigsmith/sounds/675977/",
-   "until": 13.44,
+   "until": 12.02,
    "file": "sfx/dig.mp3",
-   "gain": -3.2
+   "gain": -2.8
   },
   {
    "id": "a_pour",
    "name": "Water poured on the seed",
    "kind": "cue",
    "shot": 0,
-   "offset": 14.06,
+   "offset": 12.26,
    "source": "Freesound: pouring_water.mp3 by Mullnet",
    "licence": "CC0",
    "url": "https://freesound.org/people/Mullnet/sounds/164050/",
-   "until": 16.06,
+   "until": 14.26,
    "file": "sfx/pour.mp3",
-   "gain": -4.4
+   "gain": -4.0
   },
   {
    "id": "a_grow",
    "name": "Sparkle: it grows",
    "kind": "cue",
    "shot": 0,
-   "offset": 21.25,
+   "offset": 18.5,
    "source": "Freesound: Shine Chime by Qvantor",
    "licence": "CC0",
    "url": "https://freesound.org/people/Qvantor/sounds/879797/",
    "until": "",
    "file": "sfx/chime.mp3",
-   "gain": -17.3
+   "gain": -16.9
   },
   {
    "id": "a_bite",
    "name": "A bite of the mango",
    "kind": "cue",
    "shot": 0,
-   "offset": 25.13,
+   "offset": 21.93,
    "source": "Freesound: Bite 1.wav by HenKonen",
    "licence": "CC0",
    "url": "https://freesound.org/people/HenKonen/sounds/682094/",
@@ -1775,26 +1775,26 @@
    "name": "Sparkle: the sprout",
    "kind": "cue",
    "shot": 0,
-   "offset": 29.11,
+   "offset": 25.4,
    "source": "Freesound: Shine Chime by Qvantor",
    "licence": "CC0",
    "url": "https://freesound.org/people/Qvantor/sounds/879797/",
    "until": "",
    "file": "sfx/chime.mp3",
-   "gain": -19.3
+   "gain": -18.9
   },
   {
    "id": "a_bell",
    "name": "Temple bell, verse card",
    "kind": "cue",
    "shot": 0,
-   "offset": 31.9,
+   "offset": 27.84,
    "source": "Freesound: BELLS 05 by ganapataye",
    "licence": "CC0",
    "url": "https://freesound.org/people/ganapataye/sounds/390203/",
-   "until": 37.0,
+   "until": 32.94,
    "file": "sfx/bell.mp3",
-   "gain": -8.7
+   "gain": -8.3
   }
  ]
 }

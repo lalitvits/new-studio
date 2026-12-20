@@ -13,14 +13,14 @@ LINES = [
  ("KRISHNA", "रोज़ ऐसी कथा? फ़ॉलो करो!"),
  ("KRISHNA", "कमेंट में लिखो: जय श्री कृष्ण!"),
 ]
-BEAT = {3: 0.35, 5: 0.9}   # silence before the teaching line; reaction beat after the last word of the lesson
+BEAT = {3: 0.3, 5: 0.8}   # silence before the teaching line; reaction beat after the last word of the lesson
 p = {"id": "p_dk01", "name": "dharma.katha #1 · कर्म का फल",
  "script": {"title": "dharma.katha #1", "limit": 40, "wps": 2.4,
    "lines": [{"speaker": s, "text": t, "voiceText": t, "punch": False, "beatAfter": BEAT.get(i, 0), "gap": ""} for i, (s, t) in enumerate(LINES)]},
  "voice": {"source": "estimate", "clock": [], "heard": [], "audioName": "", "offset": 0,
    "geminiVoices": {"HANUMAN": ["Puck", ""], "KRISHNA": ["Achird", ""]},
    "batch": {"speakers": {"A": {"name": "Hanu", "voice": "Puck"}, "B": {"name": "Kanha", "voice": "Achird"}},
-     "cast": {"HANUMAN": {"speaker": "A", "pitch": 2, "tempo": 0.95}, "KRISHNA": {"speaker": "B", "pitch": 0, "tempo": 0.92}},
+     "cast": {"HANUMAN": {"speaker": "A", "pitch": 2, "tempo": 1.1}, "KRISHNA": {"speaker": "B", "pitch": 0, "tempo": 1.07}},
      "style": "Hanu is a small, earnest, sad-then-hopeful child. Kanha is a gentle, smiling, warm, calm child teacher who speaks slowly and kindly. Slow, soft, devotional storytelling pace with short pauses between lines. Say each line only once."}}}
 tmp = os.path.join(HERE, NAME + ".json"); json.dump(p, open(tmp, "w"), ensure_ascii=False)
 env = dict(os.environ)
