@@ -109,12 +109,13 @@ P["hud"] = dict(loopAt=total + 5, verse=dict(title="भगवद्गीता 
 P["post"] = dict(
     title="मेहनत का फल नहीं मिले तो? गीता 2.47 · श्रीकृष्ण की सीख",
     caption=("मेहनत का फल नहीं मिले तो? गीता 2.47 · कर्म का फल | श्रीकृष्ण की सीख\n\n"
+             "👇 कमेंट में लिखें: जय श्री कृष्ण 🙏\n\n"
              "बीज बोकर क्या उसी दिन आम खाते हैं? काम है बीज बोना और प्यार से सींचना, फल अपने समय पर आता है। 🌱🥭\n\n"
              "📖 भगवद्गीता 2.47\nकर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥\n"
              "अर्थ: कर्म करने पर ही तुम्हारा अधिकार है, उसके फलों पर कभी नहीं।\n\n"
-             "कमेंट में लिखें: जय श्री कृष्ण 🙏  और ऐसी कथाओं के लिए @dharma.katha को Follow करें।\n"
+             "🔔 ऐसी कथाएँ रोज़ पाने के लिए @dharma.katha को Follow करें, और उसे भेजें जो आज थका हुआ है।\n"
              "(यह एक काल्पनिक कथा है: बाल कृष्ण और बाल हनुमान की कल्पना।)\n\n"
-             "#BhagavadGita #GitaGyan #ShriKrishna #SanatanDharma #DharmaKatha #KarmaYoga"),
+             "#BhagavadGita #GitaGyan #ShriKrishna #BalHanuman #SanatanDharma #DharmaKatha #KarmaYoga"),
     description="कर्म का फल | गीता 2.47", hashtags="#BhagavadGita #GitaGyan #ShriKrishna #SanatanDharma #DharmaKatha #KarmaYoga",
     ask="कमेंट में लिखें: जय श्री कृष्ण", pinned="कौन-सा काम आज पूरे मन से करोगे? कमेंट में लिखो, और ऐसी कथाओं के लिए Follow करो 🙏", coverTime=round(at(0, 4), 2))
 P["checks"] = {}; P["approvals"] = dict(script=True, sheets=False)
