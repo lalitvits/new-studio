@@ -65,10 +65,7 @@ shot(3, 7, "medium", "drift", [AR(x=-0.3, view="three", facing=1, expr="thinking
      path=[dict(x=0, y=-300, z=1.5), dict(at=0.2, x=10, y=-300, z=1.65, dur=d8 - 0.2)], action="abhyas + vairagya appear", visual="abhyas vairagya")
 # 9 Krishna smiles: daily dhyan
 shot(4, 0, "closeup", "dolly-in", [KR(x=0.15, view="front", expr="happy", arm="down", held="flute")], calm=1,
-     path=[dict(x=cx(0.15), y=-345, z=2.7), dict(at=0.1, z=3.0, dur=1.6)], petals=0.3, action="roz thoda dhyan", visual="dhyan")
-# 10 Arjun listens and nods
-shot(4, 3, "medium", "drift", [AR(x=-0.3, view="three", facing=1, expr="thinking", arm="down"), KR(x=0.34, view="three", facing=-1, expr="happy", held="flute")], calm=1,
-     path=[dict(x=0, y=-300, z=1.5), dict(at=0.2, x=10, y=-300, z=1.65, dur=1.9)], action="jo bas mein nahin, chhod do", visual="chhod do")
+     path=[dict(x=cx(0.15), y=-345, z=2.7), dict(at=0.1, z=3.1, dur=2.8)], petals=0.3, action="roz thoda dhyan, chhod do", visual="dhyan")
 # 11 Arjun's deep breath: peaceful, golden
 shot(5, 0, "closeup", "dolly-in", [AR(x=-0.15, view="front", expr="serene", arm="down")], wipe="whip", calm=1,
      path=[dict(x=cx(-0.15), y=-360, z=2.7), dict(at=0.1, z=3.0, dur=2.4)], action="deep breath, peace", visual="shaant arjun")

@@ -1298,7 +1298,7 @@
    },
    "sign": "",
    "signX": -0.48,
-   "action": "roz thoda dhyan",
+   "action": "roz thoda dhyan, chhod do",
    "visual": "dhyan",
    "fg": "",
    "bg": "",
@@ -1312,75 +1312,14 @@
     },
     {
      "at": 0.1,
-     "z": 3.0,
-     "dur": 1.6
+     "z": 3.1,
+     "dur": 2.8
     }
    ],
    "petals": 0.3
   },
   {
    "id": "s10",
-   "trigger": {
-    "line": 4,
-    "word": 3
-   },
-   "offset": 0,
-   "place": "storm",
-   "angle": "medium",
-   "move": "drift",
-   "chars": [
-    {
-     "id": "c_arjun",
-     "x": -0.3,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "thinking",
-     "arm": "down",
-     "held": "none",
-     "look": 0,
-     "facing": 1
-    },
-    {
-     "id": "c_krishna",
-     "x": 0.34,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "happy",
-     "arm": "down",
-     "held": "flute",
-     "look": 0,
-     "facing": -1
-    }
-   ],
-   "prop": {
-    "kind": "none",
-    "text": ""
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "jo bas mein nahin, chhod do",
-   "visual": "chhod do",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "calm": 1,
-   "path": [
-    {
-     "x": 0,
-     "y": -300,
-     "z": 1.5
-    },
-    {
-     "at": 0.2,
-     "x": 10,
-     "y": -300,
-     "z": 1.65,
-     "dur": 1.9
-    }
-   ]
-  },
-  {
-   "id": "s11",
    "trigger": {
     "line": 5,
     "word": 0
@@ -1428,7 +1367,7 @@
    ]
   },
   {
-   "id": "s12",
+   "id": "s11",
    "trigger": {
     "line": 5,
     "word": 4
@@ -1490,7 +1429,7 @@
    ]
   },
   {
-   "id": "s13",
+   "id": "s12",
    "trigger": {
     "line": 6,
     "word": 0
@@ -1552,7 +1491,7 @@
    ]
   },
   {
-   "id": "s14",
+   "id": "s13",
    "trigger": {
     "line": 6,
     "word": 7
@@ -1613,7 +1552,7 @@
    ]
   },
   {
-   "id": "s15",
+   "id": "s14",
    "trigger": {
     "line": 6,
     "word": 9
