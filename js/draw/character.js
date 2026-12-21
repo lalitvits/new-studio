@@ -8,6 +8,7 @@ const BODY = {
   round: { sw: 30, hw: 36, leg: 27, torso: 31, belly: true },
   tall: { sw: 24, hw: 21, leg: 36, torso: 31 },
   stocky: { sw: 34, hw: 28, leg: 26, torso: 30 },
+  warrior: { sw: 33, hw: 25, leg: 36, torso: 33 },
 };
 
 export const has = (c, a) => String(c.accessory || '').split('+').includes(a);

@@ -47,21 +47,21 @@
   {
    "id": "c_arjun",
    "name": "Arjun",
-   "brief": "Young warrior prince in the series' cartoon style: warm tan skin, gold kirita crown (no feather), maroon angavastra, cream dhoti, tilak, earrings, armbands; the same round-head style as Krishna",
-   "age": "child",
+   "brief": "Grown warrior: tall, broad-shouldered, moustache, warm tan skin, gold kirita crown, maroon angavastra, cream dhoti, armbands; same cartoon style as Krishna",
+   "age": "adult",
    "eyes": "big",
    "head": "round",
    "locked": false,
    "direction": "",
-   "body": "slim",
-   "height": 1.08,
+   "body": "warrior",
+   "height": 1.0,
    "hair": "bun",
    "skin": "#c98f5e",
    "hairColor": "#1c140f",
    "shirt": "#8e2a2a",
    "pants": "#efe0b8",
    "accent": "#ffc83d",
-   "accessory": "kirita+dhoti+mala+barefoot+earrings",
+   "accessory": "kirita+dhoti+mala+barefoot+earrings+mustache",
    "captionColor": "#ffd9a0"
   }
  ]

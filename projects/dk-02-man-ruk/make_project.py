@@ -37,22 +37,22 @@ CALM_G = dict(warm="#ffb25a", cool="#1f2f6b", coolAmt=0.28, warmAmt=0.85, bloom=
 
 # 1 frame 0: Arjun in the storm, reaching for the glowing gusts with bare hands, exhausted and frustrated
 shot(0, 0, "medium", "drift", [AR(x=-0.15, view="three", facing=1, expr="weary", arm="reach")], grade=STORM_G, bow=True,
-     path=[dict(x=cx(-0.15) + 20, y=-310, z=1.7), dict(at=0.2, x=cx(-0.15) + 50, y=-320, z=2.0, dur=3.8)], action="Arjun grabs at the wind and fails", visual="arjun toofan")
+     path=[dict(x=cx(-0.15) + 20, y=-370, z=1.5), dict(at=0.2, x=cx(-0.15) + 50, y=-380, z=1.75, dur=3.8)], action="Arjun grabs at the wind and fails", visual="arjun toofan")
 # 2 'एक चीज़ से हार गया': close on the exhausted face
 shot(0, 6, "closeup", "dolly-in", [AR(x=-0.15, view="front", expr="weary", arm="down")], grade=STORM_G,
-     path=[dict(x=cx(-0.15), y=-360, z=2.9), dict(at=0.1, z=3.3, dur=1.7)], action="exhausted", visual="haar gaya")
+     path=[dict(x=cx(-0.15), y=-495, z=2.5), dict(at=0.1, z=2.8, dur=1.7)], action="exhausted", visual="haar gaya")
 # 3 holding his head, thought-bubbles spinning around him
 shot(1, 0, "closeup", "dolly-in", [AR(x=-0.15, view="front", expr="scared", arm="head")], grade=STORM_G, wipe="whip", thoughts=True, thoughtX=cx(-0.15), thoughtY=-360, thoughtS=0.42,
-     path=[dict(x=cx(-0.15), y=-360, z=2.7), dict(at=0.1, z=3.0, dur=2.4)], action="chanchal man: thoughts spin", visual="man chanchal")
+     path=[dict(x=cx(-0.15), y=-495, z=2.35), dict(at=0.1, z=2.6, dur=2.4)], action="chanchal man: thoughts spin", visual="man chanchal")
 # 4 Krishna listens calmly
 shot(1, 5, "reaction", "dolly-in", [KR(x=0.3, view="front", expr="neutral", arm="down", held="flute")], grade=STORM_G, calm=0.05,
      path=[dict(x=cx(0.3), y=-345, z=2.8), dict(at=0.1, z=3.1, dur=2.4)], action="Krishna listens, calm", visual="hawa mutthi")
 # 5 'हमारा भी यही हाल': Arjun, hands on head, bubbles
-shot(2, 0, "medium", "drift", [AR(x=-0.2, view="front", expr="weary", arm="head")], grade=STORM_G, thoughts=True, thoughtX=cx(-0.2), thoughtY=-330, thoughtS=0.62,
-     path=[dict(x=cx(-0.2), y=-310, z=1.9), dict(at=0.2, x=cx(-0.2) + 20, z=2.1, dur=1.8)], action="hamara bhi yahi haal", visual="hamara haal")
+shot(2, 0, "medium", "drift", [AR(x=-0.2, view="front", expr="weary", arm="head")], grade=STORM_G, thoughts=True, thoughtX=cx(-0.2), thoughtY=-420, thoughtS=0.62,
+     path=[dict(x=cx(-0.2), y=-370, z=1.7), dict(at=0.2, x=cx(-0.2) + 20, z=1.9, dur=1.8)], action="hamara bhi yahi haal", visual="hamara haal")
 # 6 'overthinking!': tight, bubbles everywhere
 shot(2, 5, "closeup", "dolly-in", [AR(x=-0.2, view="front", expr="shocked", arm="head")], grade=STORM_G, thoughts=True, thoughtX=cx(-0.2), thoughtY=-360, thoughtS=0.46,
-     path=[dict(x=cx(-0.2), y=-360, z=2.9), dict(at=0.1, z=3.4, dur=2.2)], action="overthinking", visual="overthinking")
+     path=[dict(x=cx(-0.2), y=-495, z=2.5), dict(at=0.1, z=2.9, dur=2.2)], action="overthinking", visual="overthinking")
 # 7 Krishna raises his hand: the storm starts to calm, warm light comes in
 d7 = round(at(3, 7) - at(3, 0), 2)
 shot(3, 0, "low", "drift", [KR(x=0.1, view="front", expr="happy", arm="abhay", held="flute")], wipe="whip", grade=STORM_G,
@@ -62,22 +62,22 @@ shot(3, 0, "low", "drift", [KR(x=0.1, view="front", expr="happy", arm="abhay", h
 d8 = round(at(4, 0) - at(3, 7), 2)
 shot(3, 7, "medium", "drift", [AR(x=-0.3, view="three", facing=1, expr="thinking", arm="down"), KR(x=0.32, view="three", facing=-1, expr="happy", arm="abhay", held="flute")],
      calmAnim=dict(**{"from": 0}, dur=d8, to=0.15, base=0.85),
-     path=[dict(x=0, y=-300, z=1.5), dict(at=0.2, x=10, y=-300, z=1.65, dur=d8 - 0.2)], action="abhyas + vairagya appear", visual="abhyas vairagya")
+     path=[dict(x=0, y=-340, z=1.4), dict(at=0.2, x=10, y=-340, z=1.55, dur=d8 - 0.2)], action="abhyas + vairagya appear", visual="abhyas vairagya")
 # 9 Krishna smiles: daily dhyan
 shot(4, 0, "closeup", "dolly-in", [KR(x=0.15, view="front", expr="happy", arm="down", held="flute")], calm=1,
      path=[dict(x=cx(0.15), y=-345, z=2.7), dict(at=0.1, z=3.1, dur=2.8)], petals=0.3, action="roz thoda dhyan, chhod do", visual="dhyan")
 # 11 Arjun's deep breath: peaceful, golden
 shot(5, 0, "closeup", "dolly-in", [AR(x=-0.15, view="front", expr="serene", arm="down")], wipe="whip", calm=1,
-     path=[dict(x=cx(-0.15), y=-360, z=2.7), dict(at=0.1, z=3.0, dur=2.4)], action="deep breath, peace", visual="shaant arjun")
+     path=[dict(x=cx(-0.15), y=-495, z=2.7), dict(at=0.1, z=3.0, dur=2.4)], action="deep breath, peace", visual="shaant arjun")
 # 12 wide pull-out at dawn
 shot(5, 4, "wide", "pull-out", [AR(x=-0.32, view="three", facing=1, expr="serene"), KR(x=0.25, view="three", facing=-1, expr="happy", held="flute")], calm=1, petals=0.8,
-     path=[dict(x=-20, y=-300, z=1.3), dict(at=0.2, x=0, y=-330, z=0.95, dur=2.4)], action="pull out, dawn", visual="chhoti koshish")
+     path=[dict(x=-20, y=-320, z=1.2), dict(at=0.2, x=0, y=-340, z=0.9, dur=2.4)], action="pull out, dawn", visual="chhoti koshish")
 # 13 follow ask: both calm
 shot(6, 0, "medium", "drift", [AR(x=-0.3, view="three", facing=1, expr="happy"), KR(x=0.32, view="three", facing=-1, expr="happy", held="flute")], calm=1, petals=1.0,
-     path=[dict(x=0, y=-300, z=1.5), dict(at=0.2, x=10, y=-300, z=1.65, dur=2.0)], action="follow karo", visual="follow")
+     path=[dict(x=0, y=-340, z=1.4), dict(at=0.2, x=10, y=-340, z=1.55, dur=2.0)], action="follow karo", visual="follow")
 # 14 Arjun folds his hands: Jai Shri Krishna
 shot(6, 7, "medium", "drift", [AR(x=-0.2, view="front", expr="serene", arm="pranam"), KR(x=0.4, view="three", facing=-1, expr="happy", held="flute")], calm=1, petals=1.0,
-     path=[dict(x=20, y=-300, z=1.6), dict(at=0.2, x=20, y=-300, z=1.75, dur=1.4)], action="jai shri krishna", visual="jai shri krishna")
+     path=[dict(x=20, y=-350, z=1.5), dict(at=0.2, x=20, y=-350, z=1.65, dur=1.4)], action="jai shri krishna", visual="jai shri krishna")
 # 15 the verse card
 card_off = round(end_t - at(6, 9) + 0.75, 2)
 shot(6, 9, "medium", "drift", [], place="verse", offset=card_off, action="Gita 6.35", visual="")
