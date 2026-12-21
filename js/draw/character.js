@@ -60,6 +60,8 @@ function armTargets(P, arm, t, side) {
     case 'chin': return side > 0 ? { x: 9, y: P.headY + P.headR * 1.5 } : { x: -(P.hw / 2 + 3), y: P.hipY - 1 };
     case 'flute': return side > 0 ? { x: 10, y: P.headY + P.headR * 0.78 + Math.sin(t * 5) * 0.5 } : { x: -3.5, y: P.headY + P.headR * 0.95 };
     case 'eat': return side > 0 ? { x: 12, y: P.headY + P.headR * 0.7 } : down;
+    case 'reach': return { x: side * (P.sw / 2 + 32 + Math.sin(t * 6 + side) * 4), y: P.shoulderY - 6 + Math.sin(t * 7 + side * 2) * 8 };
+    case 'abhay': return side > 0 ? { x: P.sw / 2 + 12, y: P.headY + P.headR * 0.25 + Math.sin(t * 2) * 0.8 } : down;
     case 'pranam': return { x: side * 1.3, y: chestY - 5 };
     case 'plant': return side > 0 ? { x: P.sw / 2 + 16, y: P.hipY + 4 } : down;
     case 'give': return side > 0 ? { x: P.sw / 2 + 19, y: chestY + 4 } : down;
@@ -92,6 +94,8 @@ const EXPR = {
   scared: { brow: 4, browIn: -2.5, eye: 1.3, pupil: 0.6, mouth: 'wavy', curve: 0, sweat: true },
   thinking: { brow: 1, browOne: true, eye: 0.9, mouth: 'side', curve: -0.1, lookX: 1.5, lookY: -2 },
   laugh: { brow: 3, browIn: 0, eye: 0, mouth: 'open', curve: 1 },
+  weary: { brow: 1.5, browIn: -3.5, eye: 0.6, mouth: 'frown', curve: -0.4, lookY: 1.8 },
+  serene: { brow: 1.5, browIn: 0, eye: 0.3, mouth: 'smile', curve: 0.55 },
 };
 
 function drawHair(ctx, c, r, turn, back, front, ink, lw) {
@@ -506,6 +510,7 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
   }
   if (!back) headBefore(ctx, c, r, turn, ink, lw);
   if (has(c, 'mukut')) mukut(ctx, r, turn, back, ink, lw, t);
+  if (has(c, 'kirita')) mukut(ctx, r, turn, back, ink, lw, t, false);
   if (!back) headAfter(ctx, c, r, turn, ink, lw);
   ctx.restore();
 
@@ -556,17 +561,19 @@ function headAfter(ctx, c, r, turn, ink, lw) {
 }
 
 // Krishna's gold crown with a peacock feather (mor-pankh); sits on top of the head, feather sways a little.
-function mukut(ctx, r, turn, back, ink, lw, t) {
+function mukut(ctx, r, turn, back, ink, lw, t, feather = true) {
   const sx = -turn * 2.5 + (turn > 0.7 ? -2 : 0);
   ctx.save(); ctx.translate(sx, 0);
   const sway = Math.sin(t * 1.7) * 2.2;
   // feather: stalk + eye
+  if (feather) {
   ctx.strokeStyle = '#2f6b3a'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(r * 0.1, -r * 1.05); ctx.quadraticCurveTo(r * 0.6 + sway, -r * 1.55, r * 0.5 + sway * 1.5, -r * 2.05); ctx.stroke();
   ctx.save(); ctx.translate(r * 0.5 + sway * 1.5, -r * 2.15); ctx.rotate(0.35 + sway * 0.03);
   ctx.fillStyle = '#2e8a8f'; ctx.beginPath(); ctx.ellipse(0, 0, 5.4, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = lw * 0.9; ctx.strokeStyle = ink; ctx.stroke();
   ctx.fillStyle = '#1f5f8b'; ctx.beginPath(); ctx.ellipse(0, 0.5, 3.4, 5.6, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#ffc83d'; ctx.beginPath(); ctx.ellipse(0, 1, 1.9, 3, 0, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
+  }
   // crown band with three points
   const b = new Path2D();
   b.moveTo(-r * 0.78, -r * 0.5); b.lineTo(-r * 0.7, -r * 0.98); b.lineTo(-r * 0.38, -r * 0.8); b.lineTo(-r * 0.18, -r * 1.2); b.lineTo(r * 0.1, -r * 0.84);
@@ -574,7 +581,7 @@ function mukut(ctx, r, turn, back, ink, lw, t) {
   b.quadraticCurveTo(0, -r * 0.62, -r * 0.78, -r * 0.5); b.closePath();
   const g = ctx.createLinearGradient(0, -r * 1.2, 0, -r * 0.5); g.addColorStop(0, '#fff0a8'); g.addColorStop(1, '#e0a010');
   ctx.fillStyle = g; ctx.fill(b); ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke(b);
-  if (!back) { ctx.fillStyle = '#d9480f'; for (const k of [-0.45, 0, 0.45]) { ctx.beginPath(); ctx.arc(k * r, -r * 0.68, 1.9, 0, Math.PI * 2); ctx.fill(); } }
+  if (!back) { ctx.fillStyle = feather ? '#d9480f' : '#c1121f'; for (const k of [-0.45, 0, 0.45]) { ctx.beginPath(); ctx.arc(k * r, -r * 0.68, 1.9, 0, Math.PI * 2); ctx.fill(); } }
   ctx.restore();
 }
 

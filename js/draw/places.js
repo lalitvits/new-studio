@@ -1295,9 +1295,106 @@ function banyan(ctx, layer, t, o) {
   }
 }
 
-const PLACES = { banyan, dining, room, door, street, shop, office, house, village, carside, underpass, carflood, kitchen, flat, lift, shaft, coolerroom };
-const WITH_OVER = new Set(['banyan', 'village', 'carside', 'underpass', 'carflood', 'kitchen', 'flat', 'lift', 'coolerroom', 'dining']);
-const WITH_FAR = new Set(['banyan', 'kitchen', 'flat', 'lift', 'coolerroom', 'dining']);
+// ================= dharma.katha set: Kurukshetra plain in a storm that calms (o.calm 0..1) =================
+const hx2 = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const mixHex = (a, b, k) => { const A = hx2(a), B = hx2(b); return `rgb(${Math.round(A[0] + (B[0] - A[0]) * k)},${Math.round(A[1] + (B[1] - A[1]) * k)},${Math.round(A[2] + (B[2] - A[2]) * k)})`; };
+export const STORM = { bowX: -430, wheelX: 560 };
+
+function windRibbon(ctx, t, i, calm, y0, amp, alpha, w) {
+  const spd = (1.6 + hash(i) * 1.4) * (1 - calm * 0.85), ph = hash(i + 9) * 6.28, f = 0.0042 + hash(i + 3) * 0.003;
+  ctx.beginPath();
+  for (let x = -1700; x <= 1700; x += 34) { const yy = y0 + Math.sin(x * f - t * spd + ph) * amp * (1 - calm * 0.7) + Math.sin(x * f * 2.3 - t * spd * 1.4) * amp * 0.3; x === -1700 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy); }
+  ctx.lineWidth = w; ctx.strokeStyle = `rgba(190,235,255,${alpha * Math.pow(1 - calm, 1.3)})`; ctx.stroke();
+}
+
+function storm(ctx, layer, t, o) {
+  const calm = clamp01(o.calm || 0);
+  if (layer === 'far') {
+    const g = ctx.createLinearGradient(0, -3200, 0, -400);
+    g.addColorStop(0, mixHex('#141c3a', '#f6a85c', calm)); g.addColorStop(0.5, mixHex('#3b4c7a', '#ffd9a0', calm)); g.addColorStop(1, mixHex('#8696b8', '#fff3d6', calm));
+    ctx.fillStyle = g; ctx.fillRect(-3400, -3200, 6800, 2900);
+    // rising sun glow as the mind settles
+    const sx = 600, sy = lerpN(-700, -1500, calm), a = 0.15 + calm * 0.85;
+    const gl = ctx.createRadialGradient(sx, sy, 20, sx, sy, 1000); gl.addColorStop(0, `rgba(255,240,180,${a})`); gl.addColorStop(0.35, `rgba(255,205,120,${a * 0.45})`); gl.addColorStop(1, 'rgba(255,200,100,0)'); ctx.fillStyle = gl; ctx.fillRect(sx - 1000, sy - 1000, 2000, 2000);
+    // swirling storm clouds
+    const ca = (1 - calm * 0.92);
+    if (ca > 0.02) for (let i = 0; i < 9; i++) {
+      const a2 = t * (0.25 + hash(i) * 0.2) * (1 - calm * 0.8) + i * 0.7, cx = Math.cos(a2) * (700 + hash(i + 2) * 700), cy = -1500 - i * 70 + Math.sin(a2 * 1.3) * 120;
+      ctx.beginPath(); ctx.ellipse(cx, cy, 460 + hash(i + 5) * 220, 110 + hash(i) * 40, Math.sin(a2) * 0.12, 0, 7); ctx.fillStyle = `rgba(${40 + i * 6},${52 + i * 6},${86 + i * 6},${0.55 * ca})`; ctx.fill();
+    }
+    for (const [c0, c1, base, amp, ph] of [['#2a3358', '#c79a78', -560, 190, 0.8], ['#222b4c', '#a9805f', -420, 130, 2.4]]) {
+      ctx.beginPath(); ctx.moveTo(-3400, 0); for (let x = -3400; x <= 3400; x += 100) ctx.lineTo(x, base - amp * (0.5 + 0.5 * Math.sin(x * 0.0019 + ph))); ctx.lineTo(3400, 0); ctx.closePath(); ctx.fillStyle = mixHex(c0, c1, calm); ctx.fill();
+    }
+  } else if (layer === 'bg') {
+    ctx.fillStyle = mixHex('#3a3552', '#b78a5a', calm); ctx.fillRect(-3000, -300, 6000, 320);
+    // bare tree, its branches whipped by the wind
+    ctx.save(); ctx.translate(-900, -280); ctx.strokeStyle = mixHex('#1c1626', '#5b3a21', calm); ctx.lineCap = 'round';
+    const lean = Math.sin(t * 3.2) * 0.05 * (1 - calm) + (1 - calm) * 0.1;
+    const br = (x, y, len, ang, w, d) => { const e = [x + Math.cos(ang + lean) * len, y + Math.sin(ang + lean) * len]; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(e[0], e[1]); ctx.stroke(); if (d > 0) { br(e[0], e[1], len * 0.72, ang - 0.5 + Math.sin(t * 2 + d) * 0.05 * (1 - calm), w * 0.65, d - 1); br(e[0], e[1], len * 0.7, ang + 0.45 + Math.sin(t * 2.3 + d) * 0.05 * (1 - calm), w * 0.65, d - 1); } };
+    br(0, 280, 170, -Math.PI / 2, 26, 4);
+    if (calm > 0.5) { ctx.fillStyle = `rgba(255,200,90,${(calm - 0.5) * 1.6})`; for (let i = 0; i < 14; i++) { ctx.beginPath(); ctx.arc(-160 + hash(i) * 320, -120 - hash(i + 3) * 260, 9, 0, 7); ctx.fill(); } }
+    ctx.restore();
+    // the chariot: wheel, axle and a banner on a pole
+    ctx.save(); ctx.translate(STORM.wheelX, -40);
+    const wc = mixHex('#2c2438', '#8a5a34', calm * 0.9);
+    ctx.fillStyle = wc; ctx.strokeStyle = INK; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(0, -170, 190, 0, 7); ctx.lineWidth = 26; ctx.strokeStyle = wc; ctx.stroke(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(0, -170, 203, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(0, -170, 177, 0, 7); ctx.stroke();
+    ctx.strokeStyle = wc; ctx.lineWidth = 14; for (let i = 0; i < 8; i++) { ctx.save(); ctx.translate(0, -170); ctx.rotate(i * Math.PI / 4 + 0.2); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -180); ctx.stroke(); ctx.restore(); }
+    ctx.beginPath(); ctx.arc(0, -170, 34, 0, 7); ctx.fillStyle = '#d9a441'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.strokeStyle = INK; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(-40, -170); ctx.lineTo(-40, -700); ctx.stroke();
+    const fl = Math.sin(t * 9) * 24 * (1 - calm) + Math.sin(t * 2) * 6;
+    ctx.beginPath(); ctx.moveTo(-40, -700); ctx.quadraticCurveTo(-120 + fl, -690 - fl * 0.4, -220 + fl * 1.8, -650); ctx.quadraticCurveTo(-130 + fl, -620, -40, -590); ctx.closePath(); ctx.fillStyle = '#e8590c'; ctx.fill(); ctx.lineWidth = 5; ctx.stroke();
+    ctx.restore();
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 9; i++) { ctx.shadowColor = 'rgba(160,220,255,0.6)'; ctx.shadowBlur = 8; windRibbon(ctx, t, i, calm, -760 + i * 80, 60 + hash(i) * 70, 0.3, 4 + hash(i + 1) * 4); }
+    ctx.shadowBlur = 0; ctx.restore();
+  } else if (layer === 'mid') {
+    const gg = ctx.createLinearGradient(0, -40, 0, 1300); gg.addColorStop(0, mixHex('#4a4258', '#d9a96a', calm)); gg.addColorStop(0.2, mixHex('#3b344a', '#c6945a', calm)); gg.addColorStop(1, mixHex('#2c2638', '#8a6a3a', calm)); ctx.fillStyle = gg; ctx.fillRect(-3000, -40, 6000, 1700);
+    ctx.fillStyle = 'rgba(20,10,30,0.25)'; ctx.fillRect(-3000, -40, 6000, 10);
+    ctx.strokeStyle = 'rgba(30,18,10,0.4)'; ctx.lineWidth = 3; for (let i = 0; i < 16; i++) { const x = -1500 + i * 190 + hash(i) * 60, y = 60 + hash(i + 2) * 260; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 40, y + 12); ctx.lineTo(x + 25, y + 34); ctx.stroke(); }
+    for (const [rx, ry, rr] of [[-1000, 40, 70], [250, 22, 46], [620, 60, 60], [-300, 70, 34]]) { ctx.beginPath(); ctx.ellipse(rx, ry, rr, rr * 0.55, 0, 0, 7); ctx.fillStyle = mixHex('#5a5068', '#a89478', calm); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); }
+    // Gandiva, set down on the ground
+    ctx.save(); ctx.translate(STORM.bowX, 40); ctx.rotate(-0.12);
+    ctx.beginPath(); ctx.arc(0, -10, 150, Math.PI * 1.15, Math.PI * 1.85); ctx.lineWidth = 16; ctx.strokeStyle = '#6b4423'; ctx.stroke(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-135, -62); ctx.lineTo(135, -62); ctx.lineWidth = 3; ctx.strokeStyle = '#e8dcc0'; ctx.stroke(); ctx.restore();
+    // dry grass bending hard in the wind
+    for (let i = 0; i < 34; i++) { const gx = -1500 + i * 90 + hash(i) * 40, lean = (28 + Math.sin(t * 6 + i) * 14) * (1 - calm) + Math.sin(t * 1.5 + i) * 5; ctx.strokeStyle = mixHex('#6b5a3a', '#7f9a46', calm); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(gx, 40); ctx.quadraticCurveTo(gx + lean * 0.3, 0, gx + lean, -34 - hash(i + 5) * 22); ctx.stroke(); }
+  } else if (layer === 'over') {
+    const wa = 1 - calm * 0.85;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 3; i++) { ctx.shadowColor = 'rgba(160,220,255,0.8)'; ctx.shadowBlur = 10 * wa; windRibbon(ctx, t, i + 30, calm, -980 + i * 560, 70 + hash(i) * 60, 0.26, 4); }   // a few thin gusts in front
+    ctx.shadowBlur = 0; ctx.restore();
+    // leaves and dust streaking past
+    const n = 18;
+    for (let i = 0; i < n; i++) { const sp = (260 + hash(i) * 380) * (1 - calm * 0.9) + 14; const x = -1300 + ((hash(i + 1) * 2600 + t * sp) % 2600), y = -1000 + hash(i + 5) * 1000 + Math.sin(t * 3 + i) * 50 * wa; ctx.save(); ctx.translate(x, y); ctx.rotate(t * (2 + hash(i) * 3) + i); ctx.beginPath(); ctx.ellipse(0, 0, 18, 8, 0, 0, 7); ctx.fillStyle = i % 3 ? '#8a6a3a' : '#6f8a3a'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); }
+    if (calm > 0.05) { // calm: golden light shafts + slow motes
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; const lg = ctx.createRadialGradient(600, -1400, 50, 600, -1400, 2200); lg.addColorStop(0, `rgba(255,205,120,${0.28 * calm})`); lg.addColorStop(1, 'rgba(255,205,120,0)'); ctx.fillStyle = lg; ctx.fillRect(-2600, -3000, 5200, 4000);
+      for (let i = 0; i < 26; i++) { const x = -1100 + hash(i) * 2200 + Math.sin(t * 0.6 + i) * 40, y = -1100 + ((hash(i + 3) * 1100 - t * (20 + hash(i) * 20)) % 1100 + 1100) % 1100; ctx.fillStyle = `rgba(255,236,160,${calm * (0.4 + 0.4 * Math.sin(t * 2 + i))})`; ctx.beginPath(); ctx.arc(x, y, 5 + hash(i + 6) * 5, 0, 7); ctx.fill(); }
+      ctx.restore();
+    }
+    // chaotic thought-bubbles orbiting a head (o.thoughts = anchor x)
+    if (o.thoughts !== undefined && o.thoughts !== null && o.thoughts !== false) {
+      const ax = o.thoughtX || 0, ay = o.thoughtY ?? -340, k = clamp01(o.thoughtK ?? 1), ts = o.thoughtS || 1;
+      const glyph = ['?', '!', '…', '?!', '✕', '?'];
+      for (let i = 0; i < 10; i++) {
+        const sp = (1.1 + hash(i) * 1.5) * (i % 2 ? 1 : -1), a = t * sp + i * 0.63, rad = (230 + hash(i + 3) * 130 + Math.sin(t * 2 + i) * 30) * (0.4 + 0.6 * k) * ts, r = (34 + hash(i + 5) * 26) * k * Math.max(ts, 0.6);
+        const x = ax + Math.cos(a) * rad * 1.15, y = ay + Math.sin(a) * rad * 0.75;
+        const gl = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, 2, x, y, r); gl.addColorStop(0, 'rgba(255,255,255,0.95)'); gl.addColorStop(0.5, i % 2 ? 'rgba(170,150,255,0.7)' : 'rgba(120,210,255,0.7)'); gl.addColorStop(1, 'rgba(110,90,200,0.55)');
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = gl; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(30,20,60,0.8)'; ctx.stroke();
+        ctx.fillStyle = '#2b1a50'; ctx.font = `900 ${Math.round(r * 1.1)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(glyph[i % glyph.length], x, y + 2);
+      }
+    }
+    // the two words of the formula, glowing (o.words = 0..1)
+  } else if (layer === 'fg') {
+    const wa = 1 - calm * 0.85;
+    ctx.strokeStyle = `rgba(210,240,255,${0.35 * wa})`; ctx.lineWidth = 10; for (let i = 0; i < 3; i++) windRibbon(ctx, t + 3, i + 20, calm, 200 + i * 90, 90, 0.4, 12);
+    for (let i = 0; i < 5; i++) { const x = -900 + ((hash(i + 40) * 1800 + t * 700 * wa + 60 * i) % 1800) , y = 150 + hash(i + 41) * 260; ctx.save(); ctx.translate(x, y); ctx.rotate(t * 4 + i); ctx.beginPath(); ctx.ellipse(0, 0, 40, 18, 0, 0, 7); ctx.fillStyle = '#7a5a30'; ctx.fill(); ctx.restore(); }
+  }
+}
+
+const PLACES = { banyan, storm, dining, room, door, street, shop, office, house, village, carside, underpass, carflood, kitchen, flat, lift, shaft, coolerroom };
+const WITH_OVER = new Set(['banyan', 'storm', 'village', 'carside', 'underpass', 'carflood', 'kitchen', 'flat', 'lift', 'coolerroom', 'dining']);
+const WITH_FAR = new Set(['banyan', 'storm', 'kitchen', 'flat', 'lift', 'coolerroom', 'dining']);
 export const hasFar = (place) => WITH_FAR.has(place);
 export function drawPlace(ctx, place, layer, t, o = {}) {
   if (layer === 'over' && !WITH_OVER.has(place)) return;

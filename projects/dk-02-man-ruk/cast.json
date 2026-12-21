@@ -1,0 +1,68 @@
+{
+ "series": {
+  "name": "dharma.katha",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "KRISHNA": "#ffffff",
+   "SUTRADHAR": "#ffffff",
+   "NARRATOR": "#ffffff"
+  },
+  "shake": 0.16
+ },
+ "characters": [
+  {
+   "age": "child",
+   "eyes": "big",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "id": "c_krishna",
+   "name": "Krishna",
+   "brief": "Gentle, smiling child teacher; mor-pankh crown, bansuri, peetambar dhoti, soft blue-grey skin",
+   "body": "slim",
+   "height": 1,
+   "hair": "bun",
+   "skin": "#86a8d1",
+   "hairColor": "#1c140f",
+   "shirt": "#86a8d1",
+   "pants": "#f4c430",
+   "accent": "#e8590c",
+   "accessory": "mukut+dhoti+mala+barefoot+curls+tilak+earrings+armband",
+   "captionColor": "#ffffff"
+  },
+  {
+   "id": "c_arjun",
+   "name": "Arjun",
+   "brief": "Young warrior prince in the series' cartoon style: warm tan skin, gold kirita crown (no feather), maroon angavastra, cream dhoti, tilak, earrings, armbands; the same round-head style as Krishna",
+   "age": "child",
+   "eyes": "big",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "body": "slim",
+   "height": 1.08,
+   "hair": "bun",
+   "skin": "#c98f5e",
+   "hairColor": "#1c140f",
+   "shirt": "#8e2a2a",
+   "pants": "#efe0b8",
+   "accent": "#ffc83d",
+   "accessory": "kirita+dhoti+mala+barefoot+earrings",
+   "captionColor": "#ffd9a0"
+  }
+ ]
+}

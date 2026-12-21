@@ -272,7 +272,8 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
     gas: s.gasmeter ? meterAt(p, t) / 100 : (s.gasLevel || 0), doorOpen: s.doorAt === undefined ? true : lt - s.doorAt, dark: s.dark, leak: s.leak ?? true, fanOn: s.fanOn, windowsOpen: s.windowsOpen,
     floorText: s.floorCount ? String(Math.min(s.floorCount[1], s.floorCount[0] + Math.floor(Math.max(0, lt) / (s.floorCount[2] || 1)))) : s.floorText, lightOff: s.lightOff, flicker: since('flicker'), fanOff: s.fanOff, heat: s.heatmeter ? meterAt(p, t) / 100 : (s.heat || 0), doorGap: s.doorGap === undefined ? 0 : clamp((lt - s.doorGap) / 0.8, 0, 1) * 0.6, alarmOn: s.alarmOn,
     shock: s.shockmeter ? meterAt(p, t) / 100 : (s.shock || 0), mcbOff: since('mcb'), wet: s.wet, blast: since('blast'), doorsLevel: s.doorsLevel, airflow: s.airflow, o2: s.o2meter ? meterAt(p, t) / 100 : undefined, glassX: s.glassX, spoon: s.spoon,
-    grow: s.growAnim ? clamp((lt - s.growAnim.from) / s.growAnim.dur, 0, 1) * (s.growAnim.to ?? 1) + (s.growAnim.base || 0) : (s.grow || 0), sprout: s.sproutAnim ? clamp((lt - s.sproutAnim.from) / s.sproutAnim.dur, 0, 1) : (s.sprout || 0), planted: s.planted, seedDown: s.seedDown, petals: s.petals, fireflies: s.fireflies, gada: s.gada };
+    grow: s.growAnim ? clamp((lt - s.growAnim.from) / s.growAnim.dur, 0, 1) * (s.growAnim.to ?? 1) + (s.growAnim.base || 0) : (s.grow || 0), sprout: s.sproutAnim ? clamp((lt - s.sproutAnim.from) / s.sproutAnim.dur, 0, 1) : (s.sprout || 0), planted: s.planted, seedDown: s.seedDown, petals: s.petals, fireflies: s.fireflies, gada: s.gada,
+    calm: s.calmAnim ? ease.inOut(clamp((lt - s.calmAnim.from) / s.calmAnim.dur, 0, 1)) * (s.calmAnim.to ?? 1) + (s.calmAnim.base || 0) : (s.calm || 0), thoughts: s.thoughts, thoughtX: s.thoughtX, thoughtY: s.thoughtY, thoughtS: s.thoughtS, thoughtK: s.thoughts ? ease.out(clamp(lt / 0.8, 0, 1)) : 1 };
   if (fireD !== null) po.fire = clamp(fireD / 1.2, 0, 1) + (s.fireLevel || 0);
   if (s.carMove) po.carX = (s.carX || 0) + carOffset(s, lt);
   if (s.carMove && po.tumX !== undefined) po.tumX = s.tumX;
@@ -716,7 +717,8 @@ export function drawHud(ctx, p, t, minimal = false) {
     (c.lines || [c.text]).forEach((ln, i, arr) => {
       const y = (i - (arr.length - 1) / 2) * (c.size || 78) * 1.1;
       ctx.lineWidth = 20; ctx.strokeStyle = c.stroke || '#000'; ctx.strokeText(ln, 0, y);
-      ctx.fillStyle = i === arr.length - 1 && c.accent ? c.accent : '#fff'; ctx.fillText(ln, 0, y);
+      if (c.glow) { ctx.save(); ctx.shadowColor = c.glowColor || '#ffe27a'; ctx.shadowBlur = 40 + 14 * Math.sin(t * 4 + i); ctx.fillStyle = '#fff3b0'; ctx.fillText(ln, 0, y); ctx.fillText(ln, 0, y); ctx.restore(); }
+      ctx.fillStyle = i === arr.length - 1 && c.accent ? c.accent : (c.glow ? '#fff3b0' : '#fff'); ctx.fillText(ln, 0, y);
     });
     ctx.restore();
   }
@@ -770,6 +772,20 @@ function whipSmear(ctx, src, amt, dir, t) {
 
 // ---------- colour grade: warm light / cool shade split, bloom, light shafts, dust, vignette ----------
 // p.series.grade = { warm:'#ffb25a', cool:'#2a2f6b', bloom:0.3, shafts:0.1, dust:30, vignette:0.45, sat:1.08 }
+// per-shot grade: sh.grade overrides the series grade; sh.gradeTo = {at, dur, ...values} ramps to new values (hex colours and numbers)
+const hexRgb = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+function gradeFor(base, sh, lt) {
+  const a = { ...base, ...(sh.grade || {}) };
+  if (!sh.gradeTo) return a;
+  const k = ease.inOut(clamp((lt - (sh.gradeTo.at || 0)) / (sh.gradeTo.dur || 1), 0, 1)), out = { ...a };
+  for (const key of Object.keys(sh.gradeTo)) {
+    if (key === 'at' || key === 'dur') continue;
+    const from = a[key], to = sh.gradeTo[key];
+    if (typeof to === 'number') out[key] = lerp(from ?? 0, to, k);
+    else if (typeof to === 'string' && to[0] === '#') { const A = hexRgb(from && from[0] === '#' ? from : to), B = hexRgb(to); out[key] = `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',')})`; }
+  }
+  return out;
+}
 let bloomC = null;
 function colorGrade(ctx, g, t) {
   const cw = ctx.canvas.width, chh = ctx.canvas.height, S = cw / W;
@@ -878,7 +894,10 @@ export function renderFrame(ctx, p, tl, t, opts = {}) {
     drawShot(ctx, p, tl, cur, t, opts, info);
   }
   const curPlace = tl.shots.length ? tl.shots[shotAt(tl, t)].shot.place : '';
-  if (p.series.grade && !['product', 'mascot', 'verse', 'dash'].includes(curPlace)) colorGrade(ctx, p.series.grade, t);
+  if (p.series.grade && !['product', 'mascot', 'verse', 'dash'].includes(curPlace)) {
+    const csh = tl.shots[shotAt(tl, t)], sh = csh.shot;
+    colorGrade(ctx, sh.grade || sh.gradeTo ? gradeFor(p.series.grade, sh, t - csh.start) : p.series.grade, t);
+  }
   ctx.setTransform(S, 0, 0, S, 0, 0);
   // loop: from hud.loopAt the top bar replays from 0, so the last frame matches frame 0 (seamless replay)
   const hudT = p.hud?.loopAt !== undefined && t >= p.hud.loopAt ? t - p.hud.loopAt : t;
