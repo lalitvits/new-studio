@@ -168,7 +168,7 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     }
     const heldText = s.prop.kind === sc.held ? s.prop.text : '';
     const po = pose({
-      view: sc.view, facing, expr: sc.expr, arm: sc.arm, armT: sc.arm === 'down' ? 1 : ease.antic(gestT), held: sc.held || 'none',
+      view: sc.view, facing, expr: sc.expr, arm: sc.arm, armT: sc.arm === 'down' ? 1 : sc.arm === 'pranam' && ch.style ? ease.inOut(clamp((lt - 0.05) / 0.75, 0, 1)) : ease.antic(gestT), held: sc.held || 'none',
       heldText, talk, blink: sc.expr === 'shocked' && lt < 1 ? 0 : life.blink, lookX: sc.lookUpAt !== undefined && lt >= sc.lookUpAt ? lookX * 0.3 : lookX,
       lookY: sc.lookUpAt !== undefined && lt >= sc.lookUpAt ? -1.8 : life.lookY,
       tilt: life.sway * 0.4 + talk * 0.15, lean: moving ? 0.3 : 0,

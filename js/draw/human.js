@@ -75,6 +75,30 @@ function hand(ctx, x, y, ang, side, skin, mode) { // wrist at (x, y), fingers to
   ctx.restore();
 }
 
+// one hand of a namaste: palms pressed together, fingers straight up. Front view: two slim edges that meet on the middle line;
+// three-quarter view: the back of the near hand (s < 0) with the far hand just behind it. (x, y) = wrist, k 0..1 = arms down -> joined.
+function namaste(ctx, x, y, s, k, skin, turn) {
+  const a = s > 0 ? mix(Math.PI, 0, k) : mix(-Math.PI, 0, k);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const line = tone(skin, -0.5), g = ctx.createLinearGradient(-3, 0, 3, 0); g.addColorStop(0, tone(skin, 0.14)); g.addColorStop(1, tone(skin, -0.16));
+  ctx.strokeStyle = line; ctx.lineWidth = 0.28; ctx.fillStyle = g;
+  if (!turn) { // edge of the hand: heel, little finger, the other fingertips stepping up behind it
+    ctx.scale(s, 1); // +x = outside, x = -1.45 is the middle line where the palms touch
+    ctx.beginPath(); ctx.moveTo(-1.45, 0.6); ctx.lineTo(-1.45, -12.3); ctx.quadraticCurveTo(-0.5, -12.6, -0.3, -11.2); ctx.lineTo(0.35, -8.6); ctx.quadraticCurveTo(1.5, -6.4, 1.75, -3.6); ctx.quadraticCurveTo(1.8, -1.2, 1.3, 0.6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.lineWidth = 0.2; ctx.beginPath(); ctx.moveTo(-0.55, -11.4); ctx.quadraticCurveTo(-0.5, -8, -0.1, -5.6); ctx.moveTo(0.35, -8.6); ctx.quadraticCurveTo(0.45, -6.8, 0.75, -5); ctx.stroke();
+    ctx.fillStyle = tone(skin, -0.12); ctx.beginPath(); ctx.moveTo(1.55, -5.6); ctx.quadraticCurveTo(2.6, -6.6, 2.2, -8); ctx.quadraticCurveTo(1.3, -8.6, 0.8, -6.9); ctx.closePath(); ctx.fill(); ctx.stroke(); // thumb behind
+  } else {
+    if (s > 0) ctx.translate(-0.5, -0.35); else ctx.translate(0.2, 0);
+    ctx.rotate(0.1);
+    for (let i = 0; i < 4; i++) { const w = 1.12, fx = -1.75 + i * 1.02, top = [-11.2, -12.6, -12.2, -10.4][3 - i]; ctx.beginPath(); ctx.roundRect(fx - w / 2 + 0.2, top, w, 8.6, w / 2); ctx.fill(); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(-1.5, 0.6); ctx.quadraticCurveTo(-2.5, -2.4, -2.15, -5.6); ctx.lineTo(2.05, -5.6); ctx.quadraticCurveTo(2.2, -2.2, 1.4, 0.6); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-1.5, 0.6); ctx.quadraticCurveTo(-2.5, -2.4, -2.15, -5.6); ctx.moveTo(2.05, -5.6); ctx.quadraticCurveTo(2.2, -2.2, 1.4, 0.6); ctx.stroke();
+    if (s < 0) { ctx.beginPath(); ctx.moveTo(-1.9, -2.2); ctx.quadraticCurveTo(-3.5, -4.4, -3.3, -7.3); ctx.quadraticCurveTo(-2.7, -8.3, -2.2, -7.2); ctx.quadraticCurveTo(-2.2, -5.6, -1.2, -4.2); ctx.closePath(); ctx.fill(); ctx.stroke(); // thumb, toward the chest
+      ctx.lineWidth = 0.18; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(-1.1 + i * 1.02, -5.5, 0.32, 0.3, 2.8); ctx.stroke(); } }
+  }
+  ctx.restore();
+}
+
 function elbow(sx, sy, tx, ty, l1, l2, side, up) {
   let dx = tx - sx, dy = ty - sy, d = Math.hypot(dx, dy); const m = (l1 + l2) * 0.985;
   if (d > m) { tx = sx + (dx / d) * m; ty = sy + (dy / d) * m; dx = tx - sx; dy = ty - sy; d = m; }
@@ -181,11 +205,12 @@ function frontHair(ctx, c, turn, mature) {
 export function drawHuman(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true } = {}) {
   const u = (height * (c.height || 1)) / 100, t = po.t, B = BUILD[c.body] || BUILD.slim, mature = has(c, 'saree') ? 1 : 0;
   const turn = po.view === 'three' ? 0.62 : po.view === 'side' ? 0.8 : 0, f = FACE[po.expr] || FACE.neutral, facing = po.facing || 1;
+  if (po.arm === 'pranam' && (po.armT ?? 1) > 0.6) po = { ...po, blink: 1 };
   const br = Math.sin(t * 1.9) * 0.35, sway = Math.sin(t * 0.8) * 0.35, k = 1 - turn * 0.16, skin = c.skin;
   ctx.save(); ctx.translate(x, y); ctx.scale(u, u);
   if (shadow) { ctx.fillStyle = 'rgba(20,10,20,0.28)'; ctx.beginPath(); ctx.ellipse(0, 0.4, B.hip * 1.25, 2.4, 0, 0, TAU); ctx.fill(); }
   ctx.scale(facing, 1); ctx.lineJoin = 'round';
-  const headX = turn * 1.8 + sway * 0.4, headY = HEAD_Y + br * 0.5, tilt = (po.tilt || 0) * 0.12 + Math.sin(t * 0.9) * 0.015 + (f.wet ? 0.05 : 0);
+  const headX = turn * 1.8 + sway * 0.4, headY = HEAD_Y + br * 0.5, tilt = (po.tilt || 0) * 0.12 + Math.sin(t * 0.9) * 0.015 + (f.wet ? 0.05 : 0) + (po.arm === 'pranam' && turn ? 0.07 : 0);
 
   // ----- hair behind the body -----
   ctx.save(); ctx.translate(headX, headY); ctx.rotate(tilt); ctx.translate(0, 10); ctx.scale(1.12, 1.12); ctx.translate(0, -10);
@@ -239,12 +264,12 @@ export function drawHuman(ctx, c, po, { x = 0, y = 0, height = 720, shadow = tru
   // ----- arms: joints first, drawn in depth order -----
   const seatHand = { x: 0, y: 0 }, L1 = 17.5, L2 = 15.5, T = po.arm, aT = clamp(po.armT ?? 1, 0, 1.1);
   const target = (s, arm) => arm === 'type' ? (s > 0 ? { x: 7.6, y: -72.5 } : { x: 1.8, y: -71 }) : arm === 'head' ? { x: s * 11.5 + turn * (s > 0 ? 1.4 : 0), y: -100 } : arm === 'give' && s > 0 ? { x: 23, y: -71 + Math.sin(t * 2) * 0.6 }
-    : arm === 'pranam' ? { x: s * 1.5 + turn * 3, y: -75.5 } : { x: s * (sh + 1.2) + turn, y: -52.4 + br * 0.3 };
-  const arms = [-1, 1].map((s) => { const a = target(s, 'down'), b = target(s, T), S0 = { x: s * (sh - 2.3), y: SHOULDER_Y + 3.2 }; const r = elbow(S0.x, S0.y, mix(a.x, b.x, aT), mix(a.y, b.y, aT), L1, L2, s, T === 'head'); return { s, S0, ...r }; });
+    : arm === 'pranam' ? { x: s * (turn ? 0.5 : 1.45) + turn * 9, y: -75.5 + Math.sin(t * 1.6) * 0.25 } : { x: s * (sh + 1.2) + turn, y: -52.4 + br * 0.3 };
+  const arms = [-1, 1].map((s) => { const a = target(s, 'down'), b = target(s, T), S0 = { x: s * (sh - 2.3), y: SHOULDER_Y + 3.2 }; const r = elbow(S0.x, S0.y, mix(a.x, b.x, aT), mix(a.y, b.y, aT), T === 'pranam' ? mix(L1, 14.6, aT) : L1, T === 'pranam' ? mix(L2, 13.6, aT) : L2, s, T === 'head'); return { s, S0, ...r }; });
   const drawArm = (a) => {
     const w = a.h, fa = Math.atan2(w.y - a.e.y, w.x - a.e.x);
     const ha = T === 'pranam' ? -Math.PI / 2 + a.s * -0.06 : T === 'head' ? -Math.PI / 2 - a.s * 0.45 : T === 'type' ? (a.s > 0 ? -Math.PI / 2 - 0.5 : -0.5) : T === 'give' && a.s > 0 ? 0.05 : Math.PI / 2 + (fa - Math.PI / 2) * 0.4;
-    if (T !== 'type' || a.s < 0) hand(ctx, w.x, w.y, ha, a.s, tone(skin, a.s > 0 ? -0.1 : 0.02), T === 'pranam' || T === 'give' ? 'flat' : T === 'type' ? 'hold' : 'soft');
+    if (T === 'pranam') { if (a.s > 0 || !turn) namaste(ctx, w.x, w.y, a.s, clamp(aT, 0, 1), skin, turn); } else if (T !== 'type' || a.s < 0) hand(ctx, w.x, w.y, ha, a.s, tone(skin, a.s > 0 ? -0.1 : 0.02), T === 'pranam' || T === 'give' ? 'flat' : T === 'type' ? 'hold' : 'soft');
     limb(ctx, [a.S0, a.e, w], mature ? 6 : 5, 3, skin);
     const cut = mature ? 0.4 : 0.8, qx = (k2) => { const q = 1 - k2, cx = a.e.x * 1.7 - (a.S0.x + w.x) * 0.35, cy = a.e.y * 1.7 - (a.S0.y + w.y) * 0.35; return { x: q * q * a.S0.x + 2 * q * k2 * cx + k2 * k2 * w.x, y: q * q * a.S0.y + 2 * q * k2 * cy + k2 * k2 * w.y }; };
     const end = qx(cut), mid = qx(cut / 2); ctx.fillStyle = a.s < 0 ? tone(topCol, 0.08) : tone(topCol, -0.12); ctx.beginPath(); ctx.arc(a.S0.x, a.S0.y, mature ? 3.75 : 3.45, 0, TAU); ctx.fill(); ctx.strokeStyle = tone(topCol, -0.5); ctx.lineWidth = 0.28; ctx.beginPath(); ctx.arc(a.S0.x, a.S0.y, mature ? 3.75 : 3.45, a.s < 0 ? Math.PI * 0.95 : -Math.PI * 0.62, a.s < 0 ? Math.PI * 1.62 : Math.PI * 0.05); ctx.stroke(); limb(ctx, [a.S0, { x: mid.x * 1.0, y: mid.y }, end], mature ? 7.6 : 7, mature ? 6.8 : 5.4, topCol);
@@ -273,7 +298,7 @@ export function drawHuman(ctx, c, po, { x = 0, y = 0, height = 720, shadow = tru
 
   // ----- phone and arms in front -----
   if (over) {
-    arms.forEach(drawArm);
+    if (T === 'pranam') { [...arms].reverse().forEach(drawArm); if (turn) namaste(ctx, arms[0].h.x, arms[0].h.y, -1, clamp(aT, 0, 1), skin, turn); } else arms.forEach(drawArm);
     if (po.held === 'phone') { // she looks at the screen, we see the back and its light on her
       ctx.save(); ctx.translate(8.2, -78.5); ctx.rotate(0.16);
       ctx.fillStyle = '#1b1e2b'; ctx.beginPath(); ctx.roundRect(-3.3, -6.6, 6.6, 13.2, 1); ctx.fill(); ctx.strokeStyle = 'rgba(170,205,255,0.9)'; ctx.lineWidth = 0.4; ctx.stroke();
@@ -286,4 +311,4 @@ export function drawHuman(ctx, c, po, { x = 0, y = 0, height = 720, shadow = tru
   return { u, P: { headR: 11.8, headY: HEAD_Y }, top: y - 119 * u, headY: y + HEAD_Y * u, headR: 11.8 * u };
 }
 
-export { clamp, mix, TAU, hash, tone, has, FACE, lock, limb, hand, elbow, drawFace };
+export { clamp, mix, TAU, hash, tone, has, FACE, lock, limb, hand, namaste, elbow, drawFace };

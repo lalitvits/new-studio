@@ -1,6 +1,6 @@
 // Heroes of the epics (character.style === 'epic'): the realistic drawing of human.js with crown, armour or bare chest,
 // dhoti, ornaments. accessory 'krishna' or 'arjun' picks the costume. Units and call as in human.js.
-import { clamp, mix, TAU, hash, tone, has, FACE, lock, limb, hand, elbow, drawFace } from './human.js';
+import { clamp, mix, TAU, hash, tone, has, FACE, lock, limb, hand, namaste, elbow, drawFace } from './human.js';
 
 function gold(ctx, x0, x1) {
   const g = ctx.createLinearGradient(x0, 0, x1, 0);
@@ -69,6 +69,7 @@ function dhoti(ctx, c, k, turn, t, wind) {
 }
 
 export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true } = {}) {
+  if (po.arm === 'pranam' && (po.armT ?? 1) > 0.6) po = { ...po, blink: 1 }; // eyes closed in the greeting
   const u = (height * (c.height || 1)) / 100, t = po.t, kr = has(c, 'krishna'), skin = c.skin, facing = po.facing || 1;
   const turn = po.view === 'three' ? 0.62 : po.view === 'side' ? 0.8 : 0, f = FACE[po.expr] || FACE.neutral, k = 1 - turn * 0.12;
   const br = Math.sin(t * 1.8) * 0.4, sway = Math.sin(t * 0.8) * 0.4, wind = po.expr === 'weary' || po.expr === 'scared' ? 1 : 0.15, fl = sway + wind * Math.sin(t * 4.3) * 1.2;
@@ -76,7 +77,7 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
   ctx.save(); ctx.translate(x, y); ctx.scale(u, u);
   if (shadow) { ctx.fillStyle = 'rgba(20,10,20,0.34)'; ctx.beginPath(); ctx.ellipse(2, 0.8, 19, 2.8, 0, 0, TAU); ctx.fill(); }
   ctx.scale(facing, 1); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-  const headX = turn * 1.8 + sway * 0.4, headY = -106.6 + br * 0.5, tilt = (po.tilt || 0) * 0.1 + Math.sin(t * 0.9) * 0.015 + (f.wet ? 0.06 : 0);
+  const headX = turn * 1.8 + sway * 0.4, headY = -106.6 + br * 0.5, tilt = (po.tilt || 0) * 0.1 + Math.sin(t * 0.9) * 0.015 + (f.wet ? 0.06 : 0) + (po.arm === 'pranam' && turn ? 0.07 : 0);
   const headSpace = () => { ctx.translate(headX, headY); ctx.rotate(tilt); ctx.translate(0, 10); ctx.scale(1.1, 1.1); ctx.translate(0, -10); };
 
   // ----- behind the body: quiver, scarf, hair -----
@@ -134,17 +135,18 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
     if (arm === 'head') return { x: s * 11.5 + turn * (s > 0 ? 1.4 : 0), y: -101 };
     if (arm === 'abhay' && s < 0) return { x: -20.5, y: -87 + Math.sin(t * 1.6) * 0.4 };
     if (arm === 'give' && s > 0) return { x: 25, y: -71 + Math.sin(t * 2) * 0.6 };
-    if (arm === 'pranam') return { x: s * 1.7 + turn * 3, y: -77 };
+    if (arm === 'pranam') return { x: s * (turn ? 0.55 : 1.7) + turn * 10, y: -76.5 + Math.sin(t * 1.6) * 0.25 };
     if (po.held === 'flute' && s > 0) return { x: 13 + turn, y: -66 };
     return { x: s * (sh + 1.6) + turn, y: -50.6 + br * 0.3 };
   };
-  const arms = [-1, 1].map((s) => { const a = target(s, 'down'), b = target(s, T), S0 = { x: s * (sh - 2.9), y: SY + 3.6 }; return { s, S0, ...elbow(S0.x, S0.y, mix(a.x, b.x, aT), mix(a.y, b.y, aT), 18.6, 16.8, s, T === 'head') }; });
+  const arms = [-1, 1].map((s) => { const a = target(s, 'down'), b = target(s, T), S0 = { x: s * (sh - 2.9), y: SY + 3.6 }; return { s, S0, ...elbow(S0.x, S0.y, mix(a.x, b.x, aT), mix(a.y, b.y, aT), T === 'pranam' ? mix(18.6, 15.6, aT) : 18.6, T === 'pranam' ? mix(16.8, 14.6, aT) : 16.8, s, T === 'head') }; });
+  const joined = (a) => { ctx.save(); ctx.translate(a.h.x, a.h.y); ctx.scale(1.15, 1.15); namaste(ctx, 0, 0, a.s, clamp(aT, 0, 1), skin, turn); ctx.restore(); };
   const drawArm = (a) => {
     const w = a.h, fa = Math.atan2(w.y - a.e.y, w.x - a.e.x), s = a.s, fluteHand = po.held === 'flute' && s > 0 && T !== 'pranam', bow = T === 'aim';
     const ha = T === 'pranam' ? -Math.PI / 2 - s * 0.06 : T === 'head' ? -Math.PI / 2 - s * 0.45 : T === 'abhay' && s < 0 ? -Math.PI / 2 : T === 'give' && s > 0 ? 0.05 : T === 'reach' ? fa * 0.7 - 0.15 : bow ? (s > 0 ? -0.1 : 0.15) : fluteHand ? -0.35 : Math.PI / 2 + (fa - Math.PI / 2) * 0.4;
     const mode = T === 'pranam' || (T === 'give' && s > 0) || (T === 'abhay' && s < 0) ? 'flat' : bow || fluteHand || (T === 'reach' && grab * s > 0.1) ? 'hold' : 'soft';
     const sk = tone(skin, s > 0 ? -0.07 : 0.03);
-    ctx.save(); ctx.translate(w.x, w.y); ctx.scale(1.18, 1.18); ctx.translate(-w.x, -w.y); hand(ctx, w.x, w.y, ha, s, sk, mode); ctx.restore();
+    if (T === 'pranam') { if (s > 0 || !turn) joined(a); } else { ctx.save(); ctx.translate(w.x, w.y); ctx.scale(1.18, 1.18); ctx.translate(-w.x, -w.y); hand(ctx, w.x, w.y, ha, s, sk, mode); ctx.restore(); }
     const q3 = (k2) => { const q = 1 - k2, ax = a.e.x * 1.7 - (a.S0.x + w.x) * 0.35, ay = a.e.y * 1.7 - (a.S0.y + w.y) * 0.35; return { x: q * q * a.S0.x + 2 * q * k2 * ax + k2 * k2 * w.x, y: q * q * a.S0.y + 2 * q * k2 * ay + k2 * k2 * w.y }; };
     ctx.fillStyle = tone(skin, s < 0 ? 0.06 : -0.17); ctx.beginPath(); ctx.arc(a.S0.x, a.S0.y, 4.3, 0, TAU); ctx.fill();
     limb(ctx, [a.S0, a.e, w], 8.4, 3.9, skin);
@@ -158,7 +160,7 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
   const flute = () => { const h = arms[1].h; ctx.save(); ctx.translate(h.x + 2.6, h.y - 1.4); ctx.rotate(-0.95); const g = ctx.createLinearGradient(0, -1, 0, 1); g.addColorStop(0, '#f0cf86'); g.addColorStop(0.5, '#c48a3c'); g.addColorStop(1, '#7a4d1c'); ctx.fillStyle = g; ctx.strokeStyle = '#4e2c0c'; ctx.lineWidth = 0.26; ctx.beginPath(); ctx.roundRect(-15, -0.95, 32, 1.9, 0.9); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#3a1f08'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(4 + i * 2, -0.2, 0.36, 0, TAU); ctx.fill(); } ctx.fillStyle = '#c0182a'; for (const q of [-13.5, 15]) ctx.fillRect(q, -1.05, 1.1, 2.1); ctx.strokeStyle = '#c0182a'; ctx.lineWidth = 0.4; ctx.beginPath(); ctx.moveTo(-13, 0.9); ctx.quadraticCurveTo(-15 + sway, 4, -17.4 + sway, 5); ctx.stroke(); ctx.restore();
     ctx.fillStyle = tone(skin, -0.02); ctx.strokeStyle = tone(skin, -0.5); ctx.lineWidth = 0.24; for (let i = 0; i < 4; i++) { ctx.save(); ctx.translate(h.x + 2 + i * 0.86, h.y - 0.4 - i * 1.15); ctx.rotate(0.62); ctx.beginPath(); ctx.roundRect(-2.2, -0.62, 4.4, 1.25, 0.6); ctx.fill(); ctx.stroke(); ctx.restore(); } };
   const front = !['down'].includes(T);
-  const order = T === 'aim' || (T === 'reach' && turn) ? [arms[1], arms[0]] : arms;
+  const order = T === 'aim' || T === 'pranam' || (T === 'reach' && turn) ? [arms[1], arms[0]] : arms;
   if (!front) { order.forEach(drawArm); if (po.held === 'flute') flute(); }
 
   // ----- head -----
@@ -184,7 +186,7 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
     ctx.save(); ctx.translate(d.x + 3, d.y); ctx.rotate(Math.atan2(gy - d.y, gx - d.x)); const L = gx - d.x + 7; ctx.strokeStyle = '#7a4a1c'; ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(L, 0); ctx.stroke(); ctx.fillStyle = '#dfe6ee'; ctx.strokeStyle = '#4a5360'; ctx.lineWidth = 0.2; ctx.beginPath(); ctx.moveTo(L + 4, 0); ctx.lineTo(L - 0.6, -1.5); ctx.lineTo(L + 0.4, 0); ctx.lineTo(L - 0.6, 1.5); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#c0232c'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(0.4, 0); ctx.lineTo(1, s * 1.5); ctx.lineTo(5, s * 1.3); ctx.lineTo(6, 0); ctx.closePath(); ctx.fill(); } ctx.restore();
     ctx.fillStyle = tone(skin, -0.05); ctx.strokeStyle = tone(skin, -0.5); ctx.lineWidth = 0.24; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.roundRect(gx - 2.1, gy - 2.4 + i * 1.35, 3.8, 1.3, 0.6); ctx.fill(); ctx.stroke(); }
     drawArm(arms[0]);
-  } else if (front) { order.forEach(drawArm); if (po.held === 'flute' && T !== 'pranam') flute(); }
+  } else if (front) { order.forEach(drawArm); if (T === 'pranam' && turn) joined(arms[0]); if (po.held === 'flute' && T !== 'pranam') flute(); }
   ctx.restore();
   return { u, P: { headR: 12, headY: -106 }, top: y - 128 * u, headY: y - 106 * u, headR: 12 * u };
 }
