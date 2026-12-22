@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><canvas id="c" width="2200" height="1050"></canvas><script type="module">
+import { drawRealCharacter } from '../../js/draw/real.js'; import { pose } from '../../js/draw/character.js';
+const ctx = document.getElementById('c').getContext('2d'), { characters: C } = await (await fetch('cast.json')).json(), d = C.find((c) => c.id === 'c_dadi'), ch = C.find((c) => c.id === 'c_chhotu');
+ctx.fillStyle = '#ecd0a0'; ctx.fillRect(0, 0, 2200, 1050);
+[[d, {}], [d, { view: 'three', expr: 'angry', arm: 'point' }], [d, { view: 'side' }], [d, { view: 'back' }], [d, { view: 'three', expr: 'smug', arm: 'shrug' }], [ch, { view: 'three', arm: 'burn', expr: 'shocked' }]]
+ .forEach(([c, o], i) => drawRealCharacter(ctx, c, pose({ t: 0.6, ...o }), { x: 170 + i * 365, y: 1000, height: 900 })); document.title = 'ready';</script>

@@ -785,6 +785,21 @@ function kitchen(ctx, layer, t, o) {
 
     dust(ctx, t, -900, 900, -1700, -450, 10, 'rgba(255,220,150,0.45)');
   } else if (layer === 'over') {
+    if (o.oilTip) { // a kadhai of hot oil tipping over: [panX, panY, hitX, hitY, seconds since the tip]
+      const [px, py, hx, hy, ago = 1] = o.oilTip, k = clampK(ago / 0.25);
+      ctx.save(); ctx.lineCap = 'round';
+      const pour = (w, col) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(px - 58, py + 80); ctx.bezierCurveTo(px - 105, py + 96, hx + 16, hy - 70, hx + (1 - k) * 60, hy - (1 - k) * 60); ctx.stroke(); };
+      pour(25, 'rgba(110,60,10,0.9)'); pour(19, '#f0a21c'); pour(6, 'rgba(255,240,170,0.85)');
+      for (let i = 0; i < 16; i++) { const ph = (t * 1.7 + hash(i + 2)) % 1, a = -Math.PI * (0.1 + 0.8 * hash(i + 11)), d = (50 + hash(i) * 120) * ph; ctx.globalAlpha = (1 - ph) * k; ctx.fillStyle = i % 3 ? '#f5b02e' : '#fff0b8';
+        ctx.beginPath(); ctx.arc(hx + Math.cos(a) * d, hy + Math.sin(a) * d + ph * ph * 90, 5 + hash(i + 5) * 9, 0, 7); ctx.fill(); }
+      for (let i = 0; i < 4; i++) { const ph = (t * 0.6 + i / 4) % 1; const sx = px - 60 + i * 34 + Math.sin(t * 2 + i) * 14, sy = py - 70 - ph * 170, sr = 40 + ph * 50, sg = ctx.createRadialGradient(sx, sy, 2, sx, sy, sr); sg.addColorStop(0, 'rgba(255,255,255,0.6)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.7; ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx, sy, sr, 0, 7); ctx.fill(); }
+      ctx.globalAlpha = 1; ctx.translate(px, py); ctx.rotate(-0.95 * k); ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(40,26,30,0.95)';
+      const kg = ctx.createLinearGradient(-110, 0, 110, 0); kg.addColorStop(0, '#6f7078'); kg.addColorStop(0.35, '#3b3b42'); kg.addColorStop(1, '#17171c');
+      for (const q of [-1, 1]) { ctx.lineWidth = 13; ctx.beginPath(); ctx.arc(q * 118, 4, 20, 0, 7); ctx.stroke(); }
+      ctx.lineWidth = 6; ctx.fillStyle = kg; ctx.beginPath(); ctx.moveTo(-112, 0); ctx.bezierCurveTo(-96, 120, 96, 120, 112, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#d98a14'; ctx.beginPath(); ctx.ellipse(0, 0, 112, 24, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = 'rgba(255,235,160,0.6)'; ctx.beginPath(); ctx.ellipse(-30, -5, 40, 7, 0, 0, 7); ctx.fill();
+      ctx.restore();
+    }
     const sm = Math.max(fire, o.covered ? 0.3 : 0);
     if (sm > 0) {
       for (let i = 0; i < 18; i++) {
