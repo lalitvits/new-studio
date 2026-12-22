@@ -6,6 +6,7 @@ const require = createRequire(import.meta.url); const { chromium } = require('pl
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const a = Object.fromEntries(process.argv.slice(2).reduce((acc, x, i, arr) => { if (x.startsWith('--')) acc.push([x.slice(2), arr[i + 1]]); return acc; }, []));
 const project = JSON.parse(fs.readFileSync(a.project, 'utf8')); if (project.hud) project.hud.cards = [];
+if (a.camy) for (const k of project.shots[0].path || []) k.y = +a.camy;   // optional: move the camera so the subject sits lower under the title
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2' };
 const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0, '127.0.0.1');
 await new Promise((r) => srv.on('listening', r));
