@@ -41,7 +41,7 @@ def call(method, url, params=None, data=None, headers=None):
         body = e.read().decode(errors="replace")
         try:
             err = json.loads(body).get("error", {})
-            msg = f"{err.get('message')} (code {err.get('code')}, subcode {err.get('error_subcode')})"
+            msg = f"{err.get('message')} (code {err.get('code')}, subcode {err.get('error_subcode')})" if err else body[:500]
         except Exception:
             msg = body[:500]
         sys.exit(f"Instagram said HTTP {e.code}: {msg}")
