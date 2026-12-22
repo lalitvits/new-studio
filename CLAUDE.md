@@ -22,6 +22,7 @@ motion in every frame, camera in a 3D world, characters designed first, real sou
 ## Characters
 The creator designs their own characters. Ask for (or propose, then confirm) a one-line brief per character, make the
 turnaround sheet, lock it, and only then build scenes (`RULES.md` section 8). Never mix art styles inside one video.
+**Gyan cast is locked in the "real" look** (`series.look = "real"`, `projects/real-style/cast.json`, `RULES.md` 8.0): use it for every new Gyan video.
 
 ## Secrets
 Never write API keys into files or messages. Keys live in the platform's secret store (e.g. repository secrets) or an

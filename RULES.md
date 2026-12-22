@@ -271,6 +271,15 @@ have weight: they settle after stopping.
 8. **Animals** use the same style and a small set of poses (idle, walk, react), never talk.
 9. **Audit:** put all characters side by side, front and side. Same style? Distinct? Right sizes? If not, fix before scenes.
 
+### 8.0 Locked cast: the "real" look (chosen by the creator, use it for every new Gyan video)
+- Set `series.look = "real"`. Characters come from `projects/real-style/cast.json` (Tum, Chhotu, Papa, Chachi, Mummy, Didi), all locked;
+  copy the entries unchanged. Code: `js/draw/real.js`. Sheets: `projects/real-style/preview.png` and `poses.png`.
+- New person: add an entry in the same format, check it on both sheets next to the others, get the creator's OK, then lock.
+- Never mix looks in one video. Finished videos keep their old look (no `look` field = the old drawing).
+- Real-look heads are smaller: frame closer (zoom about 1.2x the old value), faces above the caption band.
+- Rooms: `coolerroom` is furnished for this look. Before using another place, add the same kind of detail behind `if (SOFT)` in `places.js`
+  (wallpaper, pictures, shelf, skirting) and look at it at full size.
+
 ### 8.1 Hands off the "AI look"
 Avoid: identical faces, floating limbs, mismatched line weights, one character a different art style from another, text
 with spelling errors, extra fingers. Always look at frames.

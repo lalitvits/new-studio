@@ -14,7 +14,7 @@ const vol = (ctx, x, w, col) => lin(ctx, x - w, 0, x + w, 0, [0, sh(col, -0.06)]
 const LINE = 'rgba(48,22,24,0.62)';
 
 const EX = { // lid opening, smile, brow lift, inner-brow (+ = angry), mouth opening
-  neutral: { open: 0.85, smile: 0.25 }, happy: { open: 0.8, smile: 1, brow: 3 }, angry: { open: 0.75, smile: -0.7, brow: -4, inner: 9 },
+  neutral: { open: 0.9, smile: 0.5, brow: 2 }, happy: { open: 0.8, smile: 1, brow: 3 }, angry: { open: 0.75, smile: -0.7, brow: -4, inner: 9 },
   shocked: { open: 1.4, smile: 0, brow: 13, mouth: 17, small: 1 }, sad: { open: 0.7, smile: -0.8, brow: 2, inner: -8 },
   smug: { open: 0.55, smile: 0.8, brow: 3, side: 1 }, scared: { open: 1.25, smile: -0.5, brow: 9, inner: -8, mouth: 7, sweat: 1, small: 1 },
   thinking: { open: 0.8, smile: -0.1, brow: 5, side: 1, lx: 0.5, ly: -0.7 }, laugh: { open: 0.08, smile: 1.1, brow: 6, mouth: 15 },
@@ -223,7 +223,11 @@ export function drawRealCharacter(ctx, ch, po, { x = 0, y = 0, height = 720, sha
     if (c.fem && !c.child && (saree || has(c, 'bangles'))) for (let b = 0; b < 4; b++) { const q = 0.7 + b * 0.055; ctx.strokeStyle = b % 2 ? '#c8202a' : '#f0c24a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(lerp(j.e.x, j.h.x, q), lerp(j.e.y, j.h.y, q), 6, aw * 0.33, ang, 0, 7); ctx.stroke(); }
     if (s > 0) grip = { ...j.h, ang };
   }
-  if (po.held && po.held !== 'none' && grip) { ctx.save(); ctx.translate(grip.x + 14, grip.y - 20); ctx.scale(10 / (po.facing || 1), 10); drawProp(ctx, po.held, { size: ['paper', 'sign', 'laptop'].includes(po.held) ? 26 : 16, text: po.heldText, t, ink: '#2a1a1e', lw: 0.35 }); ctx.restore(); }
+  if (po.held && po.held !== 'none' && grip) { // prop in the fist, then the fingers wrap over its edge
+    const big = ['paper', 'sign', 'laptop', 'sack', 'thali', 'bucket', 'kadhai'].includes(po.held), px = grip.x + Math.cos(grip.ang) * 20, py = grip.y + Math.sin(grip.ang) * 20;
+    ctx.save(); ctx.translate(px + (big ? 60 : 12), py - (big ? 40 : 26)); ctx.scale((big ? 9 : 6.2) / (po.facing || 1), big ? 9 : 6.2); drawProp(ctx, po.held, { size: big ? 26 : 15, text: po.heldText, t, ink: '#2a1a1e', lw: 0.5 }); ctx.restore();
+    for (let i = 0; i < 4; i++) limb(ctx, { x: px - 26, y: py - 16 + i * 10 }, { x: px - 4, y: py - 18 + i * 10 }, 11, 9, sh(c.skin, -0.02));
+  }
   ctx.restore();
   return { u: u * 10, top: y + (hy - 158 * hs) * u, headY: y + hcY * u, headR: R * u };
 }

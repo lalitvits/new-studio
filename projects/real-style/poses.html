@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><canvas id="c" width="2700" height="1050"></canvas><script type="module">
+import { drawRealCharacter } from '../../js/draw/real.js'; import { pose } from '../../js/draw/character.js';
+const ctx = document.getElementById('c').getContext('2d'), { characters: C } = await (await fetch('cast.json')).json();
+ctx.fillStyle = '#ecd0a0'; ctx.fillRect(0, 0, 2700, 1050);
+const by = (n) => C.find((c) => c.name === n);
+[['Papa', { walk: 1, walkPhase: 1.2, view: 'three' }], ['Mummy', { walk: 1, walkPhase: 1.4, view: 'three' }], ['Chhotu', { walk: 1, walkPhase: 4.4, view: 'three', expr: 'scared' }],
+ ['Didi', { arm: 'phone', held: 'phone', view: 'three' }], ['Tum', { arm: 'carry', held: 'cup' }], ['Chachi', { arm: 'burn', expr: 'scared', view: 'three' }], ['Mummy', { arm: 'point', facing: -1, view: 'three', expr: 'angry' }]]
+ .forEach(([n, o], i) => drawRealCharacter(ctx, by(n), pose({ t: 0.6, ...o }), { x: 200 + i * 375 + (o.facing < 0 ? 80 : 0), y: 1000, height: 880 }));
+document.title = 'ready';</script>
