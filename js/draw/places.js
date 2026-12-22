@@ -1433,20 +1433,6 @@ function bedroom(ctx, layer, t, o) {
     const wg = ctx.createLinearGradient(0, -2600, 0, 0); wg.addColorStop(0, mixHex('#171d3d', '#f3cf9e', k)); wg.addColorStop(1, mixHex('#2a3358', '#fbe6c2', k));
     ctx.fillStyle = wg; ctx.fillRect(-2600, -2600, 5200, 2600);
     ctx.fillStyle = 'rgba(255,255,255,0.04)'; for (let x = -2600; x < 2600; x += 110) ctx.fillRect(x, -2600, 46, 2600);
-    // window with the sky behind it: stars and moon, then a dawn gradient fading in
-    box(ctx, -520, -1380, 420, 560, '#10152d', 10, 10);
-    nightSky(ctx, -508, -1368, 396, 536, t);
-    ctx.beginPath(); ctx.arc(-380, -1190, 46, 0, 7); ctx.fillStyle = `rgba(255,246,200,${1 - k})`; ctx.fill();
-    if (k > 0) { const sg = ctx.createLinearGradient(0, -1368, 0, -832); sg.addColorStop(0, `rgba(255,170,110,${k})`); sg.addColorStop(0.6, `rgba(255,214,150,${k})`); sg.addColorStop(1, `rgba(255,243,214,${k})`); ctx.fillStyle = sg; ctx.fillRect(-508, -1368, 396, 536);
-      ctx.beginPath(); ctx.arc(-300, -940, 54, 0, 7); ctx.fillStyle = `rgba(255,250,215,${k})`; ctx.fill(); }
-    ctx.fillStyle = mixHex('#3a4270', '#9b7a56', k); ctx.fillRect(-316, -1368, 12, 536); ctx.fillRect(-508, -1110, 396, 12);
-    for (const sd of [-1, 1]) { const cx = -310 + sd * 250; ctx.beginPath(); ctx.moveTo(cx - 70, -1430); ctx.lineTo(cx + 70, -1430); ctx.quadraticCurveTo(cx + 60 + Math.sin(t * 0.9 + sd) * 8, -1100, cx + 80, -780); ctx.lineTo(cx - 60, -780); ctx.quadraticCurveTo(cx - 70, -1100, cx - 70, -1430); ctx.fillStyle = mixHex('#5a2a46', '#e08a6a', k); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); }
-    // photos, a wall clock (2:00 -> 6:30)
-    for (const [x, y, w, h, c] of [[60, -1500, 200, 150, '#e9c46a'], [310, -1420, 150, 200, '#e76f51'], [-760, -1300, 190, 150, '#8ecae6']]) { box(ctx, x, y, w, h, '#5c4033', 5, 6); ctx.fillStyle = mixHex('#2c3350', c, 0.35 + k * 0.6); ctx.fillRect(x + 12, y + 12, w - 24, h - 24); }
-    clock(ctx, 640, -1520, 80, k > 0.5 ? 6 : 2, k > 0.5 ? 30 : 0);
-    // the door on the right: dark frame, warm hall light when it opens
-    box(ctx, 470, -1100, 340, 1100, '#2a1f1c', 8, 4);
-    ctx.fillStyle = mixHex('#141a2e', '#ffd9a0', Math.max(dl * 0.9, k * 0.25)); ctx.fillRect(488, -1082, 304, 1082);
   } else if (layer === 'bg') {
     // wooden floor
     ctx.fillStyle = mixHex('#3b2f3a', '#b98a60', k); ctx.fillRect(-2600, -40, 5200, 1800);
@@ -1464,6 +1450,22 @@ function bedroom(ctx, layer, t, o) {
     // a water glass and a little plant
     box(ctx, 480, -470, 34, 50, 'rgba(160,200,230,0.8)', 3, 4);
   } else if (layer === 'mid') {
+    // window with the sky behind it: stars and moon, then a dawn gradient fading in
+    ctx.save(); ctx.translate(0, -90);
+    box(ctx, -520, -1380, 420, 560, '#10152d', 10, 10);
+    nightSky(ctx, -508, -1368, 396, 536, t);
+    ctx.beginPath(); ctx.arc(-380, -1190, 46, 0, 7); ctx.fillStyle = `rgba(255,246,200,${1 - k})`; ctx.fill();
+    if (k > 0) { const sg = ctx.createLinearGradient(0, -1368, 0, -832); sg.addColorStop(0, `rgba(255,170,110,${k})`); sg.addColorStop(0.6, `rgba(255,214,150,${k})`); sg.addColorStop(1, `rgba(255,243,214,${k})`); ctx.fillStyle = sg; ctx.fillRect(-508, -1368, 396, 536);
+      ctx.beginPath(); ctx.arc(-300, -940, 54, 0, 7); ctx.fillStyle = `rgba(255,250,215,${k})`; ctx.fill(); }
+    ctx.fillStyle = mixHex('#3a4270', '#9b7a56', k); ctx.fillRect(-316, -1368, 12, 536); ctx.fillRect(-508, -1110, 396, 12);
+    for (const sd of [-1, 1]) { const cx = -310 + sd * 250; ctx.beginPath(); ctx.moveTo(cx - 70, -1430); ctx.lineTo(cx + 70, -1430); ctx.quadraticCurveTo(cx + 60 + Math.sin(t * 0.9 + sd) * 8, -1100, cx + 80, -780); ctx.lineTo(cx - 60, -780); ctx.quadraticCurveTo(cx - 70, -1100, cx - 70, -1430); ctx.fillStyle = mixHex('#5a2a46', '#e08a6a', k); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); }
+    ctx.restore();
+    // photos, a wall clock (2:00 -> 6:30)
+    for (const [x, y, w, h, c] of [[60, -1500, 200, 150, '#e9c46a'], [310, -1420, 150, 200, '#e76f51'], [-760, -1300, 190, 150, '#8ecae6']]) { box(ctx, x, y, w, h, '#5c4033', 5, 6); ctx.fillStyle = mixHex('#2c3350', c, 0.35 + k * 0.6); ctx.fillRect(x + 12, y + 12, w - 24, h - 24); }
+    clock(ctx, 640, -1520, 80, k > 0.5 ? 6 : 2, k > 0.5 ? 30 : 0);
+    // the door on the right: dark frame, warm hall light when it opens
+    box(ctx, 470, -1100, 340, 1100, '#2a1f1c', 8, 4);
+    ctx.fillStyle = mixHex('#141a2e', '#ffd9a0', Math.max(dl * 0.9, k * 0.25)); ctx.fillRect(488, -1082, 304, 1082);
     ctx.fillStyle = mixHex('#4a3a6a', '#d98b5f', k); ctx.beginPath(); ctx.ellipse(-90, 130, 520, 70, 0, 0, 7); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
     ctx.strokeStyle = mixHex('#6a5a9a', '#f2c46a', k); ctx.lineWidth = 8; ctx.beginPath(); ctx.ellipse(-90, 130, 420, 46, 0, 0, 7); ctx.stroke();
     box(ctx, 330, 40, 60, 24, '#e07a5f', 4, 10); box(ctx, 400, 44, 60, 24, '#e07a5f', 4, 10); // slippers

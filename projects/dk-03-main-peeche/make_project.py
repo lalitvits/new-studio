@@ -44,69 +44,72 @@ HALL_G = dict(warm="#ffb25a", cool="#10173a", coolAmt=0.4, warmAmt=0.8, bloom=0.
 BX = -0.12   # Neha, sitting up in bed
 def Ne(**kw): return NE(x=kw.pop("x", BX), view=kw.pop("view", "front"), **kw)
 
-# ---- the story, in shots (every cut lands on its word) ----
-# 1 FRAME 0 (hook): closeup, Neha awake at 2 a.m., phone glow on a sad face
-shot(0, 0, "closeup", "dolly-in", [Ne(expr="sad", arm="phone", held="phone")], grade=NIGHT_G,
-     path=[dict(x=cx(BX), y=-560, z=2.3), dict(at=0.1, z=2.6, dur=at(0, 4) - 0.1)], action="2 a.m., Neha awake, sad, on her phone", visual="raat do baje")
-# 2 'नेहा की नींद गायब': crane back to the dark room (bed, clock 2:00)
-shot(0, 4, "wide", "pull-out", [Ne(expr="weary", arm="type", held="phone", view="three", facing=1)], grade=NIGHT_G,
-     path=[dict(x=cx(BX) + 40, y=-520, z=1.55), dict(at=0.2, x=cx(BX) + 40, y=-470, z=1.0, dur=at(1, 0) - at(0, 4) - 0.2)], action="the dark room, clock 2:00", visual="neend gayab")
-# 3 PLANT: the phone feed, others' success
+# ---- the story, in shots: wide-to-close zooms, the room always visible; z = zoom (1.0 shows the whole window and door), (x, y) = frame centre ----
+# 1 FRAME 0 (hook): Neha awake at 2 a.m., phone glow; the camera zooms OUT so the dark room appears behind her
+shot(0, 0, "medium", "drift", [Ne(expr="sad", arm="type", held="phone", view="three", facing=1)], grade=NIGHT_G,
+     path=[dict(x=cx(BX) + 20, y=-560, z=1.9), dict(at=0.1, x=cx(BX) + 30, y=-540, z=1.45, dur=at(0, 2) - 0.1)], action="2 a.m., Neha awake, sad, on her phone", visual="raat do baje")
+# 2 INSERT 'दो बजे': the wall clock says 2:00, the window and moon beside it
+shot(0, 2, "medium", "drift", [], grade=NIGHT_G, wipe="whip", camX=500, camY=-1380,
+     path=[dict(x=330, y=-1400, z=1.7), dict(at=0.05, x=470, y=-1430, z=2.2, dur=at(0, 4) - at(0, 2) - 0.05)], action="the wall clock: 2:00; moon in the window", visual="clock 2:00")
+# 3 'नेहा की नींद गायब': crane down from the window to the whole room, zoom out
+shot(0, 4, "wide", "crane", [Ne(expr="weary", arm="type", held="phone", view="three", facing=1)], grade=NIGHT_G,
+     path=[dict(x=-200, y=-1150, z=1.15), dict(at=0.05, x=cx(BX) + 60, y=-560, z=0.92, dur=at(1, 0) - at(0, 4) - 0.2)], action="crane down from the window: the whole dark room", visual="neend gayab")
+# 4-5 PLANT: the phone feed, others' success
 shot(1, 0, "macro", "push-in", [], grade=NIGHT_G, prop=dict(kind="phone", text="उसकी नई नौकरी", noHand=True), wipe="whip",
      action="phone feed: a friend's new job", visual="phone feed")
 shot(1, 4, "macro", "push-in", [], grade=NIGHT_G, prop=dict(kind="phone", text="उसकी शादी, उसकी फ़ोटो", noHand=True),
      action="phone feed: wedding photos", visual="phone feed 2")
-# 5 'और उसे लगा': her face, hurt
-shot(2, 0, "closeup", "dolly-in", [Ne(expr="sad", arm="phone", held="phone")], grade=NIGHT_G, thoughts=True, thoughtX=cx(BX), thoughtY=-250, thoughtS=0.5,
-     path=[dict(x=cx(BX), y=-560, z=2.4), dict(at=0.1, z=2.75, dur=at(2, 3) - at(2, 0))], action="everyone is ahead", visual="main hi peeche")
-# 6 'बस मैं ही पीछे हूँ': hold on the lowest point, head drops
-shot(2, 3, "medium", "drift", [Ne(expr="weary", arm="head", view="three", facing=1)], grade=NIGHT_G, thoughts=True, thoughtX=cx(BX), thoughtY=-300, thoughtS=0.6,
-     path=[dict(x=cx(BX) + 20, y=-450, z=1.55), dict(at=0.2, x=cx(BX) + 30, y=-450, z=1.75, dur=at(3, 0) - at(2, 3))], action="only I am behind", visual="bas main hi")
-# 7 'तभी माँ आईं': the door opens, warm light, Maa in the doorway
+# 6 'और उसे लगा': medium, thought bubbles, slow zoom in; window and pillows around her
+shot(2, 0, "medium", "drift", [Ne(expr="sad", arm="type", held="phone", view="three", facing=1)], grade=NIGHT_G, thoughts=True, thoughtX=cx(BX), thoughtY=-380, thoughtS=0.55, wipe="whip",
+     path=[dict(x=cx(BX) + 20, y=-540, z=1.3), dict(at=0.1, x=cx(BX) + 30, y=-540, z=1.75, dur=at(2, 3) - at(2, 0) - 0.1)], action="everyone is ahead", visual="main hi peeche")
+# 7 'बस मैं ही पीछे हूँ': long zoom OUT, she is small in a big dark room
+shot(2, 3, "wide", "drift", [Ne(expr="weary", arm="head", view="three", facing=1)], grade=NIGHT_G, thoughts=True, thoughtX=cx(BX), thoughtY=-330, thoughtS=0.6,
+     path=[dict(x=cx(BX) + 30, y=-540, z=1.7), dict(at=0.1, x=cx(BX) + 80, y=-600, z=0.9, dur=at(3, 0) - at(2, 3) - 0.1)], action="only I am behind: she is small in the room", visual="bas main hi")
+# 8 'तभी माँ आईं': low camera, the door light spills over the floor, then Maa steps in
 shot(3, 0, "wide", "drift", [Ne(expr="weary", arm="down", view="three", facing=1, x=-0.25), MA(x=1.2, view="three", facing=-1, expr="happy")], wipe="whip", grade=NIGHT_G,
      doorAnim=dict(**{"from": 0.1}, dur=0.9), phoneOff=True,
-     path=[dict(x=250, y=-470, z=1.0), dict(at=0.2, x=280, y=-480, z=1.15, dur=at(4, 0) - at(3, 0))], action="the door opens, Maa", visual="maa aayin")
-# 8 Maa speaks
-shot(4, 0, "closeup", "dolly-in", [MA(x=0.9, view="front", expr="happy")], grade=HALL_G, doorLight=1, phoneOff=True,
-     path=[dict(x=cx(0.9), y=-520, z=2.3), dict(at=0.1, z=2.6, dur=at(4, 5) - at(4, 0))], action="ab tak jaag rahi hai?", visual="maa")
-shot(4, 5, "medium", "drift", [Ne(expr="neutral", arm="down", view="three", facing=1, x=-0.25), MA(x=0.75, view="three", facing=-1, expr="happy")], grade=HALL_G, doorLight=1, phoneOff=True,
-     path=[dict(x=170, y=-430, z=1.35), dict(at=0.2, x=180, y=-430, z=1.5, dur=at(5, 0) - at(4, 5))], action="so ja beta", visual="so ja beta")
-# 10 Neha: 'माँ, मैं किसी लायक नहीं'
-shot(5, 0, "closeup", "dolly-in", [Ne(expr="sad", arm="down")], grade=HALL_G, doorLight=1, phoneOff=True,
-     path=[dict(x=cx(BX), y=-560, z=2.35), dict(at=0.1, z=2.7, dur=at(6, 0) - at(5, 0))], action="ma, main kisi layak nahin", visual="layak nahin")
-# 11 Maa: 'अगर यही बात तेरी सहेली कहती'
-shot(6, 0, "closeup", "dolly-in", [MA(x=0.9, view="front", expr="thinking")], grade=HALL_G, doorLight=1, phoneOff=True, wipe="whip",
-     path=[dict(x=cx(0.9), y=-520, z=2.3), dict(at=0.1, z=2.65, dur=at(6, 6) - at(6, 0))], action="agar teri saheli kehti", visual="saheli")
-shot(6, 6, "reaction", "dolly-in", [Ne(expr="thinking", arm="down")], grade=HALL_G, doorLight=1, phoneOff=True,
-     path=[dict(x=cx(BX), y=-560, z=2.4), dict(at=0.1, z=2.7, dur=at(7, 0) - at(6, 6))], action="Neha thinks", visual="to?")
-# 13 Maa: 'तू उसे डाँटती? या गले लगाती?'
-shot(7, 0, "medium", "drift", [Ne(expr="thinking", arm="down", view="three", facing=1, x=-0.25), MA(x=0.75, view="three", facing=-1, expr="happy", arm="give")], grade=HALL_G, doorLight=1, phoneOff=True,
-     path=[dict(x=170, y=-430, z=1.4), dict(at=0.2, x=180, y=-430, z=1.55, dur=at(7, 3) - at(7, 0))], action="daantti?", visual="daantti")
-shot(7, 3, "closeup", "dolly-in", [MA(x=0.9, view="front", expr="happy", arm="give")], grade=HALL_G, doorLight=1, phoneOff=True,
-     path=[dict(x=cx(0.9), y=-520, z=2.3), dict(at=0.1, z=2.6, dur=at(8, 0) - at(7, 3))], action="ya gale lagaati?", visual="gale lagaati")
-# 15 feeling beat: Neha goes quiet, then smiles
-shot(8, 0, "closeup", "dolly-in", [Ne(expr="neutral", arm="down")], grade=HALL_G, doorLight=1, phoneOff=True, calmAnim=dict(**{"from": 0.2}, dur=3.0, to=0.5),
-     path=[dict(x=cx(BX), y=-560, z=2.3), dict(at=0.1, z=2.65, dur=at(8, 4) - at(8, 0))], action="Neha goes quiet", visual="chup")
-shot(8, 4, "closeup", "dolly-in", [Ne(expr="happy", arm="down")], grade=CALM_G, doorLight=1, phoneOff=True, calm=0.5, calmAnim=dict(**{"from": 0}, dur=2.0, to=0.5, base=0.5),
-     path=[dict(x=cx(BX), y=-560, z=2.4), dict(at=0.1, z=2.7, dur=at(9, 0) - at(8, 4))], action="she smiles", visual="muskurayi")
-# 17 'गीता कहती है': dawn, wide pull-out
-shot(9, 0, "wide", "pull-out", [Ne(expr="serene", arm="down", view="three", facing=1, x=-0.25), MA(x=0.75, view="three", facing=-1, expr="happy")], wipe="whip", grade=CALM_G, calm=1, petals=0.6,
+     path=[dict(x=420, y=-330, z=1.35), dict(at=0.2, x=260, y=-480, z=0.95, dur=at(4, 0) - at(3, 0) - 0.2)], action="low at the door: light spills, Maa; zoom out to the room", visual="maa aayin")
+# 9 Maa speaks: medium on Maa, zoom out to show the door frame behind her
+shot(4, 0, "medium", "drift", [MA(x=0.9, view="front", expr="happy")], grade=HALL_G, doorLight=1, phoneOff=True,
+     path=[dict(x=cx(0.9) - 10, y=-470, z=1.7), dict(at=0.1, x=cx(0.9) - 40, y=-500, z=1.25, dur=at(4, 5) - at(4, 0) - 0.1)], action="ab tak jaag rahi hai?", visual="maa")
+shot(4, 5, "medium", "orbit", [Ne(expr="neutral", arm="down", view="three", facing=1, x=-0.25), MA(x=0.75, view="three", facing=-1, expr="happy")], grade=HALL_G, doorLight=1, phoneOff=True,
+     path=[dict(x=130, y=-450, z=1.25), dict(at=0.2, x=210, y=-450, z=1.05, dur=at(5, 0) - at(4, 5) - 0.2)], action="so ja beta: both in the room", visual="so ja beta")
+# 11 Neha: 'माँ, मैं किसी लायक नहीं': medium, slow push-in, the room dim behind
+shot(5, 0, "medium", "drift", [Ne(expr="sad", arm="down", view="three", facing=1)], grade=HALL_G, doorLight=1, phoneOff=True,
+     path=[dict(x=cx(BX) + 30, y=-540, z=1.45), dict(at=0.1, x=cx(BX) + 20, y=-545, z=1.9, dur=at(6, 0) - at(5, 0) - 0.1)], action="ma, main kisi layak nahin", visual="layak nahin")
+# 12 Maa: 'अगर यही बात तेरी सहेली कहती'
+shot(6, 0, "medium", "drift", [MA(x=0.9, view="front", expr="thinking")], grade=HALL_G, doorLight=1, phoneOff=True, wipe="whip",
+     path=[dict(x=cx(0.9) - 40, y=-480, z=1.35), dict(at=0.1, x=cx(0.9) - 30, y=-500, z=1.8, dur=at(6, 6) - at(6, 0) - 0.1)], action="agar teri saheli kehti", visual="saheli")
+shot(6, 6, "medium", "drift", [Ne(expr="thinking", arm="down", view="three", facing=1)], grade=HALL_G, doorLight=1, phoneOff=True,
+     path=[dict(x=cx(BX) + 30, y=-540, z=1.8), dict(at=0.1, x=cx(BX) + 60, y=-545, z=1.35, dur=at(7, 0) - at(6, 6) - 0.1)], action="Neha thinks: zoom out", visual="to?")
+# 14 'तू उसे डाँटती? या गले लगाती?': two-shot track, then Maa close
+shot(7, 0, "medium", "orbit", [Ne(expr="thinking", arm="down", view="three", facing=1, x=-0.25), MA(x=0.75, view="three", facing=-1, expr="happy", arm="give")], grade=HALL_G, doorLight=1, phoneOff=True,
+     path=[dict(x=210, y=-450, z=1.05), dict(at=0.2, x=150, y=-450, z=1.35, dur=at(7, 3) - at(7, 0) - 0.2)], action="daantti? two-shot, tracking in", visual="daantti")
+shot(7, 3, "medium", "drift", [MA(x=0.9, view="front", expr="happy", arm="give")], grade=HALL_G, doorLight=1, phoneOff=True,
+     path=[dict(x=cx(0.9) - 30, y=-500, z=1.5), dict(at=0.1, x=cx(0.9) - 20, y=-510, z=1.95, dur=at(8, 0) - at(7, 3) - 0.1)], action="ya gale lagaati?", visual="gale lagaati")
+# 16 feeling beat: Neha goes quiet (closer), then smiles as the room warms
+shot(8, 0, "closeup", "dolly-in", [Ne(expr="neutral", arm="down", view="three", facing=1)], grade=HALL_G, doorLight=1, phoneOff=True, calmAnim=dict(**{"from": 0.2}, dur=3.0, to=0.5),
+     path=[dict(x=cx(BX) + 20, y=-560, z=1.7), dict(at=0.1, z=2.3, dur=at(8, 4) - at(8, 0) - 0.1)], action="Neha goes quiet", visual="chup")
+shot(8, 4, "medium", "drift", [Ne(expr="happy", arm="down", view="three", facing=1)], grade=CALM_G, doorLight=1, phoneOff=True, calm=0.5, calmAnim=dict(**{"from": 0}, dur=2.0, to=0.5, base=0.5),
+     path=[dict(x=cx(BX) + 20, y=-550, z=2.2), dict(at=0.1, x=cx(BX) + 40, y=-540, z=1.5, dur=at(9, 0) - at(8, 4) - 0.1)], action="she smiles; zoom out, dawn comes", visual="muskurayi")
+# 18 'गीता कहती है': the window at sunrise, crane down to the two of them
+shot(9, 0, "wide", "crane", [Ne(expr="serene", arm="down", view="three", facing=1, x=-0.25), MA(x=0.75, view="three", facing=-1, expr="happy")], wipe="whip", grade=CALM_G, calm=1, petals=0.6,
      doorLight=0.4, phoneOff=True,
-     path=[dict(x=170, y=-420, z=1.3), dict(at=0.2, x=170, y=-440, z=0.98, dur=at(9, 3) - at(9, 0))], action="dawn; Gita says", visual="geeta kehti hai")
-shot(9, 3, "closeup", "dolly-in", [Ne(expr="serene", arm="down")], grade=CALM_G, calm=1, phoneOff=True,
-     path=[dict(x=cx(BX), y=-560, z=2.3), dict(at=0.1, z=2.65, dur=at(10, 0) - at(9, 3))], action="khud ko khud hi uthao", visual="khud ko uthao")
-# 19 learning: talk to yourself like a friend (hug / pranam), then the plant returns
+     path=[dict(x=-250, y=-1200, z=1.2), dict(at=0.05, x=170, y=-470, z=0.98, dur=at(9, 3) - at(9, 0) - 0.1)], action="sunrise in the window; crane down to Neha and Maa", visual="geeta kehti hai")
+shot(9, 3, "medium", "drift", [Ne(expr="serene", arm="down", view="three", facing=1)], grade=CALM_G, calm=1, phoneOff=True,
+     path=[dict(x=cx(BX) + 30, y=-540, z=1.3), dict(at=0.1, x=cx(BX) + 30, y=-545, z=1.85, dur=at(10, 0) - at(9, 3) - 0.1)], action="khud ko khud hi uthao", visual="khud ko uthao")
+# 20 learning: talk to yourself like a friend; the phone returns changed
 shot(10, 0, "medium", "drift", [Ne(expr="happy", arm="give", view="three", facing=1, x=-0.1)], grade=CALM_G, calm=1, petals=0.7, phoneOff=True,
-     path=[dict(x=cx(-0.1) + 30, y=-440, z=1.55), dict(at=0.2, x=cx(-0.1) + 40, y=-440, z=1.75, dur=at(10, 7) - at(10, 0))], action="aaj raat khud se baat karo", visual="khud se baat")
+     path=[dict(x=cx(-0.1) + 60, y=-520, z=1.15), dict(at=0.2, x=cx(-0.1) + 40, y=-530, z=1.55, dur=at(10, 7) - at(10, 0) - 0.2)], action="aaj raat khud se baat karo", visual="khud se baat")
 shot(10, 7, "macro", "push-in", [], grade=CALM_G, calm=1, prop=dict(kind="phone", text="खुद से कहो: तू काफ़ी है", noHand=True),
      action="RETURN: the same phone now says tu kaafi hai", visual="tu kaafi hai")
-shot(10, 11, "medium", "drift", [Ne(expr="happy", arm="down", view="three", facing=1, x=-0.25), MA(x=0.7, view="three", facing=-1, expr="happy")], grade=CALM_G, calm=1, petals=0.9, phoneOff=True,
-     path=[dict(x=170, y=-430, z=1.4), dict(at=0.2, x=180, y=-430, z=1.55, dur=at(11, 0) - at(10, 11))], action="friend ki tarah", visual="dost ki tarah")
-# 22 follow ask
+shot(10, 11, "medium", "orbit", [Ne(expr="happy", arm="down", view="three", facing=1, x=-0.25), MA(x=0.7, view="three", facing=-1, expr="happy")], grade=CALM_G, calm=1, petals=0.9, phoneOff=True,
+     path=[dict(x=100, y=-460, z=1.2), dict(at=0.2, x=220, y=-460, z=1.0, dur=at(11, 0) - at(10, 11) - 0.2)], action="friend ki tarah", visual="dost ki tarah")
+# 23 follow ask, then the pull-out for the end
 shot(11, 0, "medium", "drift", [Ne(expr="happy", arm="down", view="three", facing=1, x=-0.25), MA(x=0.7, view="three", facing=-1, expr="happy")], grade=CALM_G, calm=1, petals=1.0, phoneOff=True,
-     path=[dict(x=170, y=-430, z=1.4), dict(at=0.2, x=180, y=-430, z=1.55, dur=at(11, 8) - at(11, 0))], action="follow karo", visual="follow")
-shot(11, 8, "medium", "drift", [Ne(expr="happy", arm="pranam", view="front", x=-0.2), MA(x=0.7, view="three", facing=-1, expr="happy", arm="pranam")], grade=CALM_G, calm=1, petals=1.0, phoneOff=True,
-     path=[dict(x=170, y=-430, z=1.45), dict(at=0.2, x=180, y=-430, z=1.6, dur=1.4)], action="jai shri krishna", visual="jai shri krishna")
+     path=[dict(x=170, y=-450, z=1.5), dict(at=0.2, x=170, y=-450, z=1.2, dur=at(11, 8) - at(11, 0) - 0.2)], action="follow karo", visual="follow")
+shot(11, 8, "wide", "pull-out", [Ne(expr="happy", arm="pranam", view="front", x=-0.2), MA(x=0.7, view="three", facing=-1, expr="happy", arm="pranam")], grade=CALM_G, calm=1, petals=1.0, phoneOff=True,
+     path=[dict(x=170, y=-450, z=1.35), dict(at=0.2, x=190, y=-480, z=0.95, dur=1.6)], action="jai shri krishna, zoom out to the room", visual="jai shri krishna")
 card_off = round(end_t - at(11, 10) + 0.75, 2)
 shot(11, 10, "medium", "drift", [], place="verse", offset=card_off, action="Gita 6.5", visual="")
 card_t = at(11, 10) + card_off

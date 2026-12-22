@@ -1010,18 +1010,19 @@
    },
    "offset": 0,
    "place": "bedroom",
-   "angle": "closeup",
-   "move": "dolly-in",
+   "angle": "medium",
+   "move": "drift",
    "chars": [
     {
      "id": "c_neha",
      "x": -0.12,
      "enterFrom": 0,
-     "view": "front",
+     "view": "three",
      "expr": "sad",
-     "arm": "phone",
+     "arm": "type",
      "held": "phone",
-     "look": 0
+     "look": 0,
+     "facing": 1
     }
    ],
    "prop": {
@@ -1047,14 +1048,16 @@
    },
    "path": [
     {
-     "x": -62,
+     "x": -42,
      "y": -560,
-     "z": 2.3
+     "z": 1.9
     },
     {
      "at": 0.1,
-     "z": 2.6,
-     "dur": 1.509
+     "x": -32,
+     "y": -540,
+     "z": 1.45,
+     "dur": 0.8340000000000001
     }
    ]
   },
@@ -1062,12 +1065,62 @@
    "id": "s2",
    "trigger": {
     "line": 0,
+    "word": 2
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the wall clock: 2:00; moon in the window",
+   "visual": "clock 2:00",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#6f95ff",
+    "cool": "#070b24",
+    "coolAmt": 0.5,
+    "warmAmt": 0.55,
+    "bloom": 0.22,
+    "shafts": 0.0,
+    "dust": 10,
+    "vignette": 0.55
+   },
+   "wipe": "whip",
+   "camX": 500,
+   "camY": -1380,
+   "path": [
+    {
+     "x": 330,
+     "y": -1400,
+     "z": 1.7
+    },
+    {
+     "at": 0.05,
+     "x": 470,
+     "y": -1430,
+     "z": 2.2,
+     "dur": 0.6249999999999999
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 0,
     "word": 4
    },
    "offset": 0,
    "place": "bedroom",
    "angle": "wide",
-   "move": "pull-out",
+   "move": "crane",
    "chars": [
     {
      "id": "c_neha",
@@ -1087,7 +1140,7 @@
    },
    "sign": "",
    "signX": -0.48,
-   "action": "the dark room, clock 2:00",
+   "action": "crane down from the window: the whole dark room",
    "visual": "neend gayab",
    "fg": "",
    "bg": "",
@@ -1104,21 +1157,21 @@
    },
    "path": [
     {
-     "x": -22,
-     "y": -520,
-     "z": 1.55
+     "x": -200,
+     "y": -1150,
+     "z": 1.15
     },
     {
-     "at": 0.2,
-     "x": -22,
-     "y": -470,
-     "z": 1.0,
+     "at": 0.05,
+     "x": -2,
+     "y": -560,
+     "z": 0.92,
      "dur": 1.5810000000000002
     }
    ]
   },
   {
-   "id": "s3",
+   "id": "s4",
    "trigger": {
     "line": 1,
     "word": 0
@@ -1153,7 +1206,7 @@
    "wipe": "whip"
   },
   {
-   "id": "s4",
+   "id": "s5",
    "trigger": {
     "line": 1,
     "word": 4
@@ -1187,25 +1240,26 @@
    }
   },
   {
-   "id": "s5",
+   "id": "s6",
    "trigger": {
     "line": 2,
     "word": 0
    },
    "offset": 0,
    "place": "bedroom",
-   "angle": "closeup",
-   "move": "dolly-in",
+   "angle": "medium",
+   "move": "drift",
    "chars": [
     {
      "id": "c_neha",
      "x": -0.12,
      "enterFrom": 0,
-     "view": "front",
+     "view": "three",
      "expr": "sad",
-     "arm": "phone",
+     "arm": "type",
      "held": "phone",
-     "look": 0
+     "look": 0,
+     "facing": 1
     }
    ],
    "prop": {
@@ -1231,30 +1285,33 @@
    },
    "thoughts": true,
    "thoughtX": -62,
-   "thoughtY": -250,
-   "thoughtS": 0.5,
+   "thoughtY": -380,
+   "thoughtS": 0.55,
+   "wipe": "whip",
    "path": [
     {
-     "x": -62,
-     "y": -560,
-     "z": 2.4
+     "x": -42,
+     "y": -540,
+     "z": 1.3
     },
     {
      "at": 0.1,
-     "z": 2.75,
-     "dur": 0.8700000000000001
+     "x": -32,
+     "y": -540,
+     "z": 1.75,
+     "dur": 0.7700000000000001
     }
    ]
   },
   {
-   "id": "s6",
+   "id": "s7",
    "trigger": {
     "line": 2,
     "word": 3
    },
    "offset": 0,
    "place": "bedroom",
-   "angle": "medium",
+   "angle": "wide",
    "move": "drift",
    "chars": [
     {
@@ -1275,7 +1332,7 @@
    },
    "sign": "",
    "signX": -0.48,
-   "action": "only I am behind",
+   "action": "only I am behind: she is small in the room",
    "visual": "bas main hi",
    "fg": "",
    "bg": "",
@@ -1292,25 +1349,25 @@
    },
    "thoughts": true,
    "thoughtX": -62,
-   "thoughtY": -300,
+   "thoughtY": -330,
    "thoughtS": 0.6,
    "path": [
     {
-     "x": -42,
-     "y": -450,
-     "z": 1.55
+     "x": -32,
+     "y": -540,
+     "z": 1.7
     },
     {
-     "at": 0.2,
-     "x": -32,
-     "y": -450,
-     "z": 1.75,
-     "dur": 1.3500000000000005
+     "at": 0.1,
+     "x": 18,
+     "y": -600,
+     "z": 0.9,
+     "dur": 1.2500000000000004
     }
    ]
   },
   {
-   "id": "s7",
+   "id": "s8",
    "trigger": {
     "line": 3,
     "word": 0
@@ -1349,7 +1406,7 @@
    },
    "sign": "",
    "signX": -0.48,
-   "action": "the door opens, Maa",
+   "action": "low at the door: light spills, Maa; zoom out to the room",
    "visual": "maa aayin",
    "fg": "",
    "bg": "",
@@ -1372,29 +1429,29 @@
    "phoneOff": true,
    "path": [
     {
-     "x": 250,
-     "y": -470,
-     "z": 1.0
+     "x": 420,
+     "y": -330,
+     "z": 1.35
     },
     {
      "at": 0.2,
-     "x": 280,
+     "x": 260,
      "y": -480,
-     "z": 1.15,
-     "dur": 1.4049999999999994
+     "z": 0.95,
+     "dur": 1.2049999999999994
     }
    ]
   },
   {
-   "id": "s8",
+   "id": "s9",
    "trigger": {
     "line": 4,
     "word": 0
    },
    "offset": 0,
    "place": "bedroom",
-   "angle": "closeup",
-   "move": "dolly-in",
+   "angle": "medium",
+   "move": "drift",
    "chars": [
     {
      "id": "c_maa",
@@ -1432,19 +1489,21 @@
    "phoneOff": true,
    "path": [
     {
-     "x": 468,
-     "y": -520,
-     "z": 2.3
+     "x": 458,
+     "y": -470,
+     "z": 1.7
     },
     {
      "at": 0.1,
-     "z": 2.6,
-     "dur": 1.668000000000001
+     "x": 428,
+     "y": -500,
+     "z": 1.25,
+     "dur": 1.568000000000001
     }
    ]
   },
   {
-   "id": "s9",
+   "id": "s10",
    "trigger": {
     "line": 4,
     "word": 5
@@ -1452,7 +1511,7 @@
    "offset": 0,
    "place": "bedroom",
    "angle": "medium",
-   "move": "drift",
+   "move": "orbit",
    "chars": [
     {
      "id": "c_neha",
@@ -1483,7 +1542,7 @@
    },
    "sign": "",
    "signX": -0.48,
-   "action": "so ja beta",
+   "action": "so ja beta: both in the room",
    "visual": "so ja beta",
    "fg": "",
    "bg": "",
@@ -1502,39 +1561,40 @@
    "phoneOff": true,
    "path": [
     {
-     "x": 170,
-     "y": -430,
-     "z": 1.35
+     "x": 130,
+     "y": -450,
+     "z": 1.25
     },
     {
      "at": 0.2,
-     "x": 180,
-     "y": -430,
-     "z": 1.5,
-     "dur": 1.1189999999999998
+     "x": 210,
+     "y": -450,
+     "z": 1.05,
+     "dur": 0.9189999999999998
     }
    ]
   },
   {
-   "id": "s10",
+   "id": "s11",
    "trigger": {
     "line": 5,
     "word": 0
    },
    "offset": 0,
    "place": "bedroom",
-   "angle": "closeup",
-   "move": "dolly-in",
+   "angle": "medium",
+   "move": "drift",
    "chars": [
     {
      "id": "c_neha",
      "x": -0.12,
      "enterFrom": 0,
-     "view": "front",
+     "view": "three",
      "expr": "sad",
      "arm": "down",
      "held": "none",
-     "look": 0
+     "look": 0,
+     "facing": 1
     }
    ],
    "prop": {
@@ -1562,27 +1622,29 @@
    "phoneOff": true,
    "path": [
     {
-     "x": -62,
-     "y": -560,
-     "z": 2.35
+     "x": -32,
+     "y": -540,
+     "z": 1.45
     },
     {
      "at": 0.1,
-     "z": 2.7,
-     "dur": 2.2669999999999995
+     "x": -42,
+     "y": -545,
+     "z": 1.9,
+     "dur": 2.1669999999999994
     }
    ]
   },
   {
-   "id": "s11",
+   "id": "s12",
    "trigger": {
     "line": 6,
     "word": 0
    },
    "offset": 0,
    "place": "bedroom",
-   "angle": "closeup",
-   "move": "dolly-in",
+   "angle": "medium",
+   "move": "drift",
    "chars": [
     {
      "id": "c_maa",
@@ -1621,37 +1683,40 @@
    "wipe": "whip",
    "path": [
     {
-     "x": 468,
-     "y": -520,
-     "z": 2.3
+     "x": 428,
+     "y": -480,
+     "z": 1.35
     },
     {
      "at": 0.1,
-     "z": 2.65,
-     "dur": 2.33
+     "x": 438,
+     "y": -500,
+     "z": 1.8,
+     "dur": 2.23
     }
    ]
   },
   {
-   "id": "s12",
+   "id": "s13",
    "trigger": {
     "line": 6,
     "word": 6
    },
    "offset": 0,
    "place": "bedroom",
-   "angle": "reaction",
-   "move": "dolly-in",
+   "angle": "medium",
+   "move": "drift",
    "chars": [
     {
      "id": "c_neha",
      "x": -0.12,
      "enterFrom": 0,
-     "view": "front",
+     "view": "three",
      "expr": "thinking",
      "arm": "down",
      "held": "none",
-     "look": 0
+     "look": 0,
+     "facing": 1
     }
    ],
    "prop": {
@@ -1660,7 +1725,7 @@
    },
    "sign": "",
    "signX": -0.48,
-   "action": "Neha thinks",
+   "action": "Neha thinks: zoom out",
    "visual": "to?",
    "fg": "",
    "bg": "",
@@ -1679,19 +1744,21 @@
    "phoneOff": true,
    "path": [
     {
-     "x": -62,
-     "y": -560,
-     "z": 2.4
+     "x": -32,
+     "y": -540,
+     "z": 1.8
     },
     {
      "at": 0.1,
-     "z": 2.7,
-     "dur": 0.4089999999999989
+     "x": -2,
+     "y": -545,
+     "z": 1.35,
+     "dur": 0.30899999999999894
     }
    ]
   },
   {
-   "id": "s13",
+   "id": "s14",
    "trigger": {
     "line": 7,
     "word": 0
@@ -1699,7 +1766,7 @@
    "offset": 0,
    "place": "bedroom",
    "angle": "medium",
-   "move": "drift",
+   "move": "orbit",
    "chars": [
     {
      "id": "c_neha",
@@ -1730,7 +1797,7 @@
    },
    "sign": "",
    "signX": -0.48,
-   "action": "daantti?",
+   "action": "daantti? two-shot, tracking in",
    "visual": "daantti",
    "fg": "",
    "bg": "",
@@ -1749,29 +1816,29 @@
    "phoneOff": true,
    "path": [
     {
-     "x": 170,
-     "y": -430,
-     "z": 1.4
+     "x": 210,
+     "y": -450,
+     "z": 1.05
     },
     {
      "at": 0.2,
-     "x": 180,
-     "y": -430,
-     "z": 1.55,
-     "dur": 0.4700000000000024
+     "x": 150,
+     "y": -450,
+     "z": 1.35,
+     "dur": 0.2700000000000024
     }
    ]
   },
   {
-   "id": "s14",
+   "id": "s15",
    "trigger": {
     "line": 7,
     "word": 3
    },
    "offset": 0,
    "place": "bedroom",
-   "angle": "closeup",
-   "move": "dolly-in",
+   "angle": "medium",
+   "move": "drift",
    "chars": [
     {
      "id": "c_maa",
@@ -1809,19 +1876,21 @@
    "phoneOff": true,
    "path": [
     {
-     "x": 468,
-     "y": -520,
-     "z": 2.3
+     "x": 438,
+     "y": -500,
+     "z": 1.5
     },
     {
      "at": 0.1,
-     "z": 2.6,
-     "dur": 1.1089999999999982
+     "x": 448,
+     "y": -510,
+     "z": 1.95,
+     "dur": 1.0089999999999981
     }
    ]
   },
   {
-   "id": "s15",
+   "id": "s16",
    "trigger": {
     "line": 8,
     "word": 0
@@ -1835,11 +1904,12 @@
      "id": "c_neha",
      "x": -0.12,
      "enterFrom": 0,
-     "view": "front",
+     "view": "three",
      "expr": "neutral",
      "arm": "down",
      "held": "none",
-     "look": 0
+     "look": 0,
+     "facing": 1
     }
    ],
    "prop": {
@@ -1872,37 +1942,38 @@
    },
    "path": [
     {
-     "x": -62,
+     "x": -42,
      "y": -560,
-     "z": 2.3
+     "z": 1.7
     },
     {
      "at": 0.1,
-     "z": 2.65,
-     "dur": 1.782
+     "z": 2.3,
+     "dur": 1.682
     }
    ]
   },
   {
-   "id": "s16",
+   "id": "s17",
    "trigger": {
     "line": 8,
     "word": 4
    },
    "offset": 0,
    "place": "bedroom",
-   "angle": "closeup",
-   "move": "dolly-in",
+   "angle": "medium",
+   "move": "drift",
    "chars": [
     {
      "id": "c_neha",
      "x": -0.12,
      "enterFrom": 0,
-     "view": "front",
+     "view": "three",
      "expr": "happy",
      "arm": "down",
      "held": "none",
-     "look": 0
+     "look": 0,
+     "facing": 1
     }
    ],
    "prop": {
@@ -1911,7 +1982,7 @@
    },
    "sign": "",
    "signX": -0.48,
-   "action": "she smiles",
+   "action": "she smiles; zoom out, dawn comes",
    "visual": "muskurayi",
    "fg": "",
    "bg": "",
@@ -1937,19 +2008,21 @@
    },
    "path": [
     {
-     "x": -62,
-     "y": -560,
-     "z": 2.4
+     "x": -42,
+     "y": -550,
+     "z": 2.2
     },
     {
      "at": 0.1,
-     "z": 2.7,
-     "dur": 2.056000000000001
+     "x": -22,
+     "y": -540,
+     "z": 1.5,
+     "dur": 1.9560000000000008
     }
    ]
   },
   {
-   "id": "s17",
+   "id": "s18",
    "trigger": {
     "line": 9,
     "word": 0
@@ -1957,7 +2030,7 @@
    "offset": 0,
    "place": "bedroom",
    "angle": "wide",
-   "move": "pull-out",
+   "move": "crane",
    "chars": [
     {
      "id": "c_neha",
@@ -1988,7 +2061,7 @@
    },
    "sign": "",
    "signX": -0.48,
-   "action": "dawn; Gita says",
+   "action": "sunrise in the window; crane down to Neha and Maa",
    "visual": "geeta kehti hai",
    "fg": "",
    "bg": "",
@@ -2010,39 +2083,40 @@
    "phoneOff": true,
    "path": [
     {
-     "x": 170,
-     "y": -420,
-     "z": 1.3
+     "x": -250,
+     "y": -1200,
+     "z": 1.2
     },
     {
-     "at": 0.2,
+     "at": 0.05,
      "x": 170,
-     "y": -440,
+     "y": -470,
      "z": 0.98,
-     "dur": 1.2199999999999989
+     "dur": 1.1199999999999988
     }
    ]
   },
   {
-   "id": "s18",
+   "id": "s19",
    "trigger": {
     "line": 9,
     "word": 3
    },
    "offset": 0,
    "place": "bedroom",
-   "angle": "closeup",
-   "move": "dolly-in",
+   "angle": "medium",
+   "move": "drift",
    "chars": [
     {
      "id": "c_neha",
      "x": -0.12,
      "enterFrom": 0,
-     "view": "front",
+     "view": "three",
      "expr": "serene",
      "arm": "down",
      "held": "none",
-     "look": 0
+     "look": 0,
+     "facing": 1
     }
    ],
    "prop": {
@@ -2070,19 +2144,21 @@
    "phoneOff": true,
    "path": [
     {
-     "x": -62,
-     "y": -560,
-     "z": 2.3
+     "x": -32,
+     "y": -540,
+     "z": 1.3
     },
     {
      "at": 0.1,
-     "z": 2.65,
-     "dur": 3.1999999999999993
+     "x": -32,
+     "y": -545,
+     "z": 1.85,
+     "dur": 3.099999999999999
     }
    ]
   },
   {
-   "id": "s19",
+   "id": "s20",
    "trigger": {
     "line": 10,
     "word": 0
@@ -2130,21 +2206,21 @@
    "phoneOff": true,
    "path": [
     {
-     "x": -22,
-     "y": -440,
-     "z": 1.55
+     "x": 8,
+     "y": -520,
+     "z": 1.15
     },
     {
      "at": 0.2,
      "x": -12,
-     "y": -440,
-     "z": 1.75,
-     "dur": 2.4700000000000024
+     "y": -530,
+     "z": 1.55,
+     "dur": 2.2700000000000022
     }
    ]
   },
   {
-   "id": "s20",
+   "id": "s21",
    "trigger": {
     "line": 10,
     "word": 7
@@ -2179,7 +2255,7 @@
    "calm": 1
   },
   {
-   "id": "s21",
+   "id": "s22",
    "trigger": {
     "line": 10,
     "word": 11
@@ -2187,7 +2263,7 @@
    "offset": 0,
    "place": "bedroom",
    "angle": "medium",
-   "move": "drift",
+   "move": "orbit",
    "chars": [
     {
      "id": "c_neha",
@@ -2238,21 +2314,21 @@
    "phoneOff": true,
    "path": [
     {
-     "x": 170,
-     "y": -430,
-     "z": 1.4
+     "x": 100,
+     "y": -460,
+     "z": 1.2
     },
     {
      "at": 0.2,
-     "x": 180,
-     "y": -430,
-     "z": 1.55,
-     "dur": 0.7430000000000021
+     "x": 220,
+     "y": -460,
+     "z": 1.0,
+     "dur": 0.5430000000000021
     }
    ]
   },
   {
-   "id": "s22",
+   "id": "s23",
    "trigger": {
     "line": 11,
     "word": 0
@@ -2312,28 +2388,28 @@
    "path": [
     {
      "x": 170,
-     "y": -430,
-     "z": 1.4
+     "y": -450,
+     "z": 1.5
     },
     {
      "at": 0.2,
-     "x": 180,
-     "y": -430,
-     "z": 1.55,
-     "dur": 3.059999999999995
+     "x": 170,
+     "y": -450,
+     "z": 1.2,
+     "dur": 2.859999999999995
     }
    ]
   },
   {
-   "id": "s23",
+   "id": "s24",
    "trigger": {
     "line": 11,
     "word": 8
    },
    "offset": 0,
    "place": "bedroom",
-   "angle": "medium",
-   "move": "drift",
+   "angle": "wide",
+   "move": "pull-out",
    "chars": [
     {
      "id": "c_neha",
@@ -2363,7 +2439,7 @@
    },
    "sign": "",
    "signX": -0.48,
-   "action": "jai shri krishna",
+   "action": "jai shri krishna, zoom out to the room",
    "visual": "jai shri krishna",
    "fg": "",
    "bg": "",
@@ -2384,20 +2460,20 @@
    "path": [
     {
      "x": 170,
-     "y": -430,
-     "z": 1.45
+     "y": -450,
+     "z": 1.35
     },
     {
      "at": 0.2,
-     "x": 180,
-     "y": -430,
-     "z": 1.6,
-     "dur": 1.4
+     "x": 190,
+     "y": -480,
+     "z": 0.95,
+     "dur": 1.6
     }
    ]
   },
   {
-   "id": "s24",
+   "id": "s25",
    "trigger": {
     "line": 11,
     "word": 10
