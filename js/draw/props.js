@@ -73,6 +73,36 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       ctx.fillStyle = '#c4553f'; ctx.fillRect(-s * 2.1, -s * 0.11, s * 0.08, s * 0.22); ctx.fillRect(s * 0.04, -s * 0.11, s * 0.08, s * 0.22);
       break;
     }
+    case 'dhanush': { // Gandiva, held upright at the middle of the grip, string toward the archer
+      ctx.beginPath(); ctx.moveTo(0, -s * 1.25); ctx.quadraticCurveTo(-s * 0.75, 0, 0, s * 1.25); ctx.lineWidth = s * 0.16; ctx.strokeStyle = '#6b4423'; ctx.lineCap = 'round'; ctx.stroke();
+      ctx.lineWidth = lw * 0.8; ctx.strokeStyle = ink; ctx.beginPath(); ctx.moveTo(0, -s * 1.25); ctx.quadraticCurveTo(-s * 0.75, 0, 0, s * 1.25); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, -s * 1.25); ctx.lineTo(s * 0.35, 0); ctx.lineTo(0, s * 1.25); ctx.lineWidth = 2; ctx.strokeStyle = '#efe6cf'; ctx.stroke();
+      ctx.fillStyle = '#ffc83d'; ctx.fillRect(-s * 0.12, -s * 0.18, s * 0.2, s * 0.36);
+      break;
+    }
+    case 'birdeye': { // macro: a bird on a branch, its eye a glowing target, an arrow flying in (time-driven: t = local time)
+      const k = Math.max(0, Math.min(1, (t - 0.5) / 0.9));
+      // branch
+      ctx.beginPath(); ctx.moveTo(-s * 1.4, s * 0.55); ctx.quadraticCurveTo(0, s * 0.35, s * 1.4, s * 0.62); ctx.lineWidth = s * 0.16; ctx.strokeStyle = '#5b3a21'; ctx.stroke();
+      // bird
+      ctx.save(); ctx.translate(0, -s * 0.1); ctx.rotate(Math.sin(t * 3) * 0.02);
+      ctx.beginPath(); ctx.ellipse(-s * 0.1, s * 0.1, s * 0.62, s * 0.46, -0.1, 0, 7); inkFill(ctx, '#3d7f9f', ink, lw);
+      ctx.beginPath(); ctx.moveTo(s * 0.45, -s * 0.2); ctx.lineTo(s * 0.9, -s * 0.12); ctx.lineTo(s * 0.45, -s * 0.02); ctx.closePath(); inkFill(ctx, '#f4b400', ink, lw);
+      ctx.beginPath(); ctx.arc(s * 0.3, -s * 0.2, s * 0.34, 0, 7); inkFill(ctx, '#3d7f9f', ink, lw);
+      ctx.beginPath(); ctx.moveTo(-s * 0.6, s * 0.1); ctx.lineTo(-s * 1.1, s * 0.42); ctx.lineTo(-s * 0.5, s * 0.3); ctx.closePath(); inkFill(ctx, '#2c5f7a', ink, lw);
+      // the eye, with target rings
+      const ex = s * 0.34, ey = -s * 0.26;
+      ctx.beginPath(); ctx.arc(ex, ey, s * 0.11, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = lw * 0.7; ctx.strokeStyle = ink; ctx.stroke();
+      ctx.beginPath(); ctx.arc(ex, ey, s * 0.05, 0, 7); ctx.fillStyle = ink; ctx.fill();
+      for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(ex, ey, s * (0.2 + i * 0.15) * (1 + 0.04 * Math.sin(t * 5 + i)), 0, 7); ctx.lineWidth = 3; ctx.strokeStyle = `rgba(255,${200 - i * 40},60,${0.85 - i * 0.2})`; ctx.stroke(); }
+      ctx.restore();
+      // the arrow, from the left edge into the eye
+      const ax = -s * 2.6 + (ex + s * 2.6) * k, ay = -s * 0.36 + (ey + s * 0.1 - -s * 0.36) * k;
+      if (k < 1.0) { ctx.save(); ctx.translate(ax, ay); ctx.rotate(0.12); ctx.beginPath(); ctx.moveTo(-s * 0.9, 0); ctx.lineTo(0, 0); ctx.lineWidth = s * 0.05; ctx.strokeStyle = '#e8dcc0'; ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, -s * 0.07); ctx.lineTo(s * 0.18, 0); ctx.lineTo(0, s * 0.07); ctx.closePath(); inkFill(ctx, '#c9c9d4', ink, lw * 0.6);
+        ctx.beginPath(); ctx.moveTo(-s * 0.9, 0); ctx.lineTo(-s * 1.0, -s * 0.1); ctx.lineTo(-s * 0.82, 0); ctx.lineTo(-s * 1.0, s * 0.1); ctx.closePath(); ctx.fillStyle = '#c1121f'; ctx.fill(); ctx.restore(); }
+      if (k >= 1) { const f = Math.max(0, 1 - (t - 1.4) * 1.2); ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(s * 0.34, -s * 0.36, 2, s * 0.34, -s * 0.36, s * 1.1); g.addColorStop(0, `rgba(255,240,160,${0.9 * f})`); g.addColorStop(1, 'rgba(255,220,100,0)'); ctx.fillStyle = g; ctx.fillRect(-s * 1.5, -s * 1.5, s * 3, s * 3); ctx.restore(); }
+      break;
+    }
     case 'gada': { // small mace: round head up, handle in the fist
       ctx.rotate(0.12);
       roundRect(ctx, -s * 0.08, -s * 0.9, s * 0.16, s * 1.5, s * 0.06); inkFill(ctx, '#8a5a34', ink, lw);

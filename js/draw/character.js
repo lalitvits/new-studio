@@ -63,6 +63,7 @@ function armTargets(P, arm, t, side) {
     case 'eat': return side > 0 ? { x: 12, y: P.headY + P.headR * 0.7 } : down;
     case 'reach': return { x: side * (P.sw / 2 + 32 + Math.sin(t * 6 + side) * 4), y: P.shoulderY - 6 + Math.sin(t * 7 + side * 2) * 8 };
     case 'abhay': return side > 0 ? { x: P.sw / 2 + 12, y: P.headY + P.headR * 0.25 + Math.sin(t * 2) * 0.8 } : down;
+    case 'aim': return side > 0 ? { x: P.sw / 2 + 36, y: P.shoulderY + 3 } : { x: 7, y: P.headY + P.headR * 0.95 };
     case 'pranam': return { x: side * 2.2, y: chestY - 9 };
     case 'plant': return side > 0 ? { x: P.sw / 2 + 16, y: P.hipY + 4 } : down;
     case 'give': return side > 0 ? { x: P.sw / 2 + 19, y: chestY + 4 } : down;
@@ -266,9 +267,9 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
     if (withHeld && po.held !== 'none') {
       ctx.save();
       // the fist grips the prop's edge, so fingers never cover the screen / text
-      const size = { paper: 26, sign: 26, laptop: 26, battery: 20, sack: 24, hammer: 20, buckle: 14, lock: 14, jhara: 18, thali: 22, bucket: 22, kadhai: 22, flute: 11, gada: 24, mango: 8.5 }[po.held] || 15;
+      const size = { paper: 26, sign: 26, laptop: 26, battery: 20, sack: 24, hammer: 20, buckle: 14, lock: 14, jhara: 18, thali: 22, bucket: 22, kadhai: 22, flute: 11, gada: 24, mango: 8.5, dhanush: 20 }[po.held] || 15;
       const grip = { phone: [3.6, -1], paper: [9.5, -7], sign: [0, -14], laptop: [0, -4], cup: [5, -1], key: [4, 0], router: [5, -2],
-        battery: [0, 7], sack: [3, 12], hammer: [2, -7], buckle: [4, -4], lock: [3, -2], jhara: [2, 2], thali: [6, -6], bucket: [0, 9], kadhai: [0, -2], flute: [-1, 0], gada: [0, 0], mango: [0, -3] }[po.held] || [0, 0];
+        battery: [0, 7], sack: [3, 12], hammer: [2, -7], buckle: [4, -4], lock: [3, -2], jhara: [2, 2], thali: [6, -6], bucket: [0, 9], kadhai: [0, -2], flute: [-1, 0], gada: [0, 0], mango: [0, -3], dhanush: [0, 0] }[po.held] || [0, 0];
       ctx.translate(hand.x + grip[0] * (po.facing || 1), hand.y + grip[1]);
       ctx.scale(1 / (po.facing || 1), 1); // text stays readable when flipped
       drawProp(ctx, po.held, { size, text: po.heldText, t, ink, lw });

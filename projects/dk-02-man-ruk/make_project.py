@@ -18,20 +18,9 @@ def spread(first, n, t0, t1):
     i0 = tokens.index((0, first)); ws = words[0][first:first + n]; tot = sum(len(w) + 1 for w in ws); t = t0
     for k, w in enumerate(ws):
         d = (t1 - t0) * (len(w) + 1) / tot; clock[i0 + k]["t"] = round(t, 3); clock[i0 + k]["end"] = round(t + d * 0.9, 3); t += d
-def speech_segments(path, d=0.12):
-    out = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", f"silencedetect=noise=-38dB:d={d}", "-f", "null", "-"], capture_output=True, text=True).stderr
-    st = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", out)]; en = [float(x) for x in re.findall(r"silence_end: (-?[\d.]+)", out)]
-    segs, prev = [], 0.0
-    for a_, b_ in zip(st, en): 
-        if a_ > prev + 0.02: segs.append((prev, a_))
-        prev = b_
-    return segs
-t_line1 = clock[tokens.index((1, 0))]["t"]
-segs = [sg for sg in speech_segments(os.path.join(HERE, NAME + ".wav")) if sg[1] < t_line1 + 0.05]
-if len(segs) >= 3:   # word 0 = first segment; the rest is split at its longest gap (the comma after 'योद्धा')
-    rest = segs[1:]; gi = max(range(len(rest) - 1), key=lambda i: rest[i + 1][0] - rest[i][1])
-    A0, A1 = rest[0][0], rest[gi][1]; B0, B1 = rest[gi + 1][0], rest[-1][1]
-    spread(1, 5, A0, A1); spread(6, 5, B0, B1)
+# the aligner's per-word times ("heard") are exact when they cover every script word; the estimated clock is not
+if len(P["voice"].get("heard", [])) == len(clock):
+    for c_, h_ in zip(clock, P["voice"]["heard"]): c_["t"] = round(h_["start"], 3); c_["end"] = round(h_["end"], 3)
 at = lambda line, word=0: clock[tokens.index((line, word))]["t"]  # noqa: E731
 end_t = clock[-1]["end"]
 
@@ -48,53 +37,73 @@ cx = lambda x: round(x * 520)            # character x → world x
 STORM_G = dict(warm="#8fb0ff", cool="#0a1030", coolAmt=0.5, warmAmt=0.7, bloom=0.2, shafts=0.0, dust=16, vignette=0.5)
 CALM_G = dict(warm="#ffb25a", cool="#1f2f6b", coolAmt=0.28, warmAmt=0.85, bloom=0.3, shafts=0.08, dust=34, vignette=0.4)
 
-# 1 frame 0: Arjun in the storm, reaching for the glowing gusts with bare hands, exhausted and frustrated
-shot(0, 0, "medium", "drift", [AR(x=-0.15, view="three", facing=1, expr="weary", arm="reach")], grade=STORM_G, bow=True,
-     path=[dict(x=cx(-0.15) + 20, y=-370, z=1.5), dict(at=0.2, x=cx(-0.15) + 50, y=-380, z=1.75, dur=3.8)], action="Arjun grabs at the wind and fails", visual="arjun toofan")
-# 2 'एक चीज़ से हार गया': close on the exhausted face
-shot(0, 6, "closeup", "dolly-in", [AR(x=-0.15, view="front", expr="weary", arm="down")], grade=STORM_G,
-     path=[dict(x=cx(-0.15), y=-495, z=2.5), dict(at=0.1, z=2.8, dur=1.7)], action="exhausted", visual="haar gaya")
-# 3 holding his head, thought-bubbles spinning around him
-shot(1, 0, "closeup", "dolly-in", [AR(x=-0.15, view="front", expr="scared", arm="head")], grade=STORM_G, wipe="whip", thoughts=True, thoughtX=cx(-0.15), thoughtY=-360, thoughtS=0.42,
-     path=[dict(x=cx(-0.15), y=-495, z=2.35), dict(at=0.1, z=2.6, dur=2.4)], action="chanchal man: thoughts spin", visual="man chanchal")
-# 4 Krishna listens calmly
-shot(1, 5, "reaction", "dolly-in", [KR(x=0.3, view="front", expr="neutral", arm="down", held="flute")], grade=STORM_G, calm=0.05,
-     path=[dict(x=cx(0.3), y=-545, z=2.3), dict(at=0.1, z=2.6, dur=2.4)], action="Krishna listens, calm", visual="hawa mutthi")
-# 5 'हमारा भी यही हाल': Arjun, hands on head, bubbles
-shot(2, 0, "medium", "drift", [AR(x=-0.2, view="front", expr="weary", arm="head")], grade=STORM_G, thoughts=True, thoughtX=cx(-0.2), thoughtY=-420, thoughtS=0.62,
-     path=[dict(x=cx(-0.2), y=-370, z=1.7), dict(at=0.2, x=cx(-0.2) + 20, z=1.9, dur=1.8)], action="hamara bhi yahi haal", visual="hamara haal")
-# 6 'overthinking!': tight, bubbles everywhere
-shot(2, 5, "closeup", "dolly-in", [AR(x=-0.2, view="front", expr="shocked", arm="head")], grade=STORM_G, thoughts=True, thoughtX=cx(-0.2), thoughtY=-360, thoughtS=0.46,
-     path=[dict(x=cx(-0.2), y=-495, z=2.5), dict(at=0.1, z=2.9, dur=2.2)], action="overthinking", visual="overthinking")
-# 7 Krishna raises his hand: the storm starts to calm, warm light comes in
-d7 = round(at(3, 7) - at(3, 0), 2)
-shot(3, 0, "low", "drift", [KR(x=0.1, view="front", expr="happy", arm="abhay", held="flute")], wipe="whip", grade=STORM_G,
-     gradeTo=dict(CALM_G, **{"at": 0.2, "dur": round(d7 - 0.3, 2)}), calmAnim=dict(**{"from": 0.2}, dur=round(d7 - 0.3, 2), to=0.85),
-     path=[dict(x=cx(0.1), y=-340, z=1.55), dict(at=0.1, x=cx(0.1), y=-400, z=1.8, dur=d7 - 0.1)], action="Krishna raises his hand; the storm calms", visual="sach hai arjun")
-# 8 two-shot: the two glowing words
-d8 = round(at(4, 0) - at(3, 7), 2)
-shot(3, 7, "medium", "drift", [AR(x=-0.3, view="three", facing=1, expr="thinking", arm="down"), KR(x=0.32, view="three", facing=-1, expr="happy", arm="abhay", held="flute")],
-     calmAnim=dict(**{"from": 0}, dur=d8, to=0.15, base=0.85),
-     path=[dict(x=0, y=-340, z=1.4), dict(at=0.2, x=10, y=-340, z=1.55, dur=d8 - 0.2)], action="abhyas + vairagya appear", visual="abhyas vairagya")
-# 9 Krishna smiles: daily dhyan
-shot(4, 0, "closeup", "dolly-in", [KR(x=0.15, view="front", expr="happy", arm="down", held="flute")], calm=1,
-     path=[dict(x=cx(0.15), y=-545, z=2.3), dict(at=0.1, z=2.6, dur=2.8)], petals=0.3, action="roz thoda dhyan, chhod do", visual="dhyan")
-# 11 Arjun's deep breath: peaceful, golden
-shot(5, 0, "closeup", "dolly-in", [AR(x=-0.15, view="front", expr="serene", arm="down")], wipe="whip", calm=1,
-     path=[dict(x=cx(-0.15), y=-495, z=2.7), dict(at=0.1, z=3.0, dur=2.4)], action="deep breath, peace", visual="shaant arjun")
-# 12 wide pull-out at dawn
-shot(5, 4, "wide", "pull-out", [AR(x=-0.32, view="three", facing=1, expr="serene"), KR(x=0.25, view="three", facing=-1, expr="happy", held="flute")], calm=1, petals=0.8,
-     path=[dict(x=-20, y=-320, z=1.2), dict(at=0.2, x=0, y=-340, z=0.9, dur=2.4)], action="pull out, dawn", visual="chhoti koshish")
-# 13 follow ask: both calm
-shot(6, 0, "medium", "drift", [AR(x=-0.3, view="three", facing=1, expr="happy"), KR(x=0.32, view="three", facing=-1, expr="happy", held="flute")], calm=1, petals=1.0,
-     path=[dict(x=0, y=-340, z=1.4), dict(at=0.2, x=10, y=-340, z=1.55, dur=2.0)], action="follow karo", visual="follow")
-# 14 Arjun folds his hands: Jai Shri Krishna
-shot(6, 7, "medium", "drift", [AR(x=-0.2, view="front", expr="serene", arm="pranam"), KR(x=0.4, view="three", facing=-1, expr="happy", held="flute")], calm=1, petals=1.0,
+# ---- the story, in shots (every cut lands on its word) ----
+# 1 frame 0: wide storm, the camera cranes down onto Arjun grabbing at the gusts
+shot(0, 0, "wide", "crane", [AR(x=-0.15, view="three", facing=1, expr="weary", arm="reach")], grade=STORM_G, bow=True,
+     path=[dict(x=cx(-0.15), y=-720, z=0.85), dict(at=0.2, x=cx(-0.15) + 30, y=-360, z=1.5, dur=at(0, 9) - 0.5)], action="Kurukshetra storm; Arjun grabs at the wind", visual="kurukshetra toofan")
+# 2 'आज एक हवा से हार गया': medium, exhausted
+shot(0, 9, "medium", "drift", [AR(x=-0.15, view="three", facing=1, expr="weary", arm="reach")], grade=STORM_G, bow=True,
+     path=[dict(x=cx(-0.15) + 20, y=-370, z=1.7), dict(at=0.2, x=cx(-0.15) + 40, y=-380, z=2.0, dur=2.4)], action="hawa se haar gaya", visual="hawa se haar")
+# 3 flashback (golden): Arjun draws the bow
+shot(1, 0, "medium", "drift", [AR(x=-0.3, view="three", facing=1, expr="serene", arm="aim", held="dhanush")], wipe="whip", calm=1, grade=CALM_G,
+     path=[dict(x=cx(-0.3) + 60, y=-370, z=1.5), dict(at=0.2, x=cx(-0.3) + 90, y=-380, z=1.75, dur=at(1, 3) - at(1, 0))], action="flashback: the archer", visual="dhanurdhar")
+# 4 'चिड़िया की आँख': the bird's eye, the arrow flies in
+shot(1, 3, "macro", "push-in", [], place="storm", calm=1, grade=CALM_G, prop=dict(kind="birdeye", text="", noHand=True),
+     action="chidiya ki aankh, the arrow hits", visual="chidiya ki aankh")
+# 5 back to the storm: 'पर अपना मन… नहीं'
+shot(1, 9, "closeup", "dolly-in", [AR(x=-0.15, view="front", expr="weary", arm="down")], wipe="whip", grade=STORM_G,
+     path=[dict(x=cx(-0.15), y=-495, z=2.4), dict(at=0.1, z=2.8, dur=at(2, 0) - at(1, 9))], action="but not his own mind", visual="apna man nahin")
+# 6 he speaks: holding his head, thought-bubbles
+shot(2, 0, "closeup", "dolly-in", [AR(x=-0.15, view="front", expr="scared", arm="head")], grade=STORM_G, thoughts=True, thoughtX=cx(-0.15), thoughtY=-250, thoughtS=0.5,
+     path=[dict(x=cx(-0.15), y=-495, z=2.35), dict(at=0.1, z=2.65, dur=at(2, 10) - at(2, 0))], action="he Krishna, man chanchal", visual="he krishna")
+# 7 'इसे रोकना, हवा को मुट्ठी में': medium, the grabbing gesture
+shot(2, 10, "medium", "drift", [AR(x=-0.15, view="three", facing=1, expr="weary", arm="reach")], grade=STORM_G, bow=True,
+     path=[dict(x=cx(-0.15) + 20, y=-370, z=1.7), dict(at=0.2, x=cx(-0.15) + 40, y=-380, z=1.95, dur=at(3, 0) - at(2, 10))], action="hawa ko mutthi mein", visual="mutthi")
+# 8 'आज हमारा भी यही हाल': us tonight
+shot(3, 0, "medium", "drift", [AR(x=-0.2, view="front", expr="weary", arm="head")], grade=STORM_G, thoughts=True, thoughtX=cx(-0.2), thoughtY=-420, thoughtS=0.62,
+     path=[dict(x=cx(-0.2), y=-370, z=1.7), dict(at=0.2, x=cx(-0.2) + 20, z=1.9, dur=at(4, 0) - at(3, 0))], action="hamara bhi yahi haal, raat ko sau vichar", visual="raat sau vichar")
+# 9 Krishna smiles
+shot(4, 0, "reaction", "dolly-in", [KR(x=0.3, view="front", expr="happy", arm="down", held="flute")], grade=STORM_G, calm=0.05,
+     path=[dict(x=cx(0.3), y=-545, z=2.3), dict(at=0.1, z=2.6, dur=at(5, 0) - at(4, 0))], action="Krishna smiles", visual="krishna muskuraye")
+# 10 Krishna raises his hand; the storm starts to calm
+d10 = round(at(6, 0) - at(5, 0), 2)
+shot(5, 0, "low", "drift", [KR(x=0.1, view="front", expr="happy", arm="abhay", held="flute")], wipe="whip", grade=STORM_G,
+     gradeTo=dict(CALM_G, **{"at": 0.2, "dur": round(d10 - 0.3, 2)}), calmAnim=dict(**{"from": 0.2}, dur=round(d10 - 0.3, 2), to=0.85),
+     path=[dict(x=cx(0.1), y=-340, z=1.55), dict(at=0.1, x=cx(0.1), y=-400, z=1.8, dur=d10 - 0.1)], action="sach hai Arjun; the storm calms", visual="sach hai arjun")
+# 11 'पहला, अभ्यास': Krishna, the glowing word
+shot(6, 0, "closeup", "dolly-in", [KR(x=0.15, view="front", expr="happy", arm="down", held="flute")], calm=0.85,
+     calmAnim=dict(**{"from": 0}, dur=at(6, 2) - at(6, 0), to=0.15, base=0.85), path=[dict(x=cx(0.15), y=-545, z=2.3), dict(at=0.1, z=2.6, dur=at(6, 2) - at(6, 0))], action="pehla, abhyas", visual="abhyas")
+# 12 'तीर भी तो रोज़ के अभ्यास से सधा था': Arjun practising, golden
+shot(6, 2, "medium", "drift", [AR(x=-0.3, view="three", facing=1, expr="serene", arm="aim", held="dhanush")], calm=1,
+     path=[dict(x=cx(-0.3) + 60, y=-370, z=1.5), dict(at=0.2, x=cx(-0.3) + 90, y=-380, z=1.7, dur=at(7, 0) - at(6, 2))], petals=0.5, action="teer bhi abhyas se sadha", visual="teer abhyas")
+# 13 'दूसरा, वैराग्य': the open palm lets the wind pass
+shot(7, 0, "medium", "drift", [AR(x=-0.15, view="three", facing=1, expr="serene", arm="give"), KR(x=0.45, view="three", facing=-1, expr="happy", held="flute")], calm=0.95,
+     path=[dict(x=cx(0.15), y=-340, z=1.45), dict(at=0.2, x=cx(0.15) + 10, y=-340, z=1.6, dur=at(8, 0) - at(7, 0))], petals=0.6, action="dusra, vairagya: let it pass", visual="vairagya")
+# 14 the deep breath
+shot(8, 0, "closeup", "dolly-in", [AR(x=-0.15, view="front", expr="serene", arm="down")], wipe="whip", calm=1,
+     path=[dict(x=cx(-0.15), y=-495, z=2.4), dict(at=0.1, z=2.7, dur=at(8, 5) - at(8, 0))], action="deep breath", visual="gehri saans")
+# 15 'तूफ़ान थम गया': wide pull-out at dawn
+shot(8, 5, "wide", "pull-out", [AR(x=-0.32, view="three", facing=1, expr="serene"), KR(x=0.25, view="three", facing=-1, expr="happy", held="flute")], calm=1, petals=0.8,
+     path=[dict(x=-20, y=-320, z=1.2), dict(at=0.2, x=0, y=-340, z=0.9, dur=at(9, 0) - at(8, 5))], action="the storm is over; dawn", visual="toofan tham gaya")
+# 16-19 the learning: three takeaways
+shot(9, 0, "medium", "drift", [AR(x=-0.3, view="three", facing=1, expr="happy"), KR(x=0.32, view="three", facing=-1, expr="happy", held="flute")], calm=1, petals=0.9,
+     path=[dict(x=0, y=-340, z=1.4), dict(at=0.2, x=10, y=-340, z=1.55, dur=at(9, 7) - at(9, 0))], action="aaj raat man bhatke to daantna mat", visual="daantna mat")
+shot(9, 7, "closeup", "dolly-in", [AR(x=-0.15, view="front", expr="serene", arm="down")], calm=1,
+     path=[dict(x=cx(-0.15), y=-495, z=2.4), dict(at=0.1, z=2.65, dur=at(9, 10) - at(9, 7))], action="1 dhyan", visual="dhyan")
+shot(9, 10, "medium", "drift", [AR(x=-0.15, view="three", facing=1, expr="serene", arm="give")], calm=1, petals=0.8,
+     path=[dict(x=cx(-0.15) + 40, y=-370, z=1.6), dict(at=0.2, x=cx(-0.15) + 60, y=-370, z=1.8, dur=at(9, 17) - at(9, 10))], action="2 jane do", visual="jane do")
+shot(9, 17, "closeup", "dolly-in", [KR(x=0.15, view="front", expr="happy", arm="down", held="flute")], calm=1, petals=0.5,
+     path=[dict(x=cx(0.15), y=-545, z=2.3), dict(at=0.1, z=2.6, dur=at(10, 0) - at(9, 17))], action="3 pyaar se lauta lana", visual="pyaar")
+# 20 follow ask
+shot(10, 0, "medium", "drift", [AR(x=-0.3, view="three", facing=1, expr="happy"), KR(x=0.32, view="three", facing=-1, expr="happy", held="flute")], calm=1, petals=1.0,
+     path=[dict(x=0, y=-340, z=1.4), dict(at=0.2, x=10, y=-340, z=1.55, dur=at(10, 5) - at(10, 0))], action="follow karo", visual="follow")
+# 21 Jai Shri Krishna
+shot(10, 5, "medium", "drift", [AR(x=-0.2, view="front", expr="serene", arm="pranam"), KR(x=0.4, view="three", facing=-1, expr="happy", held="flute")], calm=1, petals=1.0,
      path=[dict(x=20, y=-350, z=1.5), dict(at=0.2, x=20, y=-350, z=1.65, dur=1.4)], action="jai shri krishna", visual="jai shri krishna")
-# 15 the verse card
-card_off = round(end_t - at(6, 9) + 0.75, 2)
-shot(6, 9, "medium", "drift", [], place="verse", offset=card_off, action="Gita 6.35", visual="")
-card_t = at(6, 9) + card_off
+# 22 the verse card
+card_off = round(end_t - at(10, 10) + 0.75, 2)
+shot(10, 10, "medium", "drift", [], place="verse", offset=card_off, action="Gita 6.35", visual="")
+card_t = at(10, 10) + card_off
 total = round(card_t + 5.0, 2)
 
 P["shots"] = shots
@@ -116,12 +125,13 @@ def card(lines, a, b, size=84, y=420, accent="#ffd24a"): return dict(lines=lines
 P["hud"] = dict(loopAt=total + 5, verse=dict(title="भगवद्गीता · अध्याय 6 · श्लोक 35",
     lines=["असंशयं महाबाहो", "मनो दुर्निग्रहं चलम्।", "अभ्यासेन तु कौन्तेय", "वैराग्येण च गृह्यते॥"],
     meaning="मन चंचल है, पर अभ्यास और वैराग्य से वश में होता है।", handle="@dharma.katha"),
-    cards=[card(["जब अर्जुन ने भी", "हार मान ली…"], 0.15, at(0, 6) - 0.2),
-           card(["हवा को मुट्ठी में बंद करना", "= मन को रोकना"], at(1, 5) + 0.1, at(2, 0) - 0.1, size=66, y=470),
-           card(["श्रीकृष्ण का", "2-शब्द फ़ॉर्मूला"], at(3, 0) + 0.4, at(3, 7) - 0.15, size=72, y=1580),
-           dict(card(["अभ्यास", "वैराग्य"], at(3, 7) + 0.05, at(4, 0) + 0.1, size=120, y=400), glow=True),
-           card(["FOLLOW", "@dharma.katha"], at(6, 0) - 0.05, at(6, 7) - 0.15),
-           card(["कमेंट करें:", "जय श्री कृष्ण"], at(6, 7) + 0.05, card_t - 0.2)])
+    cards=[card(["अर्जुन भी", "हार गया!"], 0.15, at(0, 9) - 0.2),
+           card(["हवा को मुट्ठी में बाँधना", "= मन को रोकना"], at(2, 10) + 0.1, at(3, 0) - 0.1, size=66, y=470),
+           dict(card(["अभ्यास"], at(6, 1) + 0.05, at(7, 0) - 0.1, size=130, y=400), glow=True),
+           dict(card(["वैराग्य"], at(7, 1) + 0.05, at(8, 0) - 0.1, size=130, y=400), glow=True),
+           card(["आज की सीख", "ध्यान · जाने दो · प्यार"], at(9, 7) + 0.1, at(10, 0) - 0.1, size=64, y=1540),
+           card(["FOLLOW", "@dharma.katha"], at(10, 3) - 0.05, at(10, 5) - 0.1),
+           card(["कमेंट करें:", "जय श्री कृष्ण"], at(10, 5) + 0.05, card_t - 0.2)])
 P["post"] = dict(
     title="अर्जुन ने कहा: 'ये मेरे बस की बात नहीं!' मन को कैसे रोकें? · गीता 6.35",
     caption=("अर्जुन ने कहा: 'ये मेरे बस की बात नहीं!' Overthinking कैसे रोकें? · गीता 6.35 | श्रीकृष्ण की सीख\n\n"
@@ -130,7 +140,7 @@ P["post"] = dict(
              "📖 भगवद्गीता 6.35\nअसंशयं महाबाहो मनो दुर्निग्रहं चलम्।\nअभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते॥\n"
              "अर्थ: निःसंदेह मन चंचल और कठिनता से वश में होने वाला है, पर अभ्यास और वैराग्य से वश में किया जाता है।\n\n"
              "🔔 ऐसी कथाएँ रोज़ पाने के लिए @dharma.katha को Follow करें, और भेजें उसे जिसका मन आज भटक रहा है।\n"
-             "(तूफ़ान, चमकती हवा और विचारों के बुलबुले प्रतीकात्मक कार्टून चित्रण हैं।)\n\n"
+             "(तूफ़ान, चमकती हवा, विचारों के बुलबुले और चिड़िया की आँख वाला दृश्य प्रतीकात्मक कार्टून चित्रण हैं।)\n\n"
              "#BhagavadGita #GitaGyan #ShriKrishna #Arjuna #Overthinking #SanatanDharma #DharmaKatha #MindControl"),
     description="मन को कैसे रोकें | गीता 6.35", hashtags="#BhagavadGita #GitaGyan #ShriKrishna #Arjuna #Overthinking #SanatanDharma #DharmaKatha #MindControl",
     ask="कमेंट में लिखें: जय श्री कृष्ण", pinned="आज आपका मन किस बात पर सबसे ज़्यादा भटक रहा है? कमेंट में लिखो, और ऐसी कथाओं के लिए Follow करो 🙏", coverTime=round(at(0, 6) + 0.3, 2))
@@ -144,19 +154,19 @@ def snd(sid, name, kind, t0, key, until="", under=10, **kw):
     m = SFX[key]; kw.setdefault("gain", max(-24, min(6, round(vl - under - lufs(os.path.join(HERE, "sfx", key + ".mp3")), 1))))
     d = {"id": sid, "name": name, "kind": kind, "shot": 0, "offset": round(max(0, t0), 2), "source": f"Freesound: {m['name']} by {m['username']}", "licence": "CC0",
          "url": m["url"], "until": until if until == "" else round(until, 2), "file": f"sfx/{key}.mp3"}; d.update(kw); return d
-t_c = at(3, 0)
+t_c = at(5, 0)
 P["sounds"] = [
-    snd("a_wind", "Storm wind", "ambience", 0.0, "wind", until=t_c + 2.4, under=17),
+    snd("a_wind", "Storm wind", "ambience", 0.0, "wind", until=t_c + 2.8, under=17),
     snd("a_breeze", "Soft breeze, the storm settles", "ambience", t_c + 0.6, "breeze", until=total, under=26),
     snd("a_flute", "Bansuri, calm", "music", t_c + 1.2, "flute", until=total, under=21),
-    snd("a_birds", "Dawn birds", "ambience", at(5, 0), "birds", until=total, under=28),
+    snd("a_birds", "Dawn birds", "ambience", at(8, 5), "birds", until=total, under=28),
     snd("w_3", "Whip: into the spinning thoughts", "cue", at(1, 0) - 0.3, "whoosh", under=11),
-    snd("w_7", "Whip: Krishna raises his hand", "cue", at(3, 0) - 0.3, "whoosh", under=11),
-    snd("w_11", "Whip: the breath", "cue", at(5, 0) - 0.3, "whoosh", under=13),
+    snd("w_7", "Whip: Krishna raises his hand", "cue", at(5, 0) - 0.3, "whoosh", under=11),
+    snd("w_11", "Whip: the breath", "cue", at(8, 0) - 0.3, "whoosh", under=13),
     snd("w_15", "Whip: verse card", "cue", card_t - 0.3, "whoosh", under=13),
-    snd("a_ch1", "Chime: abhyas", "cue", at(3, 7) + 0.05, "chime", under=15),
-    snd("a_ch2", "Chime: vairagya", "cue", at(3, 9) + 0.05, "chime", under=15),
-    snd("a_ch3", "Chime: the deep breath", "cue", at(5, 0) + 0.25, "chime", under=17),
+    snd("a_ch1", "Chime: abhyas", "cue", at(6, 1) + 0.05, "chime", under=15),
+    snd("a_ch2", "Chime: vairagya", "cue", at(7, 1) + 0.05, "chime", under=15),
+    snd("a_ch3", "Chime: the deep breath", "cue", at(8, 0) + 0.25, "chime", under=17),
     snd("a_bell", "Temple bell, verse card", "cue", card_t + 0.1, "bell", until=card_t + 5.0, under=17),
 ]
 credits = ["# CREDITS · dharma.katha #2 · मन को कैसे रोकें", "", "Sound effects and music (all CC0 1.0, public domain), from Freesound:", ""]

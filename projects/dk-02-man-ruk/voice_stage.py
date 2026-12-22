@@ -4,15 +4,19 @@ import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 NAME = "dk-02-man-ruk"
 LINES = [
- ("SUTRADHAR", "अर्जुन… महाभारत का सबसे बड़ा योद्धा, एक चीज़ से हार गया!"),
- ("SUTRADHAR", "\"हे कृष्ण, मन को रोकना, हवा को मुट्ठी में बंद करने जैसा है!\""),
- ("SUTRADHAR", "हमारा भी यही हाल है: overthinking!"),
- ("KRISHNA", "सच है अर्जुन, मन चंचल है। पर अभ्यास और वैराग्य से झुकता है।"),
- ("KRISHNA", "रोज़ थोड़ा ध्यान… और जो बस में नहीं, उसे छोड़ दो।"),
- ("SUTRADHAR", "रोज़ की छोटी कोशिश, मन को जीत लेती है।"),
- ("SUTRADHAR", "फ़ॉलो करो! अशांत मन? कमेंट में लिखो: जय श्री कृष्ण!"),
+ ("SUTRADHAR", "कुरुक्षेत्र का मैदान… दुनिया का सबसे बड़ा धनुर्धर अर्जुन, आज एक हवा से हार गया!"),
+ ("SUTRADHAR", "वही अर्जुन, जो चिड़िया की आँख भेद देता था। पर अपना मन… नहीं।"),
+ ("SUTRADHAR", "थककर बोला: \"हे कृष्ण, मन तो हवा जैसा चंचल है। इसे रोकना, हवा को मुट्ठी में बाँधने जैसा है!\""),
+ ("SUTRADHAR", "आज हमारा भी यही हाल है: रात को सौ विचार!"),
+ ("SUTRADHAR", "श्रीकृष्ण मुस्कुराए।"),
+ ("KRISHNA", "सच है अर्जुन, मन चंचल है। पर वश में आता है, दो चीज़ों से।"),
+ ("KRISHNA", "पहला, अभ्यास। तीर भी तो रोज़ के अभ्यास से सधा था।"),
+ ("KRISHNA", "दूसरा, वैराग्य। जो बस में नहीं, उसे जाने दो।"),
+ ("SUTRADHAR", "अर्जुन ने गहरी साँस ली… और तूफ़ान थम गया।"),
+ ("SUTRADHAR", "आज रात मन भटके, तो डाँटना मत। रोज़ थोड़ा ध्यान, जो बस में नहीं उसे जाने दो, और मन को प्यार से लौटा लाना।"),
+ ("SUTRADHAR", "ऐसी कथा रोज़? फ़ॉलो करो! कमेंट में लिखो: जय श्री कृष्ण!"),
 ]
-BEAT = {2: 0.45, 4: 0.35}   # a breath before Krishna answers; a breath before the closing lesson
+BEAT = {3: 0.3, 4: 0.2, 8: 0.5}   # a breath before the story turns, before Krishna speaks, before the learning
 p = {"id": "p_dk02", "name": "dharma.katha #2 · मन को कैसे रोकें",
  "script": {"title": "dharma.katha #2", "limit": 40, "wps": 2.4,
    "lines": [{"speaker": s, "text": t, "voiceText": t, "punch": False, "beatAfter": BEAT.get(i, 0), "gap": ""} for i, (s, t) in enumerate(LINES)]},
