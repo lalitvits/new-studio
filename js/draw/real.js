@@ -18,6 +18,7 @@ const EX = { // lid opening, smile, brow lift, inner-brow (+ = angry), mouth ope
   shocked: { open: 1.4, smile: 0, brow: 13, mouth: 17, small: 1 }, sad: { open: 0.7, smile: -0.8, brow: 2, inner: -8 },
   smug: { open: 0.55, smile: 0.8, brow: 3, side: 1 }, scared: { open: 1.25, smile: -0.5, brow: 9, inner: -8, mouth: 7, sweat: 1, small: 1 },
   scream: { open: 1.15, smile: -0.4, brow: 8, inner: -11, mouth: 30, small: 1, sweat: 1 },
+  fit: { open: 0.62, smile: -0.5, brow: 7, inner: -7, mouth: 7, up: 8, small: 1 }, // seizure: eyes rolled up, teeth clenched
   thinking: { open: 0.8, smile: -0.1, brow: 5, side: 1, lx: 0.5, ly: -0.7 }, laugh: { open: 0.08, smile: 1.1, brow: 6, mouth: 15 },
 };
 
@@ -58,7 +59,7 @@ function eye(ctx, x, y, s, e, c, look, k) {
   const lid = new Path2D(); lid.moveTo(-w, s < 0 ? -1 : 3); lid.quadraticCurveTo(0, -h * 1.75, w, s < 0 ? 3 : -1); lid.quadraticCurveTo(0, h * 1.25, -w, s < 0 ? -1 : 3);
   ctx.fillStyle = '#fbf5ee'; ctx.fill(lid);
   ctx.save(); ctx.clip(lid);
-  const r = e.small ? 7.6 : 9.6, ix = look.x * 5, iy = look.y * 3 - 1;
+  const r = e.small ? 7.6 : 9.6, ix = look.x * 5, iy = look.y * 3 - 1 - (e.up || 0);
   ctx.fillStyle = rad(ctx, ix, iy + 3, r * 1.2, '#8a5630', '#2c170c'); ctx.beginPath(); ctx.arc(ix, iy, r, 0, 7); ctx.fill();
   ctx.fillStyle = '#100804'; ctx.beginPath(); ctx.arc(ix, iy, r * 0.45, 0, 7); ctx.fill();
   ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ix - 3, iy - 3.5, 2.6, 0, 7); ctx.fill();
@@ -146,6 +147,9 @@ function head(ctx, c, e, po, turn) {
   ctx.fillStyle = rad(ctx, -20, -122, 44, 'rgba(255,225,180,0.24)', 'rgba(255,225,180,0)'); ctx.fillRect(-90, -170, 180, 110); ctx.restore();
   ctx.strokeStyle = 'rgba(20,8,8,0.5)'; ctx.lineWidth = 2; ctx.stroke(H);
   if (c.fem && has(c, 'bindi') && !back) { ctx.strokeStyle = '#c8202a'; ctx.lineWidth = 3.6; ctx.beginPath(); ctx.moveTo(px, -107); ctx.lineTo(px * 0.8, -130); ctx.stroke(); } // sindoor
+  if (c.hair === 'curly') { // a thick cap of curls over the short cut
+    for (let i = 0; i < 46; i++) { const q = i < 17 ? i / 16 : rnd(i + 3), an = Math.PI * (1.06 - q * 1.12), r = i < 17 ? 1 : 0.5 + rnd(i * 5) * 0.42, X = Math.cos(an) * 66 * r, Y = -84 - Math.sin(an) * 66 * r - (i < 17 ? 0 : 4), R = 15 + rnd(i * 7) * 6;
+      ctx.fillStyle = rad(ctx, X - 5, Y - 6, R * 1.3, sh(hair, 0.2), sh(hair, -0.25)); ctx.beginPath(); ctx.arc(X, Y, R, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(15,6,4,0.55)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(X, Y, R * 0.98, 2.6, 5.9); ctx.moveTo(X + R * 0.4, Y); ctx.arc(X, Y, R * 0.45, 0, 4); ctx.stroke(); } }
   if (c.hair === 'cap') { const k = c.accent, C = new Path2D(); C.moveTo(-68, -72); C.bezierCurveTo(-74, -132, -40, -158, 2, -158); C.bezierCurveTo(46, -158, 74, -130, 68, -72); C.quadraticCurveTo(0, -92, -68, -72);
     ctx.fillStyle = lin(ctx, -68, -140, 70, -70, [0, sh(k, 0.22)], [0.5, k], [1, sh(k, -0.35)]); ctx.fill(C); ctx.strokeStyle = LINE; ctx.lineWidth = 2.6; ctx.stroke(C);
     ctx.strokeStyle = 'rgba(0,0,0,0.2)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(2, -158); ctx.quadraticCurveTo(-26, -120, -24, -83); ctx.moveTo(2, -158); ctx.quadraticCurveTo(34, -120, 30, -83); ctx.stroke();

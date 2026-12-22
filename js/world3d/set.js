@@ -50,7 +50,9 @@ export class World {
   }
   draw(t) {
     for (const p of this.people) { const a = p.act(t), g = p.c.getContext('2d'); g.clearRect(0, 0, 760, 1120); drawRealCharacter(g, p.ch, pose({ t, view: 'three', ...a }), { x: 380, y: 1090, height: 1000, shadow: false }); p.tex.needsUpdate = true;
-      const x = p.x + (a.dx || 0), z = p.z + (a.dz || 0); p.m.position.set(x, p.y + (p.chh / 2 - 30) * p.k, z); p.m.rotation.y = Math.atan2(this.cam.position.x - x, this.cam.position.z - z); p.sh.position.set(x, p.y + 0.012, z); }
+      const x = p.x + (a.dx || 0), z = p.z + (a.dz || 0); if (a.lie) { // on the floor: the card lies nearly flat, (x, z) is the middle of the body, lie = turn on the floor (radians)
+        p.m.rotation.set(-Math.PI / 2 + (a.rise ?? 0.22), 0, a.lie, 'XYZ'); p.m.position.set(x, p.y + 0.17 + (a.dy || 0), z); p.sh.position.set(x, p.y + 0.03, z); p.sh.rotation.set(-Math.PI / 2, 0, a.lie); p.sh.scale.set(0.95, 2.35, 1);
+      } else { p.m.rotation.set(0, Math.atan2(this.cam.position.x - x, this.cam.position.z - z), a.roll || 0, 'YXZ'); p.m.position.set(x, p.y + (p.chh / 2 - 30) * p.k, z); p.sh.rotation.set(-Math.PI / 2, 0, 0); p.sh.scale.set(1, 0.6, 1); p.sh.position.set(x, p.y + 0.012, z); } }
     this.r.render(this.scene, this.cam);
   }
 }
