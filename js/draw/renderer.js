@@ -224,7 +224,7 @@ function drawMacro(ctx, p, entry, lt, t, S) {
   const kind = s.prop.kind !== 'none' ? s.prop.kind : 'phone';
   const G = { thali: [-330, -60, 700], bucket: [-260, -80, 700], gasknob: null, cloth: null, phone: [-205, 60, 760], battery: [-430, -120, 760], lock: [-300, 20, 620], buckle: [-150, 300, 700], hammer: [-75, 170, 760],
     sack: [-320, -60, 700], paper: [-300, -100, 760], key: [-180, -20, 600], cup: [-240, -60, 700], vent: null }[kind] ?? [-205, 60, 760];
-  if (!G || s.prop.noHand) { drawProp(ctx, kind, { size: kind === 'sign' ? 520 : 760, text: s.prop.text, t: ['cornerhit', 'laminated', 'gasknob', 'engine', 'spill', 'oilwater', 'spark', 'regulator', 'liftdisplay', 'doorgap', 'timer5', 'waterplug', 'gapfall', 'shaftroof', 'glass', 'fingermouth', 'heimlich'].includes(kind) ? lt : t, ink, lw: 9 }); return; }
+  if (!G || s.prop.noHand) { drawProp(ctx, kind, { size: kind === 'sign' ? 520 : 760, text: s.prop.text, t: ['cornerhit', 'laminated', 'gasknob', 'engine', 'spill', 'oilwater', 'spark', 'regulator', 'liftdisplay', 'doorgap', 'timer5', 'waterplug', 'gapfall', 'shaftroof', 'glass', 'fingermouth', 'heimlich', 'chaispill', 'toothpaste', 'tapwater', 'icerub'].includes(kind) ? lt : t, ink, lw: 9 }); return; }
   // arm from the bottom: one jointed drawing (forearm + cuff over the wrist), fist closes over the prop
   ctx.lineCap = 'round';
   ctx.strokeStyle = ink; ctx.lineWidth = 200; ctx.beginPath(); ctx.moveTo(170, 1200); ctx.lineTo(70, 330); ctx.stroke();

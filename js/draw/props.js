@@ -59,6 +59,45 @@ function miniFlames(ctx, x, y, w, hgt, t) {
   }
 }
 
+// an open hand seen from above, palm up, wrist toward the bottom (macro shots of the burn paheli)
+function openHand(ctx, x, y, s, fill, ink, lw, burn = 0) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = ink; ctx.lineWidth = s * 0.36 + lw * 2; ctx.beginPath(); ctx.moveTo(0, s * 1.3); ctx.lineTo(0, s * 0.45); ctx.stroke();
+  ctx.strokeStyle = '#2e8b57'; ctx.lineWidth = s * 0.36; ctx.stroke();                                    // green sleeve (Chhotu's tee)
+  const fingers = [[-0.27, -0.62, 0.12], [-0.09, -0.74, 0.0], [0.09, -0.72, 0.0], [0.26, -0.6, -0.12]];
+  for (const [fx, fy, r] of fingers) {
+    ctx.save(); ctx.rotate(r);
+    ctx.strokeStyle = ink; ctx.lineWidth = s * 0.15 + lw * 2; ctx.beginPath(); ctx.moveTo(fx * s, -s * 0.1); ctx.lineTo(fx * s, fy * s); ctx.stroke();
+    ctx.strokeStyle = fill; ctx.lineWidth = s * 0.15; ctx.stroke(); ctx.restore();
+  }
+  ctx.strokeStyle = ink; ctx.lineWidth = s * 0.16 + lw * 2; ctx.beginPath(); ctx.moveTo(-s * 0.28, s * 0.15); ctx.lineTo(-s * 0.55, -s * 0.18); ctx.stroke();
+  ctx.strokeStyle = fill; ctx.lineWidth = s * 0.16; ctx.stroke();                                           // thumb
+  ctx.beginPath(); ctx.ellipse(0, s * 0.12, s * 0.36, s * 0.4, 0, 0, 7); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke();
+  if (burn > 0) { // the burn: an angry red patch on the palm
+    ctx.save(); ctx.globalAlpha = Math.min(1, burn) * 0.75;
+    const g = ctx.createRadialGradient(s * 0.05, 0, 0, s * 0.05, 0, s * 0.38); g.addColorStop(0, '#e0242a'); g.addColorStop(1, 'rgba(255,90,72,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(s * 0.05, 0, s * 0.42, s * 0.36, 0.2, 0, 7); ctx.fill(); ctx.restore();
+  }
+  ctx.restore();
+}
+
+function steam(ctx, x, y, s, t, n = 4, alpha = 0.8) {
+  ctx.save(); ctx.strokeStyle = `rgba(255,255,255,${alpha})`; ctx.lineWidth = s * 0.025; ctx.lineCap = 'round';
+  for (let k = 0; k < n; k++) {
+    const ph = (t * 0.7 + k / n) % 1, x0 = x + (k - (n - 1) / 2) * s * 0.12;
+    ctx.globalAlpha = Math.sin(ph * Math.PI);
+    ctx.beginPath(); ctx.moveTo(x0, y - ph * s * 0.5);
+    ctx.bezierCurveTo(x0 + s * 0.08, y - s * 0.12 - ph * s * 0.5, x0 - s * 0.08, y - s * 0.24 - ph * s * 0.5, x0, y - s * 0.36 - ph * s * 0.5); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function macroLabel(ctx, text, s, color = '#ffd23f', y = -0.62, size = 0.09) {
+  ctx.fillStyle = color; ctx.font = `900 ${s * size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineWidth = s * 0.018; ctx.strokeStyle = '#000';
+  ctx.strokeText(text, 0, s * y); ctx.fillText(text, 0, s * y);
+}
+
 export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2e', lw = 4, accent = '#4ea8de' } = {}) {
   ctx.save();
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
@@ -633,6 +672,74 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       ctx.beginPath(); ctx.arc(0, 0, s * 0.2, 0, 7); inkFill(ctx, '#e63946', ink, lw); ctx.fillStyle = '#fff'; ctx.fillRect(-s * 0.025, -s * 0.18, s * 0.05, s * 0.14); ctx.restore();
       ctx.fillStyle = '#fff'; ctx.font = `900 ${s * 0.1}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('ON', 0, -s * 0.24); ctx.fillText('OFF', -s * 0.36, 0);
+      break;
+    }
+    case 'chaispill': { // frame-0 insert: a steel glass of boiling chai tips over onto the open hand (t = seconds)
+      ctx.save(); ctx.scale(0.82, 0.82);
+      ctx.fillStyle = '#c9a27a'; ctx.fillRect(-s, s * 0.05, s * 2, s * 1.2);                               // the counter top
+      const k = Math.min(1, t / 0.6);
+      openHand(ctx, s * 0.05, s * 0.42, s * 0.62, '#e0a07a', ink, lw, Math.min(1, Math.max(0, (t - 0.35) / 0.6)));
+      ctx.save(); ctx.translate(-s * 0.2, -s * 0.3); ctx.rotate(-0.15 - k * 1.25);
+      ctx.beginPath(); ctx.moveTo(-s * 0.16, -s * 0.26); ctx.lineTo(s * 0.16, -s * 0.26); ctx.lineTo(s * 0.12, s * 0.24); ctx.lineTo(-s * 0.12, s * 0.24); ctx.closePath(); inkFill(ctx, '#c8ced6', ink, lw);
+      ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fillRect(-s * 0.11, -s * 0.2, s * 0.04, s * 0.38);
+      ctx.restore();
+      if (t > 0.3) { // the chai stream and the splash on the palm
+        ctx.strokeStyle = '#9b5a2a'; ctx.lineWidth = s * 0.07; ctx.beginPath(); ctx.moveTo(-s * 0.02, -s * 0.36); ctx.quadraticCurveTo(s * 0.1, -s * 0.15, s * 0.06, s * 0.3); ctx.stroke();
+        ctx.fillStyle = '#9b5a2a'; for (let i = 0; i < 7; i++) { const ph = (t * 1.8 + i / 7) % 1; ctx.beginPath(); ctx.arc(s * 0.06 + Math.cos(i * 2.1) * ph * s * 0.35, s * 0.3 - Math.sin(ph * Math.PI) * s * 0.18, s * 0.025 * (1 - ph * 0.6), 0, 7); ctx.fill(); }
+      }
+      steam(ctx, s * 0.06, s * 0.15, s, t, 5, 0.85);
+      ctx.restore();
+      break;
+    }
+    case 'toothpaste': { // option 1: a tube squeezes a white stripe of paste onto the red, burnt palm (t = seconds)
+      ctx.save(); ctx.scale(0.82, 0.82);
+      ctx.fillStyle = '#c9a27a'; ctx.fillRect(-s, s * 0.05, s * 2, s * 1.2);
+      openHand(ctx, 0, s * 0.42, s * 0.62, '#e0a07a', ink, lw, 1);
+      const k = Math.min(1, t / 1.1);
+      ctx.strokeStyle = ink; ctx.lineWidth = s * 0.075 + lw * 2; ctx.beginPath(); ctx.moveTo(-s * 0.22, s * 0.34); ctx.lineTo(-s * 0.22 + k * s * 0.4, s * 0.3); ctx.stroke();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = s * 0.075; ctx.stroke();
+      ctx.strokeStyle = '#4ea8de'; ctx.lineWidth = s * 0.025; ctx.beginPath(); ctx.moveTo(-s * 0.2, s * 0.34); ctx.lineTo(-s * 0.2 + k * s * 0.36, s * 0.3); ctx.stroke(); // blue gel stripe
+      ctx.save(); ctx.translate(-s * 0.22 + k * s * 0.4 + s * 0.08, s * 0.05); ctx.rotate(-0.75);                          // the tube follows the stripe
+      ctx.beginPath(); ctx.moveTo(-s * 0.09, 0); ctx.lineTo(s * 0.09, 0); ctx.lineTo(s * 0.12, -s * 0.5); ctx.lineTo(-s * 0.12, -s * 0.5); ctx.closePath(); inkFill(ctx, '#ffffff', ink, lw);
+      ctx.fillStyle = '#e63946'; ctx.fillRect(-s * 0.1, -s * 0.36, s * 0.2, s * 0.12);
+      ctx.beginPath(); ctx.rect(-s * 0.05, 0, s * 0.1, s * 0.07); inkFill(ctx, '#4ea8de', ink, lw);
+      ctx.restore();
+      steam(ctx, 0, s * 0.15, s, t, 3, 0.6);
+      ctx.restore();
+      macroLabel(ctx, 'TOOTHPASTE LAGAO?', s);
+      break;
+    }
+    case 'tapwater': { // option 2: the hand under a running tap, a 20 MINUTE timer ticking (t = seconds)
+      ctx.save(); ctx.scale(0.82, 0.82);
+      ctx.fillStyle = '#d8dee6'; ctx.fillRect(-s, s * 0.05, s * 2, s * 1.2);                               // steel sink
+      ctx.strokeStyle = 'rgba(0,0,0,0.12)'; ctx.lineWidth = s * 0.01; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(-s, s * (0.15 + i * 0.18)); ctx.lineTo(s, s * (0.15 + i * 0.18)); ctx.stroke(); }
+      openHand(ctx, s * 0.05, s * 0.48, s * 0.6, '#e0a07a', ink, lw, Math.max(0.25, 1 - t / 4));
+      roundRect(ctx, -s * 0.36, -s * 0.5, s * 0.5, s * 0.1, s * 0.04); inkFill(ctx, '#adb5bd', ink, lw);   // the tap
+      roundRect(ctx, s * 0.04, -s * 0.5, s * 0.1, s * 0.2, s * 0.03); inkFill(ctx, '#adb5bd', ink, lw);
+      const g = ctx.createLinearGradient(0, -s * 0.3, 0, s * 0.35); g.addColorStop(0, 'rgba(120,190,240,0.95)'); g.addColorStop(1, 'rgba(160,215,250,0.6)');
+      ctx.fillStyle = g; ctx.fillRect(s * 0.055 + Math.sin(t * 20) * 2, -s * 0.3, s * 0.07, s * 0.62);
+      ctx.fillStyle = 'rgba(150,210,250,0.9)'; for (let i = 0; i < 10; i++) { const ph = (t * 2.2 + i / 10) % 1; ctx.beginPath(); ctx.arc(s * 0.09 + Math.cos(i * 1.7) * ph * s * 0.4, s * 0.33 - Math.sin(ph * Math.PI) * s * 0.16, s * 0.02, 0, 7); ctx.fill(); }
+      const left = Math.max(0, 20 * 60 - Math.floor(t * 9)), mm = String(Math.floor(left / 60)).padStart(2, '0'), ss = String(left % 60).padStart(2, '0');
+      roundRect(ctx, s * 0.32, -s * 0.42, s * 0.42, s * 0.2, s * 0.05); inkFill(ctx, '#1f1a2e', ink, lw);
+      ctx.fillStyle = '#7ee08a'; ctx.font = `900 ${s * 0.11}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`${mm}:${ss}`, s * 0.53, -s * 0.32);
+      ctx.restore();
+      macroLabel(ctx, 'NAL KA PAANI, 20 MINUTE?', s, '#ffd23f', -0.62, 0.085);
+      break;
+    }
+    case 'icerub': { // option 3: an ice cube rubbed hard on the burnt palm, frost sparkles (t = seconds)
+      ctx.save(); ctx.scale(0.82, 0.82);
+      ctx.fillStyle = '#c9a27a'; ctx.fillRect(-s, s * 0.05, s * 2, s * 1.2);
+      openHand(ctx, 0, s * 0.42, s * 0.62, '#e0a07a', ink, lw, 1);
+      const rx = Math.sin(t * 9) * s * 0.14;
+      ctx.save(); ctx.translate(rx, s * 0.32); ctx.rotate(0.2 + Math.sin(t * 9) * 0.1);
+      roundRect(ctx, -s * 0.14, -s * 0.13, s * 0.28, s * 0.26, s * 0.05); inkFill(ctx, 'rgba(200,235,255,0.85)', ink, lw);
+      ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(-s * 0.09, -s * 0.09, s * 0.05, s * 0.12);
+      ctx.restore();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = s * 0.012;
+      for (let i = 0; i < 6; i++) { const ph = (t * 1.5 + i / 6) % 1, px = Math.cos(i * 2.4) * s * 0.3, py = s * 0.3 + Math.sin(i * 1.9) * s * 0.18, r = s * 0.035 * Math.sin(ph * Math.PI);
+        ctx.beginPath(); ctx.moveTo(px - r, py); ctx.lineTo(px + r, py); ctx.moveTo(px, py - r); ctx.lineTo(px, py + r); ctx.stroke(); }
+      ctx.restore();
+      macroLabel(ctx, 'BARF RAGDO?', s);
       break;
     }
     default: break;
