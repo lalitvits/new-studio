@@ -45,7 +45,7 @@ function lock(ctx, A, B, col, n, seed = 1, grey = 0) {
   }
 }
 
-function limb(ctx, pts, w0, w1, col, light = -1) { // tapered, softly rounded limb along 3 points
+function limb(ctx, pts, w0, w1, col, light = -1, dark = -0.3) { // tapered, softly rounded limb along 3 points
   const [a, b, d] = pts, N = 14, L = [], R = [];
   for (let i = 0; i <= N; i++) {
     const k = i / N, q = 1 - k;
@@ -58,7 +58,7 @@ function limb(ctx, pts, w0, w1, col, light = -1) { // tapered, softly rounded li
   ctx.beginPath(); L.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); R.reverse().forEach(([x, y]) => ctx.lineTo(x, y)); ctx.closePath();
   const xs = L.concat(R).map((p) => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs);
   const g = ctx.createLinearGradient(light < 0 ? x0 : x1, 0, light < 0 ? x1 : x0, 0);
-  g.addColorStop(0, tone(col, 0.1)); g.addColorStop(0.45, col); g.addColorStop(1, tone(col, -0.3));
+  g.addColorStop(0, tone(col, 0.1)); g.addColorStop(0.45, col); g.addColorStop(1, tone(col, dark));
   ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = tone(col, -0.5); ctx.lineWidth = 0.28;
   for (const E of [L, R]) { ctx.beginPath(); E.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); } // sides only: open at the joints
 }

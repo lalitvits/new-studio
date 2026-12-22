@@ -190,3 +190,5 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
   ctx.restore();
   return { u, P: { headR: 12, headY: -106 }, top: y - 128 * u, headY: y - 106 * u, headR: 12 * u };
 }
+
+export { gold, EDGE, gem, beads, hang, crown };

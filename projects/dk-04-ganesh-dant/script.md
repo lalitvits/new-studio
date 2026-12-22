@@ -1,5 +1,5 @@
-**गणेश जी ने अपना ही दाँत क्यों तोड़ा?** (dharam.gita.gyan #4) · 89 words · ~40 s (creator asked ~38)
-Status: DRAFT, waiting for the creator's OK
+**गणेश जी ने अपना ही दाँत क्यों तोड़ा?** (dharam.gita.gyan #4) · 89 words · 42.9 s with the source card, voice 38 s (creator asked ~38)
+Status: script OK by the creator; built, waiting for OK to render
 *Frame 0: Ganesha at his writing, the pen snaps in his hand* · feeling: wonder, then resolve
 Source: scribe episode, Mahabharata, Adi Parva (in the popular editions; reported to be a late addition). Tusk used as the pen: popular tradition, so the voice says "कथा कहती है".
 Imagined: no (traditional story; dialogue wording is ours)

@@ -1,0 +1,2964 @@
+{
+ "id": "p_dk04",
+ "name": "dharam.gita.gyan #4 · गणेश जी ने अपना ही दाँत क्यों तोड़ा?",
+ "script": {
+  "title": "dharam.gita.gyan #4 · गणेश जी ने अपना ही दाँत क्यों तोड़ा?",
+  "limit": 45,
+  "wps": 2.4,
+  "lines": [
+   {
+    "speaker": "SUTRADHAR",
+    "text": "गणेश जी का एक दाँत टूटा क्यों है? कथा कहती है: उन्होंने ख़ुद तोड़ा था!",
+    "voiceText": "गणेश जी का एक दाँत टूटा क्यों है? कथा कहती है: उन्होंने ख़ुद तोड़ा था!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "महर्षि व्यास को महाभारत लिखवानी थी।",
+    "voiceText": "महर्षि व्यास को महाभारत लिखवानी थी।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "GANESHA",
+    "text": "लिखूँगा। पर आप एक पल भी रुके, तो मेरी कलम रुक जाएगी!",
+    "voiceText": "लिखूँगा। पर आप एक पल भी रुके, तो मेरी कलम रुक जाएगी!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "VYASA",
+    "text": "मंज़ूर! पर हर श्लोक समझकर ही लिखना।",
+    "voiceText": "मंज़ूर! पर हर श्लोक समझकर ही लिखना।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "व्यास जी बोलते गए, गणेश जी लिखते गए… और तभी, कलम टूट गई!",
+    "voiceText": "व्यास जी बोलते गए, गणेश जी लिखते गए… और तभी, कलम टूट गई!",
+    "punch": false,
+    "beatAfter": 0.3,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "न रुके, न घबराए। अपना ही दाँत तोड़ा, स्याही में डुबोया… और लिखते रहे।",
+    "voiceText": "न रुके, न घबराए। अपना ही दाँत तोड़ा, स्याही में डुबोया… और लिखते रहे।",
+    "punch": false,
+    "beatAfter": 0.3,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "महाभारत पूरी हुई।",
+    "voiceText": "महाभारत पूरी हुई।",
+    "punch": false,
+    "beatAfter": 0.6,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "लक्ष्य बड़ा हो, तो बहाना नहीं, रास्ता ढूँढो।",
+    "voiceText": "लक्ष्य बड़ा हो, तो बहाना नहीं, रास्ता ढूँढो।",
+    "punch": false,
+    "beatAfter": 0.3,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "ऐसी कथा रोज़? फ़ॉलो करो! कमेंट में लिखो: गणपति बप्पा मोरया!",
+    "voiceText": "ऐसी कथा रोज़? फ़ॉलो करो! कमेंट में लिखो: गणपति बप्पा मोरया!",
+    "punch": false,
+    "beatAfter": 0.3,
+    "gap": ""
+   }
+  ],
+  "frame0": "Ganesha writing at night; the pen snaps in his hand. Problem: the pen is broken and the dictation cannot stop.",
+  "feeling": "wonder",
+  "hookText": "",
+  "ending": "Dawn, the Mahabharata is complete, Ganesha blesses, petals; source card.",
+  "drift": "See script.md."
+ },
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.26,
+    "end": 0.684
+   },
+   {
+    "t": 0.707,
+    "end": 0.961
+   },
+   {
+    "t": 0.975,
+    "end": 1.229
+   },
+   {
+    "t": 1.243,
+    "end": 1.582
+   },
+   {
+    "t": 1.6,
+    "end": 1.939
+   },
+   {
+    "t": 1.957,
+    "end": 2.297
+   },
+   {
+    "t": 2.315,
+    "end": 2.654
+   },
+   {
+    "t": 2.672,
+    "end": 2.927
+   },
+   {
+    "t": 3.23,
+    "end": 3.496
+   },
+   {
+    "t": 3.51,
+    "end": 3.842
+   },
+   {
+    "t": 3.86,
+    "end": 4.059
+   },
+   {
+    "t": 4.36,
+    "end": 4.799
+   },
+   {
+    "t": 4.822,
+    "end": 5.115
+   },
+   {
+    "t": 5.131,
+    "end": 5.423
+   },
+   {
+    "t": 5.439,
+    "end": 5.658
+   },
+   {
+    "t": 5.915,
+    "end": 6.375
+   },
+   {
+    "t": 6.399,
+    "end": 6.782
+   },
+   {
+    "t": 6.802,
+    "end": 7.032
+   },
+   {
+    "t": 7.044,
+    "end": 7.581
+   },
+   {
+    "t": 7.609,
+    "end": 8.069
+   },
+   {
+    "t": 8.093,
+    "end": 8.323
+   },
+   {
+    "t": 8.577,
+    "end": 9.018
+   },
+   {
+    "t": 9.041,
+    "end": 9.394
+   },
+   {
+    "t": 9.412,
+    "end": 9.765
+   },
+   {
+    "t": 9.784,
+    "end": 10.137
+   },
+   {
+    "t": 10.155,
+    "end": 10.508
+   },
+   {
+    "t": 10.527,
+    "end": 10.791
+   },
+   {
+    "t": 10.805,
+    "end": 11.158
+   },
+   {
+    "t": 11.477,
+    "end": 11.663
+   },
+   {
+    "t": 11.672,
+    "end": 11.92
+   },
+   {
+    "t": 11.933,
+    "end": 12.243
+   },
+   {
+    "t": 12.26,
+    "end": 12.507
+   },
+   {
+    "t": 12.52,
+    "end": 12.83
+   },
+   {
+    "t": 13.091,
+    "end": 13.576
+   },
+   {
+    "t": 13.971,
+    "end": 14.286
+   },
+   {
+    "t": 14.303,
+    "end": 14.618
+   },
+   {
+    "t": 14.634,
+    "end": 15.028
+   },
+   {
+    "t": 15.048,
+    "end": 15.599
+   },
+   {
+    "t": 15.628,
+    "end": 15.865
+   },
+   {
+    "t": 15.877,
+    "end": 16.271
+   },
+   {
+    "t": 16.54,
+    "end": 16.901
+   },
+   {
+    "t": 16.941,
+    "end": 17.122
+   },
+   {
+    "t": 17.142,
+    "end": 17.503
+   },
+   {
+    "t": 17.543,
+    "end": 17.783
+   },
+   {
+    "t": 18.03,
+    "end": 18.297
+   },
+   {
+    "t": 18.327,
+    "end": 18.488
+   },
+   {
+    "t": 18.506,
+    "end": 18.827
+   },
+   {
+    "t": 18.862,
+    "end": 19.076
+   },
+   {
+    "t": 19.41,
+    "end": 19.565
+   },
+   {
+    "t": 19.582,
+    "end": 19.841
+   },
+   {
+    "t": 20.14,
+    "end": 20.407
+   },
+   {
+    "t": 20.437,
+    "end": 20.704
+   },
+   {
+    "t": 20.733,
+    "end": 21.0
+   },
+   {
+    "t": 21.61,
+    "end": 21.75
+   },
+   {
+    "t": 21.765,
+    "end": 22.184
+   },
+   {
+    "t": 22.49,
+    "end": 22.646
+   },
+   {
+    "t": 22.663,
+    "end": 23.209
+   },
+   {
+    "t": 23.57,
+    "end": 23.845
+   },
+   {
+    "t": 23.875,
+    "end": 24.04
+   },
+   {
+    "t": 24.058,
+    "end": 24.332
+   },
+   {
+    "t": 24.363,
+    "end": 24.747
+   },
+   {
+    "t": 25.08,
+    "end": 25.398
+   },
+   {
+    "t": 25.434,
+    "end": 25.616
+   },
+   {
+    "t": 25.636,
+    "end": 26.0
+   },
+   {
+    "t": 26.34,
+    "end": 26.519
+   },
+   {
+    "t": 26.539,
+    "end": 26.898
+   },
+   {
+    "t": 26.938,
+    "end": 27.237
+   },
+   {
+    "t": 27.841,
+    "end": 28.48
+   },
+   {
+    "t": 28.513,
+    "end": 28.878
+   },
+   {
+    "t": 28.897,
+    "end": 29.262
+   },
+   {
+    "t": 30.128,
+    "end": 30.54
+   },
+   {
+    "t": 30.562,
+    "end": 30.836
+   },
+   {
+    "t": 30.851,
+    "end": 31.057
+   },
+   {
+    "t": 31.358,
+    "end": 31.545
+   },
+   {
+    "t": 31.555,
+    "end": 31.868
+   },
+   {
+    "t": 31.885,
+    "end": 32.135
+   },
+   {
+    "t": 32.438,
+    "end": 32.855
+   },
+   {
+    "t": 32.877,
+    "end": 33.21
+   },
+   {
+    "t": 33.773,
+    "end": 34.042
+   },
+   {
+    "t": 34.056,
+    "end": 34.325
+   },
+   {
+    "t": 34.34,
+    "end": 34.609
+   },
+   {
+    "t": 34.923,
+    "end": 35.103
+   },
+   {
+    "t": 35.113,
+    "end": 35.293
+   },
+   {
+    "t": 35.603,
+    "end": 35.852
+   },
+   {
+    "t": 35.865,
+    "end": 36.015
+   },
+   {
+    "t": 36.023,
+    "end": 36.222
+   },
+   {
+    "t": 36.523,
+    "end": 37.15
+   },
+   {
+    "t": 37.183,
+    "end": 37.705
+   },
+   {
+    "t": 37.733,
+    "end": 38.255
+   }
+  ],
+  "heard": [
+   {
+    "w": "गणेश",
+    "start": 0.26,
+    "end": 0.684
+   },
+   {
+    "w": "जी",
+    "start": 0.707,
+    "end": 0.961
+   },
+   {
+    "w": "का",
+    "start": 0.975,
+    "end": 1.229
+   },
+   {
+    "w": "एक",
+    "start": 1.243,
+    "end": 1.582
+   },
+   {
+    "w": "दाँत",
+    "start": 1.6,
+    "end": 1.939
+   },
+   {
+    "w": "टूटा",
+    "start": 1.957,
+    "end": 2.297
+   },
+   {
+    "w": "क्यों",
+    "start": 2.315,
+    "end": 2.654
+   },
+   {
+    "w": "है",
+    "start": 2.672,
+    "end": 2.927
+   },
+   {
+    "w": "कथा",
+    "start": 3.23,
+    "end": 3.496
+   },
+   {
+    "w": "कहती",
+    "start": 3.51,
+    "end": 3.842
+   },
+   {
+    "w": "है",
+    "start": 3.86,
+    "end": 4.059
+   },
+   {
+    "w": "उन्होंने",
+    "start": 4.36,
+    "end": 4.799
+   },
+   {
+    "w": "ख़ुद",
+    "start": 4.822,
+    "end": 5.115
+   },
+   {
+    "w": "तोड़ा",
+    "start": 5.131,
+    "end": 5.423
+   },
+   {
+    "w": "था",
+    "start": 5.439,
+    "end": 5.658
+   },
+   {
+    "w": "महर्षि",
+    "start": 5.915,
+    "end": 6.375
+   },
+   {
+    "w": "व्यास",
+    "start": 6.399,
+    "end": 6.782
+   },
+   {
+    "w": "को",
+    "start": 6.802,
+    "end": 7.032
+   },
+   {
+    "w": "महाभारत",
+    "start": 7.044,
+    "end": 7.581
+   },
+   {
+    "w": "लिखवानी",
+    "start": 7.609,
+    "end": 8.069
+   },
+   {
+    "w": "थी।",
+    "start": 8.093,
+    "end": 8.323
+   },
+   {
+    "w": "लिखूँगा।",
+    "start": 8.577,
+    "end": 9.018
+   },
+   {
+    "w": "पर",
+    "start": 9.041,
+    "end": 9.394
+   },
+   {
+    "w": "आप",
+    "start": 9.412,
+    "end": 9.765
+   },
+   {
+    "w": "एक",
+    "start": 9.784,
+    "end": 10.137
+   },
+   {
+    "w": "पल",
+    "start": 10.155,
+    "end": 10.508
+   },
+   {
+    "w": "भी",
+    "start": 10.527,
+    "end": 10.791
+   },
+   {
+    "w": "रुके",
+    "start": 10.805,
+    "end": 11.158
+   },
+   {
+    "w": "तो",
+    "start": 11.477,
+    "end": 11.663
+   },
+   {
+    "w": "मेरी",
+    "start": 11.672,
+    "end": 11.92
+   },
+   {
+    "w": "कलम",
+    "start": 11.933,
+    "end": 12.243
+   },
+   {
+    "w": "रुक",
+    "start": 12.26,
+    "end": 12.507
+   },
+   {
+    "w": "जाएगी",
+    "start": 12.52,
+    "end": 12.83
+   },
+   {
+    "w": "मंज़ूर",
+    "start": 13.091,
+    "end": 13.576
+   },
+   {
+    "w": "पर",
+    "start": 13.971,
+    "end": 14.286
+   },
+   {
+    "w": "हर",
+    "start": 14.303,
+    "end": 14.618
+   },
+   {
+    "w": "श्लोक",
+    "start": 14.634,
+    "end": 15.028
+   },
+   {
+    "w": "समझकर",
+    "start": 15.048,
+    "end": 15.599
+   },
+   {
+    "w": "ही",
+    "start": 15.628,
+    "end": 15.865
+   },
+   {
+    "w": "लिखना।",
+    "start": 15.877,
+    "end": 16.271
+   },
+   {
+    "w": "व्यास",
+    "start": 16.535,
+    "end": 17.255
+   },
+   {
+    "w": "जी",
+    "start": 17.293,
+    "end": 17.726
+   },
+   {
+    "w": "बोलते",
+    "start": 17.749,
+    "end": 18.47
+   },
+   {
+    "w": "गए",
+    "start": 18.507,
+    "end": 19.084
+   },
+   {
+    "w": "गणेश",
+    "start": 19.405,
+    "end": 19.494
+   },
+   {
+    "w": "जी",
+    "start": 19.498,
+    "end": 19.552
+   },
+   {
+    "w": "लिखते",
+    "start": 19.555,
+    "end": 19.644
+   },
+   {
+    "w": "गए…",
+    "start": 19.649,
+    "end": 19.72
+   },
+   {
+    "w": "और",
+    "start": 19.724,
+    "end": 19.796
+   },
+   {
+    "w": "तभी",
+    "start": 19.799,
+    "end": 19.871
+   },
+   {
+    "w": "कलम",
+    "start": 20.145,
+    "end": 20.481
+   },
+   {
+    "w": "टूट",
+    "start": 20.498,
+    "end": 20.767
+   },
+   {
+    "w": "गई",
+    "start": 20.781,
+    "end": 21.05
+   },
+   {
+    "w": "न",
+    "start": 21.605,
+    "end": 22.899
+   },
+   {
+    "w": "रुके",
+    "start": 22.967,
+    "end": 24.694
+   },
+   {
+    "w": "न",
+    "start": 25.085,
+    "end": 25.194
+   },
+   {
+    "w": "घबराए।",
+    "start": 25.2,
+    "end": 25.419
+   },
+   {
+    "w": "अपना",
+    "start": 25.43,
+    "end": 25.613
+   },
+   {
+    "w": "ही",
+    "start": 25.622,
+    "end": 25.732
+   },
+   {
+    "w": "दाँत",
+    "start": 25.737,
+    "end": 25.883
+   },
+   {
+    "w": "तोड़ा",
+    "start": 25.891,
+    "end": 26.037
+   },
+   {
+    "w": "स्याही",
+    "start": 26.335,
+    "end": 26.51
+   },
+   {
+    "w": "में",
+    "start": 26.519,
+    "end": 26.624
+   },
+   {
+    "w": "डुबोया…",
+    "start": 26.63,
+    "end": 26.805
+   },
+   {
+    "w": "और",
+    "start": 26.815,
+    "end": 26.955
+   },
+   {
+    "w": "लिखते",
+    "start": 26.962,
+    "end": 27.138
+   },
+   {
+    "w": "रहे।",
+    "start": 27.147,
+    "end": 27.287
+   },
+   {
+    "w": "महाभारत",
+    "start": 27.841,
+    "end": 28.48
+   },
+   {
+    "w": "पूरी",
+    "start": 28.513,
+    "end": 28.878
+   },
+   {
+    "w": "हुई।",
+    "start": 28.897,
+    "end": 29.262
+   },
+   {
+    "w": "लक्ष्य",
+    "start": 30.128,
+    "end": 30.54
+   },
+   {
+    "w": "बड़ा",
+    "start": 30.562,
+    "end": 30.836
+   },
+   {
+    "w": "हो",
+    "start": 30.851,
+    "end": 31.057
+   },
+   {
+    "w": "तो",
+    "start": 31.358,
+    "end": 31.545
+   },
+   {
+    "w": "बहाना",
+    "start": 31.555,
+    "end": 31.868
+   },
+   {
+    "w": "नहीं",
+    "start": 31.885,
+    "end": 32.135
+   },
+   {
+    "w": "रास्ता",
+    "start": 32.438,
+    "end": 32.855
+   },
+   {
+    "w": "ढूँढो।",
+    "start": 32.877,
+    "end": 33.21
+   },
+   {
+    "w": "ऐसी",
+    "start": 33.773,
+    "end": 34.042
+   },
+   {
+    "w": "कथा",
+    "start": 34.056,
+    "end": 34.325
+   },
+   {
+    "w": "रोज़",
+    "start": 34.34,
+    "end": 34.609
+   },
+   {
+    "w": "फ़ॉलो",
+    "start": 34.923,
+    "end": 35.103
+   },
+   {
+    "w": "करो",
+    "start": 35.113,
+    "end": 35.293
+   },
+   {
+    "w": "कमेंट",
+    "start": 35.603,
+    "end": 35.852
+   },
+   {
+    "w": "में",
+    "start": 35.865,
+    "end": 36.015
+   },
+   {
+    "w": "लिखो",
+    "start": 36.023,
+    "end": 36.222
+   },
+   {
+    "w": "गणपति",
+    "start": 36.523,
+    "end": 37.15
+   },
+   {
+    "w": "बप्पा",
+    "start": 37.183,
+    "end": 37.705
+   },
+   {
+    "w": "मोरया",
+    "start": 37.733,
+    "end": 38.255
+   }
+  ],
+  "audioName": "dk-04-ganesh-dant.wav",
+  "offset": 0,
+  "geminiVoices": {
+   "SUTRADHAR": [
+    "Charon",
+    ""
+   ],
+   "VYASA": [
+    "Charon",
+    ""
+   ],
+   "GANESHA": [
+    "Achird",
+    ""
+   ]
+  },
+  "batch": {
+   "speakers": {
+    "A": {
+     "name": "Sutradhar",
+     "voice": "Charon"
+    },
+    "B": {
+     "name": "Ganesha",
+     "voice": "Achird"
+    }
+   },
+   "cast": {
+    "SUTRADHAR": {
+     "speaker": "A",
+     "pitch": 0,
+     "tempo": 1.2
+    },
+    "VYASA": {
+     "speaker": "A",
+     "pitch": -2,
+     "tempo": 1.12
+    },
+    "GANESHA": {
+     "speaker": "B",
+     "pitch": 0,
+     "tempo": 1.12
+    }
+   },
+   "style": "Direction: Sutradhar is a deep, warm, grown-up storyteller with energy and wonder: he opens with real curiosity, almost whispering the secret 'उन्होंने ख़ुद तोड़ा था', speeds up with excitement while the writing goes on, a sharp surprised stop on 'कलम टूट गई', then slow, strong and full of awe on 'अपना ही दाँत तोड़ा'; calm and clear on the lesson, joyful and inviting at the end, with devotion on 'गणपति बप्पा मोरया'. Vyasa, read by the same voice, is an old sage: slower, deeper, smiling. Ganesha is wise, sweet, warm and confident, a friendly smile in the voice, never comic or childish. Natural everyday Hindi, short natural pauses between lines. Say each line only once."
+  },
+  "engine": "gemini-batch:1-request",
+  "audioDuration": 42.9
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "write",
+     "held": "kalam",
+     "look": 0,
+     "fx": {
+      "fill": 0.55,
+      "break": 0.35
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Ganesha writes, the pen snaps",
+   "visual": "kalam tooti",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 0.9,
+   "grade": {
+    "warm": "#ffb060",
+    "cool": "#101a48",
+    "coolAmt": 0.26,
+    "warmAmt": 0.34,
+    "bloom": 0.22,
+    "shafts": 0.0,
+    "dust": 26,
+    "vignette": 0.46
+   },
+   "path": [
+    {
+     "x": 199,
+     "y": -225,
+     "z": 1.5
+    },
+    {
+     "at": 0.1,
+     "x": 199,
+     "y": -235,
+     "z": 1.8,
+     "dur": 1.1
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 0,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "serene",
+     "arm": "write",
+     "held": "dant",
+     "look": 0,
+     "fx": {
+      "fill": 0.6,
+      "broken": true,
+      "look": 0.3
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "one tusk is a stump",
+   "visual": "ek daant toota",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 0.9,
+   "grade": {
+    "warm": "#ffb060",
+    "cool": "#101a48",
+    "coolAmt": 0.26,
+    "warmAmt": 0.34,
+    "bloom": 0.22,
+    "shafts": 0.0,
+    "dust": 26,
+    "vignette": 0.46
+   },
+   "wipe": "whip",
+   "path": [
+    {
+     "x": 239,
+     "y": -380,
+     "z": 1.5
+    },
+    {
+     "at": 0.1,
+     "x": 199,
+     "y": -430,
+     "z": 2.35,
+     "dur": 2.76
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 0,
+    "word": 11
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "write",
+     "held": "kalam",
+     "look": 0,
+     "fx": {
+      "fill": 0.6,
+      "reach": 0.05,
+      "snap": 9
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "his own hand on the tusk",
+   "visual": "khud toda tha",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 0.9,
+   "grade": {
+    "warm": "#ffb060",
+    "cool": "#101a48",
+    "coolAmt": 0.26,
+    "warmAmt": 0.34,
+    "bloom": 0.22,
+    "shafts": 0.0,
+    "dust": 26,
+    "vignette": 0.46
+   },
+   "path": [
+    {
+     "x": 199,
+     "y": -390,
+     "z": 1.9
+    },
+    {
+     "at": 0.1,
+     "x": 179,
+     "y": -410,
+     "z": 2.2,
+     "dur": 1.55
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "trigger": {
+    "line": 1,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "wide",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_vyas",
+     "x": -0.52,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "fx": {}
+    },
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "fill": 0.0
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Vyasa's hermitage",
+   "visual": "maharshi vyas",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.1,
+    "warmAmt": 0.26,
+    "bloom": 0.14,
+    "shafts": 0.1,
+    "dust": 30,
+    "vignette": 0.36
+   },
+   "wipe": "whip",
+   "path": [
+    {
+     "x": -60,
+     "y": -560,
+     "z": 0.98
+    },
+    {
+     "at": 0.1,
+     "x": 0,
+     "y": -640,
+     "z": 0.76,
+     "dur": 1.13
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "trigger": {
+    "line": 1,
+    "word": 3
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "medium",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_vyas",
+     "x": -0.52,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "speak",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "fx": {}
+    },
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "fill": 0.0,
+      "look": -0.7
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "he wants the Mahabharata written",
+   "visual": "mahabharata likhwani",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.1,
+    "warmAmt": 0.26,
+    "bloom": 0.14,
+    "shafts": 0.1,
+    "dust": 30,
+    "vignette": 0.36
+   },
+   "path": [
+    {
+     "x": -220,
+     "y": -440,
+     "z": 1.25
+    },
+    {
+     "at": 0.1,
+     "x": -250,
+     "y": -460,
+     "z": 1.6,
+     "dur": 1.53
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "trigger": {
+    "line": 2,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_vyas",
+     "x": -0.52,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "fx": {}
+    },
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "abhay",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "fill": 0.0,
+      "look": -0.6
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "I will write, but",
+   "visual": "likhunga",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.1,
+    "warmAmt": 0.26,
+    "bloom": 0.14,
+    "shafts": 0.1,
+    "dust": 30,
+    "vignette": 0.36
+   },
+   "path": [
+    {
+     "x": 209,
+     "y": -440,
+     "z": 1.4
+    },
+    {
+     "at": 0.1,
+     "x": 219,
+     "y": -460,
+     "z": 1.72,
+     "dur": 2.9
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "trigger": {
+    "line": 2,
+    "word": 7
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_vyas",
+     "x": -0.52,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "fx": {}
+    },
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "write",
+     "held": "kalam",
+     "look": 0,
+     "fx": {
+      "fill": 0.0,
+      "look": -0.8
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "my pen will stop",
+   "visual": "kalam ruk jayegi",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.1,
+    "warmAmt": 0.26,
+    "bloom": 0.14,
+    "shafts": 0.1,
+    "dust": 30,
+    "vignette": 0.36
+   },
+   "path": [
+    {
+     "x": 60,
+     "y": -470,
+     "z": 1.02
+    },
+    {
+     "at": 0.1,
+     "x": 119,
+     "y": -440,
+     "z": 1.28,
+     "dur": 1.61
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "trigger": {
+    "line": 3,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_vyas",
+     "x": -0.52,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "speak",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "fx": {}
+    },
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "write",
+     "held": "kalam",
+     "look": 0,
+     "fx": {
+      "fill": 0.0,
+      "look": -0.8
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "manzoor, samajhkar likhna",
+   "visual": "manzoor",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.1,
+    "warmAmt": 0.26,
+    "bloom": 0.14,
+    "shafts": 0.1,
+    "dust": 30,
+    "vignette": 0.36
+   },
+   "path": [
+    {
+     "x": -240,
+     "y": -450,
+     "z": 1.5
+    },
+    {
+     "at": 0.1,
+     "x": -246,
+     "y": -480,
+     "z": 1.9,
+     "dur": 3.45
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "trigger": {
+    "line": 4,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_vyas",
+     "x": -0.52,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "speak",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "fx": {
+      "talk": 1
+     }
+    },
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "write",
+     "held": "kalam",
+     "look": 0,
+     "fx": {
+      "fill": 0.05,
+      "fillTo": 0.45,
+      "fillDur": 1.49,
+      "speed": 2.2
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Vyasa speaks and speaks",
+   "visual": "bolte gaye",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "wipe": "whip",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.1,
+    "warmAmt": 0.26,
+    "bloom": 0.14,
+    "shafts": 0.1,
+    "dust": 30,
+    "vignette": 0.36
+   },
+   "calmAnim": {
+    "from": 0.0,
+    "dur": 1.59,
+    "to": 0.5
+   },
+   "path": [
+    {
+     "x": -60,
+     "y": -470,
+     "z": 0.92
+    },
+    {
+     "at": 0.1,
+     "x": 20,
+     "y": -520,
+     "z": 0.86,
+     "dur": 1.49
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "trigger": {
+    "line": 4,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "write",
+     "held": "kalam",
+     "look": 0,
+     "fx": {
+      "fill": 0.35,
+      "fillTo": 0.95,
+      "fillDur": 1.68,
+      "speed": 3.2
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Ganesha writes and writes",
+   "visual": "likhte gaye",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb060",
+    "cool": "#101a48",
+    "coolAmt": 0.26,
+    "warmAmt": 0.34,
+    "bloom": 0.22,
+    "shafts": 0.0,
+    "dust": 26,
+    "vignette": 0.46
+   },
+   "calmAnim": {
+    "from": 0.0,
+    "dur": 0.9,
+    "to": 0.45,
+    "base": 0.5
+   },
+   "path": [
+    {
+     "x": 199,
+     "y": -250,
+     "z": 1.7
+    },
+    {
+     "at": 0.1,
+     "x": 199,
+     "y": -200,
+     "z": 2.3,
+     "dur": 1.38
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "trigger": {
+    "line": 4,
+    "word": 8
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "write",
+     "held": "kalam",
+     "look": 0,
+     "fx": {
+      "fill": 0.9,
+      "speed": 3.2,
+      "break": 1.03
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the pen snaps",
+   "visual": "kalam toot gayi",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 0.95,
+   "grade": {
+    "warm": "#ffb060",
+    "cool": "#101a48",
+    "coolAmt": 0.26,
+    "warmAmt": 0.34,
+    "bloom": 0.22,
+    "shafts": 0.0,
+    "dust": 26,
+    "vignette": 0.46
+   },
+   "fx": {
+    "shake": 1.03
+   },
+   "path": [
+    {
+     "x": 179,
+     "y": -215,
+     "z": 1.95
+    },
+    {
+     "at": 0.1,
+     "x": 169,
+     "y": -225,
+     "z": 2.15,
+     "dur": 1.03
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "trigger": {
+    "line": 5,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_vyas",
+     "x": -0.52,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "speak",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "fx": {
+      "talk": 1
+     }
+    },
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "neutral",
+     "arm": "write",
+     "held": "kalam",
+     "look": 0,
+     "fx": {
+      "fill": 0.9,
+      "break": -2
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Vyasa does not stop",
+   "visual": "na ruke",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 0.95,
+   "grade": {
+    "warm": "#ffb060",
+    "cool": "#101a48",
+    "coolAmt": 0.26,
+    "warmAmt": 0.34,
+    "bloom": 0.22,
+    "shafts": 0.0,
+    "dust": 26,
+    "vignette": 0.46
+   },
+   "path": [
+    {
+     "x": -180,
+     "y": -470,
+     "z": 1.2
+    },
+    {
+     "at": 0.1,
+     "x": -120,
+     "y": -460,
+     "z": 1.12,
+     "dur": 0.88
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "trigger": {
+    "line": 5,
+    "word": 2
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "serene",
+     "arm": "write",
+     "held": "kalam",
+     "look": 0,
+     "fx": {
+      "fill": 0.9,
+      "break": -2
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Ganesha calm",
+   "visual": "na ghabraye",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 0.95,
+   "grade": {
+    "warm": "#ffb060",
+    "cool": "#101a48",
+    "coolAmt": 0.26,
+    "warmAmt": 0.34,
+    "bloom": 0.22,
+    "shafts": 0.0,
+    "dust": 26,
+    "vignette": 0.46
+   },
+   "path": [
+    {
+     "x": 239,
+     "y": -470,
+     "z": 1.7
+    },
+    {
+     "at": 0.1,
+     "x": 239,
+     "y": -500,
+     "z": 2.2,
+     "dur": 1.08
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "trigger": {
+    "line": 5,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "serene",
+     "arm": "write",
+     "held": "kalam",
+     "look": 0,
+     "fx": {
+      "fill": 0.9,
+      "reach": 0.05,
+      "snap": 0.84
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "he breaks his own tusk",
+   "visual": "apna hi daant toda",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 0.95,
+   "grade": {
+    "warm": "#ffb060",
+    "cool": "#101a48",
+    "coolAmt": 0.26,
+    "warmAmt": 0.34,
+    "bloom": 0.22,
+    "shafts": 0.0,
+    "dust": 26,
+    "vignette": 0.46
+   },
+   "fx": {
+    "shake": 0.84
+   },
+   "path": [
+    {
+     "x": 209,
+     "y": -400,
+     "z": 1.5
+    },
+    {
+     "at": 0.1,
+     "x": 169,
+     "y": -410,
+     "z": 2.0,
+     "dur": 0.84
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "trigger": {
+    "line": 5,
+    "word": 8
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "serene",
+     "arm": "write",
+     "held": "kalam",
+     "look": 0,
+     "fx": {
+      "fill": 0.9,
+      "reach": -3,
+      "snap": -2,
+      "dip": 0.5
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "dips it in ink",
+   "visual": "syahi mein duboya",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 0.95,
+   "grade": {
+    "warm": "#ffb060",
+    "cool": "#101a48",
+    "coolAmt": 0.26,
+    "warmAmt": 0.34,
+    "bloom": 0.22,
+    "shafts": 0.0,
+    "dust": 26,
+    "vignette": 0.46
+   },
+   "path": [
+    {
+     "x": 119,
+     "y": -280,
+     "z": 1.8
+    },
+    {
+     "at": 0.1,
+     "x": 99,
+     "y": -205,
+     "z": 2.5,
+     "dur": 1.26
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "trigger": {
+    "line": 5,
+    "word": 11
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "medium",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_vyas",
+     "x": -0.52,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "speak",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "fx": {
+      "talk": 1
+     }
+    },
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "write",
+     "held": "dant",
+     "look": 0,
+     "fx": {
+      "fill": 0.3,
+      "fillTo": 0.95,
+      "fillDur": 1.5,
+      "speed": 2.6,
+      "broken": true
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "and keeps writing; dawn comes",
+   "visual": "likhte rahe",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb060",
+    "cool": "#101a48",
+    "coolAmt": 0.26,
+    "warmAmt": 0.34,
+    "bloom": 0.22,
+    "shafts": 0.0,
+    "dust": 26,
+    "vignette": 0.46
+   },
+   "calmAnim": {
+    "from": 0.2,
+    "dur": 1.5,
+    "to": -0.5,
+    "base": 0.95
+   },
+   "path": [
+    {
+     "x": 189,
+     "y": -210,
+     "z": 2.0
+    },
+    {
+     "at": 0.1,
+     "x": 10,
+     "y": -400,
+     "z": 0.95,
+     "dur": 1.5
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "trigger": {
+    "line": 6,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "medium",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_vyas",
+     "x": -0.52,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "fx": {}
+    },
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "abhay",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "fill": 1,
+      "broken": true,
+      "granth": 0.1,
+      "halo": 0.2,
+      "look": -0.3
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the Mahabharata is complete",
+   "visual": "mahabharata poori hui",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.1,
+    "warmAmt": 0.26,
+    "bloom": 0.14,
+    "shafts": 0.1,
+    "dust": 30,
+    "vignette": 0.36
+   },
+   "petals": 0.6,
+   "wipe": "whip",
+   "path": [
+    {
+     "x": 40,
+     "y": -330,
+     "z": 1.0
+    },
+    {
+     "at": 0.1,
+     "x": 179,
+     "y": -330,
+     "z": 1.3,
+     "dur": 2.29
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "trigger": {
+    "line": 7,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "serene",
+     "arm": "abhay",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "fill": 1,
+      "broken": true,
+      "halo": 0.2
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "lakshya bada ho",
+   "visual": "lakshya bada ho",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.1,
+    "warmAmt": 0.26,
+    "bloom": 0.14,
+    "shafts": 0.1,
+    "dust": 30,
+    "vignette": 0.36
+   },
+   "petals": 0.8,
+   "path": [
+    {
+     "x": 239,
+     "y": -450,
+     "z": 1.35
+    },
+    {
+     "at": 0.1,
+     "x": 239,
+     "y": -480,
+     "z": 1.7,
+     "dur": 1.23
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "trigger": {
+    "line": 7,
+    "word": 3
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "medium",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "write",
+     "held": "dant",
+     "look": 0,
+     "fx": {
+      "fill": 1,
+      "fillTo": 1,
+      "broken": true,
+      "halo": 0.2
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "bahana nahin, raasta",
+   "visual": "raasta dhoondho",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.1,
+    "warmAmt": 0.26,
+    "bloom": 0.14,
+    "shafts": 0.1,
+    "dust": 30,
+    "vignette": 0.36
+   },
+   "petals": 0.8,
+   "path": [
+    {
+     "x": 199,
+     "y": -220,
+     "z": 1.8
+    },
+    {
+     "at": 0.1,
+     "x": 229,
+     "y": -330,
+     "z": 1.25,
+     "dur": 2.42
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "trigger": {
+    "line": 8,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_vyas",
+     "x": -0.52,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "fx": {}
+    },
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "abhay",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "fill": 1,
+      "broken": true,
+      "halo": 0.2,
+      "look": 0.1
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "follow karo",
+   "visual": "follow",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.1,
+    "warmAmt": 0.26,
+    "bloom": 0.14,
+    "shafts": 0.1,
+    "dust": 30,
+    "vignette": 0.36
+   },
+   "petals": 1.0,
+   "path": [
+    {
+     "x": 0,
+     "y": -400,
+     "z": 0.98
+    },
+    {
+     "at": 0.1,
+     "x": 20,
+     "y": -380,
+     "z": 0.93,
+     "dur": 1.83
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "trigger": {
+    "line": 8,
+    "word": 5
+   },
+   "offset": 0,
+   "place": "ashram",
+   "angle": "medium",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_vyas",
+     "x": -0.52,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "fx": {}
+    },
+    {
+     "id": "c_ganesh",
+     "x": 0.46,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "abhay",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "fill": 1,
+      "broken": true,
+      "halo": 0.3
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "ganpati bappa morya",
+   "visual": "ganpati bappa",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.1,
+    "warmAmt": 0.26,
+    "bloom": 0.14,
+    "shafts": 0.1,
+    "dust": 30,
+    "vignette": 0.36
+   },
+   "petals": 1.2,
+   "path": [
+    {
+     "x": 20,
+     "y": -400,
+     "z": 0.95
+    },
+    {
+     "at": 0.1,
+     "x": 149,
+     "y": -390,
+     "z": 1.12,
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "trigger": {
+    "line": 8,
+    "word": 10
+   },
+   "offset": 0.97,
+   "place": "verse",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "source card",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  }
+ ],
+ "series": {
+  "name": "dharam.gita.gyan",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "SUTRADHAR": "#ffffff",
+   "GANESHA": "#ffe08a",
+   "VYASA": "#ffffff"
+  },
+  "shake": 0.16,
+  "grade": {
+   "warm": "#ffcf8f",
+   "cool": "#24406b",
+   "coolAmt": 0.1,
+   "warmAmt": 0.26,
+   "bloom": 0.14,
+   "shafts": 0.1,
+   "dust": 30,
+   "vignette": 0.36
+  }
+ },
+ "characters": [
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hair": "bun",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_ganesh",
+   "name": "Ganesha",
+   "brief": "Ganesha seated at a low writing desk: four arms (goad, noose), gold mukut, trunk to his left, yellow dhoti, mushak",
+   "body": "round",
+   "height": 1.12,
+   "skin": "#e9a183",
+   "hairColor": "#4a2415",
+   "shirt": "#c8321e",
+   "pants": "#f2b632",
+   "accent": "#a3202a",
+   "accessory": "ganesha"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hair": "bun",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_vyas",
+   "name": "Vyasa",
+   "brief": "Maharshi Vyasa: old sage, dark skin, white beard and topknot, saffron cloth, rudraksha",
+   "body": "slim",
+   "height": 1.1,
+   "skin": "#9a6440",
+   "hairColor": "#e8e0d4",
+   "shirt": "#e8841f",
+   "pants": "#efdcb4",
+   "accent": "#d9641e",
+   "accessory": "vyasa",
+   "lip": "#8f4a3c"
+  }
+ ],
+ "ideas": [
+  {
+   "title": "गणेश जी का दाँत",
+   "feeling": "wonder",
+   "structure": "secret → condition → crisis → sacrifice → lesson",
+   "pain": "giving up when a tool breaks",
+   "sendTo": "a student or friend with a big goal",
+   "hero": "Ganesha",
+   "twist": "he breaks his own tusk",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "score": {
+  "hook": {
+   "v": 2,
+   "r": ""
+  },
+  "open": {
+   "v": 1,
+   "r": ""
+  },
+  "escalation": {
+   "v": 1,
+   "r": ""
+  },
+  "specific": {
+   "v": 1,
+   "r": ""
+  },
+  "twist": {
+   "v": 2,
+   "r": ""
+  },
+  "reaction": {
+   "v": 1,
+   "r": ""
+  },
+  "ending": {
+   "v": 1,
+   "r": ""
+  },
+  "length": {
+   "v": 1,
+   "r": ""
+  }
+ },
+ "hud": {
+  "follow": {
+   "handle": "@dharam.gita.gyan",
+   "from": 33.67,
+   "to": 38.7,
+   "tapAt": 34.92,
+   "y": 1480
+  },
+  "loopAt": 47.9,
+  "verse": {
+   "title": "महाभारत · आदि पर्व की प्रचलित कथा",
+   "lines": [
+    "बहाने नहीं,",
+    "रास्ता निकालो!"
+   ],
+   "meaning": "दाँत से लिखने का प्रसंग लोक-परंपरा से है।",
+   "handle": "@dharam.gita.gyan"
+  },
+  "cards": [
+   {
+    "lines": [
+     "गणेश जी का दाँत",
+     "कैसे टूटा?"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 84,
+    "y": 1560,
+    "from": 0.1,
+    "to": 3.13
+   },
+   {
+    "lines": [
+     "लिखने की शर्त"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 80,
+    "y": 330,
+    "from": 9.04,
+    "to": 12.99
+   },
+   {
+    "lines": [
+     "समझकर लिखना"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 80,
+    "y": 330,
+    "from": 13.97,
+    "to": 16.44
+   },
+   {
+    "lines": [
+     "कलम टूटी,",
+     "पर संकल्प नहीं!"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 80,
+    "y": 1560,
+    "from": 21.61,
+    "to": 23.47
+   },
+   {
+    "lines": [
+     "बहाना नहीं,",
+     "रास्ता ढूँढो!"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 96,
+    "y": 1560,
+    "from": 31.55,
+    "to": 33.62,
+    "glow": true
+   },
+   {
+    "lines": [
+     "कमेंट करें:",
+     "गणपति बप्पा मोरया"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 78,
+    "y": 330,
+    "from": 35.65,
+    "to": 38.6
+   }
+  ]
+ },
+ "post": {
+  "title": "गणेश जी ने अपना ही दाँत क्यों तोड़ा? 🐘",
+  "caption": "गणेश जी ने अपना ही दाँत क्यों तोड़ा? 🐘 महाभारत की कथा\n\n👇 कमेंट में लिखें: गणपति बप्पा मोरया 🙏\n\nमहर्षि व्यास बोलते गए, गणेश जी लिखते गए। कलम टूटी, तो रुके नहीं: अपना ही दाँत तोड़ा और उसी से लिखते रहे।\nसीख: लक्ष्य बड़ा हो, तो बहाना नहीं, रास्ता ढूँढो। ✨\n\n📖 कथा: महाभारत, आदि पर्व (प्रचलित संस्करण)। दाँत से लिखने का प्रसंग लोक-परंपरा से है; एक दूसरी कथा में यह दाँत परशुराम जी के फरसे से टूटा था।\n\n🔔 ऐसी कथाएँ रोज़ पाने के लिए @dharam.gita.gyan को Follow करें, और भेजें उसे जो बड़ा लक्ष्य लेकर चल रहा है।\n\n#Ganesha #GaneshJi #Mahabharat #GanpatiBappaMorya #SanatanDharma #DharamGitaGyan",
+  "description": "गणेश जी का एक दाँत कैसे टूटा | महाभारत",
+  "hashtags": "#Ganesha #GaneshJi #Mahabharat #GanpatiBappaMorya #SanatanDharma #DharamGitaGyan",
+  "ask": "कमेंट में लिखें: गणपति बप्पा मोरया",
+  "pinned": "आपका बड़ा लक्ष्य क्या है, जिसके लिए आप रास्ता ढूँढ रहे हैं? कमेंट में लिखो 🙏",
+  "coverTime": 24.96
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ },
+ "sounds": [
+  {
+   "id": "a_night",
+   "name": "Night insects",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Cicada Insects 8_26_13 8_06 PM.wav by harryScary",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/harryScary/sounds/268962/",
+   "until": 5.92,
+   "file": "sfx/night.mp3",
+   "gain": -11.7
+  },
+  {
+   "id": "a_birds",
+   "name": "Morning birds",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 5.92,
+   "source": "Freesound: Australian Bush Morning Bird Atmos by theauteurist",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/theauteurist/sounds/669105/",
+   "until": 18.03,
+   "file": "sfx/birds.mp3",
+   "gain": -7.8
+  },
+  {
+   "id": "a_night2",
+   "name": "Night insects",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 18.03,
+   "source": "Freesound: Cicada Insects 8_26_13 8_06 PM.wav by harryScary",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/harryScary/sounds/268962/",
+   "until": 27.84,
+   "file": "sfx/night.mp3",
+   "gain": -11.7
+  },
+  {
+   "id": "a_birds2",
+   "name": "Dawn birds",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 27.84,
+   "source": "Freesound: Australian Bush Morning Bird Atmos by theauteurist",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/theauteurist/sounds/669105/",
+   "until": 42.9,
+   "file": "sfx/birds.mp3",
+   "gain": -8.8
+  },
+  {
+   "id": "a_flute",
+   "name": "Bansuri",
+   "kind": "music",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Flute Sargams by roguentropy",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/roguentropy/sounds/844538/",
+   "until": 42.9,
+   "file": "sfx/flute.mp3",
+   "gain": -20.9
+  },
+  {
+   "id": "a_tabla",
+   "name": "Tabla pulse while he writes",
+   "kind": "music",
+   "shot": 0,
+   "offset": 16.54,
+   "source": "Freesound: duggi-8 by Sycopation",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sycopation/sounds/738147/",
+   "until": 20.44,
+   "file": "sfx/tabla.mp3",
+   "gain": -21.0
+  },
+  {
+   "id": "a_tabla2",
+   "name": "Tabla pulse returns",
+   "kind": "music",
+   "shot": 0,
+   "offset": 26.34,
+   "source": "Freesound: duggi-8 by Sycopation",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sycopation/sounds/738147/",
+   "until": 27.84,
+   "file": "sfx/tabla.mp3",
+   "gain": -21.0
+  },
+  {
+   "id": "a_w1",
+   "name": "Writing",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 16.54,
+   "source": "Freesound: Pencil writing on paper INT 01 MS by leonelmail",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/leonelmail/sounds/461702/",
+   "until": 20.44,
+   "file": "sfx/write.mp3",
+   "gain": 6
+  },
+  {
+   "id": "a_w2",
+   "name": "Writing with the tusk",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 26.34,
+   "source": "Freesound: Pencil writing on paper INT 01 MS by leonelmail",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/leonelmail/sounds/461702/",
+   "until": 27.84,
+   "file": "sfx/write.mp3",
+   "gain": 6
+  },
+  {
+   "id": "a_s0",
+   "name": "Pen snaps (hook)",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 0.35,
+   "source": "Freesound: Twigs Breaking by Elements-Library",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Elements-Library/sounds/683793/",
+   "until": 0.95,
+   "file": "sfx/snap.mp3",
+   "gain": 6
+  },
+  {
+   "id": "a_s1",
+   "name": "Pen snaps",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 20.44,
+   "source": "Freesound: Twigs Breaking by Elements-Library",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Elements-Library/sounds/683793/",
+   "until": 21.14,
+   "file": "sfx/snap.mp3",
+   "gain": 6
+  },
+  {
+   "id": "a_s2",
+   "name": "The tusk breaks",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 24.41,
+   "source": "Freesound: Twigs Breaking by Elements-Library",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Elements-Library/sounds/683793/",
+   "until": 25.06,
+   "file": "sfx/snap.mp3",
+   "gain": 6
+  },
+  {
+   "id": "a_c1",
+   "name": "Chime: the tusk",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 24.46,
+   "source": "Freesound: Shine Chime by Qvantor",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Qvantor/sounds/879797/",
+   "until": "",
+   "file": "sfx/chime.mp3",
+   "gain": -16.5
+  },
+  {
+   "id": "a_dip",
+   "name": "Dipped in ink",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 25.58,
+   "source": "Freesound: Slow Single Water Drop Splash by qubodup",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/qubodup/sounds/792932/",
+   "until": "",
+   "file": "sfx/dip.mp3",
+   "gain": 6
+  },
+  {
+   "id": "w1",
+   "name": "Whip",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 1.35,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 6
+  },
+  {
+   "id": "w2",
+   "name": "Whip: morning",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 5.62,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 6
+  },
+  {
+   "id": "w3",
+   "name": "Whip: dictation",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 16.24,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 6
+  },
+  {
+   "id": "w4",
+   "name": "Whip: finished",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 27.54,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 6
+  },
+  {
+   "id": "a_c2",
+   "name": "Chime: the book",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 28.04,
+   "source": "Freesound: Shine Chime by Qvantor",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Qvantor/sounds/879797/",
+   "until": "",
+   "file": "sfx/chime.mp3",
+   "gain": -16.5
+  },
+  {
+   "id": "a_bell",
+   "name": "Temple bell",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 38.75,
+   "source": "Freesound: BELLS 05 by ganapataye",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/ganapataye/sounds/390203/",
+   "until": 42.9,
+   "file": "sfx/bell.mp3",
+   "gain": -7.9
+  }
+ ]
+}

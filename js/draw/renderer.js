@@ -174,6 +174,7 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
       tilt: life.sway * 0.4 + talk * 0.15, lean: moving ? 0.3 : 0,
       walk: moving ? 1 : 0, walkPhase: lt * (sc.runTo ? 14 : 9), squash, browPop, t,
     });
+    po.fx = sc.fx; po.lt = lt; // timed acts of a seated figure (ganesh.js)
     ctx.save();
     if (sc.y && !inFg) { const cy = sc.clipY ?? -210; ctx.beginPath(); ctx.rect(x - 900, -4000, 1800, 4000 + cy); ctx.clip(); } // seated in the car: nothing below the sill
     if (inFg) { ctx.translate((opts.cam?.cx || 0) * 1.45 + (sc.fgX ?? -330), sc.fgY ?? 560); const k = sc.fgS ?? 1.6; ctx.scale(k, k); }
