@@ -1,5 +1,6 @@
 // Places: 3 depth layers each (bg / mid / fg), 6+ props, and something alive in every one (RULES 4.4, 6.1, 9).
 // World units: floor line y = 0, up is negative, x roughly -900..900.
+import { kurukshetra } from './kurukshetra.js';
 import { roundRect, drawProp } from './props.js';
 import { hash, noise1 } from '../util.js';
 
@@ -1488,9 +1489,9 @@ function bedroom(ctx, layer, t, o) {
   }
 }
 
-const PLACES = { bedroom, banyan, storm, dining, room, door, street, shop, office, house, village, carside, underpass, carflood, kitchen, flat, lift, shaft, coolerroom };
-const WITH_OVER = new Set(['bedroom', 'banyan', 'storm', 'village', 'carside', 'underpass', 'carflood', 'kitchen', 'flat', 'lift', 'coolerroom', 'dining']);
-const WITH_FAR = new Set(['bedroom', 'banyan', 'storm', 'kitchen', 'flat', 'lift', 'coolerroom', 'dining']);
+const PLACES = { kurukshetra: (ctx, layer, t, o) => kurukshetra(ctx, layer, t, o, storm), bedroom, banyan, storm, dining, room, door, street, shop, office, house, village, carside, underpass, carflood, kitchen, flat, lift, shaft, coolerroom };
+const WITH_OVER = new Set(['kurukshetra', 'bedroom', 'banyan', 'storm', 'village', 'carside', 'underpass', 'carflood', 'kitchen', 'flat', 'lift', 'coolerroom', 'dining']);
+const WITH_FAR = new Set(['kurukshetra', 'bedroom', 'banyan', 'storm', 'kitchen', 'flat', 'lift', 'coolerroom', 'dining']);
 export const hasFar = (place) => WITH_FAR.has(place);
 export function drawPlace(ctx, place, layer, t, o = {}) {
   if (layer === 'over' && !WITH_OVER.has(place)) return;

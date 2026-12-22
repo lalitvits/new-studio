@@ -82,14 +82,18 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
     }
     case 'birdeye': { // macro: a bird on a branch, its eye a glowing target, an arrow flying in (time-driven: t = local time)
       const k = Math.max(0, Math.min(1, (t - 0.5) / 0.9));
-      // branch
-      ctx.beginPath(); ctx.moveTo(-s * 1.4, s * 0.55); ctx.quadraticCurveTo(0, s * 0.35, s * 1.4, s * 0.62); ctx.lineWidth = s * 0.16; ctx.strokeStyle = '#5b3a21'; ctx.stroke();
-      // bird
+      // branch with leaves
+      const bg = ctx.createLinearGradient(0, s * 0.4, 0, s * 0.68); bg.addColorStop(0, '#a9713e'); bg.addColorStop(1, '#3d2210');
+      ctx.beginPath(); ctx.moveTo(-s * 1.4, s * 0.62); ctx.quadraticCurveTo(0, s * 0.45, s * 1.4, s * 0.68); ctx.lineWidth = s * 0.15; ctx.strokeStyle = bg; ctx.stroke();
+      for (let i = 0; i < 9; i++) { const lx = s * (-1.2 + i * 0.3), up = i % 2 ? 1 : -1; ctx.save(); ctx.translate(lx, s * 0.56); ctx.rotate(up * 0.9 + Math.sin(t * 2 + i) * 0.08); ctx.fillStyle = i % 3 ? '#5f8a35' : '#88a845'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(s * 0.09, -up * s * 0.12, 0, -up * s * 0.28); ctx.quadraticCurveTo(-s * 0.09, -up * s * 0.12, 0, 0); ctx.fill(); ctx.restore(); }
+      // bird: shaded body, wing feathers, pale breast
       ctx.save(); ctx.translate(0, -s * 0.1); ctx.rotate(Math.sin(t * 3) * 0.02);
-      ctx.beginPath(); ctx.ellipse(-s * 0.1, s * 0.1, s * 0.62, s * 0.46, -0.1, 0, 7); inkFill(ctx, '#3d7f9f', ink, lw);
-      ctx.beginPath(); ctx.moveTo(s * 0.45, -s * 0.2); ctx.lineTo(s * 0.9, -s * 0.12); ctx.lineTo(s * 0.45, -s * 0.02); ctx.closePath(); inkFill(ctx, '#f4b400', ink, lw);
-      ctx.beginPath(); ctx.arc(s * 0.3, -s * 0.2, s * 0.34, 0, 7); inkFill(ctx, '#3d7f9f', ink, lw);
-      ctx.beginPath(); ctx.moveTo(-s * 0.6, s * 0.1); ctx.lineTo(-s * 1.1, s * 0.42); ctx.lineTo(-s * 0.5, s * 0.3); ctx.closePath(); inkFill(ctx, '#2c5f7a', ink, lw);
+      ctx.fillStyle = '#1d4666'; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-s * 0.5, s * (0.1 + i * 0.05)); ctx.lineTo(-s * (1.22 - i * 0.07), s * (0.4 + i * 0.07)); ctx.lineTo(-s * 0.45, s * (0.24 + i * 0.05)); ctx.fill(); }
+      const body = () => { ctx.beginPath(); ctx.moveTo(s * 0.62, -s * 0.24); ctx.bezierCurveTo(s * 0.58, -s * 0.62, s * 0.05, -s * 0.62, -s * 0.05, -s * 0.28); ctx.bezierCurveTo(-s * 0.2, -s * 0.12, -s * 0.6, -s * 0.05, -s * 0.72, s * 0.16); ctx.bezierCurveTo(-s * 0.5, s * 0.6, s * 0.3, s * 0.66, s * 0.5, s * 0.2); ctx.bezierCurveTo(s * 0.58, 0, s * 0.62, -s * 0.1, s * 0.62, -s * 0.24); ctx.closePath(); };
+      const g1 = ctx.createLinearGradient(0, -s * 0.55, s * 0.1, s * 0.6); g1.addColorStop(0, '#5fb3d4'); g1.addColorStop(0.45, '#2c7aa4'); g1.addColorStop(0.7, '#e9a45c'); g1.addColorStop(1, '#a85a26'); body(); ctx.fillStyle = g1; ctx.fill(); ctx.save(); ctx.clip();
+      for (let i = 0; i < 90; i++) { const fx = -s * 0.7 + ((i * 37) % 100) / 100 * s * 1.3, fy = -s * 0.5 + ((i * 61) % 100) / 100 * s * 1.1; ctx.strokeStyle = i % 2 ? 'rgba(255,255,255,0.16)' : 'rgba(10,30,60,0.18)'; ctx.lineWidth = lw * 0.5; ctx.beginPath(); ctx.arc(fx, fy, s * 0.05, 0.3, 2.4); ctx.stroke(); } ctx.restore();
+      for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) { ctx.save(); ctx.translate(s * (0.12 - i * 0.12), s * (0.02 + r * 0.09 + i * 0.02)); ctx.rotate(0.45); ctx.fillStyle = ['#1c5079', '#2a6f9c', '#4d9cc0'][r]; ctx.strokeStyle = 'rgba(8,24,44,0.55)'; ctx.lineWidth = lw * 0.4; ctx.beginPath(); ctx.ellipse(-s * 0.1, 0, s * 0.17, s * 0.055, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+      const g2 = ctx.createLinearGradient(0, -s * 0.28, 0, -s * 0.08); g2.addColorStop(0, '#5a5148'); g2.addColorStop(1, '#1d1712'); ctx.fillStyle = g2; ctx.beginPath(); ctx.moveTo(s * 0.59, -s * 0.33); ctx.quadraticCurveTo(s * 0.8, -s * 0.28, s * 0.98, -s * 0.16); ctx.quadraticCurveTo(s * 0.76, -s * 0.14, s * 0.6, -s * 0.16); ctx.closePath(); ctx.fill();
       // the eye, with target rings
       const ex = s * 0.34, ey = -s * 0.26;
       ctx.beginPath(); ctx.arc(ex, ey, s * 0.11, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = lw * 0.7; ctx.strokeStyle = ink; ctx.stroke();

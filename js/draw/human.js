@@ -22,6 +22,7 @@ const HEAD_Y = -106, SHOULDER_Y = -87.5, WAIST_Y = -65, HIP_Y = -54;
 const FACE = { // brow lift, inner brow, eye opening, mouth curve, mouth width, gaze down
   neutral: { lift: 0, inner: 0, eye: 0.95, curve: 0.1, w: 1 },
   happy: { lift: 0.35, inner: 0, eye: 0.8, curve: 1, w: 1.2, cheek: 1 },
+  scared: { lift: 0.9, inner: 1, eye: 1.18, curve: -0.6, w: 0.95 },
   sad: { lift: 0.1, inner: 1, eye: 0.76, curve: -1.05, w: 0.92, down: 0.5, wet: 1 },
   weary: { lift: 0, inner: 0.8, eye: 0.52, curve: -0.5, w: 0.92, down: 0.7, wet: 1 },
   serene: { lift: 0.3, inner: 0.1, eye: 0.62, curve: 0.75, w: 1.1, cheek: 0.6 },
@@ -111,13 +112,13 @@ function eye(ctx, x, y, w, dir, open, f, po, skin) { // dir: +1 = outer corner t
 }
 
 function drawFace(ctx, c, po, f, turn, mature) {
-  const s = c.skin, fx = turn * 3.5;                        // features slide toward the facing side
+  const male = c.style === 'epic' ? 1 : 0, s = c.skin, fx = turn * 3.5;                        // features slide toward the facing side
   const skull = () => { // forehead, temples, cheekbones, jaw, chin
     ctx.beginPath(); ctx.moveTo(-8.7, -2);
     ctx.bezierCurveTo(-9.2, -14.6, 9.2, -14.6, 8.7, -2);
-    ctx.bezierCurveTo(8.9 + turn * 0.2, 2, 8 + turn * 0.6, 5.2 + mature * 0.5, 5.2 + turn * 1.6 + mature * 0.7, 9);
-    ctx.bezierCurveTo(3.4 + turn * 2.2, 11.6, -1.8 + turn * 3.2 - mature * 0.5, 12, -3.6 + turn * 2, 10.2);
-    ctx.bezierCurveTo(-7.4 + turn * 0.8 - mature * 0.5, 7.6, -8.6, 3, -8.7, -2); ctx.closePath();
+    ctx.bezierCurveTo(8.9 + turn * 0.2, 2, 8 + turn * 0.6 + male * 0.7, 5.2 + mature * 0.5 + male, 5.2 + turn * 1.6 + mature * 0.7 + male * 0.7, 9 + male * 0.6);
+    ctx.bezierCurveTo(3.4 + turn * 2.2 + male * 0.5, 11.6 + male * 0.8, -1.8 + turn * 3.2 - mature * 0.5 - male * 0.9, 12 + male * 0.7, -3.6 + turn * 2 - male * 1.4, 10.2 + male * 0.1);
+    ctx.bezierCurveTo(-7.4 + turn * 0.8 - mature * 0.5 - male * 0.8, 7.6, -8.6, 3, -8.7, -2); ctx.closePath();
   };
   // ear on the near side
   ctx.fillStyle = tone(s, -0.08); ctx.strokeStyle = tone(s, -0.45); ctx.lineWidth = 0.26;
@@ -140,7 +141,7 @@ function drawFace(ctx, c, po, f, turn, mature) {
     eye(ctx, x, 0.7, w, sd, open, f, po, s);
     const by = -2.6 - f.lift * 0.6 - (po.browPop || 0) * 0.15, inn = f.inner * 1.3;
     ctx.save(); ctx.translate(x, by); ctx.scale(sd * w, 1); ctx.fillStyle = brow;
-    ctx.beginPath(); ctx.moveTo(-2.3, 0.35 - inn); ctx.quadraticCurveTo(0.4, -1.35 - inn * 0.3, 2.95, 0.25 + inn * 0.4); ctx.quadraticCurveTo(0.5, -0.55 - inn * 0.3, -2.25, 1.05 - inn); ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.beginPath(); if (male) { ctx.scale(1.06, c.accessory === 'krishna' ? 1.15 : 1.45); if (c.accessory === 'krishna') ctx.rotate(0.17); } ctx.moveTo(-2.3, 0.35 - inn); ctx.quadraticCurveTo(0.4, -1.35 - inn * 0.3, 2.95, 0.25 + inn * 0.4); ctx.quadraticCurveTo(0.5, -0.55 - inn * 0.3, -2.25, 1.05 - inn); ctx.closePath(); ctx.fill(); ctx.restore();
   }
   // nose: bridge shade, tip, nostrils
   const nx = fx * 1.12, d = 0.5 + turn;
@@ -152,7 +153,7 @@ function drawFace(ctx, c, po, f, turn, mature) {
   if (has(c, 'nosepin')) { ctx.fillStyle = '#ffd866'; ctx.beginPath(); ctx.arc(nx - 1.45, 4.75, 0.32, 0, TAU); ctx.fill(); }
   // lips: a real upper and lower lip, parted by the loudness of the voice
   const talk = clamp(po.talk || 0, 0, 1), mx = fx * 1.08, my = 7.55, w = 2.55 * f.w * (1 - turn * 0.12) * (1 - talk * 0.12), cu = f.curve * 0.62, o = talk * 1.9;
-  const lip = mature ? '#a6493f' : '#b9574f';
+  const lip = c.lip || (mature ? '#a6493f' : '#b9574f');
   ctx.save(); ctx.translate(mx, my);
   if (o > 0.15) { ctx.fillStyle = '#451218'; ctx.beginPath(); ctx.moveTo(-w * 0.9, -cu * 0.8); ctx.quadraticCurveTo(0, -0.5, w * 0.9, -cu * 0.8); ctx.quadraticCurveTo(0, o * 1.9 + 0.3, -w * 0.9, -cu * 0.8); ctx.fill();
     ctx.save(); ctx.clip(); ctx.fillStyle = '#f7f1ea'; ctx.fillRect(-w * 0.62, -0.6, w * 1.24, 0.95); ctx.fillStyle = '#c4626a'; ctx.beginPath(); ctx.ellipse(0, o * 1.05 + 0.4, w * 0.5, o * 0.35, 0, 0, TAU); ctx.fill(); ctx.restore(); }
@@ -284,3 +285,5 @@ export function drawHuman(ctx, c, po, { x = 0, y = 0, height = 720, shadow = tru
   ctx.restore();
   return { u, P: { headR: 11.8, headY: HEAD_Y }, top: y - 119 * u, headY: y + HEAD_Y * u, headR: 11.8 * u };
 }
+
+export { clamp, mix, TAU, hash, tone, has, FACE, lock, limb, hand, elbow, drawFace };

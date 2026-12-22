@@ -27,7 +27,7 @@ end_t = clock[-1]["end"]
 shots = []
 def sc(cid, **kw):
     d = dict(id=cid, x=0, enterFrom=0, view="front", expr="neutral", arm="down", held="none", look=0); d.update(kw); return d
-def shot(line, word, angle, move, chars=(), offset=0, place="storm", **kw):
+def shot(line, word, angle, move, chars=(), offset=0, place="kurukshetra", **kw):
     s = dict(id=f"s{len(shots) + 1}", trigger=dict(line=line, word=word), offset=offset, place=place, angle=angle, move=move, chars=list(chars),
              prop=dict(kind="none", text=""), sign="", signX=-0.48, action="", visual="", fg="", bg="", light="day"); s.update(kw); shots.append(s)
 
@@ -35,71 +35,71 @@ AR = lambda **kw: sc("c_arjun", **kw)    # noqa: E731
 KR = lambda **kw: sc("c_krishna", **kw)  # noqa: E731
 cx = lambda x: round(x * 520)            # character x → world x
 STORM_G = dict(warm="#8fb0ff", cool="#0a1030", coolAmt=0.5, warmAmt=0.7, bloom=0.2, shafts=0.0, dust=16, vignette=0.5)
-CALM_G = dict(warm="#ffb25a", cool="#1f2f6b", coolAmt=0.28, warmAmt=0.85, bloom=0.3, shafts=0.08, dust=34, vignette=0.4)
+CALM_G = dict(warm="#ffc89a", cool="#1f2f6b", coolAmt=0.16, warmAmt=0.35, bloom=0.16, shafts=0.08, dust=34, vignette=0.4)
 
 # ---- the story, in shots (every cut lands on its word) ----
 # 1 frame 0: wide storm, the camera cranes down onto Arjun grabbing at the gusts
 shot(0, 0, "wide", "crane", [AR(x=-0.15, view="three", facing=1, expr="weary", arm="reach")], grade=STORM_G, bow=True,
-     path=[dict(x=cx(-0.15), y=-720, z=0.85), dict(at=0.2, x=cx(-0.15) + 30, y=-360, z=1.5, dur=at(0, 9) - 0.5)], action="Kurukshetra storm; Arjun grabs at the wind", visual="kurukshetra toofan")
+     path=[dict(x=-60, y=-640, z=0.8), dict(at=0.2, x=-20, y=-520, z=1.2, dur=at(0, 9) - 0.5)], action="Kurukshetra storm; Arjun grabs at the wind", visual="kurukshetra toofan")
 # 2 'आज एक हवा से हार गया': medium, exhausted
 shot(0, 9, "medium", "drift", [AR(x=-0.15, view="three", facing=1, expr="weary", arm="reach")], grade=STORM_G, bow=True,
-     path=[dict(x=cx(-0.15) + 20, y=-370, z=1.7), dict(at=0.2, x=cx(-0.15) + 40, y=-380, z=2.0, dur=2.4)], action="hawa se haar gaya", visual="hawa se haar")
+     path=[dict(x=-40, y=-590, z=1.5), dict(at=0.2, x=-40, y=-520, z=1.08, dur=2.4)], action="hawa se haar gaya", visual="hawa se haar")
 # 3 flashback (golden): Arjun draws the bow
 shot(1, 0, "medium", "drift", [AR(x=-0.3, view="three", facing=1, expr="serene", arm="aim", held="dhanush")], wipe="whip", calm=1, grade=CALM_G,
-     path=[dict(x=cx(-0.3) + 60, y=-370, z=1.5), dict(at=0.2, x=cx(-0.3) + 90, y=-380, z=1.75, dur=at(1, 3) - at(1, 0))], action="flashback: the archer", visual="dhanurdhar")
+     path=[dict(x=0, y=-520, z=1.12), dict(at=0.2, x=20, y=-540, z=1.3, dur=at(1, 3) - at(1, 0))], action="flashback: the archer", visual="dhanurdhar")
 # 4 'चिड़िया की आँख': the bird's eye, the arrow flies in
-shot(1, 3, "macro", "push-in", [], place="storm", calm=1, grade=CALM_G, prop=dict(kind="birdeye", text="", noHand=True),
+shot(1, 3, "macro", "push-in", [], place="kurukshetra", calm=1, grade=CALM_G, prop=dict(kind="birdeye", text="", noHand=True),
      action="chidiya ki aankh, the arrow hits", visual="chidiya ki aankh")
 # 5 back to the storm: 'पर अपना मन… नहीं'
 shot(1, 9, "closeup", "dolly-in", [AR(x=-0.15, view="front", expr="weary", arm="down")], wipe="whip", grade=STORM_G,
-     path=[dict(x=cx(-0.15), y=-495, z=2.4), dict(at=0.1, z=2.8, dur=at(2, 0) - at(1, 9))], action="but not his own mind", visual="apna man nahin")
+     path=[dict(x=-78, y=-590, z=1.45), dict(at=0.1, x=-78, y=-600, z=1.8, dur=at(2, 0) - at(1, 9))], action="but not his own mind", visual="apna man nahin")
 # 6 he speaks: holding his head, thought-bubbles
-shot(2, 0, "closeup", "dolly-in", [AR(x=-0.15, view="front", expr="scared", arm="head")], grade=STORM_G, thoughts=True, thoughtX=cx(-0.15), thoughtY=-250, thoughtS=0.5,
-     path=[dict(x=cx(-0.15), y=-495, z=2.35), dict(at=0.1, z=2.65, dur=at(2, 10) - at(2, 0))], action="he Krishna, man chanchal", visual="he krishna")
+shot(2, 0, "closeup", "dolly-in", [AR(x=-0.15, view="front", expr="scared", arm="head")], grade=STORM_G, thoughts=True, thoughtX=cx(-0.15), thoughtY=-715, thoughtS=1.0,
+     path=[dict(x=-78, y=-590, z=1.35), dict(at=0.1, x=-78, y=-600, z=1.6, dur=at(2, 10) - at(2, 0))], action="he Krishna, man chanchal", visual="he krishna")
 # 7 'इसे रोकना, हवा को मुट्ठी में': medium, the grabbing gesture
 shot(2, 10, "medium", "drift", [AR(x=-0.15, view="three", facing=1, expr="weary", arm="reach")], grade=STORM_G, bow=True,
-     path=[dict(x=cx(-0.15) + 20, y=-370, z=1.7), dict(at=0.2, x=cx(-0.15) + 40, y=-380, z=1.95, dur=at(3, 0) - at(2, 10))], action="hawa ko mutthi mein", visual="mutthi")
+     path=[dict(x=-30, y=-560, z=1.3), dict(at=0.2, x=0, y=-500, z=0.98, dur=at(3, 0) - at(2, 10))], action="hawa ko mutthi mein", visual="mutthi")
 # 8 'आज हमारा भी यही हाल': us tonight
-shot(3, 0, "medium", "drift", [AR(x=-0.2, view="front", expr="weary", arm="head")], grade=STORM_G, thoughts=True, thoughtX=cx(-0.2), thoughtY=-420, thoughtS=0.62,
-     path=[dict(x=cx(-0.2), y=-370, z=1.7), dict(at=0.2, x=cx(-0.2) + 20, z=1.9, dur=at(4, 0) - at(3, 0))], action="hamara bhi yahi haal, raat ko sau vichar", visual="raat sau vichar")
+shot(3, 0, "medium", "drift", [AR(x=-0.2, view="front", expr="weary", arm="head")], grade=STORM_G, thoughts=True, thoughtX=cx(-0.2), thoughtY=-715, thoughtS=1.0,
+     path=[dict(x=-90, y=-540, z=1.0), dict(at=0.2, x=-90, y=-580, z=1.35, dur=at(4, 0) - at(3, 0))], action="hamara bhi yahi haal, raat ko sau vichar", visual="raat sau vichar")
 # 9 Krishna smiles
 shot(4, 0, "reaction", "dolly-in", [KR(x=0.3, view="front", expr="happy", arm="down", held="flute")], grade=STORM_G, calm=0.05,
-     path=[dict(x=cx(0.3), y=-545, z=2.3), dict(at=0.1, z=2.6, dur=at(5, 0) - at(4, 0))], action="Krishna smiles", visual="krishna muskuraye")
+     path=[dict(x=150, y=-590, z=1.35), dict(at=0.1, x=150, y=-625, z=2.05, dur=at(5, 0) - at(4, 0))], action="Krishna smiles", visual="krishna muskuraye")
 # 10 Krishna raises his hand; the storm starts to calm
 d10 = round(at(6, 0) - at(5, 0), 2)
 shot(5, 0, "low", "drift", [KR(x=0.1, view="front", expr="happy", arm="abhay", held="flute")], wipe="whip", grade=STORM_G,
      gradeTo=dict(CALM_G, **{"at": 0.2, "dur": round(d10 - 0.3, 2)}), calmAnim=dict(**{"from": 0.2}, dur=round(d10 - 0.3, 2), to=0.85),
-     path=[dict(x=cx(0.1), y=-340, z=1.55), dict(at=0.1, x=cx(0.1), y=-400, z=1.8, dur=d10 - 0.1)], action="sach hai Arjun; the storm calms", visual="sach hai arjun")
+     path=[dict(x=80, y=-480, z=0.92), dict(at=0.1, x=60, y=-560, z=1.35, dur=d10 - 0.1)], action="sach hai Arjun; the storm calms", visual="sach hai arjun")
 # 11 'पहला, अभ्यास': Krishna, the glowing word
 shot(6, 0, "closeup", "dolly-in", [KR(x=0.15, view="front", expr="happy", arm="down", held="flute")], calm=0.85,
-     calmAnim=dict(**{"from": 0}, dur=at(6, 2) - at(6, 0), to=0.15, base=0.85), path=[dict(x=cx(0.15), y=-545, z=2.3), dict(at=0.1, z=2.6, dur=at(6, 2) - at(6, 0))], action="pehla, abhyas", visual="abhyas")
+     calmAnim=dict(**{"from": 0}, dur=at(6, 2) - at(6, 0), to=0.15, base=0.85), path=[dict(x=80, y=-590, z=1.4), dict(at=0.1, x=80, y=-600, z=1.75, dur=at(6, 2) - at(6, 0))], action="pehla, abhyas", visual="abhyas")
 # 12 'तीर भी तो रोज़ के अभ्यास से सधा था': Arjun practising, golden
 shot(6, 2, "medium", "drift", [AR(x=-0.3, view="three", facing=1, expr="serene", arm="aim", held="dhanush")], calm=1,
-     path=[dict(x=cx(-0.3) + 60, y=-370, z=1.5), dict(at=0.2, x=cx(-0.3) + 90, y=-380, z=1.7, dur=at(7, 0) - at(6, 2))], petals=0.5, action="teer bhi abhyas se sadha", visual="teer abhyas")
+     path=[dict(x=0, y=-540, z=1.3), dict(at=0.2, x=20, y=-510, z=1.05, dur=at(7, 0) - at(6, 2))], petals=0.5, action="teer bhi abhyas se sadha", visual="teer abhyas")
 # 13 'दूसरा, वैराग्य': the open palm lets the wind pass
-shot(7, 0, "medium", "drift", [AR(x=-0.15, view="three", facing=1, expr="serene", arm="give"), KR(x=0.45, view="three", facing=-1, expr="happy", held="flute")], calm=0.95,
-     path=[dict(x=cx(0.15), y=-340, z=1.45), dict(at=0.2, x=cx(0.15) + 10, y=-340, z=1.6, dur=at(8, 0) - at(7, 0))], petals=0.6, action="dusra, vairagya: let it pass", visual="vairagya")
+shot(7, 0, "medium", "drift", [AR(x=-0.4, view="three", facing=1, expr="serene", arm="give"), KR(x=0.42, view="three", facing=-1, expr="happy", held="flute")], calm=0.95,
+     path=[dict(x=0, y=-520, z=1.02), dict(at=0.2, x=0, y=-560, z=1.22, dur=at(8, 0) - at(7, 0))], petals=0.6, action="dusra, vairagya: let it pass", visual="vairagya")
 # 14 the deep breath
 shot(8, 0, "closeup", "dolly-in", [AR(x=-0.15, view="front", expr="serene", arm="down")], wipe="whip", calm=1,
-     path=[dict(x=cx(-0.15), y=-495, z=2.4), dict(at=0.1, z=2.7, dur=at(8, 5) - at(8, 0))], action="deep breath", visual="gehri saans")
+     path=[dict(x=-78, y=-590, z=1.4), dict(at=0.1, x=-78, y=-600, z=1.75, dur=at(8, 5) - at(8, 0))], action="deep breath", visual="gehri saans")
 # 15 'तूफ़ान थम गया': wide pull-out at dawn
-shot(8, 5, "wide", "pull-out", [AR(x=-0.32, view="three", facing=1, expr="serene"), KR(x=0.25, view="three", facing=-1, expr="happy", held="flute")], calm=1, petals=0.8,
-     path=[dict(x=-20, y=-320, z=1.2), dict(at=0.2, x=0, y=-340, z=0.9, dur=at(9, 0) - at(8, 5))], action="the storm is over; dawn", visual="toofan tham gaya")
+shot(8, 5, "wide", "pull-out", [AR(x=-0.36, view="three", facing=1, expr="serene"), KR(x=0.38, view="three", facing=-1, expr="happy", held="flute")], calm=1, petals=0.8,
+     path=[dict(x=0, y=-540, z=1.2), dict(at=0.2, x=0, y=-560, z=0.8, dur=at(9, 0) - at(8, 5))], action="the storm is over; dawn", visual="toofan tham gaya")
 # 16-19 the learning: three takeaways
-shot(9, 0, "medium", "drift", [AR(x=-0.3, view="three", facing=1, expr="happy"), KR(x=0.32, view="three", facing=-1, expr="happy", held="flute")], calm=1, petals=0.9,
-     path=[dict(x=0, y=-340, z=1.4), dict(at=0.2, x=10, y=-340, z=1.55, dur=at(9, 7) - at(9, 0))], action="aaj raat man bhatke to daantna mat", visual="daantna mat")
+shot(9, 0, "medium", "drift", [AR(x=-0.36, view="three", facing=1, expr="happy"), KR(x=0.38, view="three", facing=-1, expr="happy", held="flute")], calm=1, petals=0.9,
+     path=[dict(x=0, y=-540, z=1.02), dict(at=0.2, x=0, y=-560, z=1.2, dur=at(9, 7) - at(9, 0))], action="aaj raat man bhatke to daantna mat", visual="daantna mat")
 shot(9, 7, "closeup", "dolly-in", [AR(x=-0.15, view="front", expr="serene", arm="down")], calm=1,
-     path=[dict(x=cx(-0.15), y=-495, z=2.4), dict(at=0.1, z=2.65, dur=at(9, 10) - at(9, 7))], action="1 dhyan", visual="dhyan")
+     path=[dict(x=-78, y=-590, z=1.4), dict(at=0.1, x=-78, y=-600, z=1.65, dur=at(9, 10) - at(9, 7))], action="1 dhyan", visual="dhyan")
 shot(9, 10, "medium", "drift", [AR(x=-0.15, view="three", facing=1, expr="serene", arm="give")], calm=1, petals=0.8,
-     path=[dict(x=cx(-0.15) + 40, y=-370, z=1.6), dict(at=0.2, x=cx(-0.15) + 60, y=-370, z=1.8, dur=at(9, 17) - at(9, 10))], action="2 jane do", visual="jane do")
+     path=[dict(x=-20, y=-540, z=1.25), dict(at=0.2, x=0, y=-520, z=1.05, dur=at(9, 17) - at(9, 10))], action="2 jane do", visual="jane do")
 shot(9, 17, "closeup", "dolly-in", [KR(x=0.15, view="front", expr="happy", arm="down", held="flute")], calm=1, petals=0.5,
-     path=[dict(x=cx(0.15), y=-545, z=2.3), dict(at=0.1, z=2.6, dur=at(10, 0) - at(9, 17))], action="3 pyaar se lauta lana", visual="pyaar")
+     path=[dict(x=80, y=-590, z=1.4), dict(at=0.1, x=80, y=-600, z=1.7, dur=at(10, 0) - at(9, 17))], action="3 pyaar se lauta lana", visual="pyaar")
 # 20 follow ask
-shot(10, 0, "medium", "drift", [AR(x=-0.3, view="three", facing=1, expr="happy"), KR(x=0.32, view="three", facing=-1, expr="happy", held="flute")], calm=1, petals=1.0,
-     path=[dict(x=0, y=-340, z=1.4), dict(at=0.2, x=10, y=-340, z=1.55, dur=at(10, 5) - at(10, 0))], action="follow karo", visual="follow")
+shot(10, 0, "medium", "drift", [AR(x=-0.36, view="three", facing=1, expr="happy"), KR(x=0.38, view="three", facing=-1, expr="happy", held="flute")], calm=1, petals=1.0,
+     path=[dict(x=0, y=-540, z=1.15), dict(at=0.2, x=0, y=-520, z=1.0, dur=at(10, 5) - at(10, 0))], action="follow karo", visual="follow")
 # 21 Jai Shri Krishna
-shot(10, 5, "medium", "drift", [AR(x=-0.2, view="front", expr="serene", arm="pranam"), KR(x=0.4, view="three", facing=-1, expr="happy", held="flute")], calm=1, petals=1.0,
-     path=[dict(x=20, y=-350, z=1.5), dict(at=0.2, x=20, y=-350, z=1.65, dur=1.4)], action="jai shri krishna", visual="jai shri krishna")
+shot(10, 5, "medium", "drift", [AR(x=-0.36, view="three", facing=1, expr="serene", arm="pranam"), KR(x=0.38, view="three", facing=-1, expr="happy", held="flute")], calm=1, petals=1.0,
+     path=[dict(x=0, y=-520, z=1.0), dict(at=0.2, x=0, y=-550, z=1.18, dur=1.4)], action="jai shri krishna", visual="jai shri krishna")
 # 22 the verse card
 card_off = round(end_t - at(10, 10) + 0.75, 2)
 shot(10, 10, "medium", "drift", [], place="verse", offset=card_off, action="Gita 6.35", visual="")
@@ -125,13 +125,13 @@ def card(lines, a, b, size=84, y=420, accent="#ffd24a"): return dict(lines=lines
 P["hud"] = dict(loopAt=total + 5, verse=dict(title="भगवद्गीता · अध्याय 6 · श्लोक 35",
     lines=["असंशयं महाबाहो", "मनो दुर्निग्रहं चलम्।", "अभ्यासेन तु कौन्तेय", "वैराग्येण च गृह्यते॥"],
     meaning="मन चंचल है, पर अभ्यास और वैराग्य से वश में होता है।", handle="@dharam.gita.gyan"),
-    cards=[card(["अर्जुन भी", "हार गया!"], 0.15, at(0, 9) - 0.2),
-           card(["हवा को मुट्ठी में बाँधना", "= मन को रोकना"], at(2, 10) + 0.1, at(3, 0) - 0.1, size=66, y=470),
-           dict(card(["अभ्यास"], at(6, 1) + 0.05, at(7, 0) - 0.1, size=130, y=400), glow=True),
-           dict(card(["वैराग्य"], at(7, 1) + 0.05, at(8, 0) - 0.1, size=130, y=400), glow=True),
+    cards=[card(["अर्जुन भी", "हार गया!"], 0.15, at(0, 9) - 0.2, y=330),
+           card(["हवा को मुट्ठी में बाँधना", "= मन को रोकना"], at(2, 10) + 0.1, at(3, 0) - 0.1, size=66, y=330),
+           dict(card(["अभ्यास"], at(6, 1) + 0.05, at(7, 0) - 0.1, size=130, y=330), glow=True),
+           dict(card(["वैराग्य"], at(7, 1) + 0.05, at(8, 0) - 0.1, size=130, y=330), glow=True),
            card(["आज की सीख", "ध्यान · जाने दो · प्यार"], at(9, 7) + 0.1, at(10, 0) - 0.1, size=64, y=1540),
-           card(["FOLLOW", "@dharam.gita.gyan"], at(10, 3) - 0.05, at(10, 5) - 0.1),
-           card(["कमेंट करें:", "जय श्री कृष्ण"], at(10, 5) + 0.05, card_t - 0.2)])
+           card(["FOLLOW", "@dharam.gita.gyan"], at(10, 3) - 0.05, at(10, 5) - 0.1, y=330),
+           card(["कमेंट करें:", "जय श्री कृष्ण"], at(10, 5) + 0.05, card_t - 0.2, y=330)])
 P["post"] = dict(
     title="अर्जुन ने कहा: 'ये मेरे बस की बात नहीं!' मन को कैसे रोकें? · गीता 6.35",
     caption=("अर्जुन ने कहा: 'ये मेरे बस की बात नहीं!' Overthinking कैसे रोकें? · गीता 6.35 | श्रीकृष्ण की सीख\n\n"

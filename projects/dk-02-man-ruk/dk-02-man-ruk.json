@@ -1388,7 +1388,7 @@
     "word": 0
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "wide",
    "move": "crane",
    "chars": [
@@ -1428,15 +1428,15 @@
    "bow": true,
    "path": [
     {
-     "x": -78,
-     "y": -720,
-     "z": 0.85
+     "x": -60,
+     "y": -640,
+     "z": 0.8
     },
     {
      "at": 0.2,
-     "x": -48,
-     "y": -360,
-     "z": 1.5,
+     "x": -20,
+     "y": -520,
+     "z": 1.2,
      "dur": 1.4
     }
    ]
@@ -1448,7 +1448,7 @@
     "word": 9
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "medium",
    "move": "drift",
    "chars": [
@@ -1488,15 +1488,15 @@
    "bow": true,
    "path": [
     {
-     "x": -58,
-     "y": -370,
-     "z": 1.7
+     "x": -40,
+     "y": -590,
+     "z": 1.5
     },
     {
      "at": 0.2,
-     "x": -38,
-     "y": -380,
-     "z": 2.0,
+     "x": -40,
+     "y": -520,
+     "z": 1.08,
      "dur": 2.4
     }
    ]
@@ -1508,7 +1508,7 @@
     "word": 0
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "medium",
    "move": "drift",
    "chars": [
@@ -1538,26 +1538,26 @@
    "wipe": "whip",
    "calm": 1,
    "grade": {
-    "warm": "#ffb25a",
+    "warm": "#ffc89a",
     "cool": "#1f2f6b",
-    "coolAmt": 0.28,
-    "warmAmt": 0.85,
-    "bloom": 0.3,
+    "coolAmt": 0.16,
+    "warmAmt": 0.35,
+    "bloom": 0.16,
     "shafts": 0.08,
     "dust": 34,
     "vignette": 0.4
    },
    "path": [
     {
-     "x": -96,
-     "y": -370,
-     "z": 1.5
+     "x": 0,
+     "y": -520,
+     "z": 1.12
     },
     {
      "at": 0.2,
-     "x": -66,
-     "y": -380,
-     "z": 1.75,
+     "x": 20,
+     "y": -540,
+     "z": 1.3,
      "dur": 1.2889999999999997
     }
    ]
@@ -1569,7 +1569,7 @@
     "word": 3
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "macro",
    "move": "push-in",
    "chars": [],
@@ -1587,11 +1587,11 @@
    "light": "day",
    "calm": 1,
    "grade": {
-    "warm": "#ffb25a",
+    "warm": "#ffc89a",
     "cool": "#1f2f6b",
-    "coolAmt": 0.28,
-    "warmAmt": 0.85,
-    "bloom": 0.3,
+    "coolAmt": 0.16,
+    "warmAmt": 0.35,
+    "bloom": 0.16,
     "shafts": 0.08,
     "dust": 34,
     "vignette": 0.4
@@ -1604,7 +1604,7 @@
     "word": 9
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "closeup",
    "move": "dolly-in",
    "chars": [
@@ -1644,12 +1644,14 @@
    "path": [
     {
      "x": -78,
-     "y": -495,
-     "z": 2.4
+     "y": -590,
+     "z": 1.45
     },
     {
      "at": 0.1,
-     "z": 2.8,
+     "x": -78,
+     "y": -600,
+     "z": 1.8,
      "dur": 1.654
     }
    ]
@@ -1661,7 +1663,7 @@
     "word": 0
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "closeup",
    "move": "dolly-in",
    "chars": [
@@ -1699,17 +1701,19 @@
    },
    "thoughts": true,
    "thoughtX": -78,
-   "thoughtY": -250,
-   "thoughtS": 0.5,
+   "thoughtY": -715,
+   "thoughtS": 1.0,
    "path": [
     {
      "x": -78,
-     "y": -495,
-     "z": 2.35
+     "y": -590,
+     "z": 1.35
     },
     {
      "at": 0.1,
-     "z": 2.65,
+     "x": -78,
+     "y": -600,
+     "z": 1.6,
      "dur": 3.09
     }
    ]
@@ -1721,7 +1725,7 @@
     "word": 10
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "medium",
    "move": "drift",
    "chars": [
@@ -1761,15 +1765,15 @@
    "bow": true,
    "path": [
     {
-     "x": -58,
-     "y": -370,
-     "z": 1.7
+     "x": -30,
+     "y": -560,
+     "z": 1.3
     },
     {
      "at": 0.2,
-     "x": -38,
-     "y": -380,
-     "z": 1.95,
+     "x": 0,
+     "y": -500,
+     "z": 0.98,
      "dur": 3.8400000000000016
     }
    ]
@@ -1781,7 +1785,7 @@
     "word": 0
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "medium",
    "move": "drift",
    "chars": [
@@ -1819,18 +1823,19 @@
    },
    "thoughts": true,
    "thoughtX": -104,
-   "thoughtY": -420,
-   "thoughtS": 0.62,
+   "thoughtY": -715,
+   "thoughtS": 1.0,
    "path": [
     {
-     "x": -104,
-     "y": -370,
-     "z": 1.7
+     "x": -90,
+     "y": -540,
+     "z": 1.0
     },
     {
      "at": 0.2,
-     "x": -84,
-     "z": 1.9,
+     "x": -90,
+     "y": -580,
+     "z": 1.35,
      "dur": 5.492000000000001
     }
    ]
@@ -1842,7 +1847,7 @@
     "word": 0
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "reaction",
    "move": "dolly-in",
    "chars": [
@@ -1881,13 +1886,15 @@
    "calm": 0.05,
    "path": [
     {
-     "x": 156,
-     "y": -545,
-     "z": 2.3
+     "x": 150,
+     "y": -590,
+     "z": 1.35
     },
     {
      "at": 0.1,
-     "z": 2.6,
+     "x": 150,
+     "y": -625,
+     "z": 2.05,
      "dur": 2.811
     }
    ]
@@ -1899,7 +1906,7 @@
     "word": 0
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "low",
    "move": "drift",
    "chars": [
@@ -1937,11 +1944,11 @@
     "vignette": 0.5
    },
    "gradeTo": {
-    "warm": "#ffb25a",
+    "warm": "#ffc89a",
     "cool": "#1f2f6b",
-    "coolAmt": 0.28,
-    "warmAmt": 0.85,
-    "bloom": 0.3,
+    "coolAmt": 0.16,
+    "warmAmt": 0.35,
+    "bloom": 0.16,
     "shafts": 0.08,
     "dust": 34,
     "vignette": 0.4,
@@ -1955,15 +1962,15 @@
    },
    "path": [
     {
-     "x": 52,
-     "y": -340,
-     "z": 1.55
+     "x": 80,
+     "y": -480,
+     "z": 0.92
     },
     {
      "at": 0.1,
-     "x": 52,
-     "y": -400,
-     "z": 1.8,
+     "x": 60,
+     "y": -560,
+     "z": 1.35,
      "dur": 4.4
     }
    ]
@@ -1975,7 +1982,7 @@
     "word": 0
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "closeup",
    "move": "dolly-in",
    "chars": [
@@ -2010,13 +2017,15 @@
    },
    "path": [
     {
-     "x": 78,
-     "y": -545,
-     "z": 2.3
+     "x": 80,
+     "y": -590,
+     "z": 1.4
     },
     {
      "at": 0.1,
-     "z": 2.6,
+     "x": 80,
+     "y": -600,
+     "z": 1.75,
      "dur": 2.8220000000000027
     }
    ]
@@ -2028,7 +2037,7 @@
     "word": 2
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "medium",
    "move": "drift",
    "chars": [
@@ -2058,15 +2067,15 @@
    "calm": 1,
    "path": [
     {
-     "x": -96,
-     "y": -370,
-     "z": 1.5
+     "x": 0,
+     "y": -540,
+     "z": 1.3
     },
     {
      "at": 0.2,
-     "x": -66,
-     "y": -380,
-     "z": 1.7,
+     "x": 20,
+     "y": -510,
+     "z": 1.05,
      "dur": 0.6469999999999985
     }
    ],
@@ -2079,13 +2088,13 @@
     "word": 0
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "medium",
    "move": "drift",
    "chars": [
     {
      "id": "c_arjun",
-     "x": -0.15,
+     "x": -0.4,
      "enterFrom": 0,
      "view": "three",
      "expr": "serene",
@@ -2096,7 +2105,7 @@
     },
     {
      "id": "c_krishna",
-     "x": 0.45,
+     "x": 0.42,
      "enterFrom": 0,
      "view": "three",
      "expr": "happy",
@@ -2120,15 +2129,15 @@
    "calm": 0.95,
    "path": [
     {
-     "x": 78,
-     "y": -340,
-     "z": 1.45
+     "x": 0,
+     "y": -520,
+     "z": 1.02
     },
     {
      "at": 0.2,
-     "x": 88,
-     "y": -340,
-     "z": 1.6,
+     "x": 0,
+     "y": -560,
+     "z": 1.22,
      "dur": 2.8590000000000018
     }
    ],
@@ -2141,7 +2150,7 @@
     "word": 0
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "closeup",
    "move": "dolly-in",
    "chars": [
@@ -2172,12 +2181,14 @@
    "path": [
     {
      "x": -78,
-     "y": -495,
-     "z": 2.4
+     "y": -590,
+     "z": 1.4
     },
     {
      "at": 0.1,
-     "z": 2.7,
+     "x": -78,
+     "y": -600,
+     "z": 1.75,
      "dur": 1.6579999999999941
     }
    ]
@@ -2189,13 +2200,13 @@
     "word": 5
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "wide",
    "move": "pull-out",
    "chars": [
     {
      "id": "c_arjun",
-     "x": -0.32,
+     "x": -0.36,
      "enterFrom": 0,
      "view": "three",
      "expr": "serene",
@@ -2206,7 +2217,7 @@
     },
     {
      "id": "c_krishna",
-     "x": 0.25,
+     "x": 0.38,
      "enterFrom": 0,
      "view": "three",
      "expr": "happy",
@@ -2231,15 +2242,15 @@
    "petals": 0.8,
    "path": [
     {
-     "x": -20,
-     "y": -320,
+     "x": 0,
+     "y": -540,
      "z": 1.2
     },
     {
      "at": 0.2,
      "x": 0,
-     "y": -340,
-     "z": 0.9,
+     "y": -560,
+     "z": 0.8,
      "dur": 2.0890000000000057
     }
    ]
@@ -2251,13 +2262,13 @@
     "word": 0
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "medium",
    "move": "drift",
    "chars": [
     {
      "id": "c_arjun",
-     "x": -0.3,
+     "x": -0.36,
      "enterFrom": 0,
      "view": "three",
      "expr": "happy",
@@ -2268,7 +2279,7 @@
     },
     {
      "id": "c_krishna",
-     "x": 0.32,
+     "x": 0.38,
      "enterFrom": 0,
      "view": "three",
      "expr": "happy",
@@ -2294,14 +2305,14 @@
    "path": [
     {
      "x": 0,
-     "y": -340,
-     "z": 1.4
+     "y": -540,
+     "z": 1.02
     },
     {
      "at": 0.2,
-     "x": 10,
-     "y": -340,
-     "z": 1.55,
+     "x": 0,
+     "y": -560,
+     "z": 1.2,
      "dur": 2.5629999999999953
     }
    ]
@@ -2313,7 +2324,7 @@
     "word": 7
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "closeup",
    "move": "dolly-in",
    "chars": [
@@ -2343,12 +2354,14 @@
    "path": [
     {
      "x": -78,
-     "y": -495,
-     "z": 2.4
+     "y": -590,
+     "z": 1.4
     },
     {
      "at": 0.1,
-     "z": 2.65,
+     "x": -78,
+     "y": -600,
+     "z": 1.65,
      "dur": 1.4370000000000047
     }
    ]
@@ -2360,7 +2373,7 @@
     "word": 10
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "medium",
    "move": "drift",
    "chars": [
@@ -2391,15 +2404,15 @@
    "petals": 0.8,
    "path": [
     {
-     "x": -38,
-     "y": -370,
-     "z": 1.6
+     "x": -20,
+     "y": -540,
+     "z": 1.25
     },
     {
      "at": 0.2,
-     "x": -18,
-     "y": -370,
-     "z": 1.8,
+     "x": 0,
+     "y": -520,
+     "z": 1.05,
      "dur": 2.019999999999996
     }
    ]
@@ -2411,7 +2424,7 @@
     "word": 17
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "closeup",
    "move": "dolly-in",
    "chars": [
@@ -2441,13 +2454,15 @@
    "petals": 0.5,
    "path": [
     {
-     "x": 78,
-     "y": -545,
-     "z": 2.3
+     "x": 80,
+     "y": -590,
+     "z": 1.4
     },
     {
      "at": 0.1,
-     "z": 2.6,
+     "x": 80,
+     "y": -600,
+     "z": 1.7,
      "dur": 2.326999999999998
     }
    ]
@@ -2459,13 +2474,13 @@
     "word": 0
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "medium",
    "move": "drift",
    "chars": [
     {
      "id": "c_arjun",
-     "x": -0.3,
+     "x": -0.36,
      "enterFrom": 0,
      "view": "three",
      "expr": "happy",
@@ -2476,7 +2491,7 @@
     },
     {
      "id": "c_krishna",
-     "x": 0.32,
+     "x": 0.38,
      "enterFrom": 0,
      "view": "three",
      "expr": "happy",
@@ -2502,14 +2517,14 @@
    "path": [
     {
      "x": 0,
-     "y": -340,
-     "z": 1.4
+     "y": -540,
+     "z": 1.15
     },
     {
      "at": 0.2,
-     "x": 10,
-     "y": -340,
-     "z": 1.55,
+     "x": 0,
+     "y": -520,
+     "z": 1.0,
      "dur": 1.9500000000000028
     }
    ]
@@ -2521,23 +2536,24 @@
     "word": 5
    },
    "offset": 0,
-   "place": "storm",
+   "place": "kurukshetra",
    "angle": "medium",
    "move": "drift",
    "chars": [
     {
      "id": "c_arjun",
-     "x": -0.2,
+     "x": -0.36,
      "enterFrom": 0,
-     "view": "front",
+     "view": "three",
      "expr": "serene",
      "arm": "pranam",
      "held": "none",
-     "look": 0
+     "look": 0,
+     "facing": 1
     },
     {
      "id": "c_krishna",
-     "x": 0.4,
+     "x": 0.38,
      "enterFrom": 0,
      "view": "three",
      "expr": "happy",
@@ -2562,15 +2578,15 @@
    "petals": 1.0,
    "path": [
     {
-     "x": 20,
-     "y": -350,
-     "z": 1.5
+     "x": 0,
+     "y": -520,
+     "z": 1.0
     },
     {
      "at": 0.2,
-     "x": 20,
-     "y": -350,
-     "z": 1.65,
+     "x": 0,
+     "y": -550,
+     "z": 1.18,
      "dur": 1.4
     }
    ]
@@ -2623,11 +2639,11 @@
   },
   "shake": 0.16,
   "grade": {
-   "warm": "#ffb25a",
+   "warm": "#ffc89a",
    "cool": "#1f2f6b",
-   "coolAmt": 0.28,
-   "warmAmt": 0.85,
-   "bloom": 0.3,
+   "coolAmt": 0.16,
+   "warmAmt": 0.35,
+   "bloom": 0.16,
    "shafts": 0.08,
    "dust": 34,
    "vignette": 0.4
@@ -2642,37 +2658,41 @@
    "direction": "",
    "id": "c_krishna",
    "name": "Krishna",
-   "brief": "Grown Krishna: tall, serene, gentle smile, blue-grey skin, gold crown with mor-pankh, peetambar dhoti, bansuri",
+   "brief": "Grown Krishna: serene, shyam-blue skin, long wavy hair, gold mukut with mor-pankh, vaishnav tilak, vaijayanti garland, peetambar dhoti and uttariya, bansuri",
    "body": "tall",
-   "height": 1.0,
+   "height": 0.94,
    "hair": "bun",
-   "skin": "#86a8d1",
-   "hairColor": "#1c140f",
+   "skin": "#6f96c4",
+   "hairColor": "#15121a",
    "shirt": "#86a8d1",
-   "pants": "#f4c430",
-   "accent": "#e8590c",
-   "accessory": "mukut+dhoti+mala+barefoot+tilak+earrings+bracer",
-   "captionColor": "#ffffff"
+   "pants": "#eeb52c",
+   "accent": "#d9531e",
+   "accessory": "krishna",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "lip": "#a8566e"
   },
   {
    "id": "c_arjun",
    "name": "Arjun",
-   "brief": "Grown warrior: tall, broad-shouldered, moustache, warm tan skin, gold kirita crown, maroon angavastra, cream dhoti, armbands; same cartoon style as Krishna",
+   "brief": "Grown warrior: broad-shouldered, moustache, long hair, tall gold kirita, gold kavach over maroon tunic, arm guards, cream dhoti with maroon sash, quiver",
    "age": "adult",
    "eyes": "normal",
    "head": "round",
    "locked": false,
    "direction": "",
    "body": "warrior",
-   "height": 1.0,
+   "height": 0.93,
    "hair": "bun",
-   "skin": "#c98f5e",
-   "hairColor": "#1c140f",
-   "shirt": "#8e2a2a",
-   "pants": "#efe0b8",
-   "accent": "#ffc83d",
-   "accessory": "kirita+dhoti+mala+barefoot+earrings+mustache+bracer+sash+quiver",
-   "captionColor": "#ffd9a0"
+   "skin": "#b9794c",
+   "hairColor": "#1a110d",
+   "shirt": "#7d1f2a",
+   "pants": "#eadcb8",
+   "accent": "#9c2531",
+   "accessory": "arjun+mustache+quiver",
+   "captionColor": "#ffd9a0",
+   "style": "epic",
+   "lip": "#97503f"
   }
  ],
  "ideas": [
@@ -2744,7 +2764,7 @@
     "accent": "#ffd24a",
     "stroke": "#3a0d0a",
     "size": 84,
-    "y": 420,
+    "y": 330,
     "from": 0.15,
     "to": 1.7
    },
@@ -2756,7 +2776,7 @@
     "accent": "#ffd24a",
     "stroke": "#3a0d0a",
     "size": 66,
-    "y": 470,
+    "y": 330,
     "from": 14.84,
     "to": 18.48
    },
@@ -2767,7 +2787,7 @@
     "accent": "#ffd24a",
     "stroke": "#3a0d0a",
     "size": 130,
-    "y": 400,
+    "y": 330,
     "from": 34.19,
     "to": 34.76,
     "glow": true
@@ -2779,7 +2799,7 @@
     "accent": "#ffd24a",
     "stroke": "#3a0d0a",
     "size": 130,
-    "y": 400,
+    "y": 330,
     "from": 35.82,
     "to": 37.62,
     "glow": true
@@ -2804,7 +2824,7 @@
     "accent": "#ffd24a",
     "stroke": "#3a0d0a",
     "size": 84,
-    "y": 420,
+    "y": 330,
     "from": 50.99,
     "to": 51.66
    },
@@ -2816,7 +2836,7 @@
     "accent": "#ffd24a",
     "stroke": "#3a0d0a",
     "size": 84,
-    "y": 420,
+    "y": 330,
     "from": 51.81,
     "to": 54.25
    }
