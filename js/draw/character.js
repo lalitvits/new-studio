@@ -63,7 +63,7 @@ function armTargets(P, arm, t, side) {
     case 'eat': return side > 0 ? { x: 12, y: P.headY + P.headR * 0.7 } : down;
     case 'reach': return { x: side * (P.sw / 2 + 32 + Math.sin(t * 6 + side) * 4), y: P.shoulderY - 6 + Math.sin(t * 7 + side * 2) * 8 };
     case 'abhay': return side > 0 ? { x: P.sw / 2 + 12, y: P.headY + P.headR * 0.25 + Math.sin(t * 2) * 0.8 } : down;
-    case 'pranam': return { x: side * 1.3, y: chestY - 5 };
+    case 'pranam': return { x: side * 2.2, y: chestY - 9 };
     case 'plant': return side > 0 ? { x: P.sw / 2 + 16, y: P.hipY + 4 } : down;
     case 'give': return side > 0 ? { x: P.sw / 2 + 19, y: chestY + 4 } : down;
     default: return down;
@@ -240,7 +240,8 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
     const k = po.armT;
     const tx = lerp(rest.x, tgt.x, k), ty = lerp(rest.y, tgt.y, k);
     const res = ik(sx, sy, tx, ty, L1, L2, (a, b) => {
-      if (po.arm === 'head' || po.arm === 'shrug' || po.arm === 'throat' || po.arm === 'chin' || po.arm === 'flute' || po.arm === 'eat' || po.arm === 'pranam') return Math.abs(a.x) > Math.abs(b.x) ? a : b;
+      if (po.arm === 'pranam') return a.y > b.y ? a : b;   // hands joined at the chest, elbows low and out
+      if (po.arm === 'head' || po.arm === 'shrug' || po.arm === 'throat' || po.arm === 'chin' || po.arm === 'flute' || po.arm === 'eat') return Math.abs(a.x) > Math.abs(b.x) ? a : b;
       return a.y > b.y ? (Math.sign(a.x - sx) === side || Math.abs(a.x - b.x) < 2 ? a : b) : (Math.sign(b.x - sx) === side ? b : a);
     });
     return { side, sx, sy, ...res };
@@ -253,9 +254,9 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
     ctx.beginPath(); ctx.arc(hand.x, hand.y, 4.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     const wrist = { x: lerp(a.ex, hand.x, 0.78), y: lerp(a.ey, hand.y, 0.78) };
     stroke2(ctx, [{ x: a.sx, y: a.sy }, { x: a.ex, y: a.ey }, wrist], 7.5, c.shirt, ink, lw);
-    if (has(c, 'armband')) {
-      stroke2(ctx, [{ x: lerp(a.sx, a.ex, 0.3), y: lerp(a.sy, a.ey, 0.3) }, { x: lerp(a.sx, a.ex, 0.52), y: lerp(a.sy, a.ey, 0.52) }], 7.9, '#ffc83d', ink, lw * 0.8);
-      stroke2(ctx, [{ x: lerp(wrist.x, hand.x, -0.3), y: lerp(wrist.y, hand.y, -0.3) }, { x: lerp(wrist.x, hand.x, -0.05), y: lerp(wrist.y, hand.y, -0.05) }], 7.9, '#ffc83d', ink, lw * 0.8);
+    if (has(c, 'armband') || has(c, 'bracer')) {
+      if (!has(c, 'bracer')) stroke2(ctx, [{ x: lerp(a.sx, a.ex, 0.3), y: lerp(a.sy, a.ey, 0.3) }, { x: lerp(a.sx, a.ex, 0.52), y: lerp(a.sy, a.ey, 0.52) }], 7.9, '#ffc83d', ink, lw * 0.8);
+      stroke2(ctx, has(c, 'bracer') ? [{ x: lerp(wrist.x, hand.x, -1.1), y: lerp(wrist.y, hand.y, -1.1) }, { x: lerp(wrist.x, hand.x, -0.35), y: lerp(wrist.y, hand.y, -0.35) }] : [{ x: lerp(wrist.x, hand.x, -0.3), y: lerp(wrist.y, hand.y, -0.3) }, { x: lerp(wrist.x, hand.x, -0.05), y: lerp(wrist.y, hand.y, -0.05) }], 7.9, '#ffc83d', ink, lw * 0.8);
     }
     if (has(c, 'bangles')) for (const f of [0.35, 0.6]) { // glass bangles on the wrist
       ctx.strokeStyle = f < 0.5 ? c.accent : '#ffd23f'; ctx.lineWidth = 2.4;
@@ -286,6 +287,13 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
   ctx.scale(1, 1 + breath * 0.012);
   ctx.translate(0, -P.hipY);
   const tw = P.sw * (1 - turn * 0.3), hw = P.hw * (1 - turn * 0.25);
+  if (has(c, 'quiver') && !back) { // quiver with arrow tails over the right shoulder, drawn behind the body
+    ctx.save(); ctx.translate(tw / 2 - 4 - turn * 4, P.shoulderY + 4); ctx.rotate(0.42);
+    for (const [ax, ah] of [[-2.6, 17], [0.2, 21], [2.8, 15]]) { ctx.strokeStyle = '#e8dcc0'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(ax, -8); ctx.lineTo(ax, -8 - ah); ctx.stroke(); ctx.fillStyle = '#c1121f'; ctx.beginPath(); ctx.moveTo(ax, -8 - ah); ctx.lineTo(ax - 2.6, -8 - ah - 6); ctx.lineTo(ax + 2.6, -8 - ah - 6); ctx.closePath(); ctx.fill(); }
+    ctx.beginPath(); ctx.moveTo(-5.5, -8); ctx.lineTo(5.5, -8); ctx.lineTo(4.5, 30); ctx.lineTo(-4.5, 30); ctx.closePath(); ctx.fillStyle = '#7a4a22'; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke();
+    ctx.fillStyle = '#ffc83d'; ctx.fillRect(-5.2, -4, 10.4, 3); ctx.fillRect(-4.8, 10, 9.6, 2.5);
+    ctx.restore();
+  }
   const torso = new Path2D();
   if (P.belly) {
     torso.moveTo(-tw / 2, P.shoulderY + 3);

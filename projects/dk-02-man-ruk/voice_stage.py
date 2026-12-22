@@ -17,10 +17,10 @@ p = {"id": "p_dk02", "name": "dharma.katha #2 · मन को कैसे र�
  "script": {"title": "dharma.katha #2", "limit": 40, "wps": 2.4,
    "lines": [{"speaker": s, "text": t, "voiceText": t, "punch": False, "beatAfter": BEAT.get(i, 0), "gap": ""} for i, (s, t) in enumerate(LINES)]},
  "voice": {"source": "estimate", "clock": [], "heard": [], "audioName": "", "offset": 0,
-   "geminiVoices": {"SUTRADHAR": ["Puck", ""], "KRISHNA": ["Achird", ""]},
-   "batch": {"speakers": {"A": {"name": "Sutradhar", "voice": "Puck"}, "B": {"name": "Kanha", "voice": "Achird"}},
-     "cast": {"SUTRADHAR": {"speaker": "A", "pitch": -5, "tempo": 1.05}, "KRISHNA": {"speaker": "B", "pitch": 0, "tempo": 1.07}},
-     "style": "Sutradhar is a deep, warm, grown-up storyteller (narrator), calm and devotional, a little dramatic for the storm and soft for the lesson. Kanha is a gentle, smiling, warm, calm child teacher who speaks slowly and kindly. Slow, soft, devotional storytelling pace with short pauses between lines. Say each line only once."}}}
+   "geminiVoices": {"SUTRADHAR": ["Charon", ""], "KRISHNA": ["Achird", ""]},
+   "batch": {"speakers": {"A": {"name": "Sutradhar", "voice": "Charon"}, "B": {"name": "Kanha", "voice": "Achird"}},
+     "cast": {"SUTRADHAR": {"speaker": "A", "pitch": 0, "tempo": 1.1}, "KRISHNA": {"speaker": "B", "pitch": -1, "tempo": 1.08}},
+     "style": "Direction: Sutradhar is a deep, warm, grown-up storyteller, like a devotional katha narrator: calm, resonant, with real feeling. He starts dramatic and a little breathless for the storm (Arjun's defeat), quotes Arjun's words with a tired, helpless ache, says 'overthinking' with a rueful half-smile, then turns soft, hopeful and gentle for the lesson, and ends warm and inviting. Kanha is the grown-up Shri Krishna: serene, smiling, unhurried, deeply kind, his voice low and melodic, never scolding; he pauses slightly before 'अभ्यास' and 'वैराग्य' so the two words land. Natural Hindi pronunciation and rhythm, expressive intonation, short natural pauses between lines. Say each line only once."}}}
 tmp = os.path.join(HERE, NAME + ".json"); json.dump(p, open(tmp, "w"), ensure_ascii=False)
 env = dict(os.environ)
 env.setdefault("GEMINI_TTS_BATCH_MODELS", "gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts")

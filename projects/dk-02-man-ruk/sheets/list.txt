@@ -76,3 +76,5 @@ file '/home/user/new-studio/projects/dk-02-man-ruk/sheets/f_037.00.jpg'
 duration 1
 file '/home/user/new-studio/projects/dk-02-man-ruk/sheets/f_038.00.jpg'
 duration 1
+file '/home/user/new-studio/projects/dk-02-man-ruk/sheets/f_039.00.jpg'
+duration 1

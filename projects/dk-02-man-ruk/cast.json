@@ -25,23 +25,23 @@
  },
  "characters": [
   {
-   "age": "child",
-   "eyes": "big",
+   "age": "adult",
+   "eyes": "normal",
    "head": "round",
    "locked": false,
    "direction": "",
    "id": "c_krishna",
    "name": "Krishna",
-   "brief": "Gentle, smiling child teacher; mor-pankh crown, bansuri, peetambar dhoti, soft blue-grey skin",
-   "body": "slim",
-   "height": 1,
+   "brief": "Grown Krishna: tall, serene, gentle smile, blue-grey skin, gold crown with mor-pankh, peetambar dhoti, bansuri",
+   "body": "tall",
+   "height": 1.0,
    "hair": "bun",
    "skin": "#86a8d1",
    "hairColor": "#1c140f",
    "shirt": "#86a8d1",
    "pants": "#f4c430",
    "accent": "#e8590c",
-   "accessory": "mukut+dhoti+mala+barefoot+curls+tilak+earrings+armband",
+   "accessory": "mukut+dhoti+mala+barefoot+tilak+earrings+bracer",
    "captionColor": "#ffffff"
   },
   {
@@ -49,7 +49,7 @@
    "name": "Arjun",
    "brief": "Grown warrior: tall, broad-shouldered, moustache, warm tan skin, gold kirita crown, maroon angavastra, cream dhoti, armbands; same cartoon style as Krishna",
    "age": "adult",
-   "eyes": "big",
+   "eyes": "normal",
    "head": "round",
    "locked": false,
    "direction": "",
@@ -61,7 +61,7 @@
    "shirt": "#8e2a2a",
    "pants": "#efe0b8",
    "accent": "#ffc83d",
-   "accessory": "kirita+dhoti+mala+barefoot+earrings+mustache",
+   "accessory": "kirita+dhoti+mala+barefoot+earrings+mustache+bracer+sash+quiver",
    "captionColor": "#ffd9a0"
   }
  ]

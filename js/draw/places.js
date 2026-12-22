@@ -1322,9 +1322,19 @@ function storm(ctx, layer, t, o) {
       const a2 = t * (0.25 + hash(i) * 0.2) * (1 - calm * 0.8) + i * 0.7, cx = Math.cos(a2) * (700 + hash(i + 2) * 700), cy = -1500 - i * 70 + Math.sin(a2 * 1.3) * 120;
       ctx.beginPath(); ctx.ellipse(cx, cy, 460 + hash(i + 5) * 220, 110 + hash(i) * 40, Math.sin(a2) * 0.12, 0, 7); ctx.fillStyle = `rgba(${40 + i * 6},${52 + i * 6},${86 + i * 6},${0.55 * ca})`; ctx.fill();
     }
+    // the sun itself, once the storm lets go
+    if (calm > 0.25) { const k = clamp01((calm - 0.25) / 0.75); ctx.beginPath(); ctx.arc(sx, sy, 120, 0, 7); ctx.fillStyle = `rgba(255,246,200,${k})`; ctx.fill();
+      ctx.save(); ctx.translate(sx, sy); ctx.globalCompositeOperation = 'lighter'; ctx.rotate(t * 0.02); for (let i = 0; i < 14; i++) { ctx.rotate(Math.PI / 7); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-70, -2300); ctx.lineTo(70, -2300); ctx.closePath(); ctx.fillStyle = `rgba(255,232,160,${0.07 * k})`; ctx.fill(); } ctx.restore(); }
     for (const [c0, c1, base, amp, ph] of [['#2a3358', '#c79a78', -560, 190, 0.8], ['#222b4c', '#a9805f', -420, 130, 2.4]]) {
       ctx.beginPath(); ctx.moveTo(-3400, 0); for (let x = -3400; x <= 3400; x += 100) ctx.lineTo(x, base - amp * (0.5 + 0.5 * Math.sin(x * 0.0019 + ph))); ctx.lineTo(3400, 0); ctx.closePath(); ctx.fillStyle = mixHex(c0, c1, calm); ctx.fill();
     }
+    // the army camps on the horizon: tents and pennants
+    for (let i = 0; i < 16; i++) { const tx = -2600 + i * 340 + hash(i) * 120, th = 70 + hash(i + 2) * 60, ty = -400 - (i % 3) * 22;
+      ctx.beginPath(); ctx.moveTo(tx - 90, ty); ctx.lineTo(tx, ty - th); ctx.lineTo(tx + 90, ty); ctx.closePath(); ctx.fillStyle = mixHex('#1b2142', '#b0805a', calm); ctx.fill();
+      ctx.strokeStyle = mixHex('#141a36', '#7a5238', calm); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(tx, ty - th); ctx.lineTo(tx, ty - th - 70); ctx.stroke();
+      const fl = Math.sin(t * (4 + hash(i) * 3) + i) * 12 * (1 - calm * 0.8) + 10; ctx.beginPath(); ctx.moveTo(tx, ty - th - 70); ctx.quadraticCurveTo(tx + 24 + fl, ty - th - 66, tx + 52 + fl * 1.6, ty - th - 52); ctx.lineTo(tx, ty - th - 42); ctx.closePath(); ctx.fillStyle = i % 2 ? '#c1121f' : '#e8a010'; ctx.fill(); }
+    // birds at dawn
+    if (calm > 0.5) { ctx.strokeStyle = `rgba(60,40,30,${(calm - 0.5) * 1.6})`; ctx.lineWidth = 5; ctx.lineCap = 'round'; for (let i = 0; i < 7; i++) { const bx = -900 + ((hash(i) * 1800 + t * (50 + i * 9)) % 2000), by = -1100 - hash(i + 3) * 500 + Math.sin(t * 1.3 + i) * 30, w2 = 26 + hash(i + 8) * 14, fl = Math.sin(t * 7 + i * 2) * 12; ctx.beginPath(); ctx.moveTo(bx - w2, by + fl); ctx.quadraticCurveTo(bx - w2 * 0.4, by - 10, bx, by); ctx.quadraticCurveTo(bx + w2 * 0.4, by - 10, bx + w2, by + fl); ctx.stroke(); } }
   } else if (layer === 'bg') {
     ctx.fillStyle = mixHex('#3a3552', '#b78a5a', calm); ctx.fillRect(-3000, -300, 6000, 320);
     // bare tree, its branches whipped by the wind
@@ -1341,6 +1351,25 @@ function storm(ctx, layer, t, o) {
     ctx.beginPath(); ctx.arc(0, -170, 190, 0, 7); ctx.lineWidth = 26; ctx.strokeStyle = wc; ctx.stroke(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(0, -170, 203, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(0, -170, 177, 0, 7); ctx.stroke();
     ctx.strokeStyle = wc; ctx.lineWidth = 14; for (let i = 0; i < 8; i++) { ctx.save(); ctx.translate(0, -170); ctx.rotate(i * Math.PI / 4 + 0.2); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -180); ctx.stroke(); ctx.restore(); }
     ctx.beginPath(); ctx.arc(0, -170, 34, 0, 7); ctx.fillStyle = '#d9a441'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+    // chariot body, gold trim, and the pole to the horses
+    ctx.beginPath(); ctx.moveTo(-250, -200); ctx.lineTo(-250, -390); ctx.quadraticCurveTo(-250, -440, -200, -440); ctx.lineTo(120, -440); ctx.lineTo(120, -200); ctx.closePath();
+    ctx.fillStyle = mixHex('#3a2a40', '#a8672f', calm); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.fillStyle = '#d9a441'; ctx.fillRect(-250, -300, 370, 14); ctx.fillRect(-250, -440, 370, 14);
+    ctx.strokeStyle = INK; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(120, -300); ctx.lineTo(560, -260); ctx.stroke();
+    // two white horses, manes whipped by the wind
+    for (const [hx, hy, ph] of [[430, 0, 0], [640, 14, 1.4]]) {
+      ctx.save(); ctx.translate(hx, hy - 20); const bob = Math.sin(t * (2 + (1 - calm) * 4) + ph) * 6 * (1 - calm * 0.6); ctx.translate(0, bob);
+      const col = mixHex('#8d90b0', '#fbf6e8', calm * 0.7 + 0.3), shade = mixHex('#5a5d80', '#d9d2bf', calm * 0.7 + 0.3);
+      for (const lx of [-60, -35, 38, 62]) { ctx.beginPath(); ctx.moveTo(lx, -120); ctx.lineTo(lx + (lx > 0 ? 8 : -6), -10 - Math.max(0, Math.sin(t * 3 + lx)) * 8 * (1 - calm)); ctx.lineWidth = 17; ctx.strokeStyle = shade; ctx.lineCap = 'round'; ctx.stroke(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); }
+      ctx.beginPath(); ctx.ellipse(0, -150, 100, 56, 0, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(60, -180); ctx.quadraticCurveTo(110, -250, 130, -290); ctx.lineTo(176, -272); ctx.quadraticCurveTo(168, -200, 96, -130); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(168, -284, 50, 26, 0.5, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(160, -292, 4.5, 0, 7); ctx.fill();
+      const wm = Math.sin(t * 6 + ph) * 22 * (1 - calm * 0.85);
+      ctx.beginPath(); ctx.moveTo(78, -262); ctx.quadraticCurveTo(40 + wm, -290, -4 + wm * 1.6, -250); ctx.quadraticCurveTo(50 + wm * 0.5, -250, 100, -200); ctx.closePath(); ctx.fillStyle = mixHex('#d9d2bf', '#ffe9a8', calm); ctx.fill(); ctx.lineWidth = 4; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-96, -168); ctx.quadraticCurveTo(-150 + wm * 1.2, -150, -150 + wm * 1.5, -60); ctx.quadraticCurveTo(-120, -110, -92, -140); ctx.closePath(); ctx.fillStyle = mixHex('#d9d2bf', '#ffe9a8', calm); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
     ctx.strokeStyle = INK; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(-40, -170); ctx.lineTo(-40, -700); ctx.stroke();
     const fl = Math.sin(t * 9) * 24 * (1 - calm) + Math.sin(t * 2) * 6;
     ctx.beginPath(); ctx.moveTo(-40, -700); ctx.quadraticCurveTo(-120 + fl, -690 - fl * 0.4, -220 + fl * 1.8, -650); ctx.quadraticCurveTo(-130 + fl, -620, -40, -590); ctx.closePath(); ctx.fillStyle = '#e8590c'; ctx.fill(); ctx.lineWidth = 5; ctx.stroke();
@@ -1357,6 +1386,7 @@ function storm(ctx, layer, t, o) {
     ctx.save(); ctx.translate(STORM.bowX, 40); ctx.rotate(-0.12);
     ctx.beginPath(); ctx.arc(0, -10, 150, Math.PI * 1.15, Math.PI * 1.85); ctx.lineWidth = 16; ctx.strokeStyle = '#6b4423'; ctx.stroke(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
     ctx.beginPath(); ctx.moveTo(-135, -62); ctx.lineTo(135, -62); ctx.lineWidth = 3; ctx.strokeStyle = '#e8dcc0'; ctx.stroke(); ctx.restore();
+    if (calm > 0.3) { const k = clamp01((calm - 0.3) / 0.7); for (let i = 0; i < 30; i++) { const fx = -1500 + i * 100 + hash(i + 70) * 60, fy = 70 + hash(i + 71) * 240; ctx.strokeStyle = '#4f8a35'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(fx, fy + 24 * k); ctx.lineTo(fx + Math.sin(t * 1.4 + i) * 3, fy - 16 * k); ctx.stroke(); ctx.fillStyle = i % 3 ? '#ffd24a' : '#fff3d6'; ctx.beginPath(); ctx.arc(fx + Math.sin(t * 1.4 + i) * 3, fy - 20 * k, 8 * k, 0, 7); ctx.fill(); } }
     // dry grass bending hard in the wind
     for (let i = 0; i < 34; i++) { const gx = -1500 + i * 90 + hash(i) * 40, lean = (28 + Math.sin(t * 6 + i) * 14) * (1 - calm) + Math.sin(t * 1.5 + i) * 5; ctx.strokeStyle = mixHex('#6b5a3a', '#7f9a46', calm); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(gx, 40); ctx.quadraticCurveTo(gx + lean * 0.3, 0, gx + lean, -34 - hash(i + 5) * 22); ctx.stroke(); }
   } else if (layer === 'over') {
@@ -1388,6 +1418,8 @@ function storm(ctx, layer, t, o) {
   } else if (layer === 'fg') {
     const wa = 1 - calm * 0.85;
     ctx.strokeStyle = `rgba(210,240,255,${0.35 * wa})`; ctx.lineWidth = 10; for (let i = 0; i < 3; i++) windRibbon(ctx, t + 3, i + 20, calm, 200 + i * 90, 90, 0.4, 12);
+    for (let i = 0; i < 16; i++) { const gx = -700 + i * 95 + hash(i + 80) * 40, hh = 160 + hash(i + 81) * 150, lean = ((24 + Math.sin(t * 5 + i) * 18) * wa + Math.sin(t * 1.3 + i) * 5) * (i % 2 ? 1 : 0.7);
+      ctx.beginPath(); ctx.moveTo(gx - 14, 640); ctx.quadraticCurveTo(gx + lean * 0.3, 640 - hh * 0.6, gx + lean, 640 - hh); ctx.quadraticCurveTo(gx + lean * 0.4 + 12, 640 - hh * 0.5, gx + 14, 640); ctx.closePath(); ctx.fillStyle = mixHex('#3a3140', '#4f8a35', calm); ctx.fill(); }
     for (let i = 0; i < 5; i++) { const x = -900 + ((hash(i + 40) * 1800 + t * 700 * wa + 60 * i) % 1800) , y = 150 + hash(i + 41) * 260; ctx.save(); ctx.translate(x, y); ctx.rotate(t * 4 + i); ctx.beginPath(); ctx.ellipse(0, 0, 40, 18, 0, 0, 7); ctx.fillStyle = '#7a5a30'; ctx.fill(); ctx.restore(); }
   }
 }
