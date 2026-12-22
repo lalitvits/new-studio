@@ -140,7 +140,7 @@
    "accessory": "sash+bangles+roundglasses",
    "captionColor": "#ffb0a0",
    "direction": "bossy, certain",
-   "locked": false,
+   "locked": true,
    "blouse": "#7d2a38"
   }
  ]

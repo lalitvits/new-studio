@@ -5,22 +5,23 @@ import { drawProp } from './props.js';
 import { clamp, lerp } from '../util.js';
 
 const rgb = (hex) => { const n = parseInt(hex.replace('#', ''), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
-const sh = (hex, f) => `rgb(${rgb(hex).map((v) => clamp(Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f), 0, 255)).join(',')})`;
-const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+export const sh = (hex, f) => `rgb(${rgb(hex).map((v) => clamp(Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f), 0, 255)).join(',')})`;
+export const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const has = (c, a) => (c.accessory || '').split('+').includes(a);
-const lin = (ctx, x0, y0, x1, y1, ...st) => { const g = ctx.createLinearGradient(x0, y0, x1, y1); st.forEach(([o, c]) => g.addColorStop(o, c)); return g; };
-const rad = (ctx, x, y, r, a, b) => { const g = ctx.createRadialGradient(x, y, 1, x, y, r); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
+export const lin = (ctx, x0, y0, x1, y1, ...st) => { const g = ctx.createLinearGradient(x0, y0, x1, y1); st.forEach(([o, c]) => g.addColorStop(o, c)); return g; };
+export const rad = (ctx, x, y, r, a, b) => { const g = ctx.createRadialGradient(x, y, 1, x, y, r); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
 const vol = (ctx, x, w, col) => lin(ctx, x - w, 0, x + w, 0, [0, sh(col, -0.06)], [0.3, sh(col, 0.13)], [0.6, col], [1, sh(col, -0.32)]); // cylinder shading
-const LINE = 'rgba(48,22,24,0.62)';
+export const LINE = 'rgba(48,22,24,0.62)';
 
 const EX = { // lid opening, smile, brow lift, inner-brow (+ = angry), mouth opening
   neutral: { open: 0.9, smile: 0.5, brow: 2 }, happy: { open: 0.8, smile: 1, brow: 3 }, angry: { open: 0.75, smile: -0.7, brow: -4, inner: 9 },
   shocked: { open: 1.4, smile: 0, brow: 13, mouth: 17, small: 1 }, sad: { open: 0.7, smile: -0.8, brow: 2, inner: -8 },
   smug: { open: 0.55, smile: 0.8, brow: 3, side: 1 }, scared: { open: 1.25, smile: -0.5, brow: 9, inner: -8, mouth: 7, sweat: 1, small: 1 },
+  scream: { open: 1.15, smile: -0.4, brow: 8, inner: -11, mouth: 30, small: 1, sweat: 1 },
   thinking: { open: 0.8, smile: -0.1, brow: 5, side: 1, lx: 0.5, ly: -0.7 }, laugh: { open: 0.08, smile: 1.1, brow: 6, mouth: 15 },
 };
 
-function limb(ctx, a, b, w0, w1, fill, joined = false) { // joined: no outline around the start cap, so it melts into the body
+export function limb(ctx, a, b, w0, w1, fill, joined = false) { // joined: no outline around the start cap, so it melts into the body
   const n = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2, C = Math.cos(n), S = Math.sin(n);
   ctx.beginPath(); ctx.arc(a.x, a.y, w0 / 2, n, n + Math.PI);
   ctx.lineTo(b.x - C * w1 / 2, b.y - S * w1 / 2); ctx.arc(b.x, b.y, w1 / 2, n + Math.PI, n + Math.PI * 2); ctx.closePath();
@@ -30,7 +31,7 @@ function limb(ctx, a, b, w0, w1, fill, joined = false) { // joined: no outline a
   ctx.stroke();
 }
 // shading across a limb, whatever its angle
-const across = (ctx, a, b, w, col) => { const n = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2; let C = Math.cos(n), S = Math.sin(n); if (C < 0) { C = -C; S = -S; }
+export const across = (ctx, a, b, w, col) => { const n = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2; let C = Math.cos(n), S = Math.sin(n); if (C < 0) { C = -C; S = -S; }
   return lin(ctx, a.x - C * w / 2, a.y - S * w / 2, a.x + C * w / 2, a.y + S * w / 2, [0, sh(col, 0.12)], [0.5, col], [1, sh(col, -0.28)]); };
 
 function ik(s, t, l1, l2, side, up) {
@@ -41,7 +42,7 @@ function ik(s, t, l1, l2, side, up) {
   return { e: up ? outer : low, h: { x: s.x + dx, y: s.y + dy } };
 }
 
-function hand(ctx, p, ang, skin, side, mode) { // palm, thumb, four fingers; mode: open | point | fist
+export function hand(ctx, p, ang, skin, side, mode) { // palm, thumb, four fingers; mode: open | point | fist
   ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(ang); ctx.scale(1, side);
   const f = (x, y, l, a, w) => limb(ctx, { x, y }, { x: x + Math.cos(a) * l, y: y + Math.sin(a) * l }, w, w * 0.8, skin);
   f(4, -10, mode === 'fist' ? 12 : 22, -0.75, 10);
@@ -108,7 +109,7 @@ function head(ctx, c, e, po, turn) {
     ctx.fillStyle = lin(ctx, nx - 4, 0, nx + 13, 0, [0, 'rgba(120,54,34,0)'], [1, 'rgba(120,54,34,0.34)']); ctx.beginPath(); ctx.moveTo(nx + 1, -30); ctx.quadraticCurveTo(nx + 9, -8, nx + 13, 3); ctx.quadraticCurveTo(nx + 4, 9, nx - 4, 6); ctx.fill();
     ctx.fillStyle = 'rgba(255,240,215,0.45)'; ctx.beginPath(); ctx.ellipse(nx - 1, -2, 3.6, 5.5, 0, 0, 7); ctx.fill();
     ctx.strokeStyle = 'rgba(96,42,28,0.8)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(nx - 11, 3); ctx.quadraticCurveTo(nx - 7, 9, nx, 7.5); ctx.quadraticCurveTo(nx + 7, 9, nx + 11, 3); ctx.stroke();
-    const mx = fx * 1.1, my = 27, sm = e.smile || 0, mo = Math.max(e.mouth || 0, (po.talk || 0) * 17), mw = (c.child ? 15 : 18) * (e.mouth > 15 ? 0.7 : 1), cy = my - sm * 5; // mouth
+    const mx = fx * 1.1, my = 27, sm = e.smile || 0, mo = Math.max(e.mouth || 0, (po.talk || 0) * 17), mw = (c.child ? 15 : 18) * (e.mouth > 25 ? 1.05 : e.mouth > 15 ? 0.7 : 1), cy = my - sm * 5; // mouth
     const lip = c.fem ? '#b9474a' : sh(skin, -0.36);
     if (mo > 1.5) {
       const m = new Path2D(); m.moveTo(mx - mw, cy); m.quadraticCurveTo(mx, cy - 5 + sm * 3, mx + mw, cy); m.quadraticCurveTo(mx + mw * 0.6, my + mo + 3, mx, my + mo + 3); m.quadraticCurveTo(mx - mw * 0.6, my + mo + 3, mx - mw, cy);

@@ -2,6 +2,7 @@
 // so the browser preview, the motion checks and the cloud render all see the same pictures.
 import { drawCharacter, pose, lifeFor, proportions } from './character.js';
 import { drawRealCharacter } from './real.js';
+import { REAL_MACROS } from './realmacro.js';
 import { drawPlace, drawDog, waterY, hasFar } from './places.js';
 import { drawProp, setFont, roundRect, FONT } from './props.js';
 import { shotAt, wordAt } from '../analysis.js';
@@ -146,7 +147,7 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     const life = lifeFor(ch, t);
     const x = charX(sc, lt, s) + (sc.electro ? Math.sin(t * 70) * 7 + Math.sin(t * 43) * 4 : 0) + (sc.choke ? Math.sin(t * 24) * 4 * Math.min(1, sc.choke) : 0); // electrocuted: fast shake
     const moving = isMoving(sc, lt);
-    const gestT = clamp(lt / 0.36, 0, 1);
+    const gestT = sc.armNow ? 1 : clamp(lt / 0.36, 0, 1); // armNow: the pose is already there when the shot starts (frame 0)
     const talk = speakingAmount(p, tl, sc, t, opts);
     let squash = 0, browPop = 0;
     if (sc.expr === 'shocked' || sc.expr === 'scared') {
@@ -226,6 +227,7 @@ function drawMacro(ctx, p, entry, lt, t, S) {
   const kind = s.prop.kind !== 'none' ? s.prop.kind : 'phone';
   const G = { thali: [-330, -60, 700], bucket: [-260, -80, 700], gasknob: null, cloth: null, phone: [-205, 60, 760], battery: [-430, -120, 760], lock: [-300, 20, 620], buckle: [-150, 300, 700], hammer: [-75, 170, 760],
     sack: [-320, -60, 700], paper: [-300, -100, 760], key: [-180, -20, 600], cup: [-240, -60, 700], vent: null }[kind] ?? [-205, 60, 760];
+  if (REAL_MACROS[kind]) { REAL_MACROS[kind](ctx, Math.max(0, lt)); return; }
   if (!G || s.prop.noHand) { drawProp(ctx, kind, { size: kind === 'sign' ? 520 : 760, text: s.prop.text, t: ['cornerhit', 'laminated', 'gasknob', 'engine', 'spill', 'oilwater', 'spark', 'regulator', 'liftdisplay', 'doorgap', 'timer5', 'waterplug', 'gapfall', 'shaftroof', 'glass', 'fingermouth', 'heimlich', 'chaispill', 'toothpaste', 'tapwater', 'icerub'].includes(kind) ? lt : t, ink, lw: 9 }); return; }
   // arm from the bottom: one jointed drawing (forearm + cuff over the wrist), fist closes over the prop
   ctx.lineCap = 'round';
@@ -733,13 +735,17 @@ export function drawHud(ctx, p, t, minimal = false) {
     if (t < c.from || t >= c.to) continue;
     const k = ease.antic(clamp((t - c.from) / 0.35, 0, 1));
     const out = clamp((c.to - t) / 0.2, 0, 1) * (c.blink && Math.sin(t * 12) < -0.3 ? 0.25 : 1);
-    ctx.save(); ctx.translate(W / 2, c.y || 330); ctx.scale(k, k); ctx.globalAlpha = out;
+    ctx.save(); ctx.translate(c.x || W / 2, c.y || 330); ctx.scale(k, k); ctx.globalAlpha = out;
     ctx.font = `900 ${c.size || 78}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     (c.lines || [c.text]).forEach((ln, i, arr) => {
       const y = (i - (arr.length - 1) / 2) * (c.size || 78) * 1.1;
       ctx.lineWidth = 20; ctx.strokeStyle = '#000'; ctx.strokeText(ln, 0, y);
       ctx.fillStyle = i === arr.length - 1 && c.accent ? c.accent : '#fff'; ctx.fillText(ln, 0, y);
     });
+    if (c.arrow) { // bouncing arrow under the text, pointing at the person below
+      const y = (c.lines || [1]).length * (c.size || 78) * 0.55 + 16 + Math.abs(Math.sin(t * 6)) * 16; ctx.beginPath(); ctx.moveTo(-22, y); ctx.lineTo(22, y); ctx.lineTo(22, y + 40); ctx.lineTo(54, y + 40); ctx.lineTo(0, y + 96); ctx.lineTo(-54, y + 40); ctx.lineTo(-22, y + 40); ctx.closePath();
+      ctx.lineWidth = 16; ctx.strokeStyle = '#000'; ctx.stroke(); ctx.fillStyle = c.accent || '#ffd23f'; ctx.fill();
+    }
     ctx.restore();
   }
   ctx.restore();
