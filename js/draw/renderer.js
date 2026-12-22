@@ -1,6 +1,7 @@
 // Renders one frame of the animatic at time t. Pure function of (project, timeline, t) → deterministic,
 // so the browser preview, the motion checks and the cloud render all see the same pictures.
 import { drawCharacter, pose, lifeFor, proportions } from './character.js';
+import { drawRealCharacter } from './real.js';
 import { drawPlace, drawDog, waterY, hasFar } from './places.js';
 import { drawProp, setFont, roundRect, FONT } from './props.js';
 import { shotAt, wordAt } from '../analysis.js';
@@ -177,7 +178,7 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     if (sc.y && !inFg) { const cy = sc.clipY ?? -210; ctx.beginPath(); ctx.rect(x - 900, -4000, 1800, 4000 + cy); ctx.clip(); } // seated in the car: nothing below the sill
     if (inFg) { ctx.translate((opts.cam?.cx || 0) * 1.45 - 330, 560); ctx.scale(1.6, 1.6); }
     const dOpts = { x: inFg ? 0 : x, y: inFg ? 0 : charY(sc, lt), height: CHAR_H, ink: p0.ink, outline: p0.outline, shadow: !sc.y };
-    const r = p.series.look === 'rich' && !inFg ? richChar(ctx, (c2) => drawCharacter(c2, ch, po, dOpts), x, dOpts.y) : drawCharacter(ctx, ch, po, dOpts);
+    const r = p.series.look === 'real' ? drawRealCharacter(ctx, ch, po, dOpts) : p.series.look === 'rich' && !inFg ? richChar(ctx, (c2) => drawCharacter(c2, ch, po, dOpts), x, dOpts.y) : drawCharacter(ctx, ch, po, dOpts);
     if (sc.soot && !inFg) { // after a blast: soot smudges on the face, frizzled smoking hair
       const hx2 = x, hy2 = r.headY, hr = r.headR;
       ctx.save(); ctx.fillStyle = 'rgba(40,35,35,0.55)';
@@ -271,7 +272,7 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
     fireball: since('fireball'), coverAt: since('cover'), noKadhai: s.noKadhai, spread: s.spread || 0, tap: s.tap, soot: s.soot, fgClear: s.fgClear,
     gas: s.gasmeter ? meterAt(p, t) / 100 : (s.gasLevel || 0), doorOpen: s.doorAt === undefined ? true : lt - s.doorAt, dark: s.dark, leak: s.leak ?? true, fanOn: s.fanOn, windowsOpen: s.windowsOpen,
     floorText: s.floorCount ? String(Math.min(s.floorCount[1], s.floorCount[0] + Math.floor(Math.max(0, lt) / (s.floorCount[2] || 1)))) : s.floorText, lightOff: s.lightOff, flicker: since('flicker'), fanOff: s.fanOff, heat: s.heatmeter ? meterAt(p, t) / 100 : (s.heat || 0), doorGap: s.doorGap === undefined ? 0 : clamp((lt - s.doorGap) / 0.8, 0, 1) * 0.6, alarmOn: s.alarmOn,
-    shock: s.shockmeter ? meterAt(p, t) / 100 : (s.shock || 0), mcbOff: since('mcb'), wet: s.wet, blast: since('blast'), doorsLevel: s.doorsLevel, airflow: s.airflow, o2: s.o2meter ? meterAt(p, t) / 100 : undefined, glassX: s.glassX, spoon: s.spoon };
+    look: p.series.look, shock: s.shockmeter ? meterAt(p, t) / 100 : (s.shock || 0), mcbOff: since('mcb'), wet: s.wet, blast: since('blast'), doorsLevel: s.doorsLevel, airflow: s.airflow, o2: s.o2meter ? meterAt(p, t) / 100 : undefined, glassX: s.glassX, spoon: s.spoon };
   if (fireD !== null) po.fire = clamp(fireD / 1.2, 0, 1) + (s.fireLevel || 0);
   if (s.carMove) po.carX = (s.carX || 0) + carOffset(s, lt);
   if (s.carMove && po.tumX !== undefined) po.tumX = s.tumX;
@@ -328,7 +329,7 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
     }
     ctx.globalAlpha = 1;
   }
-  if (p.series.look === 'rich') richLight(ctx, S, t, s.place);
+  if (p.series.look === 'rich' || p.series.look === 'real') richLight(ctx, S, t, s.place);
   // vignette
   ctx.save(); ctx.setTransform(S, 0, 0, S, 0, 0);
   const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.75);

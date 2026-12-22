@@ -4,11 +4,16 @@ import { roundRect, drawProp } from './props.js';
 import { hash, noise1 } from '../util.js';
 
 const INK = '#1f1a2e';
+let SOFT = false; // set per drawPlace call: series.look === 'real'
 
 function box(ctx, x, y, w, hgt, fill, lw = 4, r = 6) {
   roundRect(ctx, x, y, w, hgt, r);
   ctx.fillStyle = fill; ctx.fill();
-  ctx.lineWidth = lw; ctx.strokeStyle = INK; ctx.stroke();
+  if (SOFT) { // "real" look: every solid gets light from the upper left and a brown, softer outline
+    const g = ctx.createLinearGradient(x, y, x + w, y + hgt); g.addColorStop(0, 'rgba(255,240,205,0.22)'); g.addColorStop(0.45, 'rgba(255,240,205,0)'); g.addColorStop(1, 'rgba(45,16,40,0.30)');
+    ctx.fillStyle = g; ctx.fill();
+  }
+  ctx.lineWidth = SOFT ? lw * 0.75 : lw; ctx.strokeStyle = SOFT ? 'rgba(62,34,32,0.85)' : INK; ctx.stroke();
 }
 
 function sky(ctx, x, y, w, hgt, t, night) {
@@ -1035,6 +1040,18 @@ function coolerroom(ctx, layer, t, o) {
     const wg = ctx.createLinearGradient(0, -3000, 0, 0); wg.addColorStop(0, '#f3d9a4'); wg.addColorStop(1, '#f7e7c4');
     ctx.fillStyle = wg; ctx.fillRect(-2600, -3000, 5200, 3000);
     ctx.fillStyle = 'rgba(255,255,255,0.05)'; for (let x = -2600; x < 2600; x += 140) ctx.fillRect(x, -3000, 60, 3000);
+    if (SOFT) { // striped wallpaper with a small motif, a shelf and family pictures: no empty wall behind the cast
+      const w2 = ctx.createLinearGradient(0, -2600, 0, 0); w2.addColorStop(0, 'rgba(196,120,66,0.42)'); w2.addColorStop(1, 'rgba(214,150,92,0.20)'); ctx.fillStyle = w2; ctx.fillRect(-2600, -3000, 5200, 3000);
+      ctx.fillStyle = 'rgba(150,84,44,0.13)'; for (let x = -2600; x < 2600; x += 120) ctx.fillRect(x, -3000, 56, 3000);
+      ctx.fillStyle = 'rgba(255,236,196,0.32)'; for (let x = -2572; x < 2600; x += 120) for (let y = -2900; y < 0; y += 130) { ctx.beginPath(); ctx.ellipse(x + 60, y + ((x / 120) & 1) * 65, 5, 10, 0, 0, 7); ctx.fill(); }
+      for (const [px, py, pw, ph, col] of [[-330, -1190, 150, 190, '#c98f5a'], [-130, -1150, 200, 150, '#8fb3a0'], [130, -1200, 150, 200, '#b9785c'], [560, -1330, 190, 240, '#c9a35a'], [-820, -1300, 180, 230, '#8d9db8']]) {
+        ctx.fillStyle = 'rgba(60,25,20,0.20)'; ctx.fillRect(px + 12, py + 16, pw, ph); box(ctx, px, py, pw, ph, '#6e4630', 6, 5); ctx.fillStyle = '#f5ead2'; ctx.fillRect(px + 14, py + 14, pw - 28, ph - 28); ctx.fillStyle = col; ctx.fillRect(px + 26, py + 26, pw - 52, ph - 52);
+        ctx.fillStyle = 'rgba(70,40,34,0.55)'; for (const q of [0.38, 0.62]) { ctx.beginPath(); ctx.arc(px + pw * q, py + ph * 0.48, ph * 0.09, 0, 7); ctx.ellipse(px + pw * q, py + ph * 0.76, ph * 0.14, ph * 0.16, 0, Math.PI, 0); ctx.fill(); } }
+      ctx.fillStyle = 'rgba(60,25,20,0.22)'; ctx.fillRect(-330, -760, 690, 26); box(ctx, -350, -790, 700, 28, '#8a5a36', 5, 4);
+      box(ctx, -300, -900, 170, 108, '#a9452f', 5, 12); ctx.fillStyle = '#e8c48a'; ctx.beginPath(); ctx.arc(-250, -846, 32, 0, 7); ctx.fill(); // radio
+      for (let i = 0; i < 6; i++) box(ctx, -70 + i * 27, -920 + (i % 3) * 14, 25, 128 - (i % 3) * 14, ['#3f7f78', '#d08a3c', '#7a4a6a', '#c65f45', '#4f6d9a', '#d9b45a'][i], 4, 3); // books
+      box(ctx, 190, -850, 84, 58, '#c0683e', 5, 8); ctx.fillStyle = '#4f8a4c'; for (let i = 0; i < 7; i++) { ctx.beginPath(); ctx.ellipse(232 + (i - 3) * 17, -892 - (3 - Math.abs(i - 3)) * 13, 12, 42, (i - 3) * 0.32 + Math.sin(t + i) * 0.03, 0, 7); ctx.fill(); }
+    }
     // window with a white-hot sky and a curtain, the sun pouring in
     box(ctx, -400, -2100, 760, 820, '#ffffff', 10, 10);
     const sg = ctx.createLinearGradient(0, -2090, 0, -1290); sg.addColorStop(0, '#fff6d6'); sg.addColorStop(1, '#ffe08a');
@@ -1056,6 +1073,7 @@ function coolerroom(ctx, layer, t, o) {
     ctx.fillStyle = '#d9c6a3'; ctx.fillRect(-2600, -40, 5200, 1800);
     for (let r = 0; r < 9; r++) for (let c2 = -14; c2 < 14; c2++) { if ((r + c2) % 2) continue; const y0 = -40 + r * r * 22 + r * 40, y1 = -40 + (r + 1) * (r + 1) * 22 + (r + 1) * 40;
       ctx.fillStyle = 'rgba(120,90,60,0.12)'; ctx.beginPath(); ctx.moveTo(c2 * 180 * (1 + r * 0.12), y0); ctx.lineTo((c2 + 1) * 180 * (1 + r * 0.12), y0); ctx.lineTo((c2 + 1) * 180 * (1 + (r + 1) * 0.12), y1); ctx.lineTo(c2 * 180 * (1 + (r + 1) * 0.12), y1); ctx.fill(); }
+    if (SOFT) { const fg = ctx.createLinearGradient(0, -40, 0, 700); fg.addColorStop(0, 'rgba(90,40,30,0.30)'); fg.addColorStop(0.2, 'rgba(150,84,44,0.14)'); fg.addColorStop(1, 'rgba(80,34,50,0.34)'); ctx.fillStyle = fg; ctx.fillRect(-2600, -40, 5200, 1800); box(ctx, -2600, -130, 5200, 92, '#9a6238', 6, 2); }
     // wet floor: puddles with reflections around the cooler
     const wet = o.wet ?? 1;
     for (const [px, py, rw, rh] of [[350, 60, 520, 70], [-150, 160, 320, 50], [820, 200, 380, 60], [200, 330, 260, 40]]) {
@@ -1163,5 +1181,7 @@ export const hasFar = (place) => WITH_FAR.has(place);
 export function drawPlace(ctx, place, layer, t, o = {}) {
   if (layer === 'over' && !WITH_OVER.has(place)) return;
   if (layer === 'far' && !WITH_FAR.has(place)) return;
+  SOFT = o.look === 'real';
   (PLACES[place] || room)(ctx, layer, t, o);
+  SOFT = false;
 }

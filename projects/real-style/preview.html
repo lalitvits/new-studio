@@ -1,25 +1,17 @@
 <!doctype html><meta charset="utf-8"><body style="margin:0;background:#111">
-<canvas id="c" width="1620" height="1080"></canvas>
+<canvas id="c" width="2700" height="2100"></canvas>
 <script type="module">
-import { drawReal, REAL_PRESETS } from '../../js/draw/real.js';
-const c = document.getElementById('c'), ctx = c.getContext('2d');
-const W = 1620, H = 1080;
-// room: warm wall, wooden floor, window light
-let g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#f1d7a6'); g.addColorStop(0.7, '#e2b57e'); g.addColorStop(1, '#b98552');
-ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-ctx.fillStyle = 'rgba(120,70,30,0.10)'; for (let x = 0; x < W; x += 90) ctx.fillRect(x, 0, 44, 800); // wallpaper stripes
-g = ctx.createLinearGradient(0, 820, 0, H); g.addColorStop(0, '#8a5a34'); g.addColorStop(1, '#5e3b20'); ctx.fillStyle = g; ctx.fillRect(0, 820, W, 260);
-ctx.fillStyle = 'rgba(255,255,255,0.07)'; for (let i = 0; i < 14; i++) ctx.fillRect(0, 830 + i * 18, W, 2);
-// window with light
-ctx.fillStyle = '#fff3cf'; ctx.fillRect(1180, 120, 300, 420); ctx.strokeStyle = '#7a4a22'; ctx.lineWidth = 12; ctx.strokeRect(1180, 120, 300, 420);
-ctx.beginPath(); ctx.moveTo(1330, 120); ctx.lineTo(1330, 540); ctx.moveTo(1180, 330); ctx.lineTo(1480, 330); ctx.stroke();
-ctx.globalCompositeOperation = 'screen';
-for (let k = 0; k < 3; k++) { g = ctx.createLinearGradient(1180, 140, 700, 900); g.addColorStop(0, 'rgba(255,230,170,0.35)'); g.addColorStop(1, 'rgba(255,230,170,0)');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(1180 + k * 90, 140); ctx.lineTo(1260 + k * 90, 140); ctx.lineTo(760 + k * 90, 980); ctx.lineTo(560 + k * 90, 980); ctx.fill(); }
-ctx.globalCompositeOperation = 'source-over';
-drawReal(ctx, REAL_PRESETS.mummy, { smile: 0.5 }, { x: 430, y: 1040, height: 960, t: 0.3 });
-drawReal(ctx, REAL_PRESETS.didi, { smile: 0.35, lookX: 0.6 }, { x: 1010, y: 1040, height: 900, t: 0.9 });
-ctx.fillStyle = 'rgba(20,8,40,0.0)';
-g = ctx.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 950); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(30,10,40,0.35)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+import { drawRealCharacter } from '../../js/draw/real.js';
+import { pose } from '../../js/draw/character.js';
+const ctx = document.getElementById('c').getContext('2d');
+const g6 = await (await fetch('../gyan-06/gyan-06.json')).json(), g7 = await (await fetch('../gyan-07/cast.json')).json();
+const list = Array.isArray(g7) ? g7 : g7.characters, didi = list.find((c) => /didi/i.test(c.name));
+const cast = [...['c_mummy', 'c_papa', 'c_chachi', 'c_tum', 'c_chhotu'].map((i) => g6.characters.find((c) => c.id === i)), didi].filter(Boolean);
+const g = ctx.createLinearGradient(0, 0, 0, 2100); g.addColorStop(0, '#f3dcb0'); g.addColorStop(1, '#d9a873'); ctx.fillStyle = g; ctx.fillRect(0, 0, 2700, 2100);
+const P2 = [['shocked', 'head'], ['angry', 'point'], ['scared', 'throat'], ['thinking', 'phone'], ['laugh', 'wave'], ['happy', 'shrug']];
+cast.forEach((c, i) => { const x = 230 + i * 445;
+  drawRealCharacter(ctx, c, pose({ expr: 'happy', t: 0.4 }), { x, y: 1000, height: 880 });
+  drawRealCharacter(ctx, c, pose({ view: 'three', expr: P2[i][0], arm: P2[i][1], t: 0.4, talk: i % 2 ? 0.6 : 0 }), { x: x - 20, y: 2050, height: 880 });
+  ctx.fillStyle = '#3a2030'; ctx.font = '700 34px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(c.name, x, 1050); });
 document.title = 'ready';
 </script>
