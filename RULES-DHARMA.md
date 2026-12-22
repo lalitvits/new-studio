@@ -101,3 +101,5 @@ Show the sheets and a 5-line findings summary. Never say "perfect".
 Metrics for this page: **saves and shares** matter most (people save verses), then follows and comments.
 
 - **Married / unmarried** (creator rule): bindi, sindoor and mangalsutra only on married women. Unmarried women and girls get none of them.
+
+- **Handle on screen** (creator rule): @dharam.gita.gyan must be readable, so the follow pill (`hud.follow`) comes in with the follow line and stays to the last frame, at least 6 s. Never a card of under 3 s.

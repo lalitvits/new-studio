@@ -2743,6 +2743,13 @@
   }
  },
  "hud": {
+  "follow": {
+   "handle": "@dharam.gita.gyan",
+   "from": 49.71,
+   "to": 54.45,
+   "tapAt": 51.04,
+   "y": 1480
+  },
   "loopAt": 64.45,
   "verse": {
    "title": "भगवद्गीता · अध्याय 6 · श्लोक 35",
@@ -2815,18 +2822,6 @@
     "y": 1540,
     "from": 44.12,
     "to": 49.71
-   },
-   {
-    "lines": [
-     "FOLLOW",
-     "@dharam.gita.gyan"
-    ],
-    "accent": "#ffd24a",
-    "stroke": "#3a0d0a",
-    "size": 84,
-    "y": 330,
-    "from": 50.99,
-    "to": 51.66
    },
    {
     "lines": [

@@ -2590,6 +2590,13 @@
   }
  },
  "hud": {
+  "follow": {
+   "handle": "@dharam.gita.gyan",
+   "from": 32.55,
+   "to": 37.31,
+   "tapAt": 33.99,
+   "y": 1480
+  },
   "loopAt": 47.31,
   "verse": {
    "title": "भगवद्गीता · अध्याय 6 · श्लोक 5",
@@ -2649,18 +2656,6 @@
     "y": 1560,
     "from": 28.47,
     "to": 30.74
-   },
-   {
-    "lines": [
-     "FOLLOW",
-     "@dharam.gita.gyan"
-    ],
-    "accent": "#ffd24a",
-    "stroke": "#3a0d0a",
-    "size": 84,
-    "y": 420,
-    "from": 33.94,
-    "to": 34.59
    },
    {
     "lines": [

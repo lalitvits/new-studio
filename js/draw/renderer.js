@@ -509,6 +509,25 @@ function drawProduct(ctx, p, s, lt, t, S) {
 }
 
 
+// ---------- follow pill: page picture, @handle, FOLLOW button; stays up long enough to read ----------
+// hud.follow = { handle, from, to, tapAt, y }: slides in once, the button is pressed when the voice says it
+function drawFollowPill(ctx, f, t) {
+  const S = ctx.getTransform().a;
+  const k = ease.out(clamp((t - f.from) / 0.4, 0, 1)); if (k <= 0) return;
+  const y = f.y || 1400, w = 960, h = 132, tap = f.tapAt !== undefined ? Math.max(0, 1 - Math.abs(t - f.tapAt - 0.2) / 0.2) : 0, on = f.tapAt !== undefined && t > f.tapAt + 0.2;
+  ctx.save(); ctx.globalAlpha = k; ctx.translate(W / 2, y + (1 - k) * 60);
+  ctx.shadowColor = 'rgba(30,5,0,0.45)'; ctx.shadowBlur = 26 * S; ctx.shadowOffsetY = 8 * S; ctx.fillStyle = '#fffaf0'; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, h / 2); ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.lineWidth = 5; ctx.strokeStyle = '#e59a1f'; ctx.stroke();
+  // page picture: a lamp on a lotus
+  ctx.save(); ctx.translate(-w / 2 + h / 2, 0); const r = h / 2 - 12, g = ctx.createRadialGradient(0, -8, 4, 0, 0, r); g.addColorStop(0, '#ffcf5c'); g.addColorStop(1, '#d9480f'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
+  ctx.fillStyle = '#ffe49a'; ctx.strokeStyle = '#b5650f'; ctx.lineWidth = 1.5; for (const a of [-1.15, 1.15, -0.6, 0.6, 0]) { ctx.save(); ctx.translate(0, 26); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-13, -16, 0, -36); ctx.quadraticCurveTo(13, -16, 0, 0); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  const fl = Math.sin(t * 9) * 1.5; ctx.fillStyle = '#fffbe0'; ctx.beginPath(); ctx.moveTo(0, -12); ctx.quadraticCurveTo(-10, -20, fl, -40); ctx.quadraticCurveTo(10, -20, 0, -12); ctx.fill(); ctx.restore();
+  const bw = 236, bh = 84, bx = w / 2 - bw / 2 - 26;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; let sz = 58; ctx.font = `900 ${sz}px "Baloo 2", "DK Deva", sans-serif`; while (ctx.measureText(f.handle).width > w - bw - h - 50 && sz > 24) { sz -= 1; ctx.font = `900 ${sz}px "Baloo 2", "DK Deva", sans-serif`; } ctx.fillStyle = '#4a120c'; ctx.fillText(f.handle, -w / 2 + h + 6, 4);
+  ctx.translate(bx, 0); ctx.scale(1 - tap * 0.1, 1 - tap * 0.1); ctx.fillStyle = on ? '#2f7d3b' : '#d9480f'; ctx.beginPath(); ctx.roundRect(-bw / 2, -bh / 2, bw, bh, bh / 2); ctx.fill(); ctx.textAlign = 'center'; ctx.font = '900 46px "Baloo 2", "DK Deva", sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText('FOLLOW', 0, 4);
+  ctx.restore(); ctx.globalAlpha = 1;
+}
+
 // ---------- dharam.gita.gyan verse card: the shloka, its source and a one-line meaning, flute-quiet, petals drifting ----------
 function drawVerseCard(ctx, p, lt, t, S) {
   const v = (p.hud && p.hud.verse) || {};
@@ -529,10 +548,10 @@ function drawVerseCard(ctx, p, lt, t, S) {
   line('ॐ', 330, 150, '#ffd24a', 900);
   line(v.title || '', 480, 54, '#ffe9a8', 900, 8);
   (v.lines || []).forEach((l, i) => { ctx.globalAlpha = clamp((lt - 0.35 - i * 0.3) / 0.5, 0, 1); line(l, 700 + i * 125, 78, '#fff3d6', 900, 12); });
-  ctx.globalAlpha = clamp((lt - 1.7) / 0.6, 0, 1);
-  line(v.meaning || '', 1290, 52, '#ffd9b0', 700, 8);
-  ctx.globalAlpha = clamp((lt - 2.2) / 0.5, 0, 1);
-  line(v.handle || '', 1420, 48, '#ffc83d', 900, 8);
+  ctx.globalAlpha = clamp((lt - 1.5) / 0.5, 0, 1); // the meaning, broken into lines that stay large enough to read
+  { ctx.font = `700 50px ${FONTD}`; const rows = ['']; for (const w of String(v.meaning || '').split(' ')) { const q = rows[rows.length - 1] ? rows[rows.length - 1] + ' ' + w : w; if (ctx.measureText(q).width > 900) rows.push(w); else rows[rows.length - 1] = q; } rows.forEach((r, i) => line(r, 1215 + i * 72, 50, '#ffd9b0', 700, 8)); }
+  if (p.hud.follow) drawFollowPill(ctx, { ...p.hud.follow, from: Math.min(p.hud.follow.from, t - 1), y: 1480 }, t); // already on screen when the card arrives
+  else { ctx.globalAlpha = clamp((lt - 2.2) / 0.5, 0, 1); line(v.handle || '', 1420, 48, '#ffc83d', 900, 8); }
   ctx.globalAlpha = 1;
 }
 
@@ -708,6 +727,7 @@ export function drawHud(ctx, p, t, minimal = false) {
       ctx.stroke(); ctx.restore();
     }
   });
+  if (hud.follow && t >= hud.follow.from && t < (hud.follow.to ?? 1e9)) drawFollowPill(ctx, hud.follow, t);
   for (const c of hud.cards || []) {
     if (t < c.from || t >= c.to) continue;
     const k = ease.antic(clamp((t - c.from) / 0.35, 0, 1));

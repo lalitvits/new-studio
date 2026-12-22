@@ -127,14 +127,14 @@ P["ideas"] = [dict(title="मैं ही पीछे हूँ?", feeling="re
 P["chosenIdea"] = 0
 P["score"] = {k: dict(v=2 if k in ("hook", "ending", "specific", "twist") else 1, r="") for k in ["hook", "open", "escalation", "specific", "twist", "reaction", "ending", "length"]}
 def card(lines, a, b, size=84, y=420, accent="#ffd24a"): return dict(lines=lines, accent=accent, stroke="#3a0d0a", size=size, y=y, **{"from": round(a, 2)}, to=round(b, 2))
-P["hud"] = dict(loopAt=total + 5, verse=dict(title="भगवद्गीता · अध्याय 6 · श्लोक 5",
+P["hud"] = dict(follow=dict(handle="@dharam.gita.gyan", **{"from": round(at(11, 0) - 0.1, 2)}, to=round(card_t, 2), tapAt=round(at(11, 3), 2), y=1480),
+    loopAt=total + 5, verse=dict(title="भगवद्गीता · अध्याय 6 · श्लोक 5",
     lines=["उद्धरेदात्मनात्मानं", "नात्मानमवसादयेत्।", "आत्मैव ह्यात्मनो बन्धु-", "रात्मैव रिपुरात्मनः॥"],
     meaning="अपने को खुद ऊपर उठाओ, गिराओ मत; आप ही अपने मित्र हैं और आप ही अपने शत्रु।", handle="@dharam.gita.gyan"),
     cards=[card(["रात 2 बजे", "नींद गायब"], 0.2, at(0, 4) - 0.1),
            card(["बस मैं ही पीछे हूँ?"], at(2, 3) + 0.1, at(3, 0) - 0.1, size=76, y=655),
            card(["अगर यही बात", "तेरी सहेली कहती?"], at(6, 0) + 0.1, at(6, 6) - 0.1, size=70, y=470),
            card(["आज की सीख", "खुद से दोस्त की तरह बात करो"], at(10, 0) + 0.1, at(10, 7) - 0.1, size=58, y=1560),
-           card(["FOLLOW", "@dharam.gita.gyan"], at(11, 3) - 0.05, at(11, 5) - 0.1),
            card(["कमेंट करें:", "जय श्री कृष्ण"], at(11, 5) + 0.05, card_t - 0.2)])
 P["checks"] = {}; P["approvals"] = dict(script=True, sheets=False)
 

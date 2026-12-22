@@ -122,7 +122,8 @@ P["ideas"] = [dict(title="मन को कैसे रोकें", feeling="
 P["chosenIdea"] = 0
 P["score"] = {k: dict(v=2 if k in ("hook", "ending") else 1, r="") for k in ["hook", "open", "escalation", "specific", "twist", "reaction", "ending", "length"]}
 def card(lines, a, b, size=84, y=420, accent="#ffd24a"): return dict(lines=lines, accent=accent, stroke="#3a0d0a", size=size, y=y, **{"from": round(a, 2)}, to=round(b, 2))
-P["hud"] = dict(loopAt=total + 5, verse=dict(title="भगवद्गीता · अध्याय 6 · श्लोक 35",
+P["hud"] = dict(follow=dict(handle="@dharam.gita.gyan", **{"from": round(at(10, 0) - 0.1, 2)}, to=round(card_t, 2), tapAt=round(at(10, 3), 2), y=1480),
+    loopAt=total + 5, verse=dict(title="भगवद्गीता · अध्याय 6 · श्लोक 35",
     lines=["असंशयं महाबाहो", "मनो दुर्निग्रहं चलम्।", "अभ्यासेन तु कौन्तेय", "वैराग्येण च गृह्यते॥"],
     meaning="मन चंचल है, पर अभ्यास और वैराग्य से वश में होता है।", handle="@dharam.gita.gyan"),
     cards=[card(["अर्जुन भी", "हार गया!"], 0.15, at(0, 9) - 0.2, y=330),
@@ -130,7 +131,6 @@ P["hud"] = dict(loopAt=total + 5, verse=dict(title="भगवद्गीता 
            dict(card(["अभ्यास"], at(6, 1) + 0.05, at(7, 0) - 0.1, size=130, y=330), glow=True),
            dict(card(["वैराग्य"], at(7, 1) + 0.05, at(8, 0) - 0.1, size=130, y=330), glow=True),
            card(["आज की सीख", "ध्यान · जाने दो · प्यार"], at(9, 7) + 0.1, at(10, 0) - 0.1, size=64, y=1540),
-           card(["FOLLOW", "@dharam.gita.gyan"], at(10, 3) - 0.05, at(10, 5) - 0.1, y=330),
            card(["कमेंट करें:", "जय श्री कृष्ण"], at(10, 5) + 0.05, card_t - 0.2, y=330)])
 P["post"] = dict(
     title="अर्जुन ने कहा: 'ये मेरे बस की बात नहीं!' मन को कैसे रोकें? · गीता 6.35",
