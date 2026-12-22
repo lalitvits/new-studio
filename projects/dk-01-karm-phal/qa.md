@@ -1,4 +1,4 @@
-# QA · dharma.katha #1 · कर्म का फल
+# QA · dharam.gita.gyan #1 · कर्म का फल
 
 | Check | Result | Value |
 |---|---|---|

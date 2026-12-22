@@ -1157,7 +1157,7 @@ function dining(ctx, layer, t, o) {
 }
 
 
-// ================= dharma.katha set: banyan tree by the river (golden hour) =================
+// ================= dharam.gita.gyan set: banyan tree by the river (golden hour) =================
 const lerpN = (a, b, k) => a + (b - a) * k;
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const ease3 = (k) => 1 - Math.pow(1 - clamp01(k), 3);
@@ -1295,7 +1295,7 @@ function banyan(ctx, layer, t, o) {
   }
 }
 
-// ================= dharma.katha set: Kurukshetra plain in a storm that calms (o.calm 0..1) =================
+// ================= dharam.gita.gyan set: Kurukshetra plain in a storm that calms (o.calm 0..1) =================
 const hx2 = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 const mixHex = (a, b, k) => { const A = hx2(a), B = hx2(b); return `rgb(${Math.round(A[0] + (B[0] - A[0]) * k)},${Math.round(A[1] + (B[1] - A[1]) * k)},${Math.round(A[2] + (B[2] - A[2]) * k)})`; };
 export const STORM = { bowX: -430, wheelX: 560 };
@@ -1424,7 +1424,7 @@ function storm(ctx, layer, t, o) {
   }
 }
 
-// ================= dharma.katha #3 set: Neha's bedroom, 2 a.m. blue night -> warm dawn =================
+// ================= dharam.gita.gyan #3 set: Neha's bedroom, 2 a.m. blue night -> warm dawn =================
 // o.calm 0 (night) .. 1 (morning); o.doorLight 0..1 (the door at the right opens, warm hall light); o.phoneOff (the phone's glow goes out)
 const BED = { x0: -500, x1: 270 };
 function bedroom(ctx, layer, t, o) {
@@ -1462,7 +1462,7 @@ function bedroom(ctx, layer, t, o) {
     ctx.restore();
     // photos, a wall clock (2:00 -> 6:30)
     for (const [x, y, w, h, c] of [[60, -1500, 200, 150, '#e9c46a'], [310, -1420, 150, 200, '#e76f51'], [-760, -1300, 190, 150, '#8ecae6']]) { box(ctx, x, y, w, h, '#5c4033', 5, 6); ctx.fillStyle = mixHex('#2c3350', c, 0.35 + k * 0.6); ctx.fillRect(x + 12, y + 12, w - 24, h - 24); }
-    clock(ctx, 640, -1520, 80, k > 0.5 ? 6 : 2, k > 0.5 ? 30 : 0);
+    clock(ctx, 190, -1090, 78, k > 0.5 ? 6 : 2, k > 0.5 ? 30 : 0);
     // the door on the right: dark frame, warm hall light when it opens
     box(ctx, 470, -1100, 340, 1100, '#2a1f1c', 8, 4);
     ctx.fillStyle = mixHex('#141a2e', '#ffd9a0', Math.max(dl * 0.9, k * 0.25)); ctx.fillRect(488, -1082, 304, 1082);
@@ -1473,13 +1473,13 @@ function bedroom(ctx, layer, t, o) {
   } else if (layer === 'over') {
     // the blanket across the bed hides Neha from the waist down (she is sitting up in bed)
     ctx.beginPath(); ctx.moveTo(BED.x0 - 10, -250); ctx.quadraticCurveTo(-120, -300, BED.x1 + 10, -240); ctx.lineTo(BED.x1 + 40, 220); ctx.lineTo(BED.x0 - 40, 220); ctx.closePath();
-    ctx.fillStyle = mixHex('#5b4a8a', '#d6764f', k); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+    { const q = ctx.createLinearGradient(0, -290, 0, 220); q.addColorStop(0, mixHex('#7463a8', '#e79a72', k)); q.addColorStop(0.35, mixHex('#5b4a8a', '#cf7350', k)); q.addColorStop(1, mixHex('#33285a', '#9a4c36', k)); ctx.fillStyle = q; } ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
     ctx.strokeStyle = mixHex('#7a66aa', '#f0a070', k); ctx.lineWidth = 7; ctx.beginPath(); for (let i = 0; i < 4; i++) { const y = -170 + i * 90; ctx.moveTo(BED.x0 + 20, y); ctx.quadraticCurveTo(-120, y + 24, BED.x1 - 10, y - 6); } ctx.stroke();
     ctx.beginPath(); ctx.moveTo(-40, -246); ctx.quadraticCurveTo(10, -200, 6, -130); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
     // the phone's blue glow on her face (night, phone on)
-    if (ph && k < 0.95) { ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(-20, -520, 10, -20, -520, 520); const a = 0.5 * (1 - k) * (0.92 + 0.08 * Math.sin(t * 9)); g.addColorStop(0, `rgba(120,170,255,${a})`); g.addColorStop(1, 'rgba(120,170,255,0)'); ctx.fillStyle = g; ctx.fillRect(-700, -1200, 1400, 1300); ctx.restore(); }
+    if (ph && k < 0.95) { ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(-20, -520, 10, -20, -520, 520); const a = 0.24 * (1 - k) * (0.92 + 0.08 * Math.sin(t * 9)); g.addColorStop(0, `rgba(120,170,255,${a})`); g.addColorStop(1, 'rgba(120,170,255,0)'); ctx.fillStyle = g; ctx.fillRect(-700, -1200, 1400, 1300); ctx.restore(); }
     // warm light from the open door
-    if (dl > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(640, -480, 20, 640, -480, 900); g.addColorStop(0, `rgba(255,196,120,${0.5 * dl})`); g.addColorStop(1, 'rgba(255,196,120,0)'); ctx.fillStyle = g; ctx.fillRect(-500, -1500, 2200, 1700); ctx.restore(); }
+    if (dl > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(640, -480, 20, 640, -480, 900); g.addColorStop(0, `rgba(255,196,120,${0.2 * dl})`); g.addColorStop(1, 'rgba(255,196,120,0)'); ctx.fillStyle = g; ctx.fillRect(-500, -1500, 2200, 1700); ctx.restore(); }
     // morning light through the window
     if (k > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.beginPath(); ctx.moveTo(-480, -1330); ctx.lineTo(-140, -1330); ctx.lineTo(520, 200); ctx.lineTo(-200, 200); ctx.closePath(); ctx.fillStyle = `rgba(255,222,150,${0.16 * k})`; ctx.fill(); ctx.restore(); }
   } else {

@@ -1,3 +1,4 @@
+import { drawHuman } from './human.js';
 // A character is code + data (RULES 8.5): design params from the locked sheet + a pose contract per frame.
 // Drawn in "units": feet at (0,0), total height ~100 units, y up = negative.
 import { drawProp } from './props.js';
@@ -14,6 +15,7 @@ const BODY = {
 export const has = (c, a) => String(c.accessory || '').split('+').includes(a);
 
 export function proportions(c) {
+  if (c.style === 'real') return { sw: 26, hw: 24, leg: 54, torso: 33.5, headR: 11.8, shoulderY: -87.5, headY: -106, total: 119, hipY: -54 };
   const b = { ...(BODY[c.body] || BODY.slim) };
   let headR = 19;
   if (c.age === 'child') { b.leg *= 0.78; b.torso *= 0.82; b.sw *= 0.9; b.hw *= 0.9; headR = 20.5; }
@@ -174,6 +176,7 @@ function drawHair(ctx, c, r, turn, back, front, ink, lw) {
 }
 
 export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#1f1a2e', outline = 5, shadow = true } = {}) {
+  if (c.style === 'real') return drawHuman(ctx, c, po, { x, y, height, shadow }); // semi-realistic people, opt-in per character
   const P = proportions(c);
   const ageScale = c.age === 'child' ? 0.72 : 1;
   const u = (height * (c.height || 1) * ageScale) / 100;

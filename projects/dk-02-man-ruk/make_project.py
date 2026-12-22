@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""dharma.katha #2 · मन को कैसे रोकें. Builds dk-02-man-ruk.json (shots, camera, cards, sounds) from the cached voice + word clock.
+"""dharam.gita.gyan #2 · मन को कैसे रोकें. Builds dk-02-man-ruk.json (shots, camera, cards, sounds) from the cached voice + word clock.
 
 Run:  python3 projects/dk-02-man-ruk/fetch_sfx.py ; python3 projects/dk-02-man-ruk/voice_stage.py ; python3 projects/dk-02-man-ruk/make_project.py
 Source: Bhagavad Gita 6.34 (Arjuna's question, "like the wind") and 6.35 (Krishna's answer: abhyasa + vairagya), Gita Press text.
@@ -108,10 +108,10 @@ total = round(card_t + 5.0, 2)
 
 P["shots"] = shots
 P["voice"]["audioDuration"] = total
-P["name"] = "dharma.katha #2 · मन को कैसे रोकें"
+P["name"] = "dharam.gita.gyan #2 · मन को कैसे रोकें"
 P["series"] = dict(CAST["series"], grade=CALM_G)
 P["characters"] = CAST["characters"]
-P["script"].update(title="dharma.katha #2 · मन को कैसे रोकें", limit=62, wps=2.4,
+P["script"].update(title="dharam.gita.gyan #2 · मन को कैसे रोकें", limit=62, wps=2.4,
     frame0="Arjun in a storm of glowing wind, grabbing at the gusts with bare hands, exhausted and frustrated. Problem: the restless mind cannot be caught.",
     feeling="relief",
     hookText="",
@@ -124,13 +124,13 @@ P["score"] = {k: dict(v=2 if k in ("hook", "ending") else 1, r="") for k in ["ho
 def card(lines, a, b, size=84, y=420, accent="#ffd24a"): return dict(lines=lines, accent=accent, stroke="#3a0d0a", size=size, y=y, **{"from": round(a, 2)}, to=round(b, 2))
 P["hud"] = dict(loopAt=total + 5, verse=dict(title="भगवद्गीता · अध्याय 6 · श्लोक 35",
     lines=["असंशयं महाबाहो", "मनो दुर्निग्रहं चलम्।", "अभ्यासेन तु कौन्तेय", "वैराग्येण च गृह्यते॥"],
-    meaning="मन चंचल है, पर अभ्यास और वैराग्य से वश में होता है।", handle="@dharma.katha"),
+    meaning="मन चंचल है, पर अभ्यास और वैराग्य से वश में होता है।", handle="@dharam.gita.gyan"),
     cards=[card(["अर्जुन भी", "हार गया!"], 0.15, at(0, 9) - 0.2),
            card(["हवा को मुट्ठी में बाँधना", "= मन को रोकना"], at(2, 10) + 0.1, at(3, 0) - 0.1, size=66, y=470),
            dict(card(["अभ्यास"], at(6, 1) + 0.05, at(7, 0) - 0.1, size=130, y=400), glow=True),
            dict(card(["वैराग्य"], at(7, 1) + 0.05, at(8, 0) - 0.1, size=130, y=400), glow=True),
            card(["आज की सीख", "ध्यान · जाने दो · प्यार"], at(9, 7) + 0.1, at(10, 0) - 0.1, size=64, y=1540),
-           card(["FOLLOW", "@dharma.katha"], at(10, 3) - 0.05, at(10, 5) - 0.1),
+           card(["FOLLOW", "@dharam.gita.gyan"], at(10, 3) - 0.05, at(10, 5) - 0.1),
            card(["कमेंट करें:", "जय श्री कृष्ण"], at(10, 5) + 0.05, card_t - 0.2)])
 P["post"] = dict(
     title="अर्जुन ने कहा: 'ये मेरे बस की बात नहीं!' मन को कैसे रोकें? · गीता 6.35",
@@ -139,10 +139,10 @@ P["post"] = dict(
              "अर्जुन ने कहा था कि मन को रोकना हवा को मुट्ठी में बांधने जैसा कठिन है (गीता 6.34)। श्रीकृष्ण ने डाँटा नहीं, मुस्कुराकर माना कि हाँ, मन चंचल है, पर दो चीज़ों से वश में आता है: अभ्यास (रोज़ थोड़ा ध्यान) और वैराग्य (सरल अर्थ: जो हमारे बस में नहीं, उसे पकड़कर न रखना)। 🌬️🪷\n\n"
              "📖 भगवद्गीता 6.35\nअसंशयं महाबाहो मनो दुर्निग्रहं चलम्।\nअभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते॥\n"
              "अर्थ: निःसंदेह मन चंचल और कठिनता से वश में होने वाला है, पर अभ्यास और वैराग्य से वश में किया जाता है।\n\n"
-             "🔔 ऐसी कथाएँ रोज़ पाने के लिए @dharma.katha को Follow करें, और भेजें उसे जिसका मन आज भटक रहा है।\n"
+             "🔔 ऐसी कथाएँ रोज़ पाने के लिए @dharam.gita.gyan को Follow करें, और भेजें उसे जिसका मन आज भटक रहा है।\n"
              "(तूफ़ान, चमकती हवा, विचारों के बुलबुले और चिड़िया की आँख वाला दृश्य प्रतीकात्मक कार्टून चित्रण हैं।)\n\n"
-             "#BhagavadGita #GitaGyan #ShriKrishna #Arjuna #Overthinking #SanatanDharma #DharmaKatha #MindControl"),
-    description="मन को कैसे रोकें | गीता 6.35", hashtags="#BhagavadGita #GitaGyan #ShriKrishna #Arjuna #Overthinking #SanatanDharma #DharmaKatha #MindControl",
+             "#BhagavadGita #GitaGyan #ShriKrishna #Arjuna #Overthinking #SanatanDharma #DharamGitaGyan #MindControl"),
+    description="मन को कैसे रोकें | गीता 6.35", hashtags="#BhagavadGita #GitaGyan #ShriKrishna #Arjuna #Overthinking #SanatanDharma #DharamGitaGyan #MindControl",
     ask="कमेंट में लिखें: जय श्री कृष्ण", pinned="आज आपका मन किस बात पर सबसे ज़्यादा भटक रहा है? कमेंट में लिखो, और ऐसी कथाओं के लिए Follow करो 🙏", coverTime=round(at(0, 6) + 0.3, 2))
 P["checks"] = {}; P["approvals"] = dict(script=True, sheets=False)
 
@@ -169,7 +169,7 @@ P["sounds"] = [
     snd("a_ch3", "Chime: the deep breath", "cue", at(8, 0) + 0.25, "chime", under=17),
     snd("a_bell", "Temple bell, verse card", "cue", card_t + 0.1, "bell", until=card_t + 5.0, under=17),
 ]
-credits = ["# CREDITS · dharma.katha #2 · मन को कैसे रोकें", "", "Sound effects and music (all CC0 1.0, public domain), from Freesound:", ""]
+credits = ["# CREDITS · dharam.gita.gyan #2 · मन को कैसे रोकें", "", "Sound effects and music (all CC0 1.0, public domain), from Freesound:", ""]
 credits += [f"- {m['name']} by {m['username']}: {m['url']}" for m in SFX.values()]
 credits += ["", "Voice: Gemini text-to-speech, one request for the whole track (render/gemini_voice_batch.py).",
             "Font: Noto Sans Devanagari (SIL Open Font License 1.1).", "Verse: Bhagavad Gita 6.35 (question: 6.34), Gita Press text."]

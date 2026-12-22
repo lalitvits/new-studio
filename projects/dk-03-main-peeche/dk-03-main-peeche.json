@@ -1,8 +1,8 @@
 {
  "id": "p_dk03",
- "name": "dharma.katha #3 · मैं ही पीछे हूँ?",
+ "name": "dharam.gita.gyan #3 · मैं ही पीछे हूँ?",
  "script": {
-  "title": "dharma.katha #3 · मैं ही पीछे हूँ?",
+  "title": "dharam.gita.gyan #3 · मैं ही पीछे हूँ?",
   "limit": 62,
   "wps": 2.4,
   "lines": [
@@ -1022,6 +1022,7 @@
      "arm": "type",
      "held": "phone",
      "look": 0,
+     "y": 140,
      "facing": 1
     }
    ],
@@ -1049,70 +1050,20 @@
    "path": [
     {
      "x": -42,
-     "y": -560,
-     "z": 1.9
+     "y": -575,
+     "z": 2.38
     },
     {
      "at": 0.1,
      "x": -32,
-     "y": -540,
-     "z": 1.45,
-     "dur": 0.8340000000000001
+     "y": -600,
+     "z": 1.88,
+     "dur": 1.509
     }
    ]
   },
   {
    "id": "s2",
-   "trigger": {
-    "line": 0,
-    "word": 2
-   },
-   "offset": 0,
-   "place": "bedroom",
-   "angle": "medium",
-   "move": "drift",
-   "chars": [],
-   "prop": {
-    "kind": "none",
-    "text": ""
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "the wall clock: 2:00; moon in the window",
-   "visual": "clock 2:00",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "grade": {
-    "warm": "#6f95ff",
-    "cool": "#070b24",
-    "coolAmt": 0.5,
-    "warmAmt": 0.55,
-    "bloom": 0.22,
-    "shafts": 0.0,
-    "dust": 10,
-    "vignette": 0.55
-   },
-   "wipe": "whip",
-   "camX": 500,
-   "camY": -1380,
-   "path": [
-    {
-     "x": 330,
-     "y": -1400,
-     "z": 1.7
-    },
-    {
-     "at": 0.05,
-     "x": 470,
-     "y": -1430,
-     "z": 2.2,
-     "dur": 0.6249999999999999
-    }
-   ]
-  },
-  {
-   "id": "s3",
    "trigger": {
     "line": 0,
     "word": 4
@@ -1131,6 +1082,7 @@
      "arm": "type",
      "held": "phone",
      "look": 0,
+     "y": 140,
      "facing": 1
     }
    ],
@@ -1159,19 +1111,19 @@
     {
      "x": -200,
      "y": -1150,
-     "z": 1.15
+     "z": 1.44
     },
     {
      "at": 0.05,
      "x": -2,
-     "y": -560,
+     "y": -575,
      "z": 0.92,
      "dur": 1.5810000000000002
     }
    ]
   },
   {
-   "id": "s4",
+   "id": "s3",
    "trigger": {
     "line": 1,
     "word": 0
@@ -1206,7 +1158,7 @@
    "wipe": "whip"
   },
   {
-   "id": "s5",
+   "id": "s4",
    "trigger": {
     "line": 1,
     "word": 4
@@ -1240,7 +1192,7 @@
    }
   },
   {
-   "id": "s6",
+   "id": "s5",
    "trigger": {
     "line": 2,
     "word": 0
@@ -1259,6 +1211,7 @@
      "arm": "type",
      "held": "phone",
      "look": 0,
+     "y": 140,
      "facing": 1
     }
    ],
@@ -1291,20 +1244,20 @@
    "path": [
     {
      "x": -42,
-     "y": -540,
-     "z": 1.3
+     "y": -575,
+     "z": 1.62
     },
     {
      "at": 0.1,
      "x": -32,
-     "y": -540,
-     "z": 1.75,
+     "y": -575,
+     "z": 2.19,
      "dur": 0.7700000000000001
     }
    ]
   },
   {
-   "id": "s7",
+   "id": "s6",
    "trigger": {
     "line": 2,
     "word": 3
@@ -1323,6 +1276,7 @@
      "arm": "head",
      "held": "none",
      "look": 0,
+     "y": 140,
      "facing": 1
     }
    ],
@@ -1354,20 +1308,20 @@
    "path": [
     {
      "x": -32,
-     "y": -540,
-     "z": 1.7
+     "y": -575,
+     "z": 2.12
     },
     {
      "at": 0.1,
      "x": 18,
      "y": -600,
-     "z": 0.9,
+     "z": 0.92,
      "dur": 1.2500000000000004
     }
    ]
   },
   {
-   "id": "s8",
+   "id": "s7",
    "trigger": {
     "line": 3,
     "word": 0
@@ -1386,6 +1340,7 @@
      "arm": "down",
      "held": "none",
      "look": 0,
+     "y": 140,
      "facing": 1
     },
     {
@@ -1431,19 +1386,19 @@
     {
      "x": 420,
      "y": -330,
-     "z": 1.35
+     "z": 1.22
     },
     {
      "at": 0.2,
-     "x": 260,
-     "y": -480,
+     "x": 150,
+     "y": -530,
      "z": 0.95,
      "dur": 1.2049999999999994
     }
    ]
   },
   {
-   "id": "s9",
+   "id": "s8",
    "trigger": {
     "line": 4,
     "word": 0
@@ -1490,20 +1445,20 @@
    "path": [
     {
      "x": 458,
-     "y": -470,
-     "z": 1.7
+     "y": -640,
+     "z": 2.21
     },
     {
      "at": 0.1,
      "x": 428,
-     "y": -500,
-     "z": 1.25,
+     "y": -640,
+     "z": 1.62,
      "dur": 1.568000000000001
     }
    ]
   },
   {
-   "id": "s10",
+   "id": "s9",
    "trigger": {
     "line": 4,
     "word": 5
@@ -1522,6 +1477,7 @@
      "arm": "down",
      "held": "none",
      "look": 0,
+     "y": 140,
      "facing": 1
     },
     {
@@ -1561,21 +1517,21 @@
    "phoneOff": true,
    "path": [
     {
-     "x": 130,
-     "y": -450,
-     "z": 1.25
+     "x": 105,
+     "y": -530,
+     "z": 1.22
     },
     {
      "at": 0.2,
-     "x": 210,
-     "y": -450,
-     "z": 1.05,
+     "x": 150,
+     "y": -530,
+     "z": 1.18,
      "dur": 0.9189999999999998
     }
    ]
   },
   {
-   "id": "s11",
+   "id": "s10",
    "trigger": {
     "line": 5,
     "word": 0
@@ -1594,6 +1550,7 @@
      "arm": "down",
      "held": "none",
      "look": 0,
+     "y": 140,
      "facing": 1
     }
    ],
@@ -1623,20 +1580,20 @@
    "path": [
     {
      "x": -32,
-     "y": -540,
-     "z": 1.45
+     "y": -575,
+     "z": 1.81
     },
     {
      "at": 0.1,
      "x": -42,
-     "y": -545,
-     "z": 1.9,
+     "y": -575,
+     "z": 2.38,
      "dur": 2.1669999999999994
     }
    ]
   },
   {
-   "id": "s12",
+   "id": "s11",
    "trigger": {
     "line": 6,
     "word": 0
@@ -1684,20 +1641,20 @@
    "path": [
     {
      "x": 428,
-     "y": -480,
-     "z": 1.35
+     "y": -640,
+     "z": 1.76
     },
     {
      "at": 0.1,
      "x": 438,
-     "y": -500,
-     "z": 1.8,
+     "y": -640,
+     "z": 2.34,
      "dur": 2.23
     }
    ]
   },
   {
-   "id": "s13",
+   "id": "s12",
    "trigger": {
     "line": 6,
     "word": 6
@@ -1716,6 +1673,7 @@
      "arm": "down",
      "held": "none",
      "look": 0,
+     "y": 140,
      "facing": 1
     }
    ],
@@ -1745,20 +1703,20 @@
    "path": [
     {
      "x": -32,
-     "y": -540,
-     "z": 1.8
+     "y": -575,
+     "z": 2.25
     },
     {
      "at": 0.1,
      "x": -2,
-     "y": -545,
-     "z": 1.35,
+     "y": -575,
+     "z": 1.69,
      "dur": 0.30899999999999894
     }
    ]
   },
   {
-   "id": "s14",
+   "id": "s13",
    "trigger": {
     "line": 7,
     "word": 0
@@ -1777,6 +1735,7 @@
      "arm": "down",
      "held": "none",
      "look": 0,
+     "y": 140,
      "facing": 1
     },
     {
@@ -1816,21 +1775,21 @@
    "phoneOff": true,
    "path": [
     {
-     "x": 210,
-     "y": -450,
-     "z": 1.05
+     "x": 150,
+     "y": -530,
+     "z": 1.18
     },
     {
      "at": 0.2,
-     "x": 150,
-     "y": -450,
-     "z": 1.35,
+     "x": 105,
+     "y": -530,
+     "z": 1.22,
      "dur": 0.2700000000000024
     }
    ]
   },
   {
-   "id": "s15",
+   "id": "s14",
    "trigger": {
     "line": 7,
     "word": 3
@@ -1877,20 +1836,20 @@
    "path": [
     {
      "x": 438,
-     "y": -500,
-     "z": 1.5
+     "y": -640,
+     "z": 1.95
     },
     {
      "at": 0.1,
      "x": 448,
-     "y": -510,
-     "z": 1.95,
+     "y": -640,
+     "z": 2.54,
      "dur": 1.0089999999999981
     }
    ]
   },
   {
-   "id": "s16",
+   "id": "s15",
    "trigger": {
     "line": 8,
     "word": 0
@@ -1909,6 +1868,7 @@
      "arm": "down",
      "held": "none",
      "look": 0,
+     "y": 140,
      "facing": 1
     }
    ],
@@ -1943,18 +1903,18 @@
    "path": [
     {
      "x": -42,
-     "y": -560,
-     "z": 1.7
+     "y": -575,
+     "z": 2.12
     },
     {
      "at": 0.1,
-     "z": 2.3,
+     "z": 2.88,
      "dur": 1.682
     }
    ]
   },
   {
-   "id": "s17",
+   "id": "s16",
    "trigger": {
     "line": 8,
     "word": 4
@@ -1973,6 +1933,7 @@
      "arm": "down",
      "held": "none",
      "look": 0,
+     "y": 140,
      "facing": 1
     }
    ],
@@ -2009,20 +1970,20 @@
    "path": [
     {
      "x": -42,
-     "y": -550,
-     "z": 2.2
+     "y": -575,
+     "z": 2.75
     },
     {
      "at": 0.1,
      "x": -22,
-     "y": -540,
-     "z": 1.5,
+     "y": -575,
+     "z": 1.88,
      "dur": 1.9560000000000008
     }
    ]
   },
   {
-   "id": "s18",
+   "id": "s17",
    "trigger": {
     "line": 9,
     "word": 0
@@ -2041,6 +2002,7 @@
      "arm": "down",
      "held": "none",
      "look": 0,
+     "y": 140,
      "facing": 1
     },
     {
@@ -2085,19 +2047,19 @@
     {
      "x": -250,
      "y": -1200,
-     "z": 1.2
+     "z": 1.22
     },
     {
      "at": 0.05,
-     "x": 170,
-     "y": -470,
+     "x": 120,
+     "y": -530,
      "z": 0.98,
      "dur": 1.1199999999999988
     }
    ]
   },
   {
-   "id": "s19",
+   "id": "s18",
    "trigger": {
     "line": 9,
     "word": 3
@@ -2116,6 +2078,7 @@
      "arm": "down",
      "held": "none",
      "look": 0,
+     "y": 140,
      "facing": 1
     }
    ],
@@ -2145,20 +2108,20 @@
    "path": [
     {
      "x": -32,
-     "y": -540,
-     "z": 1.3
+     "y": -575,
+     "z": 1.62
     },
     {
      "at": 0.1,
      "x": -32,
-     "y": -545,
-     "z": 1.85,
+     "y": -575,
+     "z": 2.31,
      "dur": 3.099999999999999
     }
    ]
   },
   {
-   "id": "s20",
+   "id": "s19",
    "trigger": {
     "line": 10,
     "word": 0
@@ -2177,6 +2140,7 @@
      "arm": "give",
      "held": "none",
      "look": 0,
+     "y": 140,
      "facing": 1
     }
    ],
@@ -2207,20 +2171,20 @@
    "path": [
     {
      "x": 8,
-     "y": -520,
-     "z": 1.15
+     "y": -575,
+     "z": 1.44
     },
     {
      "at": 0.2,
      "x": -12,
-     "y": -530,
-     "z": 1.55,
+     "y": -575,
+     "z": 1.94,
      "dur": 2.2700000000000022
     }
    ]
   },
   {
-   "id": "s21",
+   "id": "s20",
    "trigger": {
     "line": 10,
     "word": 7
@@ -2255,7 +2219,7 @@
    "calm": 1
   },
   {
-   "id": "s22",
+   "id": "s21",
    "trigger": {
     "line": 10,
     "word": 11
@@ -2274,6 +2238,7 @@
      "arm": "down",
      "held": "none",
      "look": 0,
+     "y": 140,
      "facing": 1
     },
     {
@@ -2314,21 +2279,21 @@
    "phoneOff": true,
    "path": [
     {
-     "x": 100,
-     "y": -460,
-     "z": 1.2
+     "x": 105,
+     "y": -530,
+     "z": 1.22
     },
     {
      "at": 0.2,
-     "x": 220,
-     "y": -460,
+     "x": 150,
+     "y": -530,
      "z": 1.0,
      "dur": 0.5430000000000021
     }
    ]
   },
   {
-   "id": "s23",
+   "id": "s22",
    "trigger": {
     "line": 11,
     "word": 0
@@ -2347,6 +2312,7 @@
      "arm": "down",
      "held": "none",
      "look": 0,
+     "y": 140,
      "facing": 1
     },
     {
@@ -2387,21 +2353,21 @@
    "phoneOff": true,
    "path": [
     {
-     "x": 170,
-     "y": -450,
-     "z": 1.5
+     "x": 120,
+     "y": -530,
+     "z": 1.22
     },
     {
      "at": 0.2,
-     "x": 170,
-     "y": -450,
-     "z": 1.2,
+     "x": 120,
+     "y": -530,
+     "z": 1.22,
      "dur": 2.859999999999995
     }
    ]
   },
   {
-   "id": "s24",
+   "id": "s23",
    "trigger": {
     "line": 11,
     "word": 8
@@ -2419,7 +2385,8 @@
      "expr": "happy",
      "arm": "pranam",
      "held": "none",
-     "look": 0
+     "look": 0,
+     "y": 140
     },
     {
      "id": "c_maa",
@@ -2459,21 +2426,21 @@
    "phoneOff": true,
    "path": [
     {
-     "x": 170,
-     "y": -450,
-     "z": 1.35
+     "x": 120,
+     "y": -530,
+     "z": 1.22
     },
     {
      "at": 0.2,
-     "x": 190,
-     "y": -480,
+     "x": 140,
+     "y": -530,
      "z": 0.95,
      "dur": 1.6
     }
    ]
   },
   {
-   "id": "s25",
+   "id": "s24",
    "trigger": {
     "line": 11,
     "word": 10
@@ -2497,7 +2464,7 @@
   }
  ],
  "series": {
-  "name": "dharma.katha",
+  "name": "dharam.gita.gyan",
   "outline": 5,
   "ink": "#2b1a12",
   "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
@@ -2538,19 +2505,20 @@
    "head": "round",
    "locked": false,
    "direction": "",
-   "hairColor": "#1c140f",
+   "hairColor": "#1d1310",
    "accent": "#ffc83d",
    "id": "c_neha",
    "name": "Neha",
-   "brief": "22-year-old student, long black hair, kind tired eyes, soft lavender night-kurta, small bindi",
+   "brief": "22-year-old student, unmarried (no bindi, no sindoor), long dark hair with a side parting, tired eyes, lavender printed night-kurta",
    "body": "slim",
-   "height": 0.97,
+   "height": 0.95,
    "hair": "long",
-   "skin": "#d9a273",
-   "shirt": "#8f7fc4",
+   "skin": "#c98d63",
+   "shirt": "#8a7fc0",
    "pants": "#e8dcc0",
-   "accessory": "bindi+earrings+bangles+barefoot",
-   "captionColor": "#ffd9a0"
+   "accessory": "earrings+bangles+nosepin",
+   "captionColor": "#ffd9a0",
+   "style": "real"
   },
   {
    "age": "adult",
@@ -2558,19 +2526,20 @@
    "head": "round",
    "locked": false,
    "direction": "",
-   "hairColor": "#1c140f",
-   "accent": "#b5352f",
+   "hairColor": "#241815",
+   "accent": "#8e2430",
    "id": "c_maa",
    "name": "Maa",
-   "brief": "Neha's mother, 50, round kind face, hair in a bun, warm saffron-cream saree, bindi, bangles",
+   "brief": "Neha's mother, 50, kind face, hair in a low bun with a little grey, ochre saree with a maroon border, maroon blouse, sindoor, bindi, bangles",
    "body": "round",
-   "height": 0.95,
+   "height": 0.92,
    "hair": "bun",
-   "skin": "#c98f5e",
-   "shirt": "#e3a24a",
+   "skin": "#b97c54",
+   "shirt": "#d99a3a",
    "pants": "#f1d9a8",
-   "accessory": "bindi+earrings+bangles+barefoot+scarf",
-   "captionColor": "#ffe3b0"
+   "accessory": "saree+bindi+earrings+bangles+nosepin",
+   "captionColor": "#ffe3b0",
+   "style": "real"
   }
  ],
  "ideas": [
@@ -2631,7 +2600,7 @@
     "रात्मैव रिपुरात्मनः॥"
    ],
    "meaning": "अपने को खुद ऊपर उठाओ, गिराओ मत; आप ही अपने मित्र हैं और आप ही अपने शत्रु।",
-   "handle": "@dharma.katha"
+   "handle": "@dharam.gita.gyan"
   },
   "cards": [
    {
@@ -2653,7 +2622,7 @@
     "accent": "#ffd24a",
     "stroke": "#3a0d0a",
     "size": 76,
-    "y": 430,
+    "y": 655,
     "from": 8.09,
     "to": 9.24
    },
@@ -2684,7 +2653,7 @@
    {
     "lines": [
      "FOLLOW",
-     "@dharma.katha"
+     "@dharam.gita.gyan"
     ],
     "accent": "#ffd24a",
     "stroke": "#3a0d0a",
@@ -2872,9 +2841,9 @@
  ],
  "post": {
   "title": "मैं ही पीछे हूँ? सोशल मीडिया की तुलना और गीता 6.5 की सीख",
-  "caption": "रात को फ़ोन में सबकी तरक्की देखकर खुद को छोटा लगता है? गीता 6.5 की सीख | काल्पनिक कथा\n\n👇 कमेंट में लिखें: जय श्री कृष्ण 🙏 और बताएँ, आज आपने खुद से क्या अच्छा कहा?\n\nनेहा रात दो बजे फ़ोन में सबकी तरक्की देखकर खुद को पीछे समझ रही थी। माँ ने बस एक सवाल पूछा: यही बात तेरी सहेली कहती, तो तू क्या करती? सीख: खुद से भी वैसे ही बात करो जैसे अपने दोस्त से करते हो।\n\n📖 भगवद्गीता 6.5\nउद्धरेदात्मनात्मानं नात्मानमवसादयेत्।\nआत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥\nअर्थ: अपने को खुद ऊपर उठाओ, गिराओ मत; आप ही अपने मित्र हैं और आप ही अपने शत्रु।\n\n🔔 ऐसी कथाएँ रोज़ पाने के लिए @dharma.katha को Follow करें, और भेजें उसे जो आज खुद को दूसरों से तौल रहा है।\n(यह एक काल्पनिक कथा है; केवल श्लोक गीता से है।)\n\n#BhagavadGita #GitaGyan #SanatanDharma #DharmaKatha #SelfLove #MentalHealth",
+  "caption": "रात को फ़ोन में सबकी तरक्की देखकर खुद को छोटा लगता है? गीता 6.5 की सीख | काल्पनिक कथा\n\n👇 कमेंट में लिखें: जय श्री कृष्ण 🙏 और बताएँ, आज आपने खुद से क्या अच्छा कहा?\n\nनेहा रात दो बजे फ़ोन में सबकी तरक्की देखकर खुद को पीछे समझ रही थी। माँ ने बस एक सवाल पूछा: यही बात तेरी सहेली कहती, तो तू क्या करती? सीख: खुद से भी वैसे ही बात करो जैसे अपने दोस्त से करते हो।\n\n📖 भगवद्गीता 6.5\nउद्धरेदात्मनात्मानं नात्मानमवसादयेत्।\nआत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥\nअर्थ: अपने को खुद ऊपर उठाओ, गिराओ मत; आप ही अपने मित्र हैं और आप ही अपने शत्रु।\n\n🔔 ऐसी कथाएँ रोज़ पाने के लिए @dharam.gita.gyan को Follow करें, और भेजें उसे जो आज खुद को दूसरों से तौल रहा है।\n(यह एक काल्पनिक कथा है; केवल श्लोक गीता से है।)\n\n#BhagavadGita #GitaGyan #SanatanDharma #DharamGitaGyan #SelfLove #MentalHealth",
   "description": "मैं ही पीछे हूँ? | गीता 6.5",
-  "hashtags": "#BhagavadGita #GitaGyan #SanatanDharma #DharmaKatha #SelfLove #MentalHealth",
+  "hashtags": "#BhagavadGita #GitaGyan #SanatanDharma #DharamGitaGyan #SelfLove #MentalHealth",
   "ask": "कमेंट में लिखें: जय श्री कृष्ण",
   "pinned": "आज आपने खुद से क्या अच्छा कहा? एक लाइन में लिखिए, और ऐसी कथाओं के लिए Follow कीजिए 🙏",
   "coverTime": 1.31

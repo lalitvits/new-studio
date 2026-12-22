@@ -509,7 +509,7 @@ function drawProduct(ctx, p, s, lt, t, S) {
 }
 
 
-// ---------- dharma.katha verse card: the shloka, its source and a one-line meaning, flute-quiet, petals drifting ----------
+// ---------- dharam.gita.gyan verse card: the shloka, its source and a one-line meaning, flute-quiet, petals drifting ----------
 function drawVerseCard(ctx, p, lt, t, S) {
   const v = (p.hud && p.hud.verse) || {};
   ctx.setTransform(S, 0, 0, S, 0, 0);

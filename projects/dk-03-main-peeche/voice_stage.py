@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""dharma.katha #3 voice stage: minimal project json + ONE Gemini voice request (cached). Neha and Maa share speaker B (different pitch/tempo)."""
+"""dharam.gita.gyan #3 voice stage: minimal project json + ONE Gemini voice request (cached). Neha and Maa share speaker B (different pitch/tempo)."""
 import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 NAME = "dk-03-main-peeche"
@@ -22,8 +22,8 @@ STYLE = ("Direction: Sutradhar is a deep, warm, grown-up storyteller, calm and i
  "(it is 2 a.m., Neha is low), then gentle and hopeful for the turn, warm and clear for the Gita line and the lesson, and friendly and inviting at the end. "
  "Neha is a tired young woman, small and honest, nearly in tears. Maa is a loving mother in her fifties: soft, a little teasing, very kind, never scolding; "
  "she pauses a beat before 'तो?' and before 'या गले लगाती?'. Natural everyday Hindi, expressive intonation, short natural pauses between lines. Say each line only once.")
-p = {"id": "p_dk03", "name": "dharma.katha #3 · मैं ही पीछे हूँ?",
- "script": {"title": "dharma.katha #3", "limit": 62, "wps": 2.4,
+p = {"id": "p_dk03", "name": "dharam.gita.gyan #3 · मैं ही पीछे हूँ?",
+ "script": {"title": "dharam.gita.gyan #3", "limit": 62, "wps": 2.4,
    "lines": [{"speaker": s, "text": t, "voiceText": t, "punch": False, "beatAfter": BEAT.get(i, 0), "gap": ""} for i, (s, t) in enumerate(LINES)]},
  "voice": {"source": "estimate", "clock": [], "heard": [], "audioName": "", "offset": 0,
    "geminiVoices": {"SUTRADHAR": ["Charon", ""], "NEHA": ["Sulafat", ""], "MAA": ["Sulafat", ""]},

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch the CC0 sounds for dharma.katha #1 from Freesound (credentials added by the network proxy). Writes sfx/<key>.mp3 + sfx/sources.json."""
+"""Fetch the CC0 sounds for dharam.gita.gyan #1 from Freesound (credentials added by the network proxy). Writes sfx/<key>.mp3 + sfx/sources.json."""
 import json, os, subprocess, sys, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "sfx"); os.makedirs(OUT, exist_ok=True)
 WANT = {  # key: (query, min s, max s)

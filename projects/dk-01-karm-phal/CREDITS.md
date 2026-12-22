@@ -1,4 +1,4 @@
-# CREDITS · dharma.katha #1 · कर्म का फल
+# CREDITS · dharam.gita.gyan #1 · कर्म का फल
 
 Sound effects and music (all CC0 1.0, public domain), from Freesound:
 

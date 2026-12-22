@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch the new CC0 sounds for dharma.katha #2 from Freesound (credentials added by the network proxy); flute/bell/chime/birds are reused from #1."""
+"""Fetch the new CC0 sounds for dharam.gita.gyan #2 from Freesound (credentials added by the network proxy); flute/bell/chime/birds are reused from #1."""
 import json, os, subprocess, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "sfx")
 src = json.load(open(os.path.join(HERE, "..", "dk-01-karm-phal", "sfx", "sources.json")))

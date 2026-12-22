@@ -1,4 +1,4 @@
-**dharma.katha #1 · कर्म का फल** · 55 words · ~33-36 seconds (limit 35 for the page: 20-40 s)
+**dharam.gita.gyan #1 · कर्म का फल** · 55 words · ~33-36 seconds (limit 35 for the page: 20-40 s)
 *Frame 0: Bal Hanuman, chin on hand, sits by a bare patch of soil and an empty watering pot under a banyan; sad. Problem: "मेहनत की, फल नहीं मिला".* · share test: pending · feeling: warmth / hope
 Source: Bhagavad Gita 2.47 (Sanskrit to be checked against Gita Press text). Imagined: yes (Bal Krishna + Bal Hanuman, different yugas) → caption tag "काल्पनिक कथा" unless creator swaps Hanuman for a gwal-bal friend.
 

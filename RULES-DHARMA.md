@@ -1,10 +1,10 @@
-# RULES-DHARMA: dharma.katha (Hindu gods, Gita, dharma), bhakti-and-knowledge Shorts / Reels
+# RULES-DHARMA: dharam.gita.gyan (Hindu gods, Gita, dharma), bhakti-and-knowledge Shorts / Reels
 
-Read this file AND `RULES.md` before every dharma.katha video, and again before showing a result.
+Read this file AND `RULES.md` before every dharam.gita.gyan video, and again before showing a result.
 `RULES.md` stays the craft bar (motion, camera, voice first, word clock, sound, checks). **Where this file differs, this file wins
-for dharma.katha.** The comedy rules (joke, punchline, rule of three) do not apply here; they are replaced by section 3.
+for dharam.gita.gyan.** The comedy rules (joke, punchline, rule of three) do not apply here; they are replaced by section 3.
 
-Account: **@dharma.katha** (new, separate). Never post to @gyan.chordas from here (section 9).
+Account: **@dharam.gita.gyan** (new, separate). Never post to @gyan.chordas from here (section 9).
 
 ---
 
@@ -72,16 +72,16 @@ Hook (person + problem, 0-3 s) → Story / question → Teaching (the verse or l
 - End card: verse in Sanskrit (large), source line (भगवद्गीता 2.47), and the one-line Hindi meaning. Held 4-6 s with petals / light moving.
 - Language of caption text matches the voice.
 
-## 8. Post text (dharma.katha)
+## 8. Post text (dharam.gita.gyan)
 - **Title/first line** (<125 chars) with the words people search: "गीता 2.47 कर्म फल", "कृष्ण की सीख", "मेहनत का फल नहीं मिले तो".
 - Caption: 1-2 warm lines of meaning → the verse in full with the source → **ONE ask** (comment "जय श्री कृष्ण" or Follow, chosen per video) → 4-6 hashtags
-  (niche + topic: #BhagavadGita #GitaGyan #SanatanDharma #ShriKrishna #DharmaKatha + one broad).
+  (niche + topic: #BhagavadGita #GitaGyan #SanatanDharma #ShriKrishna #DharamGitaGyan + one broad).
 - Follow ask in the voice before the last line; the comment ask on the card or in the caption. Pin the comment; reply to early comments in a kind tone.
 - If imagined, add a line "यह एक काल्पनिक कथा है" in the caption.
 - No clickbait, no fake scarcity, no tagging real people without consent.
 
 ## 9. Accounts, posting and secrets
-- Publishing in this repo is currently wired to @gyan.chordas. For dharma.katha it must use **its own secrets** (e.g. `DK_IG_ACCESS_TOKEN`,
+- Publishing in this repo is currently wired to @gyan.chordas. For dharam.gita.gyan it must use **its own secrets** (e.g. `DK_IG_ACCESS_TOKEN`,
   `DK_IG_USER_ID`) and its own workflow input, so a video can never go to the wrong page. Add them in GitHub → Settings → Secrets and variables → Actions.
   Never in chat, never in files.
 - Same rule as before: never post or draft until the creator presses **Post to Instagram** or **Save as draft**.
@@ -99,3 +99,5 @@ Show the sheets and a 5-line findings summary. Never say "perfect".
 4 Voice → 5 Word clock → 6 Characters (turnaround, locked, iconography checked) → 7 Shots → 8 Build → 9 Sound → 10 Checks + sheets → 11 **wait for OK** →
 12 Render + QA → 13 Post text → **Post / Draft buttons** → 14 Read skip %, share %, saves, follows per video.
 Metrics for this page: **saves and shares** matter most (people save verses), then follows and comments.
+
+- **Married / unmarried** (creator rule): bindi, sindoor and mangalsutra only on married women. Unmarried women and girls get none of them.

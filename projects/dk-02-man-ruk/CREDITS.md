@@ -1,4 +1,4 @@
-# CREDITS · dharma.katha #2 · मन को कैसे रोकें
+# CREDITS · dharam.gita.gyan #2 · मन को कैसे रोकें
 
 Sound effects and music (all CC0 1.0, public domain), from Freesound:
 

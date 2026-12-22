@@ -1,4 +1,4 @@
-# CREDITS · dharma.katha #3 · मैं ही पीछे हूँ?
+# CREDITS · dharam.gita.gyan #3 · मैं ही पीछे हूँ?
 
 Sound effects and music (all CC0 1.0, public domain), from Freesound:
 

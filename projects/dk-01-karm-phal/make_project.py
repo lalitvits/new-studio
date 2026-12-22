@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""dharma.katha #1 · कर्म का फल. Builds dk-01-karm-phal.json (shots, camera, cards, sounds) from the cached voice + word clock.
+"""dharam.gita.gyan #1 · कर्म का फल. Builds dk-01-karm-phal.json (shots, camera, cards, sounds) from the cached voice + word clock.
 
 Run:  python3 projects/dk-01-karm-phal/voice_stage.py      (voice, cached)
       python3 projects/dk-01-karm-phal/make_project.py
@@ -88,10 +88,10 @@ shots[3]["rack"] = {"from": "bg", "at": 0.7, "dur": 0.9}
 shots[7]["rack"] = {"from": "bg", "at": 0.5, "dur": 0.9}
 P["shots"] = shots
 P["voice"]["audioDuration"] = total
-P["name"] = "dharma.katha #1 · कर्म का फल"
+P["name"] = "dharam.gita.gyan #1 · कर्म का फल"
 P["series"] = dict(CAST["series"], grade=dict(warm="#ffb25a", cool="#1f2f6b", coolAmt=0.3, bloom=0.28, shafts=0.07, dust=34, vignette=0.42))
 P["characters"] = CAST["characters"]
-P["script"].update(title="dharma.katha #1 · कर्म का फल", limit=40, wps=2.4,
+P["script"].update(title="dharam.gita.gyan #1 · कर्म का फल", limit=40, wps=2.4,
     frame0="Bal Hanuman slumped by a bare patch of soil, chin on hand; Bal Krishna walks in with his flute. Problem: effort, but no fruit.",
     feeling="warmth", hookText="",
     ending="Pull-out: Hanuman's own bare patch has a tiny sprout. Verse card Gita 2.47.",
@@ -102,9 +102,9 @@ P["chosenIdea"] = 0
 P["score"] = {k: dict(v=2 if k in ("hook", "ending") else 1, r="") for k in ["hook", "open", "escalation", "specific", "twist", "reaction", "ending", "length"]}
 P["hud"] = dict(loopAt=total + 5, verse=dict(title="भगवद्गीता · अध्याय 2 · श्लोक 47",
     lines=["कर्मण्येवाधिकारस्ते", "मा फलेषु कदाचन।", "मा कर्मफलहेतुर्भूर्मा", "ते सङ्गोऽस्त्वकर्मणि॥"],
-    meaning="कर्म करना तुम्हारा अधिकार है, फल पर नहीं।", handle="@dharma.katha"),
+    meaning="कर्म करना तुम्हारा अधिकार है, फल पर नहीं।", handle="@dharam.gita.gyan"),
     cards=[dict(lines=["मेहनत के बाद भी", "फल नहीं?"], accent="#ffd24a", stroke="#3a0d0a", size=84, y=420, **{"from": 0.15}, to=round(at(0, 4) - 0.2, 2)),
-           dict(lines=["FOLLOW", "@dharma.katha"], accent="#ffd24a", stroke="#3a0d0a", size=84, y=420, **{"from": round(at(6, 3), 2)}, to=round(at(7, 0) - 0.15, 2)),
+           dict(lines=["FOLLOW", "@dharam.gita.gyan"], accent="#ffd24a", stroke="#3a0d0a", size=84, y=420, **{"from": round(at(6, 3), 2)}, to=round(at(7, 0) - 0.15, 2)),
            dict(lines=["कमेंट करें:", "जय श्री कृष्ण"], accent="#ffd24a", stroke="#3a0d0a", size=84, y=420, **{"from": round(at(7, 0) + 0.1, 2)}, to=round(card_t - 0.2, 2))])
 P["post"] = dict(
     title="मेहनत का फल नहीं मिले तो? गीता 2.47 · श्रीकृष्ण की सीख",
@@ -113,10 +113,10 @@ P["post"] = dict(
              "बीज बोकर क्या उसी दिन आम खाते हैं? काम है बीज बोना और प्यार से सींचना, फल अपने समय पर आता है। 🌱🥭\n\n"
              "📖 भगवद्गीता 2.47\nकर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥\n"
              "अर्थ: कर्म करने पर ही तुम्हारा अधिकार है, उसके फलों पर कभी नहीं।\n\n"
-             "🔔 ऐसी कथाएँ रोज़ पाने के लिए @dharma.katha को Follow करें, और उसे भेजें जो आज थका हुआ है।\n"
+             "🔔 ऐसी कथाएँ रोज़ पाने के लिए @dharam.gita.gyan को Follow करें, और उसे भेजें जो आज थका हुआ है।\n"
              "(यह एक काल्पनिक कथा है: बाल कृष्ण और बाल हनुमान की कल्पना।)\n\n"
-             "#BhagavadGita #GitaGyan #ShriKrishna #BalHanuman #SanatanDharma #DharmaKatha #KarmaYoga"),
-    description="कर्म का फल | गीता 2.47", hashtags="#BhagavadGita #GitaGyan #ShriKrishna #SanatanDharma #DharmaKatha #KarmaYoga",
+             "#BhagavadGita #GitaGyan #ShriKrishna #BalHanuman #SanatanDharma #DharamGitaGyan #KarmaYoga"),
+    description="कर्म का फल | गीता 2.47", hashtags="#BhagavadGita #GitaGyan #ShriKrishna #SanatanDharma #DharamGitaGyan #KarmaYoga",
     ask="कमेंट में लिखें: जय श्री कृष्ण", pinned="कौन-सा काम आज पूरे मन से करोगे? कमेंट में लिखो, और ऐसी कथाओं के लिए Follow करो 🙏", coverTime=round(at(0, 4), 2))
 P["checks"] = {}; P["approvals"] = dict(script=True, sheets=False)
 
@@ -144,7 +144,7 @@ P["sounds"] = [
     snd("a_sprout", "Sparkle: the sprout", "cue", at(7, 0) + 0.55, "chime", under=17),
     snd("a_bell", "Temple bell, verse card", "cue", card_t + 0.1, "bell", until=card_t + 5.2, under=17),
 ]
-credits = ["# CREDITS · dharma.katha #1 · कर्म का फल", "", "Sound effects and music (all CC0 1.0, public domain), from Freesound:", ""]
+credits = ["# CREDITS · dharam.gita.gyan #1 · कर्म का फल", "", "Sound effects and music (all CC0 1.0, public domain), from Freesound:", ""]
 credits += [f"- {m['name']} by {m['username']}: {m['url']}" for m in SFX.values()]
 credits += ["", "Voice: Gemini text-to-speech, one request for the whole track (render/gemini_voice_batch.py).",
             "Font: Noto Sans Devanagari (SIL Open Font License 1.1).", "Verse: Bhagavad Gita 2.47 (Gita Press text)."]

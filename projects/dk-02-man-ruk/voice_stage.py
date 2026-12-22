@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""dharma.katha #2 voice stage: writes a minimal project json and makes the voice (ONE Gemini request, cached)."""
+"""dharam.gita.gyan #2 voice stage: writes a minimal project json and makes the voice (ONE Gemini request, cached)."""
 import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 NAME = "dk-02-man-ruk"
@@ -17,8 +17,8 @@ LINES = [
  ("SUTRADHAR", "ऐसी कथा रोज़? फ़ॉलो करो! कमेंट में लिखो: जय श्री कृष्ण!"),
 ]
 BEAT = {3: 0.3, 4: 0.2, 8: 0.5}   # a breath before the story turns, before Krishna speaks, before the learning
-p = {"id": "p_dk02", "name": "dharma.katha #2 · मन को कैसे रोकें",
- "script": {"title": "dharma.katha #2", "limit": 40, "wps": 2.4,
+p = {"id": "p_dk02", "name": "dharam.gita.gyan #2 · मन को कैसे रोकें",
+ "script": {"title": "dharam.gita.gyan #2", "limit": 40, "wps": 2.4,
    "lines": [{"speaker": s, "text": t, "voiceText": t, "punch": False, "beatAfter": BEAT.get(i, 0), "gap": ""} for i, (s, t) in enumerate(LINES)]},
  "voice": {"source": "estimate", "clock": [], "heard": [], "audioName": "", "offset": 0,
    "geminiVoices": {"SUTRADHAR": ["Charon", ""], "KRISHNA": ["Achird", ""]},
