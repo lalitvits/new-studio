@@ -215,6 +215,7 @@ export function drawRealCharacter(ctx, ch, po, { x = 0, y = 0, height = 720, sha
     case 'carry': return s > 0 ? { x: tw + 90, y: shY + 60 } : down;
     case 'head': return { x: s * R * 0.98, y: hcY - R * 0.35 };
     case 'throat': return { x: s * 32, y: chinY + 36 + Math.sin(t * 9) * 5 };
+    case 'reach': { const q = s > 0 ? po.reach : po.reachL; return q || down; } // hand to a given point, in body units (floor 0, chin -778)
     case 'shrug': return { x: s * (tw + 130), y: shY + 110 };
     case 'type': return { x: s * 40 + 30, y: shY + 150 };
     case 'burn': return s > 0 ? { x: tw + 130 + Math.sin(t * 21) * 7, y: shY + 110 } : { x: tw + 40, y: shY + 130 };
@@ -224,7 +225,7 @@ export function drawRealCharacter(ctx, ch, po, { x = 0, y = 0, height = 720, sha
     const up = A === 'head' || A === 'down' || (s < 0 && ['point', 'phone', 'wave', 'knock', 'carry'].includes(A)), j = ik(S, { x: lerp(dn.x, tg.x, k), y: lerp(dn.y, tg.y, k) }, L1, L2, s, up), aw = c.fem || c.child ? 46 : 56;
     if (A === 'throat' || A === 'type' || (A === 'phone' && s > 0)) j.e = { x: lerp(j.e.x, S.x + s * 48, k), y: lerp(j.e.y, S.y + 128, k) }; // forearm comes toward the camera: elbow stays low and out
     const ang = Math.atan2(j.h.y - j.e.y, j.h.x - j.e.x), red = A === 'burn' && s > 0, skin = red ? '#ef6a52' : c.skin, pointing = A === 'point' && s > 0 && k > 0.5;
-    hand(ctx, j.h, ang, sh(skin, -0.02), Math.cos(ang) * s >= 0 ? 1 : -1, po.held !== 'none' && po.held && s > 0 ? 'fist' : pointing ? 'point' : 'open');
+    hand(ctx, j.h, ang, sh(skin, -0.02), Math.cos(ang) * s >= 0 ? 1 : -1, po.held !== 'none' && po.held && s > 0 ? 'fist' : pointing ? 'point' : po.handMode || 'open');
     limb(ctx, j.e, j.h, aw * 0.74, aw * 0.52, across(ctx, j.e, j.h, aw * 0.74, c.skin));
     if (red) { // scalded forearm: a red patch with small blisters and steam
       ctx.save(); ctx.globalAlpha = 0.85; limb(ctx, { x: lerp(j.e.x, j.h.x, 0.3), y: lerp(j.e.y, j.h.y, 0.3) }, { x: lerp(j.e.x, j.h.x, 0.98), y: lerp(j.e.y, j.h.y, 0.98) }, aw * 0.62, aw * 0.48, '#ee4b38', true);

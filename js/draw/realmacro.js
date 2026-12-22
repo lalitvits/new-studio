@@ -1,6 +1,7 @@
 // Close-up inserts in the "real" look: the scalded forearm and what people want to put on it.
 // Drawn around (0,0) = the picture centre, about +-540 wide; the action stays above the captions (y < 320).
-import { limb, hand, across, sh, lin, rad, rnd, LINE } from './real.js';
+import { limb, hand, across, sh, lin, rad, rnd, drawRealCharacter } from './real.js';
+import { pose } from './character.js';
 
 const SKIN = '#c98d68', A = { x: -680, y: 330 }, B = { x: 40, y: 120 }, ANG = Math.atan2(B.y - A.y, B.x - A.x);
 const on = (k, off = 0) => ({ x: A.x + (B.x - A.x) * k - Math.sin(ANG) * off, y: A.y + (B.y - A.y) * k + Math.cos(ANG) * off });
@@ -25,9 +26,9 @@ function arm(ctx, red, t) { // Chhotu's arm lying across the frame, palm side do
   ctx.globalAlpha = 1; const h0 = on(0.1, -76), h1 = on(0.95, -52); ctx.strokeStyle = 'rgba(255,236,210,0.45)'; ctx.lineWidth = 15; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(h0.x, h0.y); ctx.lineTo(h1.x, h1.y); ctx.stroke(); ctx.restore();
   limb(ctx, { x: -860, y: 382 }, on(0.09), 330, 292, across(ctx, A, B, 320, '#2e8b57')); // sleeve
 }
-function helper(ctx, p, col, skin, bangles) { // somebody else's arm reaching in from the upper right, fist at p
+function helper(ctx, p, col, skin, bangles, mode = 'fist') { // somebody else's arm reaching in from the upper right, fist at p
   const f = { x: p.x + 900, y: p.y - 755 }, a = Math.atan2(p.y - f.y, p.x - f.x), w = { x: p.x - Math.cos(a) * 130, y: p.y - Math.sin(a) * 130 }, c = { x: p.x - Math.cos(a) * 330, y: p.y - Math.sin(a) * 330 };
-  ctx.save(); ctx.translate(w.x, w.y); ctx.scale(6.2, 6.2); hand(ctx, { x: 0, y: 0 }, a, skin, -1, 'fist'); ctx.restore();
+  ctx.save(); ctx.translate(w.x, w.y); ctx.scale(6.2, 6.2); hand(ctx, { x: 0, y: 0 }, a, skin, -1, mode); ctx.restore();
   limb(ctx, f, w, 200, 140, across(ctx, f, w, 200, skin)); limb(ctx, f, c, 270, 228, across(ctx, f, c, 260, col));
   if (bangles) for (let i = 0; i < 4; i++) { const k = 170 + i * 26; ctx.strokeStyle = i % 2 ? '#c8202a' : '#f0c24a'; ctx.lineWidth = 15; ctx.beginPath(); ctx.ellipse(p.x - Math.cos(a) * k, p.y - Math.sin(a) * k, 24, 84, a, 0, 7); ctx.stroke(); }
 }
@@ -71,4 +72,41 @@ export const REAL_MACROS = {
     ctx.save(); ctx.translate(b.x + 8, b.y - 12); ctx.rotate(0.72); ctx.beginPath(); ctx.moveTo(-34, -52); ctx.lineTo(34, -52); ctx.lineTo(96, -112); ctx.lineTo(104, -400); ctx.lineTo(-104, -400); ctx.lineTo(-96, -112); ctx.closePath(); ctx.fillStyle = lin(ctx, -100, 0, 100, 0, [0, '#e9f0f5'], [0.3, '#ffffff'], [1, '#a9b6c4']); ctx.fill(); ink(ctx, 6);
     ctx.save(); ctx.clip(); ctx.fillStyle = '#d9333c'; ctx.fillRect(-120, -330, 240, 74); ctx.fillStyle = '#2f86c4'; ctx.fillRect(-120, -250, 240, 22); ctx.restore(); ctx.beginPath(); ctx.roundRect(-30, -58, 60, 56, 8); ctx.fillStyle = lin(ctx, -30, 0, 30, 0, [0, '#7cc4ee'], [1, '#2c78ae']); ctx.fill(); ink(ctx, 5);
     for (let i = 0; i < 4; i++) limb(ctx, { x: 118, y: -236 - i * 46 }, { x: 34 + Math.abs(i - 1.5) * 10, y: -226 - i * 46 }, 48, 42, '#cf9a74'); ctx.restore(); },
+
+  // ---- choking (Gyan #7): real people, very close ----
+  realdrink(ctx, t, o) { const k = Math.min(1, t / 0.5); kid(ctx, o, 1.65, { expr: 'shocked', tilt: -1.6 * k }, 1, -60, -60);
+    const gx = 98 - k * 28, gy = 196 + (1 - k) * 60;
+    helper(ctx, { x: gx + 95, y: gy - 60 }, '#3a6ea5', '#d49a72');
+    ctx.save(); ctx.translate(gx + 55, gy - 45); ctx.rotate(-0.35 - k * 0.75); const w = new Path2D(); w.moveTo(-78, -120); w.lineTo(78, -120); w.lineTo(60, 130); w.lineTo(-60, 130); w.closePath();
+    ctx.fillStyle = 'rgba(215,240,252,0.5)'; ctx.fill(w); ctx.save(); ctx.clip(w); ctx.rotate(0.35 + k * 0.75); ctx.fillStyle = 'rgba(96,176,230,0.75)'; ctx.fillRect(-260, -42 + Math.sin(t * 9) * 5, 520, 400); ctx.restore(); ctx.strokeStyle = 'rgba(60,90,120,0.9)'; ctx.lineWidth = 6; ctx.stroke(w); ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fillRect(-52, -90, 12, 170); 
+    for (let i = 0; i < 4; i++) limb(ctx, { x: 88, y: -50 + i * 40 }, { x: 34, y: -46 + i * 40 }, 42, 36, '#d49a72'); ctx.restore();
+    for (let i = 0; i < 12 && k === 1; i++) { const ph = (t * 1.5 + rnd(i)) % 1, X = 45 + (rnd(i + 5) - 0.4) * 120, Y = 140 + ph * 260; ctx.globalAlpha = 1 - ph; ctx.fillStyle = '#8fd0f4'; ctx.beginPath(); ctx.ellipse(X, Y, 8 + rnd(i + 8) * 7, 15 + rnd(i) * 10, 0, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; },
+  realfinger(ctx, t, o) { const m = kid(ctx, o, 1.85, { expr: 'scream', tilt: 0 }, 1, -60, -50), k = Math.min(1, t / 0.45), j = Math.sin(t * 11) * 14 * k, d = 178 + (1 - k) * 240 + j; helper(ctx, { x: m.x + 12 + 0.766 * d, y: m.y + 105 - 0.643 * d }, '#853c59', '#e0a982', true, 'point'); },
+  realback(ctx, t0, o) { const t = Math.max(0, t0 - 0.9), bend = Math.min(1, t0 / 0.7), per = 0.44, n = Math.min(5, Math.floor(t / per) + 1), ph = t0 < 0.9 ? 0.99 : t < per * 5 ? (t % per) / per : 0.99, sw = ph < 0.4 ? 1 - (ph / 0.4) ** 2 : Math.min(1, (ph - 0.5) / 0.4), lift = Math.max(0, sw), hit = ph >= 0.36 && ph < 0.62 ? 1 : 0;
+    const U = 1.2, X = -290, Y = 760, tx = 68 - lift * 130, ty = 66 - lift * 330; person(ctx, o, 'c_didi', X, Y, U, { expr: 'angry', arm: 'reach', reach: { x: (tx - X) / U, y: (ty - Y) / U }, lookX: 0.8, lookY: 1, view: 'three' });
+    const u = 1.1, hx = -80, hy = 340 + hit * 8, oy = hy + 440 * u, r = 0.8 * bend * bend * (3 - 2 * bend) + hit * 0.05, po = { expr: 'scream', arm: 'throat', view: 'side' }, c = flushed(o);
+    ctx.save(); ctx.beginPath(); ctx.rect(-900, hy + 6, 1800, 1600); ctx.clip(); person(ctx, o, 'c_chhotu', hx, oy, u, po, c); ctx.restore();
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(r); ctx.beginPath(); ctx.rect(-900, -1500, 1800, 1532); ctx.clip(); person(ctx, o, 'c_chhotu', 0, 440 * u, u, po, c); ctx.restore();
+    // the striking forearm again, over his back
+    ctx.save(); ctx.beginPath(); ctx.arc(tx - 6, ty - 14, 76, 0, 7); ctx.clip(); person(ctx, o, 'c_didi', X, Y, U, { expr: 'angry', arm: 'reach', reach: { x: (tx - X) / U, y: (ty - Y) / U }, view: 'three' }); ctx.restore();
+    if (hit) burst(ctx, 72, 78); if (t0 >= 0.9) count(ctx, n, 330, -300); },
+  realthrust(ctx, t, o) { const per = 0.75, n = Math.min(5, Math.floor(t / per) + 1), ph = t < per * 5 ? (t % per) / per : 0.99, k = Math.sin(Math.min(1, ph / 0.5) * Math.PI), S = '#d49a72';
+    const y = 850 - k * 26, f = { x: -20, y: y - 548 * 1.15 - k * 22 }, dy = 745 - k * 16, to = (x, q) => ({ x: (x - 150) / 1.2, y: (q - dy) / 1.2 });
+    person(ctx, o, 'c_didi', 150, dy, 1.2, { expr: 'angry', arm: 'reach', view: 'front', lookY: 0.8, reach: to(f.x + 112, f.y + 24), reachL: to(f.x - 70, f.y + 20) }); // her arms go round him ...
+    person(ctx, o, 'c_chhotu', -20, y, 1.15, { expr: 'scream', arm: 'down', view: 'front' }, flushed(o));
+    for (const s of [-1, 1]) { const e = { x: f.x + s * 118, y: f.y + 24 }, h = { x: f.x + s * 44, y: f.y + s * 5 }; // ... and the forearms close over his belly
+      ctx.save(); ctx.translate(h.x, h.y); ctx.scale(2.5, 2.5); hand(ctx, { x: 0, y: 0 }, s < 0 ? 0 : Math.PI, S, s < 0 ? 1 : -1, 'fist'); ctx.restore(); limb(ctx, e, h, 56, 46, across(ctx, e, h, 56, S)); }
+    ctx.save(); ctx.translate(f.x + 250, f.y - 70 - k * 34); ctx.rotate(-0.5); ctx.beginPath(); for (const [x, q] of [[-24, 90], [24, 90], [24, -10], [62, -10], [0, -92], [-62, -10], [-24, -10]]) ctx.lineTo(x, q); ctx.closePath(); ctx.fillStyle = '#7ee08a'; ctx.fill(); ink(ctx, 9); ctx.restore();
+    if (k > 0.8 && ph < 0.5) burst(ctx, f.x, f.y - 40, 0.8); count(ctx, n, -345, -300); },
+  realpop(ctx, t, o) { const free = t > 0.35; kid(ctx, o, 1.75, { expr: free ? 'happy' : 'scream', tilt: free ? -0.3 : 0.6 }, free ? Math.max(0, 1 - (t - 0.35) / 0.8) : 1, -90, 30, free ? 'down' : 'throat');
+    const k = Math.min(1, t / 0.75), X = -40 + k * 640, Y = 140 - Math.sin(k * 2.2) * 330; if (k < 1) { ctx.save(); ctx.translate(X, Y); ctx.rotate(t * 11); ctx.beginPath(); ctx.moveTo(-58, -20); ctx.quadraticCurveTo(-20, -62, 44, -36); ctx.quadraticCurveTo(72, 10, 28, 44); ctx.quadraticCurveTo(-30, 52, -58, -20); ctx.fillStyle = rad(ctx, -10, -10, 70, '#f7dca4', '#c98f4a'); ctx.fill(); ink(ctx, 6); ctx.fillStyle = 'rgba(120,70,30,0.6)'; for (const [a, b] of [[-20, -10], [16, -18], [8, 18]]) { ctx.beginPath(); ctx.arc(a, b, 8, 0, 7); ctx.fill(); } ctx.restore(); }
+    if (t < 0.5) for (let i = 0; i < 9; i++) { const q = Math.min(1, t / 0.5), a = -0.9 + i * 0.16; ctx.globalAlpha = 1 - q; ctx.fillStyle = '#dff3ff'; ctx.beginPath(); ctx.arc(-40 + Math.cos(a) * q * 420, 130 + Math.sin(a) * q * 420, 9, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; },
 };
+
+// ---- helpers for the people close-ups: u = px per body unit (a person is 1000 units tall) ----
+const mix = (a, b, k) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.substr(i, 2), 16) * (1 - k) + parseInt(b.substr(i, 2), 16) * k).toString(16).padStart(2, '0')).join('');
+const flushed = (o, k = 1) => { const c = o.cast('c_chhotu'); return { ...c, skin: mix(c.skin, '#de3428', 0.5 * k) }; };
+function person(ctx, o, id, x, y, u, po, ch) { const c = ch || o.cast(id); drawRealCharacter(ctx, c, pose({ t: o.t, view: 'three', ...po }), { x, y, height: (u * 1000) / ((c.height || 1) * (c.age === 'child' ? 0.74 : 1)), shadow: false }); }
+function kid(ctx, o, u, po, red, x, y, arm = 'throat') { person(ctx, o, 'c_chhotu', x, y + 922 * u, u, { arm, ...po }, flushed(o, red)); return { x: x + 22 * u, y: y + 101 * u }; } // face centre at (x, y); returns the mouth
+function burst(ctx, x, y, k = 1) { ctx.save(); ctx.translate(x, y); ctx.strokeStyle = '#fff4b8'; ctx.lineWidth = 11; ctx.lineCap = 'round'; for (let i = 0; i < 9; i++) { const a = i * 0.698; ctx.beginPath(); ctx.moveTo(Math.cos(a) * 72 * k, Math.sin(a) * 72 * k); ctx.lineTo(Math.cos(a) * 122 * k, Math.sin(a) * 122 * k); ctx.stroke(); } ctx.restore(); }
+function count(ctx, n, x, y) { ctx.save(); ctx.translate(x, y); ctx.beginPath(); ctx.arc(0, 0, 92, 0, 7); ctx.fillStyle = '#2bb673'; ctx.fill(); ink(ctx, 9); ctx.font = '900 130px "Baloo 2", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 16; ctx.strokeStyle = '#000'; ctx.lineJoin = 'round'; ctx.strokeText(n, 0, 10); ctx.fillStyle = '#fff'; ctx.fillText(n, 0, 10); ctx.restore(); }

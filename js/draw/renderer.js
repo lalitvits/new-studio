@@ -229,7 +229,7 @@ function drawMacro(ctx, p, entry, lt, t, S) {
   const kind = s.prop.kind !== 'none' ? s.prop.kind : 'phone';
   const G = { thali: [-330, -60, 700], bucket: [-260, -80, 700], gasknob: null, cloth: null, phone: [-205, 60, 760], battery: [-430, -120, 760], lock: [-300, 20, 620], buckle: [-150, 300, 700], hammer: [-75, 170, 760],
     sack: [-320, -60, 700], paper: [-300, -100, 760], key: [-180, -20, 600], cup: [-240, -60, 700], vent: null }[kind] ?? [-205, 60, 760];
-  if (REAL_MACROS[kind]) { REAL_MACROS[kind](ctx, Math.max(0, lt)); return; }
+  if (REAL_MACROS[kind]) { REAL_MACROS[kind](ctx, Math.max(0, lt), { cast: (id) => p.characters.find((c) => c.id === id), t }); return; }
   if (!G || s.prop.noHand) { drawProp(ctx, kind, { size: kind === 'sign' ? 520 : 760, text: s.prop.text, t: ['cornerhit', 'laminated', 'gasknob', 'engine', 'spill', 'oilwater', 'spark', 'regulator', 'liftdisplay', 'doorgap', 'timer5', 'waterplug', 'gapfall', 'shaftroof', 'glass', 'fingermouth', 'heimlich', 'chaispill', 'toothpaste', 'tapwater', 'icerub'].includes(kind) ? lt : t, ink, lw: 9 }); return; }
   // arm from the bottom: one jointed drawing (forearm + cuff over the wrist), fist closes over the prop
   ctx.lineCap = 'round';
@@ -709,12 +709,13 @@ export function drawHud(ctx, p, t, minimal = false) {
   const m = meterAt(p, t);
   if (hud.meter && t >= hud.meter.keys[0][0]) {
     const label = `${hud.meter.label} ${Math.round(m / 5) * 5}%`;
-    const pulse = m > 60 ? 1 + 0.05 * Math.sin(t * 10) : 1;
+    const bad = hud.meter.good ? m <= 30 : m > 60, fine = hud.meter.good && m > 60; // good: a full meter is good news (oxygen)
+    const pulse = bad ? 1 + 0.05 * Math.sin(t * 10) : 1;
     ctx.save(); ctx.translate(1040, 110); ctx.scale(pulse, pulse);
-    pill(ctx, 0, 0, label, { size: 42, align: 'right', bg: m > 60 ? 'rgba(214,40,57,0.92)' : 'rgba(15,12,30,0.8)' });
+    pill(ctx, 0, 0, label, { size: 42, align: 'right', bg: bad ? 'rgba(214,40,57,0.92)' : fine ? 'rgba(43,182,115,0.95)' : 'rgba(15,12,30,0.8)' });
     ctx.restore();
     ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.fillRect(700, 160, 340, 14);
-    ctx.fillStyle = m > 60 ? '#ff4d4d' : '#ced4da'; ctx.fillRect(700, 160, 340 * m / 100, 14);
+    ctx.fillStyle = bad ? '#ff4d4d' : fine ? '#7ee08a' : '#ced4da'; ctx.fillRect(700, 160, 340 * m / 100, 14);
   }
   (hud.options || []).forEach((o, i) => {
     if (t < o.at) return;
