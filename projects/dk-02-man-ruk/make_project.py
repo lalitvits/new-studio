@@ -111,7 +111,7 @@ P["voice"]["audioDuration"] = total
 P["name"] = "dharma.katha #2 · मन को कैसे रोकें"
 P["series"] = dict(CAST["series"], grade=CALM_G)
 P["characters"] = CAST["characters"]
-P["script"].update(title="dharma.katha #2 · मन को कैसे रोकें", limit=40, wps=2.4,
+P["script"].update(title="dharma.katha #2 · मन को कैसे रोकें", limit=62, wps=2.4,
     frame0="Arjun in a storm of glowing wind, grabbing at the gusts with bare hands, exhausted and frustrated. Problem: the restless mind cannot be caught.",
     feeling="relief",
     hookText="",
