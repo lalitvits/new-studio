@@ -176,7 +176,8 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     ctx.save();
     if (sc.y && !inFg) { const cy = sc.clipY ?? -210; ctx.beginPath(); ctx.rect(x - 900, -4000, 1800, 4000 + cy); ctx.clip(); } // seated in the car: nothing below the sill
     if (inFg) { ctx.translate((opts.cam?.cx || 0) * 1.45 - 330, 560); ctx.scale(1.6, 1.6); }
-    const r = drawCharacter(ctx, ch, po, { x: inFg ? 0 : x, y: inFg ? 0 : charY(sc, lt), height: CHAR_H, ink: p0.ink, outline: p0.outline, shadow: !sc.y });
+    const dOpts = { x: inFg ? 0 : x, y: inFg ? 0 : charY(sc, lt), height: CHAR_H, ink: p0.ink, outline: p0.outline, shadow: !sc.y };
+    const r = p.series.look === 'rich' && !inFg ? richChar(ctx, (c2) => drawCharacter(c2, ch, po, dOpts), x, dOpts.y) : drawCharacter(ctx, ch, po, dOpts);
     if (sc.soot && !inFg) { // after a blast: soot smudges on the face, frizzled smoking hair
       const hx2 = x, hy2 = r.headY, hr = r.headR;
       ctx.save(); ctx.fillStyle = 'rgba(40,35,35,0.55)';
@@ -327,10 +328,71 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
     }
     ctx.globalAlpha = 1;
   }
+  if (p.series.look === 'rich') richLight(ctx, S, t, s.place);
   // vignette
   ctx.save(); ctx.setTransform(S, 0, 0, S, 0, 0);
   const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.75);
   g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(15,5,30,0.38)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+
+
+// ---------- "rich" look: soft volume shading on characters + a lighting pass over the room ----------
+let charLayer = null;
+function richChar(ctx, draw, x, y) {
+  const cw = ctx.canvas.width, chh = ctx.canvas.height;
+  if (!charLayer) charLayer = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(cw, chh) : Object.assign(document.createElement('canvas'), { width: cw, height: chh });
+  if (charLayer.width !== cw || charLayer.height !== chh) { charLayer.width = cw; charLayer.height = chh; }
+  const L = charLayer.getContext('2d');
+  L.setTransform(1, 0, 0, 1, 0, 0); L.globalCompositeOperation = 'source-over'; L.globalAlpha = 1; L.clearRect(0, 0, cw, chh);
+  L.setTransform(ctx.getTransform());
+  const r = draw(L);
+  L.globalCompositeOperation = 'source-atop';
+  const hh = CHAR_H;
+  let g = L.createLinearGradient(x - hh * 0.26, 0, x + hh * 0.26, 0);            // key light from the upper left
+  g.addColorStop(0, 'rgba(255,236,200,0.20)'); g.addColorStop(0.42, 'rgba(255,236,200,0)'); g.addColorStop(0.62, 'rgba(40,14,70,0.10)'); g.addColorStop(1, 'rgba(30,10,60,0.34)');
+  L.fillStyle = g; L.fillRect(x - hh, y - hh * 1.4, hh * 2, hh * 1.5);
+  g = L.createLinearGradient(0, y - hh * 0.55, 0, y);                            // floor bounce: darker toward the feet
+  g.addColorStop(0, 'rgba(20,8,40,0)'); g.addColorStop(1, 'rgba(20,8,40,0.26)');
+  L.fillStyle = g; L.fillRect(x - hh, y - hh * 0.55, hh * 2, hh * 0.56);
+  if (r && r.headR) {                                                             // soft cheek / forehead light on the face
+    g = L.createRadialGradient(x - r.headR * 0.3, r.headY - r.headR * 0.3, r.headR * 0.1, x, r.headY, r.headR * 1.25);
+    g.addColorStop(0, 'rgba(255,225,190,0.24)'); g.addColorStop(1, 'rgba(255,225,190,0)');
+    L.fillStyle = g; L.fillRect(x - r.headR * 2, r.headY - r.headR * 2, r.headR * 4, r.headR * 4);
+    g = L.createRadialGradient(x, r.headY + r.headR * 0.9, r.headR * 0.3, x, r.headY + r.headR * 0.9, r.headR * 1.1); // neck sits in the head's shadow
+    g.addColorStop(0, 'rgba(60,20,30,0.20)'); g.addColorStop(1, 'rgba(60,20,30,0)');
+    L.fillStyle = g; L.fillRect(x - r.headR * 2, r.headY, r.headR * 4, r.headR * 2);
+  }
+  L.globalCompositeOperation = 'source-over';
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(charLayer, 0, 0); ctx.restore();
+  return r;
+}
+
+function richLight(ctx, S, t, place) {
+  if (['product', 'mascot'].includes(place)) return;
+  ctx.save(); ctx.setTransform(S, 0, 0, S, 0, 0);
+  ctx.globalCompositeOperation = 'soft-light';                                    // warm top, cool bottom colour grade
+  let g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, 'rgba(255,190,110,0.30)'); g.addColorStop(0.55, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(70,60,140,0.32)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'screen';                                        // god-rays from the window, drifting slowly
+  for (let k = 0; k < 3; k++) {
+    const x0 = 80 + k * 260 + Math.sin(t * 0.25 + k) * 30, w0 = 90 + k * 25;
+    g = ctx.createLinearGradient(x0, 0, x0 + 500, H * 0.9);
+    g.addColorStop(0, `rgba(255,226,170,${0.17 - k * 0.04})`); g.addColorStop(1, 'rgba(255,226,170,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x0, -20); ctx.lineTo(x0 + w0, -20); ctx.lineTo(x0 + w0 + 620, H * 0.95); ctx.lineTo(x0 + 330, H * 0.95); ctx.closePath(); ctx.fill();
+  }
+  ctx.globalCompositeOperation = 'source-over';                                   // floating dust that catches the light
+  for (let i = 0; i < 46; i++) {
+    const px = (hash(i * 3 + 1) * W + Math.sin(t * 0.4 + i) * 22 + t * (4 + hash(i) * 6)) % W;
+    const py = (hash(i * 5 + 2) * H - t * (6 + hash(i + 9) * 10) + H * 4) % H;
+    ctx.globalAlpha = 0.18 + 0.32 * Math.abs(Math.sin(t * 0.9 + i * 1.7));
+    ctx.fillStyle = '#fff4d8'; ctx.beginPath(); ctx.arc(px, py, 1.6 + hash(i + 4) * 3, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  g = ctx.createRadialGradient(W / 2, H * 0.48, H * 0.3, W / 2, H * 0.5, H * 0.78);  // deeper vignette
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(25,8,45,0.36)');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   ctx.restore();
 }
