@@ -1,0 +1,2806 @@
+{
+ "id": "p_dk03",
+ "name": "dharma.katha #3 · मैं ही पीछे हूँ?",
+ "script": {
+  "title": "dharma.katha #3 · मैं ही पीछे हूँ?",
+  "limit": 62,
+  "wps": 2.4,
+  "lines": [
+   {
+    "speaker": "SUTRADHAR",
+    "text": "रात के दो बजे। नेहा की नींद गायब।",
+    "voiceText": "रात के दो बजे। नेहा की नींद गायब।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "फ़ोन में सबकी तरक्की… नौकरी, शादी, फ़ोटो।",
+    "voiceText": "फ़ोन में सबकी तरक्की… नौकरी, शादी, फ़ोटो।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "और उसे लगा: बस मैं ही पीछे हूँ।",
+    "voiceText": "और उसे लगा: बस मैं ही पीछे हूँ।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "तभी माँ आईं।",
+    "voiceText": "तभी माँ आईं।",
+    "punch": false,
+    "beatAfter": 0.25,
+    "gap": ""
+   },
+   {
+    "speaker": "MAA",
+    "text": "अभी तक जाग रही है? सो जा, बेटा।",
+    "voiceText": "अभी तक जाग रही है? सो जा, बेटा।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NEHA",
+    "text": "माँ, मैं किसी लायक नहीं।",
+    "voiceText": "माँ, मैं किसी लायक नहीं।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "MAA",
+    "text": "अगर यही बात तेरी सहेली कहती, तो?",
+    "voiceText": "अगर यही बात तेरी सहेली कहती, तो?",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "MAA",
+    "text": "तू उसे डाँटती? या गले लगाती?",
+    "voiceText": "तू उसे डाँटती? या गले लगाती?",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "नेहा चुप हो गई… फिर मुस्कुराई।",
+    "voiceText": "नेहा चुप हो गई… फिर मुस्कुराई।",
+    "punch": false,
+    "beatAfter": 0.5,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "गीता कहती है: खुद को खुद ही ऊपर उठाओ, गिराओ मत।",
+    "voiceText": "गीता कहती है: खुद को खुद ही ऊपर उठाओ, गिराओ मत।",
+    "punch": false,
+    "beatAfter": 0.5,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "आज रात खुद से वैसे बात करो, जैसे अपने दोस्त से करते हो।",
+    "voiceText": "आज रात खुद से वैसे बात करो, जैसे अपने दोस्त से करते हो।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "ऐसी कहानियाँ रोज़? फ़ॉलो करो! कमेंट में लिखो: जय श्री कृष्ण!",
+    "voiceText": "ऐसी कहानियाँ रोज़? फ़ॉलो करो! कमेंट में लिखो: जय श्री कृष्ण!",
+    "punch": false,
+    "beatAfter": 0.3,
+    "gap": ""
+   }
+  ],
+  "frame0": "Neha, 22, awake in bed at 2 a.m., the blue phone glow on a sad face. Problem: comparing herself with everyone online.",
+  "feeling": "relief",
+  "hookText": "",
+  "ending": "Neha smiles, dawn, the phone now says 'तू काफ़ी है'; verse card Gita 6.5.",
+  "drift": "Approved script (12 lines, ~95 words). An imagined story (काल्पनिक कथा); only the verse is from the Gita. Narrator quotes 'गीता कहती है' with the meaning of 6.5."
+ },
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.26,
+    "end": 0.626
+   },
+   {
+    "t": 0.645,
+    "end": 0.92
+   },
+   {
+    "t": 0.934,
+    "end": 1.209
+   },
+   {
+    "t": 1.223,
+    "end": 1.589
+   },
+   {
+    "t": 1.609,
+    "end": 1.975
+   },
+   {
+    "t": 1.994,
+    "end": 2.269
+   },
+   {
+    "t": 2.283,
+    "end": 2.649
+   },
+   {
+    "t": 2.668,
+    "end": 3.126
+   },
+   {
+    "t": 3.39,
+    "end": 3.58
+   },
+   {
+    "t": 3.59,
+    "end": 3.732
+   },
+   {
+    "t": 3.74,
+    "end": 3.978
+   },
+   {
+    "t": 3.99,
+    "end": 4.275
+   },
+   {
+    "t": 4.29,
+    "end": 4.527
+   },
+   {
+    "t": 4.67,
+    "end": 4.784
+   },
+   {
+    "t": 5.11,
+    "end": 6.782
+   },
+   {
+    "t": 7.119,
+    "end": 7.296
+   },
+   {
+    "t": 7.306,
+    "end": 7.483
+   },
+   {
+    "t": 7.492,
+    "end": 7.67
+   },
+   {
+    "t": 7.989,
+    "end": 8.237
+   },
+   {
+    "t": 8.25,
+    "end": 8.436
+   },
+   {
+    "t": 8.446,
+    "end": 8.632
+   },
+   {
+    "t": 8.642,
+    "end": 8.89
+   },
+   {
+    "t": 8.903,
+    "end": 9.089
+   },
+   {
+    "t": 9.339,
+    "end": 9.66
+   },
+   {
+    "t": 9.677,
+    "end": 9.918
+   },
+   {
+    "t": 9.931,
+    "end": 10.252
+   },
+   {
+    "t": 10.744,
+    "end": 11.077
+   },
+   {
+    "t": 11.095,
+    "end": 11.429
+   },
+   {
+    "t": 11.446,
+    "end": 11.78
+   },
+   {
+    "t": 11.798,
+    "end": 12.131
+   },
+   {
+    "t": 12.149,
+    "end": 12.399
+   },
+   {
+    "t": 12.412,
+    "end": 12.663
+   },
+   {
+    "t": 12.676,
+    "end": 12.926
+   },
+   {
+    "t": 12.939,
+    "end": 13.273
+   },
+   {
+    "t": 13.531,
+    "end": 13.854
+   },
+   {
+    "t": 14.211,
+    "end": 14.449
+   },
+   {
+    "t": 14.462,
+    "end": 14.78
+   },
+   {
+    "t": 14.797,
+    "end": 15.195
+   },
+   {
+    "t": 15.216,
+    "end": 15.534
+   },
+   {
+    "t": 15.798,
+    "end": 16.15
+   },
+   {
+    "t": 16.169,
+    "end": 16.45
+   },
+   {
+    "t": 16.465,
+    "end": 16.747
+   },
+   {
+    "t": 16.761,
+    "end": 17.043
+   },
+   {
+    "t": 17.058,
+    "end": 17.41
+   },
+   {
+    "t": 17.428,
+    "end": 17.78
+   },
+   {
+    "t": 18.128,
+    "end": 18.29
+   },
+   {
+    "t": 18.537,
+    "end": 18.572
+   },
+   {
+    "t": 18.574,
+    "end": 18.622
+   },
+   {
+    "t": 18.624,
+    "end": 18.684
+   },
+   {
+    "t": 19.007,
+    "end": 19.211
+   },
+   {
+    "t": 19.222,
+    "end": 19.494
+   },
+   {
+    "t": 19.508,
+    "end": 19.849
+   },
+   {
+    "t": 20.116,
+    "end": 20.567
+   },
+   {
+    "t": 20.591,
+    "end": 21.043
+   },
+   {
+    "t": 21.067,
+    "end": 21.405
+   },
+   {
+    "t": 21.423,
+    "end": 21.875
+   },
+   {
+    "t": 21.898,
+    "end": 22.35
+   },
+   {
+    "t": 22.374,
+    "end": 23.164
+   },
+   {
+    "t": 23.954,
+    "end": 24.21
+   },
+   {
+    "t": 24.224,
+    "end": 24.545
+   },
+   {
+    "t": 24.561,
+    "end": 24.754
+   },
+   {
+    "t": 25.174,
+    "end": 25.405
+   },
+   {
+    "t": 25.417,
+    "end": 25.591
+   },
+   {
+    "t": 25.6,
+    "end": 25.831
+   },
+   {
+    "t": 25.843,
+    "end": 26.016
+   },
+   {
+    "t": 26.026,
+    "end": 26.315
+   },
+   {
+    "t": 26.33,
+    "end": 26.619
+   },
+   {
+    "t": 26.944,
+    "end": 27.229
+   },
+   {
+    "t": 27.244,
+    "end": 27.472
+   },
+   {
+    "t": 28.374,
+    "end": 28.675
+   },
+   {
+    "t": 28.691,
+    "end": 28.992
+   },
+   {
+    "t": 29.008,
+    "end": 29.309
+   },
+   {
+    "t": 29.325,
+    "end": 29.551
+   },
+   {
+    "t": 29.563,
+    "end": 29.864
+   },
+   {
+    "t": 29.88,
+    "end": 30.181
+   },
+   {
+    "t": 30.197,
+    "end": 30.498
+   },
+   {
+    "t": 30.844,
+    "end": 31.081
+   },
+   {
+    "t": 31.094,
+    "end": 31.39
+   },
+   {
+    "t": 31.406,
+    "end": 31.702
+   },
+   {
+    "t": 31.718,
+    "end": 31.895
+   },
+   {
+    "t": 31.905,
+    "end": 32.201
+   },
+   {
+    "t": 32.217,
+    "end": 32.395
+   },
+   {
+    "t": 32.648,
+    "end": 32.925
+   },
+   {
+    "t": 32.94,
+    "end": 33.355
+   },
+   {
+    "t": 33.377,
+    "end": 33.654
+   },
+   {
+    "t": 33.988,
+    "end": 34.169
+   },
+   {
+    "t": 34.178,
+    "end": 34.359
+   },
+   {
+    "t": 34.688,
+    "end": 34.966
+   },
+   {
+    "t": 34.98,
+    "end": 35.146
+   },
+   {
+    "t": 35.155,
+    "end": 35.377
+   },
+   {
+    "t": 35.708,
+    "end": 35.963
+   },
+   {
+    "t": 35.976,
+    "end": 36.23
+   },
+   {
+    "t": 36.244,
+    "end": 36.562
+   }
+  ],
+  "heard": [
+   {
+    "w": "रात",
+    "start": 0.26,
+    "end": 0.626
+   },
+   {
+    "w": "के",
+    "start": 0.645,
+    "end": 0.92
+   },
+   {
+    "w": "दो",
+    "start": 0.934,
+    "end": 1.209
+   },
+   {
+    "w": "बजे।",
+    "start": 1.223,
+    "end": 1.589
+   },
+   {
+    "w": "नेहा",
+    "start": 1.609,
+    "end": 1.975
+   },
+   {
+    "w": "की",
+    "start": 1.994,
+    "end": 2.269
+   },
+   {
+    "w": "नींद",
+    "start": 2.283,
+    "end": 2.649
+   },
+   {
+    "w": "गायब।",
+    "start": 2.668,
+    "end": 3.126
+   },
+   {
+    "w": "फ़ोन",
+    "start": 3.39,
+    "end": 3.58
+   },
+   {
+    "w": "में",
+    "start": 3.59,
+    "end": 3.732
+   },
+   {
+    "w": "सबकी",
+    "start": 3.74,
+    "end": 3.978
+   },
+   {
+    "w": "तरक्की…",
+    "start": 3.99,
+    "end": 4.275
+   },
+   {
+    "w": "नौकरी",
+    "start": 4.29,
+    "end": 4.527
+   },
+   {
+    "w": "शादी",
+    "start": 4.67,
+    "end": 4.784
+   },
+   {
+    "w": "फ़ोटो।",
+    "start": 5.11,
+    "end": 6.782
+   },
+   {
+    "w": "और",
+    "start": 7.119,
+    "end": 7.296
+   },
+   {
+    "w": "उसे",
+    "start": 7.306,
+    "end": 7.483
+   },
+   {
+    "w": "लगा",
+    "start": 7.492,
+    "end": 7.67
+   },
+   {
+    "w": "बस",
+    "start": 7.989,
+    "end": 8.237
+   },
+   {
+    "w": "मैं",
+    "start": 8.25,
+    "end": 8.436
+   },
+   {
+    "w": "ही",
+    "start": 8.446,
+    "end": 8.632
+   },
+   {
+    "w": "पीछे",
+    "start": 8.642,
+    "end": 8.89
+   },
+   {
+    "w": "हूँ।",
+    "start": 8.903,
+    "end": 9.089
+   },
+   {
+    "w": "तभी",
+    "start": 9.339,
+    "end": 9.66
+   },
+   {
+    "w": "माँ",
+    "start": 9.677,
+    "end": 9.918
+   },
+   {
+    "w": "आईं।",
+    "start": 9.931,
+    "end": 10.252
+   },
+   {
+    "w": "अभी",
+    "start": 10.744,
+    "end": 11.077
+   },
+   {
+    "w": "तक",
+    "start": 11.095,
+    "end": 11.429
+   },
+   {
+    "w": "जाग",
+    "start": 11.446,
+    "end": 11.78
+   },
+   {
+    "w": "रही",
+    "start": 11.798,
+    "end": 12.131
+   },
+   {
+    "w": "है",
+    "start": 12.149,
+    "end": 12.399
+   },
+   {
+    "w": "सो",
+    "start": 12.412,
+    "end": 12.663
+   },
+   {
+    "w": "जा",
+    "start": 12.676,
+    "end": 12.926
+   },
+   {
+    "w": "बेटा।",
+    "start": 12.939,
+    "end": 13.273
+   },
+   {
+    "w": "माँ",
+    "start": 13.531,
+    "end": 13.854
+   },
+   {
+    "w": "मैं",
+    "start": 14.211,
+    "end": 14.449
+   },
+   {
+    "w": "किसी",
+    "start": 14.462,
+    "end": 14.78
+   },
+   {
+    "w": "लायक",
+    "start": 14.797,
+    "end": 15.195
+   },
+   {
+    "w": "नहीं।",
+    "start": 15.216,
+    "end": 15.534
+   },
+   {
+    "w": "अगर",
+    "start": 15.798,
+    "end": 16.15
+   },
+   {
+    "w": "यही",
+    "start": 16.169,
+    "end": 16.45
+   },
+   {
+    "w": "बात",
+    "start": 16.465,
+    "end": 16.747
+   },
+   {
+    "w": "तेरी",
+    "start": 16.761,
+    "end": 17.043
+   },
+   {
+    "w": "सहेली",
+    "start": 17.058,
+    "end": 17.41
+   },
+   {
+    "w": "कहती",
+    "start": 17.428,
+    "end": 17.78
+   },
+   {
+    "w": "तो",
+    "start": 18.128,
+    "end": 18.29
+   },
+   {
+    "w": "तू",
+    "start": 18.537,
+    "end": 18.572
+   },
+   {
+    "w": "उसे",
+    "start": 18.574,
+    "end": 18.622
+   },
+   {
+    "w": "डाँटती",
+    "start": 18.624,
+    "end": 18.684
+   },
+   {
+    "w": "या",
+    "start": 19.007,
+    "end": 19.211
+   },
+   {
+    "w": "गले",
+    "start": 19.222,
+    "end": 19.494
+   },
+   {
+    "w": "लगाती",
+    "start": 19.508,
+    "end": 19.849
+   },
+   {
+    "w": "नेहा",
+    "start": 20.116,
+    "end": 20.567
+   },
+   {
+    "w": "चुप",
+    "start": 20.591,
+    "end": 21.043
+   },
+   {
+    "w": "हो",
+    "start": 21.067,
+    "end": 21.405
+   },
+   {
+    "w": "गई…",
+    "start": 21.423,
+    "end": 21.875
+   },
+   {
+    "w": "फिर",
+    "start": 21.898,
+    "end": 22.35
+   },
+   {
+    "w": "मुस्कुराई।",
+    "start": 22.374,
+    "end": 23.164
+   },
+   {
+    "w": "गीता",
+    "start": 23.954,
+    "end": 24.21
+   },
+   {
+    "w": "कहती",
+    "start": 24.224,
+    "end": 24.545
+   },
+   {
+    "w": "है",
+    "start": 24.561,
+    "end": 24.754
+   },
+   {
+    "w": "खुद",
+    "start": 25.174,
+    "end": 25.405
+   },
+   {
+    "w": "को",
+    "start": 25.417,
+    "end": 25.591
+   },
+   {
+    "w": "खुद",
+    "start": 25.6,
+    "end": 25.831
+   },
+   {
+    "w": "ही",
+    "start": 25.843,
+    "end": 26.016
+   },
+   {
+    "w": "ऊपर",
+    "start": 26.026,
+    "end": 26.315
+   },
+   {
+    "w": "उठाओ",
+    "start": 26.33,
+    "end": 26.619
+   },
+   {
+    "w": "गिराओ",
+    "start": 26.944,
+    "end": 27.229
+   },
+   {
+    "w": "मत।",
+    "start": 27.244,
+    "end": 27.472
+   },
+   {
+    "w": "आज",
+    "start": 28.374,
+    "end": 28.675
+   },
+   {
+    "w": "रात",
+    "start": 28.691,
+    "end": 28.992
+   },
+   {
+    "w": "खुद",
+    "start": 29.008,
+    "end": 29.309
+   },
+   {
+    "w": "से",
+    "start": 29.325,
+    "end": 29.551
+   },
+   {
+    "w": "वैसे",
+    "start": 29.563,
+    "end": 29.864
+   },
+   {
+    "w": "बात",
+    "start": 29.88,
+    "end": 30.181
+   },
+   {
+    "w": "करो",
+    "start": 30.197,
+    "end": 30.498
+   },
+   {
+    "w": "जैसे",
+    "start": 30.844,
+    "end": 31.081
+   },
+   {
+    "w": "अपने",
+    "start": 31.094,
+    "end": 31.39
+   },
+   {
+    "w": "दोस्त",
+    "start": 31.406,
+    "end": 31.702
+   },
+   {
+    "w": "से",
+    "start": 31.718,
+    "end": 31.895
+   },
+   {
+    "w": "करते",
+    "start": 31.905,
+    "end": 32.201
+   },
+   {
+    "w": "हो।",
+    "start": 32.217,
+    "end": 32.395
+   },
+   {
+    "w": "ऐसी",
+    "start": 32.648,
+    "end": 32.925
+   },
+   {
+    "w": "कहानियाँ",
+    "start": 32.94,
+    "end": 33.355
+   },
+   {
+    "w": "रोज़",
+    "start": 33.377,
+    "end": 33.654
+   },
+   {
+    "w": "फ़ॉलो",
+    "start": 33.988,
+    "end": 34.169
+   },
+   {
+    "w": "करो",
+    "start": 34.178,
+    "end": 34.359
+   },
+   {
+    "w": "कमेंट",
+    "start": 34.688,
+    "end": 34.966
+   },
+   {
+    "w": "में",
+    "start": 34.98,
+    "end": 35.146
+   },
+   {
+    "w": "लिखो",
+    "start": 35.155,
+    "end": 35.377
+   },
+   {
+    "w": "जय",
+    "start": 35.708,
+    "end": 35.963
+   },
+   {
+    "w": "श्री",
+    "start": 35.976,
+    "end": 36.23
+   },
+   {
+    "w": "कृष्ण",
+    "start": 36.244,
+    "end": 36.562
+   }
+  ],
+  "audioName": "dk-03-main-peeche.wav",
+  "offset": 0,
+  "geminiVoices": {
+   "SUTRADHAR": [
+    "Charon",
+    ""
+   ],
+   "NEHA": [
+    "Sulafat",
+    ""
+   ],
+   "MAA": [
+    "Sulafat",
+    ""
+   ]
+  },
+  "batch": {
+   "speakers": {
+    "A": {
+     "name": "Sutradhar",
+     "voice": "Charon"
+    },
+    "B": {
+     "name": "Women",
+     "voice": "Sulafat"
+    }
+   },
+   "cast": {
+    "SUTRADHAR": {
+     "speaker": "A",
+     "pitch": 0,
+     "tempo": 1.1
+    },
+    "NEHA": {
+     "speaker": "B",
+     "pitch": 2,
+     "tempo": 1.05
+    },
+    "MAA": {
+     "speaker": "B",
+     "pitch": -1,
+     "tempo": 1.06
+    }
+   },
+   "style": "Direction: Sutradhar is a deep, warm, grown-up storyteller, calm and intimate, like telling a true story to a friend at night: quiet and heavy at the start (it is 2 a.m., Neha is low), then gentle and hopeful for the turn, warm and clear for the Gita line and the lesson, and friendly and inviting at the end. Neha is a tired young woman, small and honest, nearly in tears. Maa is a loving mother in her fifties: soft, a little teasing, very kind, never scolding; she pauses a beat before 'तो?' and before 'या गले लगाती?'. Natural everyday Hindi, expressive intonation, short natural pauses between lines. Say each line only once."
+  },
+  "engine": "gemini-batch:1-request",
+  "audioDuration": 42.31
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_neha",
+     "x": -0.12,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "sad",
+     "arm": "phone",
+     "held": "phone",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "2 a.m., Neha awake, sad, on her phone",
+   "visual": "raat do baje",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#6f95ff",
+    "cool": "#070b24",
+    "coolAmt": 0.5,
+    "warmAmt": 0.55,
+    "bloom": 0.22,
+    "shafts": 0.0,
+    "dust": 10,
+    "vignette": 0.55
+   },
+   "path": [
+    {
+     "x": -62,
+     "y": -560,
+     "z": 2.3
+    },
+    {
+     "at": 0.1,
+     "z": 2.6,
+     "dur": 1.509
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 0,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "wide",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_neha",
+     "x": -0.12,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "weary",
+     "arm": "type",
+     "held": "phone",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the dark room, clock 2:00",
+   "visual": "neend gayab",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#6f95ff",
+    "cool": "#070b24",
+    "coolAmt": 0.5,
+    "warmAmt": 0.55,
+    "bloom": 0.22,
+    "shafts": 0.0,
+    "dust": 10,
+    "vignette": 0.55
+   },
+   "path": [
+    {
+     "x": -22,
+     "y": -520,
+     "z": 1.55
+    },
+    {
+     "at": 0.2,
+     "x": -22,
+     "y": -470,
+     "z": 1.0,
+     "dur": 1.5810000000000002
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 1,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "phone",
+    "text": "उसकी नई नौकरी",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "phone feed: a friend's new job",
+   "visual": "phone feed",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#6f95ff",
+    "cool": "#070b24",
+    "coolAmt": 0.5,
+    "warmAmt": 0.55,
+    "bloom": 0.22,
+    "shafts": 0.0,
+    "dust": 10,
+    "vignette": 0.55
+   },
+   "wipe": "whip"
+  },
+  {
+   "id": "s4",
+   "trigger": {
+    "line": 1,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "phone",
+    "text": "उसकी शादी, उसकी फ़ोटो",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "phone feed: wedding photos",
+   "visual": "phone feed 2",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#6f95ff",
+    "cool": "#070b24",
+    "coolAmt": 0.5,
+    "warmAmt": 0.55,
+    "bloom": 0.22,
+    "shafts": 0.0,
+    "dust": 10,
+    "vignette": 0.55
+   }
+  },
+  {
+   "id": "s5",
+   "trigger": {
+    "line": 2,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_neha",
+     "x": -0.12,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "sad",
+     "arm": "phone",
+     "held": "phone",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "everyone is ahead",
+   "visual": "main hi peeche",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#6f95ff",
+    "cool": "#070b24",
+    "coolAmt": 0.5,
+    "warmAmt": 0.55,
+    "bloom": 0.22,
+    "shafts": 0.0,
+    "dust": 10,
+    "vignette": 0.55
+   },
+   "thoughts": true,
+   "thoughtX": -62,
+   "thoughtY": -250,
+   "thoughtS": 0.5,
+   "path": [
+    {
+     "x": -62,
+     "y": -560,
+     "z": 2.4
+    },
+    {
+     "at": 0.1,
+     "z": 2.75,
+     "dur": 0.8700000000000001
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "trigger": {
+    "line": 2,
+    "word": 3
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_neha",
+     "x": -0.12,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "weary",
+     "arm": "head",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "only I am behind",
+   "visual": "bas main hi",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#6f95ff",
+    "cool": "#070b24",
+    "coolAmt": 0.5,
+    "warmAmt": 0.55,
+    "bloom": 0.22,
+    "shafts": 0.0,
+    "dust": 10,
+    "vignette": 0.55
+   },
+   "thoughts": true,
+   "thoughtX": -62,
+   "thoughtY": -300,
+   "thoughtS": 0.6,
+   "path": [
+    {
+     "x": -42,
+     "y": -450,
+     "z": 1.55
+    },
+    {
+     "at": 0.2,
+     "x": -32,
+     "y": -450,
+     "z": 1.75,
+     "dur": 1.3500000000000005
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "trigger": {
+    "line": 3,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "wide",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_neha",
+     "x": -0.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "weary",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_maa",
+     "x": 1.2,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the door opens, Maa",
+   "visual": "maa aayin",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "wipe": "whip",
+   "grade": {
+    "warm": "#6f95ff",
+    "cool": "#070b24",
+    "coolAmt": 0.5,
+    "warmAmt": 0.55,
+    "bloom": 0.22,
+    "shafts": 0.0,
+    "dust": 10,
+    "vignette": 0.55
+   },
+   "doorAnim": {
+    "from": 0.1,
+    "dur": 0.9
+   },
+   "phoneOff": true,
+   "path": [
+    {
+     "x": 250,
+     "y": -470,
+     "z": 1.0
+    },
+    {
+     "at": 0.2,
+     "x": 280,
+     "y": -480,
+     "z": 1.15,
+     "dur": 1.4049999999999994
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "trigger": {
+    "line": 4,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_maa",
+     "x": 0.9,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "ab tak jaag rahi hai?",
+   "visual": "maa",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb25a",
+    "cool": "#10173a",
+    "coolAmt": 0.4,
+    "warmAmt": 0.8,
+    "bloom": 0.26,
+    "shafts": 0.04,
+    "dust": 24,
+    "vignette": 0.5
+   },
+   "doorLight": 1,
+   "phoneOff": true,
+   "path": [
+    {
+     "x": 468,
+     "y": -520,
+     "z": 2.3
+    },
+    {
+     "at": 0.1,
+     "z": 2.6,
+     "dur": 1.668000000000001
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "trigger": {
+    "line": 4,
+    "word": 5
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_neha",
+     "x": -0.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_maa",
+     "x": 0.75,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "so ja beta",
+   "visual": "so ja beta",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb25a",
+    "cool": "#10173a",
+    "coolAmt": 0.4,
+    "warmAmt": 0.8,
+    "bloom": 0.26,
+    "shafts": 0.04,
+    "dust": 24,
+    "vignette": 0.5
+   },
+   "doorLight": 1,
+   "phoneOff": true,
+   "path": [
+    {
+     "x": 170,
+     "y": -430,
+     "z": 1.35
+    },
+    {
+     "at": 0.2,
+     "x": 180,
+     "y": -430,
+     "z": 1.5,
+     "dur": 1.1189999999999998
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "trigger": {
+    "line": 5,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_neha",
+     "x": -0.12,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "sad",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "ma, main kisi layak nahin",
+   "visual": "layak nahin",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb25a",
+    "cool": "#10173a",
+    "coolAmt": 0.4,
+    "warmAmt": 0.8,
+    "bloom": 0.26,
+    "shafts": 0.04,
+    "dust": 24,
+    "vignette": 0.5
+   },
+   "doorLight": 1,
+   "phoneOff": true,
+   "path": [
+    {
+     "x": -62,
+     "y": -560,
+     "z": 2.35
+    },
+    {
+     "at": 0.1,
+     "z": 2.7,
+     "dur": 2.2669999999999995
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "trigger": {
+    "line": 6,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_maa",
+     "x": 0.9,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "agar teri saheli kehti",
+   "visual": "saheli",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb25a",
+    "cool": "#10173a",
+    "coolAmt": 0.4,
+    "warmAmt": 0.8,
+    "bloom": 0.26,
+    "shafts": 0.04,
+    "dust": 24,
+    "vignette": 0.5
+   },
+   "doorLight": 1,
+   "phoneOff": true,
+   "wipe": "whip",
+   "path": [
+    {
+     "x": 468,
+     "y": -520,
+     "z": 2.3
+    },
+    {
+     "at": 0.1,
+     "z": 2.65,
+     "dur": 2.33
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "trigger": {
+    "line": 6,
+    "word": 6
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "reaction",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_neha",
+     "x": -0.12,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Neha thinks",
+   "visual": "to?",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb25a",
+    "cool": "#10173a",
+    "coolAmt": 0.4,
+    "warmAmt": 0.8,
+    "bloom": 0.26,
+    "shafts": 0.04,
+    "dust": 24,
+    "vignette": 0.5
+   },
+   "doorLight": 1,
+   "phoneOff": true,
+   "path": [
+    {
+     "x": -62,
+     "y": -560,
+     "z": 2.4
+    },
+    {
+     "at": 0.1,
+     "z": 2.7,
+     "dur": 0.4089999999999989
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "trigger": {
+    "line": 7,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_neha",
+     "x": -0.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_maa",
+     "x": 0.75,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "give",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "daantti?",
+   "visual": "daantti",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb25a",
+    "cool": "#10173a",
+    "coolAmt": 0.4,
+    "warmAmt": 0.8,
+    "bloom": 0.26,
+    "shafts": 0.04,
+    "dust": 24,
+    "vignette": 0.5
+   },
+   "doorLight": 1,
+   "phoneOff": true,
+   "path": [
+    {
+     "x": 170,
+     "y": -430,
+     "z": 1.4
+    },
+    {
+     "at": 0.2,
+     "x": 180,
+     "y": -430,
+     "z": 1.55,
+     "dur": 0.4700000000000024
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "trigger": {
+    "line": 7,
+    "word": 3
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_maa",
+     "x": 0.9,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "give",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "ya gale lagaati?",
+   "visual": "gale lagaati",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb25a",
+    "cool": "#10173a",
+    "coolAmt": 0.4,
+    "warmAmt": 0.8,
+    "bloom": 0.26,
+    "shafts": 0.04,
+    "dust": 24,
+    "vignette": 0.5
+   },
+   "doorLight": 1,
+   "phoneOff": true,
+   "path": [
+    {
+     "x": 468,
+     "y": -520,
+     "z": 2.3
+    },
+    {
+     "at": 0.1,
+     "z": 2.6,
+     "dur": 1.1089999999999982
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "trigger": {
+    "line": 8,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_neha",
+     "x": -0.12,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Neha goes quiet",
+   "visual": "chup",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb25a",
+    "cool": "#10173a",
+    "coolAmt": 0.4,
+    "warmAmt": 0.8,
+    "bloom": 0.26,
+    "shafts": 0.04,
+    "dust": 24,
+    "vignette": 0.5
+   },
+   "doorLight": 1,
+   "phoneOff": true,
+   "calmAnim": {
+    "from": 0.2,
+    "dur": 3.0,
+    "to": 0.5
+   },
+   "path": [
+    {
+     "x": -62,
+     "y": -560,
+     "z": 2.3
+    },
+    {
+     "at": 0.1,
+     "z": 2.65,
+     "dur": 1.782
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "trigger": {
+    "line": 8,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_neha",
+     "x": -0.12,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "she smiles",
+   "visual": "muskurayi",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb25a",
+    "cool": "#1f2f6b",
+    "coolAmt": 0.28,
+    "warmAmt": 0.85,
+    "bloom": 0.3,
+    "shafts": 0.08,
+    "dust": 34,
+    "vignette": 0.4
+   },
+   "doorLight": 1,
+   "phoneOff": true,
+   "calm": 0.5,
+   "calmAnim": {
+    "from": 0,
+    "dur": 2.0,
+    "to": 0.5,
+    "base": 0.5
+   },
+   "path": [
+    {
+     "x": -62,
+     "y": -560,
+     "z": 2.4
+    },
+    {
+     "at": 0.1,
+     "z": 2.7,
+     "dur": 2.056000000000001
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "trigger": {
+    "line": 9,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "wide",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_neha",
+     "x": -0.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_maa",
+     "x": 0.75,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "dawn; Gita says",
+   "visual": "geeta kehti hai",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "wipe": "whip",
+   "grade": {
+    "warm": "#ffb25a",
+    "cool": "#1f2f6b",
+    "coolAmt": 0.28,
+    "warmAmt": 0.85,
+    "bloom": 0.3,
+    "shafts": 0.08,
+    "dust": 34,
+    "vignette": 0.4
+   },
+   "calm": 1,
+   "petals": 0.6,
+   "doorLight": 0.4,
+   "phoneOff": true,
+   "path": [
+    {
+     "x": 170,
+     "y": -420,
+     "z": 1.3
+    },
+    {
+     "at": 0.2,
+     "x": 170,
+     "y": -440,
+     "z": 0.98,
+     "dur": 1.2199999999999989
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "trigger": {
+    "line": 9,
+    "word": 3
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_neha",
+     "x": -0.12,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "serene",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "khud ko khud hi uthao",
+   "visual": "khud ko uthao",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb25a",
+    "cool": "#1f2f6b",
+    "coolAmt": 0.28,
+    "warmAmt": 0.85,
+    "bloom": 0.3,
+    "shafts": 0.08,
+    "dust": 34,
+    "vignette": 0.4
+   },
+   "calm": 1,
+   "phoneOff": true,
+   "path": [
+    {
+     "x": -62,
+     "y": -560,
+     "z": 2.3
+    },
+    {
+     "at": 0.1,
+     "z": 2.65,
+     "dur": 3.1999999999999993
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "trigger": {
+    "line": 10,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_neha",
+     "x": -0.1,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "give",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "aaj raat khud se baat karo",
+   "visual": "khud se baat",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb25a",
+    "cool": "#1f2f6b",
+    "coolAmt": 0.28,
+    "warmAmt": 0.85,
+    "bloom": 0.3,
+    "shafts": 0.08,
+    "dust": 34,
+    "vignette": 0.4
+   },
+   "calm": 1,
+   "petals": 0.7,
+   "phoneOff": true,
+   "path": [
+    {
+     "x": -22,
+     "y": -440,
+     "z": 1.55
+    },
+    {
+     "at": 0.2,
+     "x": -12,
+     "y": -440,
+     "z": 1.75,
+     "dur": 2.4700000000000024
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "trigger": {
+    "line": 10,
+    "word": 7
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "phone",
+    "text": "खुद से कहो: तू काफ़ी है",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "RETURN: the same phone now says tu kaafi hai",
+   "visual": "tu kaafi hai",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb25a",
+    "cool": "#1f2f6b",
+    "coolAmt": 0.28,
+    "warmAmt": 0.85,
+    "bloom": 0.3,
+    "shafts": 0.08,
+    "dust": 34,
+    "vignette": 0.4
+   },
+   "calm": 1
+  },
+  {
+   "id": "s21",
+   "trigger": {
+    "line": 10,
+    "word": 11
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_neha",
+     "x": -0.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_maa",
+     "x": 0.7,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "friend ki tarah",
+   "visual": "dost ki tarah",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb25a",
+    "cool": "#1f2f6b",
+    "coolAmt": 0.28,
+    "warmAmt": 0.85,
+    "bloom": 0.3,
+    "shafts": 0.08,
+    "dust": 34,
+    "vignette": 0.4
+   },
+   "calm": 1,
+   "petals": 0.9,
+   "phoneOff": true,
+   "path": [
+    {
+     "x": 170,
+     "y": -430,
+     "z": 1.4
+    },
+    {
+     "at": 0.2,
+     "x": 180,
+     "y": -430,
+     "z": 1.55,
+     "dur": 0.7430000000000021
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "trigger": {
+    "line": 11,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_neha",
+     "x": -0.25,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_maa",
+     "x": 0.7,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "follow karo",
+   "visual": "follow",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb25a",
+    "cool": "#1f2f6b",
+    "coolAmt": 0.28,
+    "warmAmt": 0.85,
+    "bloom": 0.3,
+    "shafts": 0.08,
+    "dust": 34,
+    "vignette": 0.4
+   },
+   "calm": 1,
+   "petals": 1.0,
+   "phoneOff": true,
+   "path": [
+    {
+     "x": 170,
+     "y": -430,
+     "z": 1.4
+    },
+    {
+     "at": 0.2,
+     "x": 180,
+     "y": -430,
+     "z": 1.55,
+     "dur": 3.059999999999995
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "trigger": {
+    "line": 11,
+    "word": 8
+   },
+   "offset": 0,
+   "place": "bedroom",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_neha",
+     "x": -0.2,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0
+    },
+    {
+     "id": "c_maa",
+     "x": 0.7,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "jai shri krishna",
+   "visual": "jai shri krishna",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb25a",
+    "cool": "#1f2f6b",
+    "coolAmt": 0.28,
+    "warmAmt": 0.85,
+    "bloom": 0.3,
+    "shafts": 0.08,
+    "dust": 34,
+    "vignette": 0.4
+   },
+   "calm": 1,
+   "petals": 1.0,
+   "phoneOff": true,
+   "path": [
+    {
+     "x": 170,
+     "y": -430,
+     "z": 1.45
+    },
+    {
+     "at": 0.2,
+     "x": 180,
+     "y": -430,
+     "z": 1.6,
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "trigger": {
+    "line": 11,
+    "word": 10
+   },
+   "offset": 1.07,
+   "place": "verse",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Gita 6.5",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  }
+ ],
+ "series": {
+  "name": "dharma.katha",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "NEHA": "#ffffff",
+   "MAA": "#ffffff",
+   "SUTRADHAR": "#ffffff",
+   "NARRATOR": "#ffffff"
+  },
+  "shake": 0.16,
+  "grade": {
+   "warm": "#6f95ff",
+   "cool": "#070b24",
+   "coolAmt": 0.5,
+   "warmAmt": 0.55,
+   "bloom": 0.22,
+   "shafts": 0.0,
+   "dust": 10,
+   "vignette": 0.55
+  }
+ },
+ "characters": [
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hairColor": "#1c140f",
+   "accent": "#ffc83d",
+   "id": "c_neha",
+   "name": "Neha",
+   "brief": "22-year-old student, long black hair, kind tired eyes, soft lavender night-kurta, small bindi",
+   "body": "slim",
+   "height": 0.97,
+   "hair": "long",
+   "skin": "#d9a273",
+   "shirt": "#8f7fc4",
+   "pants": "#e8dcc0",
+   "accessory": "bindi+earrings+bangles+barefoot",
+   "captionColor": "#ffd9a0"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hairColor": "#1c140f",
+   "accent": "#b5352f",
+   "id": "c_maa",
+   "name": "Maa",
+   "brief": "Neha's mother, 50, round kind face, hair in a bun, warm saffron-cream saree, bindi, bangles",
+   "body": "round",
+   "height": 0.95,
+   "hair": "bun",
+   "skin": "#c98f5e",
+   "shirt": "#e3a24a",
+   "pants": "#f1d9a8",
+   "accessory": "bindi+earrings+bangles+barefoot+scarf",
+   "captionColor": "#ffe3b0"
+  }
+ ],
+ "ideas": [
+  {
+   "title": "मैं ही पीछे हूँ?",
+   "feeling": "relief",
+   "structure": "2 a.m. hook → comparison → mother's question → turn → Gita 6.5 → lesson",
+   "pain": "comparing yourself with others online",
+   "sendTo": "a friend who is stressed by social media",
+   "hero": "Neha",
+   "twist": "'what if your friend said it?'",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "score": {
+  "hook": {
+   "v": 2,
+   "r": ""
+  },
+  "open": {
+   "v": 1,
+   "r": ""
+  },
+  "escalation": {
+   "v": 1,
+   "r": ""
+  },
+  "specific": {
+   "v": 2,
+   "r": ""
+  },
+  "twist": {
+   "v": 2,
+   "r": ""
+  },
+  "reaction": {
+   "v": 1,
+   "r": ""
+  },
+  "ending": {
+   "v": 2,
+   "r": ""
+  },
+  "length": {
+   "v": 1,
+   "r": ""
+  }
+ },
+ "hud": {
+  "loopAt": 47.31,
+  "verse": {
+   "title": "भगवद्गीता · अध्याय 6 · श्लोक 5",
+   "lines": [
+    "उद्धरेदात्मनात्मानं",
+    "नात्मानमवसादयेत्।",
+    "आत्मैव ह्यात्मनो बन्धु-",
+    "रात्मैव रिपुरात्मनः॥"
+   ],
+   "meaning": "अपने को खुद ऊपर उठाओ, गिराओ मत; आप ही अपने मित्र हैं और आप ही अपने शत्रु।",
+   "handle": "@dharma.katha"
+  },
+  "cards": [
+   {
+    "lines": [
+     "रात 2 बजे",
+     "नींद गायब"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 84,
+    "y": 420,
+    "from": 0.2,
+    "to": 1.51
+   },
+   {
+    "lines": [
+     "बस मैं ही पीछे हूँ?"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 76,
+    "y": 430,
+    "from": 8.09,
+    "to": 9.24
+   },
+   {
+    "lines": [
+     "अगर यही बात",
+     "तेरी सहेली कहती?"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 70,
+    "y": 470,
+    "from": 15.9,
+    "to": 18.03
+   },
+   {
+    "lines": [
+     "आज की सीख",
+     "खुद से दोस्त की तरह बात करो"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 58,
+    "y": 1560,
+    "from": 28.47,
+    "to": 30.74
+   },
+   {
+    "lines": [
+     "FOLLOW",
+     "@dharma.katha"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 84,
+    "y": 420,
+    "from": 33.94,
+    "to": 34.59
+   },
+   {
+    "lines": [
+     "कमेंट करें:",
+     "जय श्री कृष्ण"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 84,
+    "y": 420,
+    "from": 34.74,
+    "to": 37.11
+   }
+  ]
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ },
+ "sounds": [
+  {
+   "id": "a_night",
+   "name": "Night room tone, crickets",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: room tone night ambience rumble cricket .wav by The_Sound_Side",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/The_Sound_Side/sounds/379925/",
+   "until": 23.9,
+   "file": "sfx/crickets.mp3",
+   "gain": 6
+  },
+  {
+   "id": "a_flute",
+   "name": "Bansuri, soft",
+   "kind": "music",
+   "shot": 0,
+   "offset": 20.12,
+   "source": "Freesound: Flute Sargams by roguentropy",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/roguentropy/sounds/844538/",
+   "until": 42.31,
+   "file": "sfx/flute.mp3",
+   "gain": -24
+  },
+  {
+   "id": "a_breeze",
+   "name": "Morning breeze",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 21.9,
+   "source": "Freesound: Wind - Soft breeze by Vrymaa",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Vrymaa/sounds/734663/",
+   "until": 42.31,
+   "file": "sfx/breeze.mp3",
+   "gain": -4.5
+  },
+  {
+   "id": "a_birds",
+   "name": "Dawn birds",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 23.95,
+   "source": "Freesound: Australian Bush Morning Bird Atmos by theauteurist",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/theauteurist/sounds/669105/",
+   "until": 42.31,
+   "file": "sfx/birds.mp3",
+   "gain": -11.9
+  },
+  {
+   "id": "w_a",
+   "name": "Whip: the feed",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 3.09,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 3.7
+  },
+  {
+   "id": "w_b",
+   "name": "Whip: Maa at the door",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 9.04,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 3.7
+  },
+  {
+   "id": "w_c",
+   "name": "Whip: the friend question",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 15.5,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 3.7
+  },
+  {
+   "id": "w_d",
+   "name": "Whip: dawn",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 23.65,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 3.7
+  },
+  {
+   "id": "w_e",
+   "name": "Whip: verse card",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 37.01,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 3.7
+  },
+  {
+   "id": "a_ch1",
+   "name": "Chime: the smile",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 22.0,
+   "source": "Freesound: Shine Chime by Qvantor",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Qvantor/sounds/879797/",
+   "until": "",
+   "file": "sfx/chime.mp3",
+   "gain": -23.6
+  },
+  {
+   "id": "a_ch2",
+   "name": "Chime: tu kaafi hai",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 30.94,
+   "source": "Freesound: Shine Chime by Qvantor",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Qvantor/sounds/879797/",
+   "until": "",
+   "file": "sfx/chime.mp3",
+   "gain": -23.6
+  },
+  {
+   "id": "a_bell",
+   "name": "Temple bell, verse card",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 37.41,
+   "source": "Freesound: BELLS 05 by ganapataye",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/ganapataye/sounds/390203/",
+   "until": 42.31,
+   "file": "sfx/bell.mp3",
+   "gain": -13.0
+  }
+ ],
+ "post": {
+  "title": "मैं ही पीछे हूँ? सोशल मीडिया की तुलना और गीता 6.5 की सीख",
+  "caption": "रात को फ़ोन में सबकी तरक्की देखकर खुद को छोटा लगता है? गीता 6.5 की सीख | काल्पनिक कथा\n\n👇 कमेंट में लिखें: जय श्री कृष्ण 🙏 और बताएँ, आज आपने खुद से क्या अच्छा कहा?\n\nनेहा रात दो बजे फ़ोन में सबकी तरक्की देखकर खुद को पीछे समझ रही थी। माँ ने बस एक सवाल पूछा: यही बात तेरी सहेली कहती, तो तू क्या करती? सीख: खुद से भी वैसे ही बात करो जैसे अपने दोस्त से करते हो।\n\n📖 भगवद्गीता 6.5\nउद्धरेदात्मनात्मानं नात्मानमवसादयेत्।\nआत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥\nअर्थ: अपने को खुद ऊपर उठाओ, गिराओ मत; आप ही अपने मित्र हैं और आप ही अपने शत्रु।\n\n🔔 ऐसी कथाएँ रोज़ पाने के लिए @dharma.katha को Follow करें, और भेजें उसे जो आज खुद को दूसरों से तौल रहा है।\n(यह एक काल्पनिक कथा है; केवल श्लोक गीता से है।)\n\n#BhagavadGita #GitaGyan #SanatanDharma #DharmaKatha #SelfLove #MentalHealth",
+  "description": "मैं ही पीछे हूँ? | गीता 6.5",
+  "hashtags": "#BhagavadGita #GitaGyan #SanatanDharma #DharmaKatha #SelfLove #MentalHealth",
+  "ask": "कमेंट में लिखें: जय श्री कृष्ण",
+  "pinned": "आज आपने खुद से क्या अच्छा कहा? एक लाइन में लिखिए, और ऐसी कथाओं के लिए Follow कीजिए 🙏",
+  "coverTime": 1.31
+ }
+}

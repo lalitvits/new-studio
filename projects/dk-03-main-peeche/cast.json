@@ -1,0 +1,69 @@
+{
+ "series": {
+  "name": "dharma.katha",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "NEHA": "#ffffff",
+   "MAA": "#ffffff",
+   "SUTRADHAR": "#ffffff",
+   "NARRATOR": "#ffffff"
+  },
+  "shake": 0.16
+ },
+ "characters": [
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hairColor": "#1c140f",
+   "accent": "#ffc83d",
+   "id": "c_neha",
+   "name": "Neha",
+   "brief": "22-year-old student, long black hair, kind tired eyes, soft lavender night-kurta, small bindi",
+   "body": "slim",
+   "height": 0.97,
+   "hair": "long",
+   "skin": "#d9a273",
+   "shirt": "#8f7fc4",
+   "pants": "#e8dcc0",
+   "accessory": "bindi+earrings+bangles+barefoot",
+   "captionColor": "#ffd9a0"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hairColor": "#1c140f",
+   "accent": "#b5352f",
+   "id": "c_maa",
+   "name": "Maa",
+   "brief": "Neha's mother, 50, round kind face, hair in a bun, warm saffron-cream saree, bindi, bangles",
+   "body": "round",
+   "height": 0.95,
+   "hair": "bun",
+   "skin": "#c98f5e",
+   "shirt": "#e3a24a",
+   "pants": "#f1d9a8",
+   "accessory": "bindi+earrings+bangles+barefoot+scarf",
+   "captionColor": "#ffe3b0"
+  }
+ ]
+}
