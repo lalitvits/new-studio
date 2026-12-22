@@ -75,7 +75,7 @@ function serve() {
 async function renderFrames(fromT, toT, file) {
   const { chromium } = require('playwright');
   const srv = await serve();
-  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+  const browser = await chromium.launch({ ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}), ...(project.series?.world3d ? { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } : {}) });
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -109,7 +109,7 @@ async function renderFrames(fromT, toT, file) {
 async function timelineInfo() {
   const { chromium } = require('playwright');
   const srv = await serve();
-  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+  const browser = await chromium.launch({ ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}), ...(project.series?.world3d ? { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } : {}) });
   const page = await browser.newPage();
   await page.goto(`http://127.0.0.1:${srv.address().port}/render/frame.html`);
   await page.waitForFunction(() => window.ready === true, null, { timeout: 30000 });

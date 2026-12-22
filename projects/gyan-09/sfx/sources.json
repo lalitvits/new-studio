@@ -1,0 +1,82 @@
+{
+ "thud": {
+  "id": 640204,
+  "name": "Heavy Metal Thud on Ground",
+  "username": "7of9Designs",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/7of9Designs/sounds/640204/",
+  "duration": 0.748798
+ },
+ "breath": {
+  "id": 163383,
+  "name": "Heavy Breathing",
+  "username": "Under7dude",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Under7dude/sounds/163383/",
+  "duration": 4.27
+ },
+ "drone": {
+  "id": 826597,
+  "name": "Dark Tension Drone",
+  "username": "HarmonicMess",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
+  "duration": 19.2
+ },
+ "tick": {
+  "id": 450509,
+  "name": "ClockTickSound_01.wav",
+  "username": "abyeditsound",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/abyeditsound/sounds/450509/",
+  "duration": 7.97977
+ },
+ "whoosh": {
+  "id": 244926,
+  "name": "fire-whoosh.wav",
+  "username": "hnhnh",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+  "duration": 3.85712
+ },
+ "splash": {
+  "id": 442773,
+  "name": "Big Water Splash",
+  "username": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/qubodup/sounds/442773/",
+  "duration": 2.17225
+ },
+ "sting": {
+  "id": 611113,
+  "name": "bell ding 1.wav",
+  "username": "5ro4",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/5ro4/sounds/611113/",
+  "duration": 2.51937
+ },
+ "click": {
+  "id": 278204,
+  "name": "Switch Flip #2",
+  "username": "IanStarGem",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+  "duration": 0.477823
+ },
+ "alarm": {
+  "id": 369847,
+  "name": "Smoke detector alarm, distant neighboring room perspective.wav",
+  "username": "SpliceSound",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/SpliceSound/sounds/369847/",
+  "duration": 16.0579
+ },
+ "lid": {
+  "id": 741357,
+  "name": "Metal Clank (Hitting the Lid of the Pan)",
+  "username": "Mish7913",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Mish7913/sounds/741357/",
+  "duration": 1.8819
+ }
+}

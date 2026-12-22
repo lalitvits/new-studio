@@ -252,6 +252,8 @@ function drawMacro(ctx, p, entry, lt, t, S) {
 }
 
 function drawShot(ctx, p, tl, entry, t, opts, info) {
+  if (entry.shot.place === 'world3d') { // the picture comes from the 3D set (js/world3d); captions and HUD are drawn on top as usual
+    ctx.setTransform(1, 0, 0, 1, 0, 0); if (opts.world) info.heads = opts.world(ctx, p.hud?.loopAt !== undefined && t >= p.hud.loopAt - 0.4 && entry.i > 0 ? Math.max(0, t - p.hud.loopAt) : t, opts, tl) || []; return; }
   const S = opts.S || 1;
   const s = entry.shot;
   const lt = t - entry.start;

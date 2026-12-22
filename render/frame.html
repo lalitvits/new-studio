@@ -5,6 +5,7 @@
 <title>Frame renderer (used by the cloud render)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
 <style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../js/world3d/vendor/three.module.min.js","three/addons/lines/":"../js/world3d/vendor/lines/"}}</script>
 </head>
 <body>
 <canvas id="c" width="1080" height="1920"></canvas>
@@ -23,8 +24,10 @@
     RATE = rate;
     return { duration: TL.duration, shots: TL.shots.length, real: TL.real };
   };
-  window.renderAt = (t, opts = {}) => {
-    const info = renderFrame(ctx, P, TL, t, { env: ENV, envRate: RATE, ...opts });
+  let WORLD = null;
+  window.renderAt = async (t, opts = {}) => {
+    if (P.series.world3d && !WORLD) WORLD = await (await import('../' + P.series.world3d)).build(P);
+    const info = renderFrame(ctx, P, TL, t, { env: ENV, envRate: RATE, world: WORLD, ...opts });
     return { shot: info.shot, personVisible: info.personVisible };
   };
   window.timelineInfo = () => ({ duration: TL.duration, shots: TL.shots.map((s) => ({ i: s.i, start: s.start, end: s.end })) });

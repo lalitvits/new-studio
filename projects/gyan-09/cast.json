@@ -38,7 +38,7 @@
    "accessory": "none",
    "captionColor": "#ffffff",
    "direction": "",
-   "locked": false
+   "locked": true
   },
   {
    "id": "c_chacha",
@@ -58,7 +58,7 @@
    "accessory": "mustache",
    "captionColor": "#ff9c8a",
    "direction": "loud, bossy, panicky",
-   "locked": false
+   "locked": true
   },
   {
    "id": "c_priya",
@@ -78,7 +78,7 @@
    "accessory": "none",
    "captionColor": "#7fe6dc",
    "direction": "firm, quick, clear",
-   "locked": false
+   "locked": true
   },
   {
    "id": "c_bunty",
@@ -98,7 +98,7 @@
    "accessory": "none",
    "captionColor": "#d9e86a",
    "direction": "fast, shouting",
-   "locked": false
+   "locked": true
   }
  ]
 }

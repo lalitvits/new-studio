@@ -272,13 +272,21 @@ have weight: they settle after stopping.
 9. **Audit:** put all characters side by side, front and side. Same style? Distinct? Right sizes? If not, fix before scenes.
 
 ### 8.0 Locked cast: the "real" look (chosen by the creator, use it for every new Gyan video)
-- Set `series.look = "real"`. Characters come from `projects/real-style/cast.json` (Tum, Chhotu, Papa, Chachi, Mummy, Didi), all locked;
+- Set `series.look = "real"`. Characters come from `projects/real-style/cast.json` (Tum, Chhotu, Papa, Chachi, Mummy, Didi, Dadi, Rohan, Chacha, Priya, Bunty), all locked;
   copy the entries unchanged. Code: `js/draw/real.js`. Sheets: `projects/real-style/preview.png` and `poses.png`.
 - New person: add an entry in the same format, check it on both sheets next to the others, get the creator's OK, then lock.
 - Never mix looks in one video. Finished videos keep their old look (no `look` field = the old drawing).
 - Real-look heads are smaller: frame closer (zoom about 1.2x the old value), faces above the caption band.
 - Rooms: `coolerroom` is furnished for this look. Before using another place, add the same kind of detail behind `if (SOFT)` in `places.js`
   (wallpaper, pictures, shelf, skirting) and look at it at full size.
+
+### 8.0b 3D rooms (first used in Gyan #9)
+- `series.world3d = "projects/<name>/scene.js"`; shots with `place: "world3d"` are drawn by that scene, captions/HUD/end card stay the normal ones.
+  Set code: `js/world3d/set.js` (boxes with ink edges, painted textures, character cards, prop cards), `js/world3d/rooms.js` (furnished rooms).
+- One continuous camera path in seconds of the real word times (`series.cues`); a key pair ~0.35 s apart is a whip between advisers
+  (motion blur is automatic). This look allows several whips; use them only to move to a new speaker or place.
+- Aim every key at a face or the action and give its screen height; keep faces at y 350-1050, above captions and options.
+- Lying: `act` returns `lie` (turn on the floor) and `rise` (0.22 on the back, about 1.2 on the side). `crouch` 0-1 for kneeling down.
 
 ### 8.1 Hands off the "AI look"
 Avoid: identical faces, floating limbs, mismatched line weights, one character a different art style from another, text

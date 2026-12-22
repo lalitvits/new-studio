@@ -168,12 +168,13 @@ export function drawRealCharacter(ctx, ch, po, { x = 0, y = 0, height = 720, sha
   ctx.scale(po.facing || 1, 1); const sq = po.squash || 0; ctx.scale(1 + sq * 0.5, 1 - sq);
   ctx.translate(0, wk ? -Math.abs(Math.sin(wp)) * 14 * wk : 0); ctx.rotate((po.lean || 0) * 0.1); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   const headAt = (fn) => { ctx.save(); ctx.translate(turn * 8, hy + breath * 0.5); ctx.translate(0, 54 * hs); ctx.rotate((po.tilt || 0) * 0.12); ctx.translate(0, -54 * hs); ctx.scale(hs, hs); fn(); ctx.restore(); };
+  ctx.translate(0, (po.crouch || 0) * 250);
   // hair behind the body
   if (c.hair === 'long') headAt(() => { const s = Math.sin(t * 1.3) * 4, L = new Path2D(); L.moveTo(-60, -110); L.bezierCurveTo(-92, -20, -84, 90, -70 + s, 190); L.quadraticCurveTo(s, 206, 62 + s, 188); L.bezierCurveTo(80, 90, 88, -20, 60, -110); L.closePath();
     ctx.fillStyle = lin(ctx, -80, 0, 80, 0, [0, sh(c.hairColor, 0.12)], [0.5, sh(c.hairColor, -0.35)], [1, sh(c.hairColor, -0.3)]); ctx.fill(L); ctx.save(); ctx.clip(L); strands(ctx, c.hairColor, 44, 21, (k) => { const q = (k - 0.5) * 2; return [q * 58, -110, q * 88, -20, q * 84, 90, q * 68 + s, 200]; }); ctx.restore(); });
   if (c.hair === 'bun') headAt(() => { ctx.fillStyle = rad(ctx, -60, -30, 40, sh(c.hairColor, 0.2), sh(c.hairColor, -0.3)); ctx.beginPath(); ctx.arc(-58, -22, 32, 0, 7); ctx.fill(); });
   // lower body
-  const st = Math.sin(wp) * 70 * wk;
+  const st = Math.sin(wp) * 70 * wk, cr = (po.crouch || 0) * 250; // crouch: the body sinks, the feet stay, the knees go out
   if (saree) {
     for (const s of [-1, 1]) { ctx.fillStyle = '#5a3524'; ctx.beginPath(); ctx.ellipse(s * 40 + st * s * 0.6 + turn * 14, -8, 30, 11, 0, 0, 7); ctx.fill(); }
     const S = new Path2D(), sw = st * 0.3; S.moveTo(-60, waist - 14); S.bezierCurveTo(-120, hip - 10, -104, -220, -102 + sw, -14); S.quadraticCurveTo(0, 4, 106 + sw, -14); S.bezierCurveTo(104, -220, 120, hip - 10, 60, waist - 14); S.closePath();
@@ -181,7 +182,7 @@ export function drawRealCharacter(ctx, ch, po, { x = 0, y = 0, height = 720, sha
     for (let i = 0; i < 7; i++) { const a = -12 + i * 11, b = -30 + i * 20 + sw; ctx.strokeStyle = i % 2 ? sh(cloth, 0.3) : sh(cloth, -0.38); ctx.globalAlpha = 0.6; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.moveTo(a, waist); ctx.quadraticCurveTo(a, -260, b, -10); ctx.stroke(); }
     ctx.globalAlpha = 1; ctx.strokeStyle = trim; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(-120 + sw, -30); ctx.quadraticCurveTo(0, -12, 124 + sw, -30); ctx.stroke(); ctx.restore(); ctx.strokeStyle = LINE; ctx.lineWidth = 2.6; ctx.stroke(S);
   } else for (const s of [-1, 1]) {
-    const hx = s * (stocky ? 48 : 38), fx = hx + st * s + turn * 10, ly = -Math.max(0, Math.sin(wp + (s > 0 ? 0 : Math.PI))) * 34 * wk, kn = { x: (hx + fx) / 2 + wk * 12, y: -228 + ly * 0.5 }, w = stocky ? 92 : 78;
+    const hx = s * (stocky ? 48 : 38), fx = hx + st * s + turn * 10, ly = -Math.max(0, Math.sin(wp + (s > 0 ? 0 : Math.PI))) * 34 * wk - cr, kn = { x: (hx + fx) / 2 + wk * 12 + s * cr * 0.42, y: -228 + ly * 0.5 - cr * 0.3 }, w = stocky ? 92 : 78;
     ctx.fillStyle = lin(ctx, 0, -26 + ly, 0, ly, [0, '#5b4034'], [1, '#241712']); ctx.beginPath(); ctx.ellipse(fx + 8 + turn * 12, -13 + ly, 39, 15, 0, 0, 7); ctx.fill(); ctx.strokeStyle = LINE; ctx.lineWidth = 2.6; ctx.stroke();
     const Lg = new Path2D(); Lg.moveTo(hx - w / 2, hip - 10); Lg.quadraticCurveTo(kn.x - w * 0.46, kn.y, fx - w * 0.33, -22 + ly); Lg.quadraticCurveTo(fx, -12 + ly, fx + w * 0.33, -22 + ly); Lg.quadraticCurveTo(kn.x + w * 0.46, kn.y, hx + w / 2, hip - 10); Lg.closePath();
     ctx.fillStyle = vol(ctx, hx, w * 0.55, c.pants); ctx.fill(Lg); ctx.strokeStyle = LINE; ctx.lineWidth = 2.6; ctx.stroke(Lg);
@@ -221,15 +222,16 @@ export function drawRealCharacter(ctx, ch, po, { x = 0, y = 0, height = 720, sha
     case 'throat': return { x: s * 32, y: chinY + 36 + Math.sin(t * 9) * 5 };
     case 'reach': { const q = s > 0 ? po.reach : po.reachL; return q || down; } // hand to a given point, in body units (floor 0, chin -778)
     case 'shrug': return { x: s * (tw + 130), y: shY + 110 };
+    case 'stiff': return { x: s * (64 + Math.sin(t * 37 + s) * 7), y: shY + 92 + Math.sin(t * 41 + s * 2) * 9 }; // seizure: arms bent hard, fists at the chest
     case 'type': return { x: s * 40 + 30, y: shY + 150 };
     case 'burn': return s > 0 ? { x: tw + 130 + Math.sin(t * 21) * 7, y: shY + 110 } : { x: tw + 40, y: shY + 130 };
     default: return down; } };
   if (po.view !== 'back' || A !== 'down') for (const s of [-1, 1]) {
     const S = { x: s * (tw - 16) + turn * 5, y: shY + 30 + breath * 0.4 + (A === 'shrug' ? -18 : 0) }, dn = { x: s * (tw + 26) + (wk ? Math.sin(wp + (s > 0 ? Math.PI : 0)) * 60 * wk : 0), y: hip + 16 }, tg = A === 'down' ? dn : target(s);
     const up = A === 'head' || A === 'down' || (s < 0 && ['point', 'phone', 'wave', 'knock', 'carry'].includes(A)), j = ik(S, { x: lerp(dn.x, tg.x, k), y: lerp(dn.y, tg.y, k) }, L1, L2, s, up), aw = c.fem || c.child ? 46 : 56;
-    if (A === 'throat' || A === 'type' || (A === 'phone' && s > 0)) j.e = { x: lerp(j.e.x, S.x + s * 48, k), y: lerp(j.e.y, S.y + 128, k) }; // forearm comes toward the camera: elbow stays low and out
+    if (A === 'throat' || A === 'type' || A === 'stiff' || (A === 'phone' && s > 0)) j.e = { x: lerp(j.e.x, S.x + s * 48, k), y: lerp(j.e.y, S.y + 128, k) }; // forearm comes toward the camera: elbow stays low and out
     const ang = Math.atan2(j.h.y - j.e.y, j.h.x - j.e.x), red = A === 'burn' && s > 0, skin = red ? '#ef6a52' : c.skin, pointing = A === 'point' && s > 0 && k > 0.5;
-    hand(ctx, j.h, ang, sh(skin, -0.02), Math.cos(ang) * s >= 0 ? 1 : -1, po.held !== 'none' && po.held && s > 0 ? 'fist' : pointing ? 'point' : po.handMode || 'open');
+    hand(ctx, j.h, ang, sh(skin, -0.02), Math.cos(ang) * s >= 0 ? 1 : -1, po.held !== 'none' && po.held && s > 0 ? 'fist' : pointing ? 'point' : A === 'stiff' ? 'fist' : po.handMode || 'open');
     limb(ctx, j.e, j.h, aw * 0.74, aw * 0.52, across(ctx, j.e, j.h, aw * 0.74, c.skin));
     if (red) { // scalded forearm: a red patch with small blisters and steam
       ctx.save(); ctx.globalAlpha = 0.85; limb(ctx, { x: lerp(j.e.x, j.h.x, 0.3), y: lerp(j.e.y, j.h.y, 0.3) }, { x: lerp(j.e.x, j.h.x, 0.98), y: lerp(j.e.y, j.h.y, 0.98) }, aw * 0.62, aw * 0.48, '#ee4b38', true);

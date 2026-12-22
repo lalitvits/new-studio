@@ -48,12 +48,15 @@ export class World {
     const b = this.glow(0, 0, 0, 1, 0xffffff, 0); b.visible = false; this.people.push({ ch, c, tex, m, act, x, y, z, k, chh });
     const sh = new THREE.Mesh(new THREE.CircleGeometry(0.36, 24), new THREE.MeshBasicMaterial({ color: 0x12061c, transparent: true, opacity: 0.42, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.set(x, y + 0.012, z); sh.scale.set(1, 0.6, 1); this.scene.add(sh); this.people[this.people.length - 1].sh = sh; return m;
   }
+  // a painted card (hand with a spoon, a glass ...) that faces the camera; move it with .position
+  card(cw, ch, size, paint) { const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size * ch / cw), new THREE.MeshBasicMaterial({ map: canvasTex(cw, ch, paint), transparent: true, alphaTest: 0.3 })); m.userData.face = true; m.visible = false; this.scene.add(m); (this.cards ||= []).push(m); return m; }
+  shoot() { for (const m of this.cards || []) if (m.visible) { m.quaternion.copy(this.cam.quaternion); m.rotateZ(m.userData.roll || 0); } this.r.render(this.scene, this.cam); }
   draw(t) {
-    for (const p of this.people) { const a = p.act(t), g = p.c.getContext('2d'); g.clearRect(0, 0, 760, 1120); drawRealCharacter(g, p.ch, pose({ t, view: 'three', ...a }), { x: 380, y: 1090, height: 1000, shadow: false }); p.tex.needsUpdate = true;
+    for (const p of this.people) { const a = p.act(t); p.m.visible = p.sh.visible = !a.hide; if (a.hide) continue; const g = p.c.getContext('2d'); g.clearRect(0, 0, 760, 1120); drawRealCharacter(g, p.ch, pose({ t, view: 'three', ...a }), { x: 380, y: 1090, height: 1000, shadow: false }); p.tex.needsUpdate = true;
       const x = p.x + (a.dx || 0), z = p.z + (a.dz || 0); if (a.lie) { // on the floor: the card lies nearly flat, (x, z) is the middle of the body, lie = turn on the floor (radians)
-        p.m.rotation.set(-Math.PI / 2 + (a.rise ?? 0.22), 0, a.lie, 'XYZ'); p.m.position.set(x, p.y + 0.17 + (a.dy || 0), z); p.sh.position.set(x, p.y + 0.03, z); p.sh.rotation.set(-Math.PI / 2, 0, a.lie); p.sh.scale.set(0.95, 2.35, 1);
+        p.m.rotation.set(-Math.PI / 2 + (a.rise ?? 0.22), 0, a.lie, 'XYZ'); p.m.position.set(x, p.y + 0.17 + (a.dy || 0), z); p.sh.position.set(x, p.y + 0.03, z); p.sh.rotation.set(-Math.PI / 2, 0, a.lie); p.sh.scale.set(0.62, 2.2, 1);
       } else { p.m.rotation.set(0, Math.atan2(this.cam.position.x - x, this.cam.position.z - z), a.roll || 0, 'YXZ'); p.m.position.set(x, p.y + (p.chh / 2 - 30) * p.k, z); p.sh.rotation.set(-Math.PI / 2, 0, 0); p.sh.scale.set(1, 0.6, 1); p.sh.position.set(x, p.y + 0.012, z); } }
-    this.r.render(this.scene, this.cam);
+    this.shoot();
   }
 }
 export { THREE };
