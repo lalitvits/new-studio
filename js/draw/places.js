@@ -1061,7 +1061,7 @@ function coolerroom(ctx, layer, t, o) {
       ctx.fillStyle = 'rgba(255,236,196,0.32)'; for (let x = -2572; x < 2600; x += 120) for (let y = -2900; y < 0; y += 130) { ctx.beginPath(); ctx.ellipse(x + 60, y + ((x / 120) & 1) * 65, 5, 10, 0, 0, 7); ctx.fill(); }
       for (const [px, py, pw, ph, col] of [[-330, -1190, 150, 190, '#c98f5a'], [-130, -1150, 200, 150, '#8fb3a0'], [130, -1200, 150, 200, '#b9785c'], [560, -1330, 190, 240, '#c9a35a'], [-820, -1300, 180, 230, '#8d9db8']]) {
         ctx.fillStyle = 'rgba(60,25,20,0.20)'; ctx.fillRect(px + 12, py + 16, pw, ph); box(ctx, px, py, pw, ph, '#6e4630', 6, 5); ctx.fillStyle = '#f5ead2'; ctx.fillRect(px + 14, py + 14, pw - 28, ph - 28); ctx.fillStyle = col; ctx.fillRect(px + 26, py + 26, pw - 52, ph - 52);
-        ctx.fillStyle = 'rgba(70,40,34,0.55)'; for (const q of [0.38, 0.62]) { ctx.beginPath(); ctx.arc(px + pw * q, py + ph * 0.48, ph * 0.09, 0, 7); ctx.ellipse(px + pw * q, py + ph * 0.76, ph * 0.14, ph * 0.16, 0, Math.PI, 0); ctx.fill(); } }
+        ctx.fillStyle = 'rgba(70,40,34,0.55)'; for (const q of [0.38, 0.62]) { ctx.beginPath(); ctx.arc(px + pw * q, py + ph * 0.48, ph * 0.09, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(px + pw * q, py + ph * 0.76, ph * 0.14, ph * 0.16, 0, Math.PI, 0); ctx.fill(); } }
       ctx.fillStyle = 'rgba(60,25,20,0.22)'; ctx.fillRect(-330, -760, 690, 26); box(ctx, -350, -790, 700, 28, '#8a5a36', 5, 4);
       box(ctx, -300, -900, 170, 108, '#a9452f', 5, 12); ctx.fillStyle = '#e8c48a'; ctx.beginPath(); ctx.arc(-250, -846, 32, 0, 7); ctx.fill(); // radio
       for (let i = 0; i < 6; i++) box(ctx, -70 + i * 27, -920 + (i % 3) * 14, 25, 128 - (i % 3) * 14, ['#3f7f78', '#d08a3c', '#7a4a6a', '#c65f45', '#4f6d9a', '#d9b45a'][i], 4, 3); // books
@@ -1145,6 +1145,17 @@ function dining(ctx, layer, t, o) {
     ctx.fillStyle = 'rgba(190,120,60,0.10)'; for (let x = -2600; x < 2600; x += 180) ctx.fillRect(x, -3000, 70, 3000);   // wallpaper stripes
     ctx.fillStyle = '#e7c98f'; ctx.fillRect(-2600, -3000, 5200, 430);                                                   // ceiling band
     ctx.fillStyle = '#c9a56a'; ctx.fillRect(-2600, -1000, 5200, 24);                                                    // dado rail
+    if (SOFT) { // furnished: papered wall, wainscot, pictures, a glass cabinet with steel and crockery, a shelf with plants
+      const w2 = ctx.createLinearGradient(0, -2600, 0, 0); w2.addColorStop(0, 'rgba(120,150,120,0.55)'); w2.addColorStop(1, 'rgba(160,180,140,0.38)'); ctx.fillStyle = w2; ctx.fillRect(-2600, -2570, 5200, 2570);
+      ctx.fillStyle = 'rgba(255,246,214,0.30)'; for (let x = -2572; x < 2600; x += 120) for (let y = -2500; y < -620; y += 130) { ctx.beginPath(); ctx.ellipse(x + 60, y + ((x / 120) & 1) * 65, 6, 13, 0.5, 0, 7); ctx.ellipse(x + 74, y + 8 + ((x / 120) & 1) * 65, 5, 10, -0.6, 0, 7); ctx.fill(); }
+      ctx.fillStyle = '#b98a5c'; ctx.fillRect(-2600, -600, 5200, 600); for (let x = -2600; x < 2600; x += 200) box(ctx, x + 18, -540, 164, 440, '#c59867', 5, 6); box(ctx, -2600, -626, 5200, 34, '#8a5a36', 5, 4);
+      for (const [px, py, pw, ph, col] of [[-300, -1240, 170, 210, '#c98f5a'], [-90, -1190, 220, 160, '#8fb3a0'], [170, -1250, 160, 210, '#b9785c'], [-880, -1230, 200, 240, '#8d9db8']]) {
+        ctx.fillStyle = 'rgba(60,25,20,0.20)'; ctx.fillRect(px + 12, py + 16, pw, ph); box(ctx, px, py, pw, ph, '#6e4630', 6, 5); ctx.fillStyle = '#f5ead2'; ctx.fillRect(px + 14, py + 14, pw - 28, ph - 28); ctx.fillStyle = col; ctx.fillRect(px + 26, py + 26, pw - 52, ph - 52);
+        ctx.fillStyle = 'rgba(70,40,34,0.55)'; for (const q of [0.38, 0.62]) { ctx.beginPath(); ctx.arc(px + pw * q, py + ph * 0.48, ph * 0.09, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(px + pw * q, py + ph * 0.76, ph * 0.14, ph * 0.16, 0, Math.PI, 0); ctx.fill(); } }
+      box(ctx, 480, -1420, 620, 1420, '#7b4a2d', 8, 10); ctx.fillStyle = '#4a2c22'; ctx.fillRect(510, -1390, 560, 760);
+      for (let r = 0; r < 3; r++) { const y = -1160 + r * 250; box(ctx, 505, y, 570, 18, '#9a6238', 4, 2); for (let k = 0; k < 5; k++) { const x = 560 + k * 112, c3 = ['#cfd8dc', '#d9b45a', '#e9e2d0', '#7fa8b8', '#c0683e'][(k + r * 2) % 5]; if ((k + r) % 2) { ctx.beginPath(); ctx.arc(x, y - 56, 54, 0, 7); ctx.fillStyle = c3; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(62,34,32,0.7)'; ctx.stroke(); ctx.beginPath(); ctx.arc(x, y - 56, 32, 0, 7); ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.stroke(); } else box(ctx, x - 34, y - 92, 68, 92, c3, 4, 16); } }
+      ctx.fillStyle = 'rgba(210,235,245,0.14)'; ctx.fillRect(510, -1390, 560, 760); ctx.fillStyle = 'rgba(255,255,255,0.16)'; ctx.beginPath(); ctx.moveTo(560, -1390); ctx.lineTo(680, -1390); ctx.lineTo(560, -630); ctx.lineTo(510, -630); ctx.lineTo(510, -1060); ctx.fill(); box(ctx, 782, -1400, 16, 780, '#8a5a36', 4, 3);
+    }
     // hanging lamp over the table, swaying a little
     const sw = Math.sin(t * 1.1) * 14;
     ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(100, -2570); ctx.lineTo(100 + sw, -2150); ctx.stroke();
@@ -1163,6 +1174,7 @@ function dining(ctx, layer, t, o) {
     for (let r = 0; r < 9; r++) for (let c2 = -14; c2 < 14; c2++) { if ((r + c2) % 2) continue; const y0 = -40 + r * r * 22 + r * 40, y1 = -40 + (r + 1) * (r + 1) * 22 + (r + 1) * 40;
       ctx.fillStyle = 'rgba(110,80,50,0.12)'; ctx.beginPath(); ctx.moveTo(c2 * 180 * (1 + r * 0.12), y0); ctx.lineTo((c2 + 1) * 180 * (1 + r * 0.12), y0); ctx.lineTo((c2 + 1) * 180 * (1 + (r + 1) * 0.12), y1); ctx.lineTo(c2 * 180 * (1 + (r + 1) * 0.12), y1); ctx.fill(); }
     ctx.beginPath(); ctx.ellipse(100, 160, 1500, 150, 0, 0, 7); ctx.fillStyle = 'rgba(160,50,50,0.28)'; ctx.fill();      // rug under the table
+    if (SOFT) { const fg = ctx.createLinearGradient(0, -40, 0, 700); fg.addColorStop(0, 'rgba(90,40,30,0.30)'); fg.addColorStop(0.2, 'rgba(150,84,44,0.14)'); fg.addColorStop(1, 'rgba(80,34,50,0.34)'); ctx.fillStyle = fg; ctx.fillRect(-2600, -40, 5200, 1800); box(ctx, -2600, -90, 5200, 52, '#8a5a36', 5, 2); }
   } else if (layer === 'mid') {
     // four chairs pushed back from the table, steel water jug on a stool
     for (const cx of [-900, -300, 500, 1100]) { box(ctx, cx - 120, -760, 240, 420, '#8a5a3c', 7, 14); box(ctx, cx - 140, -420, 280, 60, '#a0703c', 6, 10); for (const lx of [-110, 100]) box(ctx, cx + lx - 12, -360, 24, 360, '#7a4a2c', 5, 6); }
@@ -1173,6 +1185,10 @@ function dining(ctx, layer, t, o) {
     ctx.fillStyle = '#d9483b'; ctx.fillRect(-1490, -282, 3080, 300);                  // cloth hanging down
     ctx.fillStyle = 'rgba(255,255,255,0.18)'; for (let x = -1490; x < 1590; x += 120) ctx.fillRect(x, -282, 60, 300);
     ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.strokeRect(-1490, -282, 3080, 300);
+    if (SOFT) { // folds, a gold border and light on the cloth
+      const cg = ctx.createLinearGradient(0, -352, 0, 18); cg.addColorStop(0, 'rgba(255,220,180,0.18)'); cg.addColorStop(0.25, 'rgba(60,0,20,0.28)'); cg.addColorStop(1, 'rgba(40,0,20,0.45)'); ctx.fillStyle = cg; ctx.fillRect(-1490, -300, 3080, 318);
+      for (let x = -1440; x < 1590; x += 150) { const f2 = ctx.createLinearGradient(x - 40, 0, x + 40, 0); f2.addColorStop(0, 'rgba(50,0,20,0)'); f2.addColorStop(0.5, 'rgba(50,0,20,0.35)'); f2.addColorStop(1, 'rgba(255,190,160,0.14)'); ctx.fillStyle = f2; ctx.fillRect(x - 40, -282, 80, 300); }
+      ctx.fillStyle = '#e0b04c'; ctx.fillRect(-1490, -26, 3080, 14); ctx.fillRect(-1490, -4, 3080, 6); ctx.strokeStyle = 'rgba(62,34,32,0.85)'; }
     const plate = (px, py, rw) => { ctx.beginPath(); ctx.ellipse(px, py, rw, rw * 0.2, 0, 0, 7); ctx.fillStyle = '#dfe6ea'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
       ctx.beginPath(); ctx.ellipse(px, py - 2, rw * 0.72, rw * 0.13, 0, 0, 7); ctx.fillStyle = '#b8c4cc'; ctx.fill(); };
     const bowl = (px, py, col) => { ctx.beginPath(); ctx.ellipse(px, py, 55, 16, 0, 0, 7); ctx.fillStyle = '#cfd8dc'; ctx.fill(); ctx.lineWidth = 4; ctx.stroke(); ctx.beginPath(); ctx.ellipse(px, py - 4, 40, 10, 0, 0, 7); ctx.fillStyle = col; ctx.fill(); };

@@ -179,7 +179,7 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     if (sc.y && !inFg) { const cy = sc.clipY ?? -210; ctx.beginPath(); ctx.rect(x - 900, -4000, 1800, 4000 + cy); ctx.clip(); } // seated in the car: nothing below the sill
     if (inFg) { ctx.translate((opts.cam?.cx || 0) * 1.45 - 330, 560); ctx.scale(1.6, 1.6); }
     const dOpts = { x: inFg ? 0 : x, y: inFg ? 0 : charY(sc, lt), height: CHAR_H, ink: p0.ink, outline: p0.outline, shadow: !sc.y };
-    const r = p.series.look === 'real' ? drawRealCharacter(ctx, ch, po, dOpts) : p.series.look === 'rich' && !inFg ? richChar(ctx, (c2) => drawCharacter(c2, ch, po, dOpts), x, dOpts.y) : drawCharacter(ctx, ch, po, dOpts);
+    const r = p.series.look === 'real' ? drawRealCharacter(ctx, sc.choke ? { ...ch, skin: flush(ch.skin, 0.5 * Math.min(1, sc.choke)) } : ch, po, dOpts) : p.series.look === 'rich' && !inFg ? richChar(ctx, (c2) => drawCharacter(c2, ch, po, dOpts), x, dOpts.y) : drawCharacter(ctx, ch, po, dOpts);
     if (sc.soot && !inFg) { // after a blast: soot smudges on the face, frizzled smoking hair
       const hx2 = x, hy2 = r.headY, hr = r.headR;
       ctx.save(); ctx.fillStyle = 'rgba(40,35,35,0.55)';
@@ -190,9 +190,9 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     }
     if (sc.choke && !inFg) { // choking: face goes red, sweat flies off, a silent cough puffs out
       const hx2 = x, hy2 = r.headY, hr = r.headR;
-      ctx.save(); ctx.beginPath(); ctx.rect(hx2 - hr * 1.3, hy2 - hr * 0.15, hr * 2.6, hr * 1.4); ctx.clip();
+      if (p.series.look !== 'real') { ctx.save(); ctx.beginPath(); ctx.rect(hx2 - hr * 1.3, hy2 - hr * 0.15, hr * 2.6, hr * 1.4); ctx.clip();
       ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = Math.min(1, sc.choke) * 0.45; ctx.fillStyle = '#ff5a48';
-      ctx.beginPath(); ctx.ellipse(hx2, hy2, hr * 0.93, hr * 0.97, 0, 0, 7); ctx.fill(); ctx.restore();
+      ctx.beginPath(); ctx.ellipse(hx2, hy2, hr * 0.93, hr * 0.97, 0, 0, 7); ctx.fill(); ctx.restore(); }
       ctx.save(); ctx.fillStyle = '#9fe0ff'; ctx.strokeStyle = ink0(p0); ctx.lineWidth = 3;
       for (let k = 0; k < 3; k++) { const ph = (t * 1.6 + k / 3) % 1; const sd = k % 2 ? 1 : -1; ctx.globalAlpha = 1 - ph;
         ctx.beginPath(); ctx.ellipse(hx2 + sd * (hr * 0.95 + ph * hr * 0.7), hy2 - hr * 0.6 + ph * hr * 0.5, hr * 0.07, hr * 0.12, 0, 0, 7); ctx.fill(); ctx.stroke(); }
@@ -215,6 +215,8 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
   });
 }
 
+// skin colour (hex) mixed towards an out-of-breath red
+const flush = (hex, k) => '#' + [0, 1, 2].map((i) => Math.round(parseInt(hex.substr(1 + i * 2, 2), 16) * (1 - k) + [222, 52, 40][i] * k).toString(16).padStart(2, '0')).join('');
 function drawMacro(ctx, p, entry, lt, t, S) {
   const s = entry.shot;
   const holder = p.characters.find((c) => c.id === s.chars[0]?.id) || p.characters[0] || { skin: '#e8b88f', shirt: '#e07a5f' };
