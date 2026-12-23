@@ -1,5 +1,5 @@
 **हनुमान जी अपनी शक्ति क्यों भूल गए थे?** (dharam.gita.gyan #5) · 93 words · 40.4 s with the source card, voice 35.7 s (limit 45)
-Status: script OK by the creator; built (20 shots, 40.4 s), waiting for the OK to render
+Status: rendered and checked (40.4 s, 20 shots); not posted
 *Frame 0: Hanuman ji sits alone on a rock, head bowed, silent; huge waves in front of him* · share test 4/4 · feeling: heaviness, then goosebumps and courage
 Source: Ramcharitmanas, Kishkindha Kand (near doha 30); same episode in Valmiki Ramayana, Kishkindha Kanda, sargas 65-66. Forgetting the powers: popular tradition, so the caption says "कथा के अनुसार".
 Imagined: no (traditional story; line 5 is a simple-Hindi rendering of the chaupai)
