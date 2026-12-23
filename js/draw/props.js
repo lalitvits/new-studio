@@ -1,3 +1,4 @@
+import { phone as wetPhone } from './bathroom.js';
 // Props that matter to the gag: drawn large and readable (RULES 9). Origin = where the hand holds it.
 
 export function roundRect(ctx, x, y, w, hgt, r) {
@@ -103,6 +104,7 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   const s = size;
   switch (kind) {
+    case 'wetphone': wetPhone(ctx, 0, 0, s / 190, 0.12, t, 1, { blink: true }); for (let i = 0; i < 4; i++) { const q = (t * 1.3 + i / 4) % 1; ctx.globalAlpha = 1 - q; ctx.fillStyle = '#d9f3ff'; ctx.beginPath(); ctx.ellipse((i - 1.5) * s * 0.16, s * (0.85 + q * q * 2.2), s * 0.04, s * 0.07, 0, 0, 7); ctx.fill(); } break; // dripping, blinking
     case 'phone': {
       const w = s * 0.52;
       roundRect(ctx, -w / 2, -s / 2, w, s, s * 0.08); inkFill(ctx, '#2b2d42', ink, lw);

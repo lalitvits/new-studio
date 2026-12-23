@@ -2,6 +2,7 @@
 // Drawn around (0,0) = the picture centre, about +-540 wide; the action stays above the captions (y < 320).
 import { limb, hand, across, sh, lin, rad, rnd, drawRealCharacter } from './real.js';
 import { pose } from './character.js';
+import { phone } from './bathroom.js';
 
 const SKIN = '#c98d68', A = { x: -680, y: 330 }, B = { x: 40, y: 120 }, ANG = Math.atan2(B.y - A.y, B.x - A.x);
 const on = (k, off = 0) => ({ x: A.x + (B.x - A.x) * k - Math.sin(ANG) * off, y: A.y + (B.y - A.y) * k + Math.cos(ANG) * off });
@@ -34,7 +35,56 @@ function helper(ctx, p, col, skin, bangles, mode = 'fist') { // somebody else's 
 }
 const ink = (ctx, w = 7) => { ctx.strokeStyle = 'rgba(48,26,32,0.9)'; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.stroke(); };
 
+const drop = (ctx, x, y, r) => { ctx.beginPath(); ctx.moveTo(x, y - r * 1.9); ctx.quadraticCurveTo(x + r * 1.15, y - r * 0.2, x + r * 0.8, y + r * 0.35); ctx.arc(x, y + r * 0.2, r * 0.82, 0.2, Math.PI - 0.2); ctx.quadraticCurveTo(x - r * 1.15, y - r * 0.2, x, y - r * 1.9); ctx.fillStyle = rad(ctx, x - r * 0.3, y - r * 0.2, r * 1.6, '#ffffff', '#7fc6e6'); ctx.fill(); ctx.strokeStyle = 'rgba(40,110,150,0.7)'; ctx.lineWidth = 2.5; ctx.stroke(); };
+const drips = (ctx, x, w, y, t, n = 6, h = 420) => { for (let i = 0; i < n; i++) { const q = (t * 1.15 + rnd(i + 11)) % 1, X = x + (rnd(i + 3) - 0.5) * w; if (q < 0.3) drop(ctx, X, y, 4 + q * 34); else { const u = (q - 0.3) / 0.7; drop(ctx, X, y + u * u * h, 14); } } };
+const spark = (ctx, x, y, s, t) => { ctx.save(); ctx.translate(x, y); ctx.lineJoin = 'round'; for (let k = 0; k < 3; k++) { const n = Math.floor(t * 14) + k * 9; if (rnd(n) < 0.4) continue; ctx.rotate(rnd(n) * 6.3); ctx.beginPath(); ctx.moveTo(0, 0); for (let i = 1; i < 5; i++) ctx.lineTo(i * s * 0.3, (rnd(n + i) - 0.5) * s * 0.5); ctx.strokeStyle = '#5ac8ff'; ctx.lineWidth = 15; ctx.stroke(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 6; ctx.stroke(); } ctx.restore(); };
+function holdPhone(ctx, t, col, skin, s, a, o = {}, y = -40) { // forearm from below, phone in the hand, fingers over its left edge, thumb on the right
+  const w = 78 * s, e = { x: 330, y: 1150 }, q = { x: 60, y: y + 150 * s }, m = { x: 60 + (e.x - 60) * 0.33, y: q.y + (e.y - q.y) * 0.33 };
+  ctx.save(); ctx.translate(0, Math.sin(t * 2.4) * 8); limb(ctx, e, q, 270, 190, across(ctx, e, q, 250, skin)); limb(ctx, e, m, 340, 290, across(ctx, e, m, 320, col));
+  ctx.beginPath(); ctx.ellipse(30, y + 95 * s, w * 1.12, 105 * s, 0.1, 0, 7); ctx.fillStyle = rad(ctx, 0, y + 60 * s, 170 * s, sh(skin, 0.1), sh(skin, -0.2)); ctx.fill(); ink(ctx, 5);
+  phone(ctx, 0, y, s, a, t, o.wet ?? 1, o);
+  ctx.save(); ctx.translate(0, y); ctx.rotate(a); for (let i = 0; i < 4; i++) limb(ctx, { x: -w - 26, y: (10 + i * 36) * s }, { x: -w + 34, y: (4 + i * 36) * s }, 33 * s, 27 * s, sh(skin, 0.03 - i * 0.03));
+  if (!o.noThumb) limb(ctx, { x: w + 40, y: 120 * s }, { x: w - 34, y: 62 * s }, 48 * s, 36 * s, sh(skin, 0.02)); ctx.restore(); ctx.restore();
+}
+const offScreen = (k) => (c) => { // the power-off slider; k 0..1 slides the knob, then the screen goes black
+  c.fillStyle = 'rgba(8,8,20,0.82)'; c.fillRect(-80, -160, 160, 320); if (k >= 1) { c.fillStyle = '#04040a'; c.fillRect(-80, -160, 160, 320); return; }
+  c.beginPath(); c.roundRect(-54, -36, 108, 40, 20); c.fillStyle = 'rgba(255,255,255,0.28)'; c.fill(); c.fillStyle = '#fff'; c.font = '900 14px "Baloo 2", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.globalAlpha = 1 - k; c.fillText('POWER OFF', 14, -15); c.globalAlpha = 1;
+  c.beginPath(); c.arc(-34 + k * 68, -16, 17, 0, 7); c.fillStyle = '#ff4d4d'; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3.4; c.beginPath(); c.arc(-34 + k * 68, -16, 8, -0.9, Math.PI + 0.9); c.moveTo(-34 + k * 68, -27); c.lineTo(-34 + k * 68, -17); c.stroke(); };
+
 export const REAL_MACROS = {
+  // wet phone in the hand: the screen blinks, water runs off, small sparks at the port
+  realwetphone(ctx, t) { holdPhone(ctx, t, '#8d99ae', '#d9a07a', 1.95, -0.08, { blink: true }); drips(ctx, -30, 250, 290, t, 7, 520); spark(ctx, -20, 268, 120, t); ctx.fillStyle = `rgba(90,200,255,${0.1 + 0.08 * Math.sin(t * 21)})`; ctx.fillRect(-700, -1100, 1400, 2300); },
+  // option 1: the phone is pushed into a steel box of raw rice, more rice pours on top
+  realrice(ctx, t) { top(ctx, '#9a6a44', 330); const k = Math.min(1, t / 1.1), e = k * k * (3 - 2 * k), y = -330 + e * 235, R = 430;
+    ctx.fillStyle = 'rgba(20,8,10,0.4)'; ctx.beginPath(); ctx.ellipse(0, 480, 500, 70, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, 20, R, 120, 0, 0, 7); ctx.fillStyle = '#7f8b97'; ctx.fill(); ink(ctx, 6); ctx.save(); ctx.beginPath(); ctx.ellipse(0, 24, R - 20, 108, 0, 0, 7); ctx.clip(); ctx.fillStyle = '#efe6d2'; ctx.fillRect(-R, -120, R * 2, 300);
+    const grain = (x, yy, a, i) => { ctx.save(); ctx.translate(x, yy); ctx.rotate(a); ctx.beginPath(); ctx.ellipse(0, 0, 13, 4.6, 0, 0, 7); ctx.fillStyle = i % 3 ? '#fffdf5' : '#e3d6b8'; ctx.fill(); ctx.strokeStyle = 'rgba(120,96,60,0.45)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore(); };
+    for (let i = 0; i < 520; i++) grain((rnd(i) - 0.5) * R * 2, -90 + rnd(i + 600) * 230, rnd(i + 90) * 3.1, i); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(-900, -1200, 1800, 1236); ctx.clip(); phone(ctx, 0, y, 1.35, 0.1 + Math.sin(t * 9) * 0.02, t, 1, { blink: true }); ctx.restore();
+    for (let i = 0; i < 130; i++) { const a = rnd(i + 70) * Math.PI, r = 40 + rnd(i + 33) * 150; grain(Math.cos(a) * r * 1.15, 44 - Math.sin(a) * 34 * e + rnd(i) * 40 - 12, rnd(i + 9) * 3, i); }
+    helper(ctx, { x: 118, y: y - 205 }, '#e5679a', '#e0a982', true); for (let i = 0; i < 4; i++) limb(ctx, { x: 104 - i * 6, y: y - 226 + i * 34 }, { x: 46 - i * 4, y: y - 212 + i * 34 }, 44, 36, '#e0a982');
+    for (let i = 0; i < 46; i++) { const q = (t * 1.5 + rnd(i + 200)) % 1; grain(-250 + (rnd(i + 5) - 0.5) * 90 + q * 60, -560 + q * q * 590, rnd(i) * 6 + t * 5, i); }
+    ctx.beginPath(); ctx.moveTo(-R, 20); ctx.lineTo(-R + 34, 440); ctx.quadraticCurveTo(0, 560, R - 34, 440); ctx.lineTo(R, 20); ctx.ellipse(0, 20, R, 120, 0, 0, Math.PI); ctx.closePath(); ctx.fillStyle = lin(ctx, -R, 0, R, 0, [0, '#6f7a86'], [0.2, '#f6fafd'], [0.38, '#aab5c0'], [0.6, '#e6edf2'], [1, '#56606c']); ctx.fill(); ink(ctx); ctx.beginPath(); ctx.ellipse(0, 20, R, 120, 0, 0, Math.PI); ctx.strokeStyle = '#eef3f6'; ctx.lineWidth = 16; ctx.stroke(); ctx.strokeStyle = 'rgba(48,26,32,0.8)'; ctx.lineWidth = 4; ctx.stroke(); },
+  // option 2a: slide to power off, then the SIM tray comes out (prop.simAt seconds into the shot)
+  realoff(ctx, t, { prop }) { const s1 = prop.simAt ?? 1.2, k = Math.max(0, Math.min(1, (t - 0.12) / Math.max(0.35, s1 * 0.55))), q = Math.max(0, Math.min(1, (t - s1) / 0.4)), S = 1.9, a = -0.05, y = -40, bob = Math.sin(t * 2.4) * 8;
+    holdPhone(ctx, t, '#f2b134', '#d49a72', S, a, { screen: offScreen(k), tray: q, noThumb: true, wet: 1 }, y);
+    if (t < s1 - 0.1) { const f = { x: (-34 + k * 68) * S + 6, y: y + bob - 12 }; limb(ctx, { x: f.x + 400, y: f.y + 560 }, { x: f.x + 120, y: f.y + 170 }, 230, 150, across(ctx, { x: f.x + 400, y: f.y + 560 }, f, 200, '#d49a72')); limb(ctx, { x: f.x + 96, y: f.y + 140 }, { x: f.x + 14, y: f.y + 24 }, 74, 50, sh('#d49a72', 0.05)); limb(ctx, { x: f.x + 600, y: f.y + 840 }, { x: f.x + 270, y: f.y + 380 }, 320, 270, across(ctx, { x: f.x + 600, y: f.y + 840 }, f, 260, '#f2b134')); }
+    else { const f = { x: 78 * S + 30 + q * 62 * S, y: y + bob - 55 }; limb(ctx, { x: 900, y: 300 }, { x: f.x + 150, y: f.y + 60 }, 230, 150, across(ctx, { x: 900, y: 300 }, f, 200, '#d49a72')); limb(ctx, { x: f.x + 150, y: f.y + 90 }, { x: f.x + 6, y: f.y + 40 }, 66, 48, sh('#d49a72', -0.05)); limb(ctx, { x: f.x + 150, y: f.y + 10 }, { x: f.x + 6, y: f.y - 4 }, 66, 48, sh('#d49a72', 0.05)); } drips(ctx, -30, 240, 268, t, 4, 500); },
+  // option 2b: port down, water runs out of it, open air flows past
+  realport(ctx, t) { const P = [[-520, 0], [520, 0]]; ctx.lineCap = 'round'; for (let i = 0; i < 9; i++) { const q = (t * 0.75 + rnd(i + 2)) % 1, y = -470 + i * 96, x = -800 + q * 1500; ctx.globalAlpha = Math.sin(q * Math.PI) * 0.75; ctx.strokeStyle = '#eafaff'; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(x, y); ctx.bezierCurveTo(x + 90, y - 34, x + 180, y + 34, x + 280, y - 4); ctx.stroke(); } ctx.globalAlpha = 1;
+    const y = -160 + Math.sin(t * 2.4) * 8, S = 1.75, a = Math.sin(t * 9) * 0.03, k = '#d49a72';
+    limb(ctx, { x: 900, y: -560 }, { x: 250, y: y - 150 }, 260, 180, across(ctx, { x: 900, y: -560 }, { x: 250, y: y - 150 }, 230, k)); limb(ctx, { x: 980, y: -590 }, { x: 520, y: y - 250 }, 330, 290, across(ctx, { x: 980, y: -590 }, { x: 520, y: y - 250 }, 300, '#f2b134'));
+    ctx.beginPath(); ctx.ellipse(175, y - 90, 120, 105, 0.2, 0, 7); ctx.fillStyle = sh(k, -0.08); ctx.fill(); ink(ctx, 5); phone(ctx, 0, y, S, a, t, 1, { screen: offScreen(1) }); for (let i = 0; i < 4; i++) limb(ctx, { x: 178, y: y - 170 + i * 60 }, { x: 92 + Math.abs(i - 1.5) * 9, y: y - 158 + i * 60 }, 58, 48, sh(k, 0.03 - i * 0.03));
+    drips(ctx, 0, 46, y + 160 * S + 14, t, 7, 560); const b = Math.sin(t * 6) * 14; ctx.save(); ctx.translate(-300, -10 + b); ctx.beginPath(); ctx.moveTo(-34, -120); ctx.lineTo(34, -120); ctx.lineTo(34, 10); ctx.lineTo(84, 10); ctx.lineTo(0, 110); ctx.lineTo(-84, 10); ctx.lineTo(-34, 10); ctx.closePath(); ctx.fillStyle = '#7ee08a'; ctx.fill(); ink(ctx, 9); ctx.restore(); },
+  // option 3: hot air from a hair dryer straight into the port
+  realdryer(ctx, t) { const j = Math.sin(t * 38) * 4; ctx.scale(0.8, 0.8); ctx.translate(-20, -40); ctx.save(); ctx.translate(-235, -60); ctx.rotate(-1.35 + Math.sin(t * 2.4) * 0.03); phone(ctx, 0, 0, 1.6, 0, t, 1, { blink: true }); ctx.restore();
+    const e = { x: -900, y: 900 }, f = { x: -330, y: 150 }; limb(ctx, e, f, 250, 180, across(ctx, e, f, 230, '#d9a07a')); limb(ctx, { x: -1040, y: 1060 }, { x: -520, y: 420 }, 330, 280, across(ctx, { x: -860, y: 900 }, f, 300, '#8d99ae')); for (let i = 0; i < 4; i++) limb(ctx, { x: -360 + i * 62, y: 130 - i * 14 }, { x: -340 + i * 62, y: 34 - i * 14 }, 58, 48, sh('#d9a07a', 0.04 - i * 0.03));
+    ctx.save(); ctx.beginPath(); ctx.moveTo(300 + j, -250); ctx.lineTo(300 + j, -90); ctx.lineTo(0, -40); ctx.lineTo(0, -180); ctx.closePath(); ctx.fillStyle = lin(ctx, 300, 0, 0, 0, [0, 'rgba(255,120,40,0.75)'], [1, 'rgba(255,190,90,0.05)']); ctx.fill(); ctx.lineCap = 'round'; for (let i = 0; i < 9; i++) { const q = (t * 2.6 + rnd(i)) % 1, x = 290 - q * 300, y = -230 + i * 17 + q * 22; ctx.globalAlpha = Math.sin(q * Math.PI); ctx.strokeStyle = i % 2 ? '#ff8a3c' : '#ffe08a'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x - 35, y - 18, x - 75, y); ctx.stroke(); } ctx.restore();
+    ctx.fillStyle = rad(ctx, 10, -112, 170, `rgba(255,90,30,${0.55 + 0.15 * Math.sin(t * 9)})`, 'rgba(255,90,30,0)'); ctx.beginPath(); ctx.arc(10, -112, 170, 0, 7); ctx.fill();
+    ctx.save(); ctx.translate(j, 0); const g = { x: 470, y: 130 }, h = { x: 720, y: 1300 }; ctx.beginPath(); ctx.moveTo(410, -80); ctx.lineTo(530, -80); ctx.lineTo(560, 330); ctx.lineTo(430, 340); ctx.closePath(); ctx.fillStyle = lin(ctx, 410, 0, 560, 0, [0, '#ff6fa3'], [0.4, '#d63a78'], [1, '#8a1c49']); ctx.fill(); ink(ctx); // handle, barrel, nozzle
+    ctx.beginPath(); ctx.moveTo(360, -260); ctx.lineTo(600, -300); ctx.arc(600, -170, 130, -Math.PI / 2, Math.PI / 2); ctx.lineTo(360, -80); ctx.closePath(); ctx.fillStyle = lin(ctx, 0, -300, 0, -40, [0, '#ff9cc0'], [0.3, '#ff6fa3'], [1, '#9c2356']); ctx.fill(); ink(ctx); ctx.beginPath(); ctx.moveTo(296, -262); ctx.lineTo(372, -250); ctx.lineTo(372, -90); ctx.lineTo(296, -78); ctx.closePath(); ctx.fillStyle = lin(ctx, 0, -262, 0, -78, [0, '#5b6170'], [0.4, '#2a2d38'], [1, '#101219']); ctx.fill(); ink(ctx);
+    limb(ctx, h, { x: 520, y: 300 }, 240, 170, across(ctx, h, g, 210, '#c98d68')); limb(ctx, { x: 800, y: 1500 }, { x: 585, y: 620 }, 320, 270, across(ctx, h, g, 290, '#a9b83a')); for (let i = 0; i < 4; i++) limb(ctx, { x: 560, y: 60 + i * 56 }, { x: 428, y: 54 + i * 56 }, 60, 50, sh('#c98d68', 0.04 - i * 0.03)); ctx.restore(); },
+
   realburn(ctx, t) { top(ctx, '#6d6480'); arm(ctx, 0.35 + 0.65 * Math.min(1, t / 0.9), t);
     for (let i = 0; i < 9; i++) { const q = on(0.2 + rnd(i + 40) * 0.8, 120 + rnd(i) * 150), r = 14 + rnd(i + 2) * 26; ctx.fillStyle = rad(ctx, q.x - r * 0.3, q.y - r * 0.3, r * 1.4, '#ffe08a', '#d98a14'); ctx.beginPath(); ctx.ellipse(q.x, q.y + 40, r * 1.5, r * 0.6, 0, 0, 7); ctx.fill(); }
     const m = on(0.62); smoke(ctx, m.x, m.y - 40, t, 5, 0.85); },

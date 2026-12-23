@@ -1,0 +1,2668 @@
+{
+ "id": "p_gyan10",
+ "name": "Gyan #10 · Phone Paani Mein Gir Gaya!",
+ "created": "2026-12-23T00:00:00Z",
+ "series": {
+  "name": "Gyan ChorDas",
+  "outline": 5,
+  "ink": "#1f1a2e",
+  "font": "Baloo 2, Arial Rounded MT Bold, Arial Black, sans-serif",
+  "palette": [
+   "#1b1f5e",
+   "#3d4250",
+   "#e63946",
+   "#ffd23f",
+   "#34608c",
+   "#8d99ae",
+   "#2e8b57",
+   "#e5679a",
+   "#7ee08a",
+   "#f8f4e8"
+  ],
+  "captionColors": {
+   "NARRATOR": "#ffffff",
+   "PAPA": "#7ec8ff",
+   "MUMMY": "#ffa6c9",
+   "DIDI": "#ffe08a",
+   "CHHOTU": "#7ee08a",
+   "BUNTY": "#d9e86a"
+  },
+  "shake": 0.2,
+  "look": "real"
+ },
+ "ideas": [
+  {
+   "title": "Wet phone: rice, switch off + port down, or hair dryer?",
+   "feeling": "panic",
+   "structure": "situation → 3 advisers → viewer picks",
+   "pain": "everyone has dropped a phone in water",
+   "sendTo": "family group",
+   "hero": "Tum",
+   "twist": "answer in Part 2",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "script": {
+  "title": "Gyan #10 · Phone Paani Mein Gir Gaya!",
+  "limit": 45,
+  "wps": 3.0,
+  "frame0": "Bathroom: the phone splashes into the bucket, screen still on, Bunty and Tum scream",
+  "feeling": "panic",
+  "hookText": "",
+  "ending": "Family frozen, 1-2-3, COMMENT KARO 1, 2 YA 3, end card, loop to frame 0.",
+  "drift": "Creator's script, 139 → 109 words to fit 45 s.",
+  "lines": [
+   {
+    "speaker": "NARRATOR",
+    "text": "Tumhara ₹50,000 ka phone seedha paani ki baalti mein gir gaya!",
+    "voiceText": "तुम्हारा पचास हज़ार का फ़ोन सीधा पानी की बाल्टी में गिर गया!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Bahar nikaala, screen blink kar rahi hai! Agle 10 second mein galat kadam, aur phone hamesha ke liye dead!",
+    "voiceText": "बाहर निकाला, स्क्रीन ब्लिंक कर रही है! अगले दस सेकंड में गलत कदम, और फ़ोन हमेशा के लिए डेड!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "MUMMY",
+    "text": "Arre, purana nuskha hai! Phone ko kachche chawal ke dabbe mein daba do, chawal saara paani sokh lega!",
+    "voiceText": "अरे, पुराना नुस्ख़ा है! फ़ोन को कच्चे चावल के डब्बे में दबा दो, चावल सारा पानी सोख लेगा!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "DIDI",
+    "text": "Chawal nahi! Turant switch off karo, SIM tray nikaalo, aur charging port neeche karke khuli hawa mein sukhao!",
+    "voiceText": "चावल नहीं! तुरंत स्विच ऑफ़ करो, सिम ट्रे निकालो, और चार्जिंग पोर्ट नीचे करके खुली हवा में सुखाओ!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "BUNTY",
+    "text": "Nahi! Hawa mein bahut time lagega! Hair dryer se port par garam hawa maaro, 2 minute mein sookh jayega!",
+    "voiceText": "नहीं! हवा में बहुत टाइम लगेगा! हेयर ड्रायर से पोर्ट पर गरम हवा मारो, दो मिनट में सूख जाएगा!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "90% log yahan suni-sunayi galti karte hain! Tum kiski sunoge?",
+    "voiceText": "नब्बे प्रतिशत लोग यहाँ सुनी-सुनाई गलती करते हैं! तुम किसकी सुनोगे?",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Kal ka jawaab chahiye? Follow karo! Aur jaldi comment karo, 1, 2 ya 3!",
+    "voiceText": "कल का जवाब चाहिए? फ़ॉलो करो! और जल्दी कमेंट करो, एक, दो या तीन!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ],
+  "versions": []
+ },
+ "score": {
+  "hook": {
+   "v": 0,
+   "r": ""
+  },
+  "open": {
+   "v": 0,
+   "r": ""
+  },
+  "escalation": {
+   "v": 0,
+   "r": ""
+  },
+  "specific": {
+   "v": 0,
+   "r": ""
+  },
+  "twist": {
+   "v": 0,
+   "r": ""
+  },
+  "reaction": {
+   "v": 0,
+   "r": ""
+  },
+  "ending": {
+   "v": 0,
+   "r": ""
+  },
+  "length": {
+   "v": 0,
+   "r": ""
+  }
+ },
+ "characters": [
+  {
+   "id": "c_tum",
+   "name": "Tum",
+   "brief": "you, at the stove with the jhara; hook: grey kurta",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d9a07a",
+   "hairColor": "#1c140f",
+   "shirt": "#8d99ae",
+   "pants": "#495057",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_mummy",
+   "name": "Mummy",
+   "brief": "40, calm in a crisis; gas off and cover it; hook: long hair, pink saree, bindi",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "long",
+   "eyes": "round",
+   "skin": "#e0a982",
+   "hairColor": "#1c140f",
+   "shirt": "#e5679a",
+   "pants": "#e5679a",
+   "accent": "#ffd23f",
+   "accessory": "sash+bindi",
+   "captionColor": "#ffa6c9",
+   "direction": "panicked, fast",
+   "locked": true
+  },
+  {
+   "id": "c_didi",
+   "name": "Didi",
+   "brief": "17, sharp school-topper; learnt first aid in class; hook: long braid, yellow kurti, headphones round her neck",
+   "age": "teen",
+   "body": "slim",
+   "height": 0.97,
+   "head": "oval",
+   "hair": "braid",
+   "eyes": "round",
+   "skin": "#d49a72",
+   "hairColor": "#1c140f",
+   "shirt": "#f2b134",
+   "pants": "#3d5a99",
+   "accent": "#2a9d8f",
+   "accessory": "headphones",
+   "captionColor": "#ffe08a",
+   "direction": "calm, clear, commanding",
+   "locked": true
+  },
+  {
+   "id": "c_bunty",
+   "name": "Bunty",
+   "brief": "13, strong opinions, no training; hook: blue cap, yellow-green tee",
+   "age": "child",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "cap",
+   "eyes": "round",
+   "skin": "#c98d68",
+   "hairColor": "#1c140f",
+   "shirt": "#a9b83a",
+   "pants": "#5a4a6a",
+   "accent": "#2f6fd0",
+   "accessory": "none",
+   "captionColor": "#d9e86a",
+   "direction": "fast, shouting",
+   "locked": true
+  }
+ ],
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.27,
+    "end": 0.651
+   },
+   {
+    "t": 0.671,
+    "end": 0.967
+   },
+   {
+    "t": 0.982,
+    "end": 1.151
+   },
+   {
+    "t": 1.16,
+    "end": 1.456
+   },
+   {
+    "t": 1.472,
+    "end": 1.81
+   },
+   {
+    "t": 1.828,
+    "end": 2.124
+   },
+   {
+    "t": 2.139,
+    "end": 2.308
+   },
+   {
+    "t": 2.317,
+    "end": 2.656
+   },
+   {
+    "t": 2.673,
+    "end": 2.927
+   },
+   {
+    "t": 2.94,
+    "end": 3.152
+   },
+   {
+    "t": 3.163,
+    "end": 3.417
+   },
+   {
+    "t": 3.652,
+    "end": 3.943
+   },
+   {
+    "t": 3.958,
+    "end": 4.333
+   },
+   {
+    "t": 4.352,
+    "end": 4.685
+   },
+   {
+    "t": 4.703,
+    "end": 4.994
+   },
+   {
+    "t": 5.009,
+    "end": 5.217
+   },
+   {
+    "t": 5.228,
+    "end": 5.477
+   },
+   {
+    "t": 5.491,
+    "end": 5.698
+   },
+   {
+    "t": 5.709,
+    "end": 5.959
+   },
+   {
+    "t": 5.972,
+    "end": 6.138
+   },
+   {
+    "t": 6.147,
+    "end": 6.48
+   },
+   {
+    "t": 6.497,
+    "end": 6.747
+   },
+   {
+    "t": 6.76,
+    "end": 7.051
+   },
+   {
+    "t": 7.067,
+    "end": 7.358
+   },
+   {
+    "t": 7.373,
+    "end": 7.581
+   },
+   {
+    "t": 7.592,
+    "end": 7.883
+   },
+   {
+    "t": 7.898,
+    "end": 8.273
+   },
+   {
+    "t": 8.292,
+    "end": 8.459
+   },
+   {
+    "t": 8.467,
+    "end": 8.717
+   },
+   {
+    "t": 8.73,
+    "end": 8.98
+   },
+   {
+    "t": 9.233,
+    "end": 9.442
+   },
+   {
+    "t": 9.803,
+    "end": 10.19
+   },
+   {
+    "t": 10.21,
+    "end": 10.598
+   },
+   {
+    "t": 10.618,
+    "end": 10.86
+   },
+   {
+    "t": 11.283,
+    "end": 11.552
+   },
+   {
+    "t": 11.567,
+    "end": 11.721
+   },
+   {
+    "t": 11.729,
+    "end": 12.075
+   },
+   {
+    "t": 12.094,
+    "end": 12.402
+   },
+   {
+    "t": 12.418,
+    "end": 12.572
+   },
+   {
+    "t": 12.58,
+    "end": 12.85
+   },
+   {
+    "t": 12.864,
+    "end": 13.095
+   },
+   {
+    "t": 13.107,
+    "end": 13.338
+   },
+   {
+    "t": 13.351,
+    "end": 13.505
+   },
+   {
+    "t": 13.833,
+    "end": 14.197
+   },
+   {
+    "t": 14.216,
+    "end": 14.535
+   },
+   {
+    "t": 14.552,
+    "end": 14.871
+   },
+   {
+    "t": 14.887,
+    "end": 15.161
+   },
+   {
+    "t": 15.175,
+    "end": 15.448
+   },
+   {
+    "t": 15.703,
+    "end": 16.142
+   },
+   {
+    "t": 16.166,
+    "end": 16.495
+   },
+   {
+    "t": 16.863,
+    "end": 17.144
+   },
+   {
+    "t": 17.159,
+    "end": 17.441
+   },
+   {
+    "t": 17.455,
+    "end": 17.631
+   },
+   {
+    "t": 17.641,
+    "end": 17.852
+   },
+   {
+    "t": 18.063,
+    "end": 18.661
+   },
+   {
+    "t": 18.693,
+    "end": 19.411
+   },
+   {
+    "t": 19.449,
+    "end": 20.526
+   },
+   {
+    "t": 20.703,
+    "end": 20.778
+   },
+   {
+    "t": 20.782,
+    "end": 20.933
+   },
+   {
+    "t": 20.941,
+    "end": 21.031
+   },
+   {
+    "t": 21.036,
+    "end": 21.157
+   },
+   {
+    "t": 21.163,
+    "end": 21.269
+   },
+   {
+    "t": 21.274,
+    "end": 21.38
+   },
+   {
+    "t": 21.385,
+    "end": 21.476
+   },
+   {
+    "t": 21.481,
+    "end": 21.571
+   },
+   {
+    "t": 21.576,
+    "end": 21.696
+   },
+   {
+    "t": 21.925,
+    "end": 22.188
+   },
+   {
+    "t": 22.202,
+    "end": 22.465
+   },
+   {
+    "t": 22.479,
+    "end": 22.742
+   },
+   {
+    "t": 22.756,
+    "end": 23.062
+   },
+   {
+    "t": 23.079,
+    "end": 23.341
+   },
+   {
+    "t": 23.355,
+    "end": 23.706
+   },
+   {
+    "t": 23.724,
+    "end": 23.987
+   },
+   {
+    "t": 24.001,
+    "end": 24.308
+   },
+   {
+    "t": 24.324,
+    "end": 24.499
+   },
+   {
+    "t": 24.508,
+    "end": 24.771
+   },
+   {
+    "t": 24.785,
+    "end": 25.004
+   },
+   {
+    "t": 25.016,
+    "end": 25.322
+   },
+   {
+    "t": 25.339,
+    "end": 25.601
+   },
+   {
+    "t": 25.615,
+    "end": 25.922
+   },
+   {
+    "t": 25.938,
+    "end": 26.07
+   },
+   {
+    "t": 26.077,
+    "end": 26.427
+   },
+   {
+    "t": 26.446,
+    "end": 26.708
+   },
+   {
+    "t": 26.722,
+    "end": 27.029
+   },
+   {
+    "t": 27.045,
+    "end": 27.396
+   },
+   {
+    "t": 27.654,
+    "end": 27.865
+   },
+   {
+    "t": 27.876,
+    "end": 28.139
+   },
+   {
+    "t": 28.153,
+    "end": 28.521
+   },
+   {
+    "t": 28.541,
+    "end": 29.172
+   },
+   {
+    "t": 29.206,
+    "end": 29.574
+   },
+   {
+    "t": 29.594,
+    "end": 29.962
+   },
+   {
+    "t": 29.982,
+    "end": 30.297
+   },
+   {
+    "t": 30.494,
+    "end": 30.708
+   },
+   {
+    "t": 30.719,
+    "end": 31.018
+   },
+   {
+    "t": 31.034,
+    "end": 31.376
+   },
+   {
+    "t": 31.615,
+    "end": 31.844
+   },
+   {
+    "t": 31.856,
+    "end": 32.038
+   },
+   {
+    "t": 32.048,
+    "end": 32.412
+   },
+   {
+    "t": 32.432,
+    "end": 32.842
+   },
+   {
+    "t": 32.864,
+    "end": 33.229
+   },
+   {
+    "t": 33.248,
+    "end": 33.522
+   },
+   {
+    "t": 33.536,
+    "end": 33.764
+   },
+   {
+    "t": 33.776,
+    "end": 34.095
+   },
+   {
+    "t": 34.112,
+    "end": 34.523
+   },
+   {
+    "t": 34.544,
+    "end": 34.818
+   },
+   {
+    "t": 34.832,
+    "end": 34.969
+   },
+   {
+    "t": 34.976,
+    "end": 35.113
+   },
+   {
+    "t": 35.12,
+    "end": 35.303
+   },
+   {
+    "t": 35.312,
+    "end": 35.449
+   }
+  ],
+  "heard": [
+   {
+    "w": "Tumhara",
+    "start": 0.27,
+    "end": 0.651
+   },
+   {
+    "w": "₹50,000",
+    "start": 0.671,
+    "end": 0.967
+   },
+   {
+    "w": "ka",
+    "start": 0.982,
+    "end": 1.151
+   },
+   {
+    "w": "phone",
+    "start": 1.16,
+    "end": 1.456
+   },
+   {
+    "w": "seedha",
+    "start": 1.472,
+    "end": 1.81
+   },
+   {
+    "w": "paani",
+    "start": 1.828,
+    "end": 2.124
+   },
+   {
+    "w": "ki",
+    "start": 2.139,
+    "end": 2.308
+   },
+   {
+    "w": "baalti",
+    "start": 2.317,
+    "end": 2.656
+   },
+   {
+    "w": "mein",
+    "start": 2.673,
+    "end": 2.927
+   },
+   {
+    "w": "gir",
+    "start": 2.94,
+    "end": 3.152
+   },
+   {
+    "w": "gaya",
+    "start": 3.163,
+    "end": 3.417
+   },
+   {
+    "w": "Bahar",
+    "start": 3.652,
+    "end": 3.943
+   },
+   {
+    "w": "nikaala",
+    "start": 3.958,
+    "end": 4.333
+   },
+   {
+    "w": "screen",
+    "start": 4.352,
+    "end": 4.685
+   },
+   {
+    "w": "blink",
+    "start": 4.703,
+    "end": 4.994
+   },
+   {
+    "w": "kar",
+    "start": 5.009,
+    "end": 5.217
+   },
+   {
+    "w": "rahi",
+    "start": 5.228,
+    "end": 5.477
+   },
+   {
+    "w": "hai",
+    "start": 5.491,
+    "end": 5.698
+   },
+   {
+    "w": "Agle",
+    "start": 5.709,
+    "end": 5.959
+   },
+   {
+    "w": "10",
+    "start": 5.972,
+    "end": 6.138
+   },
+   {
+    "w": "second",
+    "start": 6.147,
+    "end": 6.48
+   },
+   {
+    "w": "mein",
+    "start": 6.497,
+    "end": 6.747
+   },
+   {
+    "w": "galat",
+    "start": 6.76,
+    "end": 7.051
+   },
+   {
+    "w": "kadam",
+    "start": 7.067,
+    "end": 7.358
+   },
+   {
+    "w": "aur",
+    "start": 7.373,
+    "end": 7.581
+   },
+   {
+    "w": "phone",
+    "start": 7.592,
+    "end": 7.883
+   },
+   {
+    "w": "hamesha",
+    "start": 7.898,
+    "end": 8.273
+   },
+   {
+    "w": "ke",
+    "start": 8.292,
+    "end": 8.459
+   },
+   {
+    "w": "liye",
+    "start": 8.467,
+    "end": 8.717
+   },
+   {
+    "w": "dead",
+    "start": 8.73,
+    "end": 8.98
+   },
+   {
+    "w": "Arre",
+    "start": 9.233,
+    "end": 9.442
+   },
+   {
+    "w": "purana",
+    "start": 9.803,
+    "end": 10.19
+   },
+   {
+    "w": "nuskha",
+    "start": 10.21,
+    "end": 10.598
+   },
+   {
+    "w": "hai",
+    "start": 10.618,
+    "end": 10.86
+   },
+   {
+    "w": "Phone",
+    "start": 11.283,
+    "end": 11.552
+   },
+   {
+    "w": "ko",
+    "start": 11.567,
+    "end": 11.721
+   },
+   {
+    "w": "kachche",
+    "start": 11.729,
+    "end": 12.075
+   },
+   {
+    "w": "chawal",
+    "start": 12.094,
+    "end": 12.402
+   },
+   {
+    "w": "ke",
+    "start": 12.418,
+    "end": 12.572
+   },
+   {
+    "w": "dabbe",
+    "start": 12.58,
+    "end": 12.85
+   },
+   {
+    "w": "mein",
+    "start": 12.864,
+    "end": 13.095
+   },
+   {
+    "w": "daba",
+    "start": 13.107,
+    "end": 13.338
+   },
+   {
+    "w": "do",
+    "start": 13.351,
+    "end": 13.505
+   },
+   {
+    "w": "chawal",
+    "start": 13.833,
+    "end": 14.197
+   },
+   {
+    "w": "saara",
+    "start": 14.216,
+    "end": 14.535
+   },
+   {
+    "w": "paani",
+    "start": 14.552,
+    "end": 14.871
+   },
+   {
+    "w": "sokh",
+    "start": 14.887,
+    "end": 15.161
+   },
+   {
+    "w": "lega",
+    "start": 15.175,
+    "end": 15.448
+   },
+   {
+    "w": "Chawal",
+    "start": 15.703,
+    "end": 16.142
+   },
+   {
+    "w": "nahi",
+    "start": 16.166,
+    "end": 16.495
+   },
+   {
+    "w": "Turant",
+    "start": 16.863,
+    "end": 17.144
+   },
+   {
+    "w": "switch",
+    "start": 17.159,
+    "end": 17.441
+   },
+   {
+    "w": "off",
+    "start": 17.455,
+    "end": 17.631
+   },
+   {
+    "w": "karo",
+    "start": 17.641,
+    "end": 17.852
+   },
+   {
+    "w": "SIM",
+    "start": 18.063,
+    "end": 18.661
+   },
+   {
+    "w": "tray",
+    "start": 18.693,
+    "end": 19.411
+   },
+   {
+    "w": "nikaalo",
+    "start": 19.449,
+    "end": 20.526
+   },
+   {
+    "w": "aur",
+    "start": 20.703,
+    "end": 20.778
+   },
+   {
+    "w": "charging",
+    "start": 20.782,
+    "end": 20.933
+   },
+   {
+    "w": "port",
+    "start": 20.941,
+    "end": 21.031
+   },
+   {
+    "w": "neeche",
+    "start": 21.036,
+    "end": 21.157
+   },
+   {
+    "w": "karke",
+    "start": 21.163,
+    "end": 21.269
+   },
+   {
+    "w": "khuli",
+    "start": 21.274,
+    "end": 21.38
+   },
+   {
+    "w": "hawa",
+    "start": 21.385,
+    "end": 21.476
+   },
+   {
+    "w": "mein",
+    "start": 21.481,
+    "end": 21.571
+   },
+   {
+    "w": "sukhao",
+    "start": 21.576,
+    "end": 21.696
+   },
+   {
+    "w": "Nahi",
+    "start": 21.925,
+    "end": 22.188
+   },
+   {
+    "w": "Hawa",
+    "start": 22.202,
+    "end": 22.465
+   },
+   {
+    "w": "mein",
+    "start": 22.479,
+    "end": 22.742
+   },
+   {
+    "w": "bahut",
+    "start": 22.756,
+    "end": 23.062
+   },
+   {
+    "w": "time",
+    "start": 23.079,
+    "end": 23.341
+   },
+   {
+    "w": "lagega",
+    "start": 23.355,
+    "end": 23.706
+   },
+   {
+    "w": "Hair",
+    "start": 23.724,
+    "end": 23.987
+   },
+   {
+    "w": "dryer",
+    "start": 24.001,
+    "end": 24.308
+   },
+   {
+    "w": "se",
+    "start": 24.324,
+    "end": 24.499
+   },
+   {
+    "w": "port",
+    "start": 24.508,
+    "end": 24.771
+   },
+   {
+    "w": "par",
+    "start": 24.785,
+    "end": 25.004
+   },
+   {
+    "w": "garam",
+    "start": 25.016,
+    "end": 25.322
+   },
+   {
+    "w": "hawa",
+    "start": 25.339,
+    "end": 25.601
+   },
+   {
+    "w": "maaro",
+    "start": 25.615,
+    "end": 25.922
+   },
+   {
+    "w": "2",
+    "start": 25.938,
+    "end": 26.07
+   },
+   {
+    "w": "minute",
+    "start": 26.077,
+    "end": 26.427
+   },
+   {
+    "w": "mein",
+    "start": 26.446,
+    "end": 26.708
+   },
+   {
+    "w": "sookh",
+    "start": 26.722,
+    "end": 27.029
+   },
+   {
+    "w": "jayega",
+    "start": 27.045,
+    "end": 27.396
+   },
+   {
+    "w": "90%",
+    "start": 27.654,
+    "end": 27.865
+   },
+   {
+    "w": "log",
+    "start": 27.876,
+    "end": 28.139
+   },
+   {
+    "w": "yahan",
+    "start": 28.153,
+    "end": 28.521
+   },
+   {
+    "w": "suni-sunayi",
+    "start": 28.541,
+    "end": 29.172
+   },
+   {
+    "w": "galti",
+    "start": 29.206,
+    "end": 29.574
+   },
+   {
+    "w": "karte",
+    "start": 29.594,
+    "end": 29.962
+   },
+   {
+    "w": "hain",
+    "start": 29.982,
+    "end": 30.297
+   },
+   {
+    "w": "Tum",
+    "start": 30.494,
+    "end": 30.708
+   },
+   {
+    "w": "kiski",
+    "start": 30.719,
+    "end": 31.018
+   },
+   {
+    "w": "sunoge",
+    "start": 31.034,
+    "end": 31.376
+   },
+   {
+    "w": "Kal",
+    "start": 31.615,
+    "end": 31.844
+   },
+   {
+    "w": "ka",
+    "start": 31.856,
+    "end": 32.038
+   },
+   {
+    "w": "jawaab",
+    "start": 32.048,
+    "end": 32.412
+   },
+   {
+    "w": "chahiye",
+    "start": 32.432,
+    "end": 32.842
+   },
+   {
+    "w": "Follow",
+    "start": 32.864,
+    "end": 33.229
+   },
+   {
+    "w": "karo",
+    "start": 33.248,
+    "end": 33.522
+   },
+   {
+    "w": "Aur",
+    "start": 33.536,
+    "end": 33.764
+   },
+   {
+    "w": "jaldi",
+    "start": 33.776,
+    "end": 34.095
+   },
+   {
+    "w": "comment",
+    "start": 34.112,
+    "end": 34.523
+   },
+   {
+    "w": "karo",
+    "start": 34.544,
+    "end": 34.818
+   },
+   {
+    "w": "1",
+    "start": 34.832,
+    "end": 34.969
+   },
+   {
+    "w": "2",
+    "start": 34.976,
+    "end": 35.113
+   },
+   {
+    "w": "ya",
+    "start": 35.12,
+    "end": 35.303
+   },
+   {
+    "w": "3",
+    "start": 35.312,
+    "end": 35.449
+   }
+  ],
+  "audioName": "gyan-10.wav",
+  "offset": 0,
+  "geminiVoices": {
+   "NARRATOR": [
+    "Puck",
+    ""
+   ],
+   "MUMMY": [
+    "Kore",
+    ""
+   ],
+   "DIDI": [
+    "Kore",
+    ""
+   ],
+   "BUNTY": [
+    "Puck",
+    ""
+   ]
+  },
+  "placeholderVoices": {
+   "NARRATOR": [
+    "hi+m3",
+    178,
+    45
+   ],
+   "MUMMY": [
+    "hi+f3",
+    172,
+    62
+   ],
+   "DIDI": [
+    "hi+f4",
+    185,
+    70
+   ],
+   "BUNTY": [
+    "hi+m3",
+    190,
+    80
+   ]
+  },
+  "batch": {
+   "speakers": {
+    "A": {
+     "name": "Aman",
+     "voice": "Puck"
+    },
+    "B": {
+     "name": "Riya",
+     "voice": "Kore"
+    }
+   },
+   "cast": {
+    "NARRATOR": {
+     "speaker": "A",
+     "pitch": 0,
+     "tempo": 0.88
+    },
+    "MUMMY": {
+     "speaker": "B",
+     "pitch": -1.5,
+     "tempo": 0.88
+    },
+    "DIDI": {
+     "speaker": "B",
+     "pitch": 1.5,
+     "tempo": 0.88
+    },
+    "BUNTY": {
+     "speaker": "A",
+     "pitch": 4,
+     "tempo": 0.88
+    }
+   },
+   "style": "Aman narrates fast and urgent, like an emergency; his line that starts with Nahi is a shouting, over-confident boy. Riya's line that starts with Arre is a bossy, certain mother; her line that starts with Chawal nahi is a firm, quick teenage girl."
+  },
+  "engine": "gemini-batch:1-request",
+  "audioDuration": 37.85
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "bathroom",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_tum",
+     "x": -0.33,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scream",
+     "arm": "head",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "armNow": true
+    },
+    {
+     "id": "c_bunty",
+     "x": 0.3,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "shocked",
+     "arm": "reach",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "armNow": true,
+     "scale": 1.2,
+     "reach": {
+      "x": 230,
+      "y": -640
+     },
+     "reachL": {
+      "x": -190,
+      "y": -640
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "phone splashes into the bucket",
+   "visual": "phone paani baalti gir",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true,
+   "bucket": [
+    0,
+    -255,
+    255,
+    0.24
+   ],
+   "fx": {
+    "shake": 0.0
+   },
+   "path": [
+    {
+     "x": 0,
+     "y": -430,
+     "z": 1.5
+    },
+    {
+     "at": 0.1,
+     "x": 0,
+     "y": -425,
+     "z": 1.64,
+     "dur": 3.2
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 1,
+    "word": 0
+   },
+   "offset": -0.1,
+   "place": "bathroom",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "realwetphone",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the wet phone blinks",
+   "visual": "nikaala screen blink",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 1,
+    "word": 7
+   },
+   "offset": 0,
+   "place": "bathroom",
+   "angle": "low",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_tum",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scream",
+     "arm": "reach",
+     "held": "wetphone",
+     "look": 0,
+     "facing": 1,
+     "reach": {
+      "x": 165,
+      "y": -640
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Tum panics",
+   "visual": "agle 10 second galat kadam",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true,
+   "tilt": -5,
+   "fx": {
+    "shake": 0.05
+   },
+   "path": [
+    {
+     "x": 40,
+     "y": -556,
+     "z": 2.0
+    },
+    {
+     "at": 0.05,
+     "x": 40,
+     "y": -568,
+     "z": 2.3,
+     "dur": 2.2
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "trigger": {
+    "line": 1,
+    "word": 13
+   },
+   "offset": 0,
+   "place": "bathroom",
+   "angle": "wide",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_mummy",
+     "x": -0.68,
+     "enterFrom": -1,
+     "view": "three",
+     "expr": "shocked",
+     "arm": "head",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_didi",
+     "x": -0.27,
+     "enterFrom": -1,
+     "view": "three",
+     "expr": "shocked",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.2,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "reach",
+     "held": "wetphone",
+     "look": 0,
+     "facing": 1,
+     "armNow": true,
+     "reach": {
+      "x": 165,
+      "y": -640
+     }
+    },
+    {
+     "id": "c_bunty",
+     "x": 0.72,
+     "enterFrom": 1,
+     "view": "three",
+     "expr": "shocked",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "everyone rushes in",
+   "visual": "phone hamesha dead",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true,
+   "path": [
+    {
+     "x": 14,
+     "y": -395,
+     "z": 1.1
+    },
+    {
+     "at": 0.05,
+     "x": 14,
+     "y": -411,
+     "z": 1.18,
+     "dur": 3
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "trigger": {
+    "line": 2,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "bathroom",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_mummy",
+     "x": -0.32,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.36,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "reach",
+     "held": "wetphone",
+     "look": 0,
+     "facing": -1,
+     "reach": {
+      "x": 165,
+      "y": -640
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Mummy: purana nuskha",
+   "visual": "mummy purana nuskha",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true,
+   "tilt": 3,
+   "path": [
+    {
+     "x": -20,
+     "y": -497,
+     "z": 1.75
+    },
+    {
+     "at": 0.05,
+     "x": -20,
+     "y": -513,
+     "z": 1.95,
+     "dur": 2.2
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "trigger": {
+    "line": 2,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "bathroom",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "realrice",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "option 1: into the rice",
+   "visual": "phone kachche chawal dabbe daba",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true
+  },
+  {
+   "id": "s7",
+   "trigger": {
+    "line": 2,
+    "word": 13
+   },
+   "offset": 0,
+   "place": "bathroom",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_mummy",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "smug",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Mummy is sure",
+   "visual": "chawal paani sokh",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true,
+   "path": [
+    {
+     "x": 40,
+     "y": -554,
+     "z": 2.4
+    },
+    {
+     "at": 0.05,
+     "x": 40,
+     "y": -563,
+     "z": 2.65,
+     "dur": 2.2
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "trigger": {
+    "line": 3,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "bathroom",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_mummy",
+     "x": -0.36,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "shocked",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_didi",
+     "x": 0.3,
+     "enterFrom": 0.5,
+     "view": "three",
+     "expr": "angry",
+     "arm": "wave",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Didi: chawal nahi",
+   "visual": "didi chawal nahi",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true,
+   "tilt": -3,
+   "path": [
+    {
+     "x": 10,
+     "y": -481,
+     "z": 1.8
+    },
+    {
+     "at": 0.05,
+     "x": 10,
+     "y": -495,
+     "z": 2.0,
+     "dur": 2.2
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "trigger": {
+    "line": 3,
+    "word": 2
+   },
+   "offset": 0,
+   "place": "bathroom",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "realoff",
+    "text": "",
+    "noHand": true,
+    "simAt": 1.2
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "option 2: off, SIM tray out",
+   "visual": "switch off sim tray nikaalo",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true
+  },
+  {
+   "id": "s10",
+   "trigger": {
+    "line": 3,
+    "word": 9
+   },
+   "offset": 0,
+   "place": "bathroom",
+   "angle": "macro",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "realport",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "port down, open air",
+   "visual": "charging port neeche khuli hawa sukhao",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true
+  },
+  {
+   "id": "s11",
+   "trigger": {
+    "line": 4,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "bathroom",
+   "angle": "low",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_didi",
+     "x": -0.42,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "angry",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_bunty",
+     "x": 0.18,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "angry",
+     "arm": "shrug",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Bunty: bahut time lagega",
+   "visual": "bunty hawa time",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true,
+   "tilt": 4,
+   "path": [
+    {
+     "x": 70,
+     "y": -386,
+     "z": 1.9
+    },
+    {
+     "at": 0.05,
+     "x": 70,
+     "y": -398,
+     "z": 2.15,
+     "dur": 2.2
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "trigger": {
+    "line": 4,
+    "word": 6
+   },
+   "offset": 0,
+   "place": "bathroom",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "realdryer",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "option 3: hair dryer into the port",
+   "visual": "hair dryer port garam hawa maaro",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true
+  },
+  {
+   "id": "s13",
+   "trigger": {
+    "line": 4,
+    "word": 14
+   },
+   "offset": 0,
+   "place": "bathroom",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_bunty",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "smug",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Bunty is sure",
+   "visual": "2 minute sookh",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true,
+   "path": [
+    {
+     "x": 30,
+     "y": -417,
+     "z": 2.7
+    },
+    {
+     "at": 0.05,
+     "x": 30,
+     "y": -424,
+     "z": 3.0,
+     "dur": 2.2
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "trigger": {
+    "line": 5,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "bathroom",
+   "angle": "top",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_mummy",
+     "x": -0.68,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "angry",
+     "arm": "shrug",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_didi",
+     "x": -0.27,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "angry",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.2,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "reach",
+     "held": "wetphone",
+     "look": 0,
+     "facing": 1,
+     "reach": {
+      "x": 165,
+      "y": -640
+     }
+    },
+    {
+     "id": "c_bunty",
+     "x": 0.72,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "angry",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "three different answers",
+   "visual": "log suni-sunayi galti",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true,
+   "path": [
+    {
+     "x": 10,
+     "y": -424,
+     "z": 1.25
+    },
+    {
+     "at": 0.05,
+     "x": 10,
+     "y": -405,
+     "z": 1.15,
+     "dur": 3
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "trigger": {
+    "line": 5,
+    "word": 7
+   },
+   "offset": 0,
+   "place": "bathroom",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_tum",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "reach",
+     "held": "wetphone",
+     "look": 0,
+     "facing": 1,
+     "armNow": true,
+     "reach": {
+      "x": 165,
+      "y": -640
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "TUM, holding the wet phone",
+   "visual": "tum kiski sunoge",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true,
+   "tilt": -3,
+   "path": [
+    {
+     "x": 20,
+     "y": -611,
+     "z": 2.0
+    },
+    {
+     "at": 0.05,
+     "x": 20,
+     "y": -616,
+     "z": 2.3,
+     "dur": 2.2
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "trigger": {
+    "line": 6,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "bathroom",
+   "angle": "wide",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_mummy",
+     "x": -0.68,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "angry",
+     "arm": "shrug",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_didi",
+     "x": -0.27,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "angry",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_tum",
+     "x": 0.2,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "reach",
+     "held": "wetphone",
+     "look": 0,
+     "facing": 1,
+     "reach": {
+      "x": 165,
+      "y": -640
+     }
+    },
+    {
+     "id": "c_bunty",
+     "x": 0.72,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "angry",
+     "arm": "point",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "freeze, 1 2 3",
+   "visual": "kal jawaab follow",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true,
+   "path": [
+    {
+     "x": 14,
+     "y": -492,
+     "z": 1.08
+    },
+    {
+     "at": 0.05,
+     "x": 14,
+     "y": -504,
+     "z": 1.18,
+     "dur": 4
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "trigger": {
+    "line": 6,
+    "word": 6
+   },
+   "offset": 0,
+   "place": "bathroom",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_tum",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scream",
+     "arm": "head",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "COMMENT KARO",
+   "visual": "comment 1 2 3",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true,
+   "path": [
+    {
+     "x": 0,
+     "y": -614,
+     "z": 1.9
+    },
+    {
+     "at": 0.05,
+     "x": 0,
+     "y": -617,
+     "z": 2.1,
+     "dur": 2.2
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "trigger": {
+    "line": 6,
+    "word": 13
+   },
+   "offset": 0.74,
+   "place": "mascot",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "end card",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true
+  },
+  {
+   "id": "s19",
+   "trigger": {
+    "line": 6,
+    "word": 13
+   },
+   "offset": 2.24,
+   "place": "bathroom",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_tum",
+     "x": -0.33,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scream",
+     "arm": "head",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "armNow": true
+    },
+    {
+     "id": "c_bunty",
+     "x": 0.3,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "shocked",
+     "arm": "reach",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "armNow": true,
+     "scale": 1.2,
+     "reach": {
+      "x": 230,
+      "y": -640
+     },
+     "reachL": {
+      "x": -190,
+      "y": -640
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "loop back to frame 0",
+   "visual": "phone paani baalti gir",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "noKadhai": true,
+   "bucket": [
+    0,
+    -255,
+    255,
+    0.24
+   ],
+   "fx": {
+    "shake": 0.0
+   },
+   "path": [
+    {
+     "x": 0,
+     "y": -430,
+     "z": 1.5
+    },
+    {
+     "at": 0.1,
+     "x": 0,
+     "y": -425,
+     "z": 1.64,
+     "dur": 3.2
+    }
+   ]
+  }
+ ],
+ "sounds": [
+  {
+   "id": "a_splash",
+   "name": "Phone splashes into the bucket",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Big Water Splash by qubodup",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/qubodup/sounds/442773/",
+   "until": "",
+   "file": "sfx/splash.mp3",
+   "gain": -10.3
+  },
+  {
+   "id": "a_flicker",
+   "name": "Screen flickers and buzzes",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 3.75,
+   "source": "Freesound: fluorescent light flickering 1.wav by TemperMode",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/TemperMode/sounds/484157/",
+   "until": 5.71,
+   "file": "sfx/flicker.mp3",
+   "gain": 8.6
+  },
+  {
+   "id": "a_drone",
+   "name": "Low tension drone",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0.2,
+   "source": "Freesound: Dark Tension Drone by HarmonicMess",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
+   "until": 36.4,
+   "file": "sfx/drone.mp3",
+   "gain": -25.2
+  },
+  {
+   "id": "a_rice",
+   "name": "Rice pours over the phone",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 11.28,
+   "source": "Freesound: Rice grains poured into a cup recorded with contact microphone by bassimat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/bassimat/sounds/823855/",
+   "until": 13.83,
+   "file": "sfx/rice.mp3",
+   "gain": -8.2
+  },
+  {
+   "id": "a_off",
+   "name": "Power switches off",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 17.6,
+   "source": "Freesound: Switch Flip #2 by IanStarGem",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+   "until": "",
+   "file": "sfx/click.mp3",
+   "gain": -4
+  },
+  {
+   "id": "a_sim",
+   "name": "SIM tray clicks out",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 18.36,
+   "source": "Freesound: Switch Flip #2 by IanStarGem",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+   "until": "",
+   "file": "sfx/click.mp3",
+   "gain": -6
+  },
+  {
+   "id": "a_whoosh",
+   "name": "Air moves past the phone",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 20.7,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -23.8
+  },
+  {
+   "id": "a_dryer",
+   "name": "Hair dryer blowing",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 23.72,
+   "source": "Freesound: Hair Dryer.wav by vero.marengere",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/vero.marengere/sounds/543838/",
+   "until": 25.94,
+   "file": "sfx/dryer.mp3",
+   "gain": -10.3
+  },
+  {
+   "id": "a_alarm",
+   "name": "Distant alarm, panic rising",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 27.65,
+   "source": "Freesound: Smoke detector alarm, distant neighboring room perspective.wav by SpliceSound",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/SpliceSound/sounds/369847/",
+   "until": 31.61,
+   "file": "sfx/alarm.mp3",
+   "gain": -0.2
+  },
+  {
+   "id": "a_tick2",
+   "name": "Countdown while you choose",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 31.61,
+   "source": "Freesound: ClockTickSound_01.wav by abyeditsound",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/abyeditsound/sounds/450509/",
+   "until": 36.05,
+   "file": "sfx/tick.mp3",
+   "gain": -6.0
+  },
+  {
+   "id": "a_click",
+   "name": "Bulb clicks on",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 36.35,
+   "source": "Freesound: Switch Flip #2 by IanStarGem",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+   "until": "",
+   "file": "sfx/click.mp3",
+   "gain": -2
+  },
+  {
+   "id": "a_sting",
+   "name": "End-card ding",
+   "kind": "gag",
+   "shot": 0,
+   "offset": 36.41,
+   "source": "Freesound: bell ding 1.wav by 5ro4",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/5ro4/sounds/611113/",
+   "until": "",
+   "file": "sfx/sting.mp3",
+   "gain": -6.8
+  }
+ ],
+ "post": {
+  "title": "Phone paani mein gir gaya! Tum kiski sunoge?",
+  "caption": "Comment karo 1, 2 ya 3 👇 Phone paani mein gir gaya, tum kya karoge?\n\n1️⃣ Chawal ke dabbe mein daba do\n2️⃣ Switch off + SIM tray bahar + port neeche\n3️⃣ Hair dryer se sukhao\n\nPart 2 mein sahi jawaab, follow kar lo taaki miss na ho.",
+  "description": "1, 2 ya 3? Comment karo. #phone #paheli #hindireels",
+  "hashtags": "#phonetips #paheli #lifehacks #hindireels #gyan",
+  "ask": "",
+  "pinned": "Kal ka jawaab chahiye? Follow karo! 👇 Apna answer (1, 2 ya 3) yahan likho!",
+  "coverTime": 0
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ },
+ "hud": {
+  "series": "Gyan ChorDas",
+  "tag": "Gyan #10",
+  "tagIcon": "bulb",
+  "mascot": "bulb",
+  "handle": "@gyan.chordas",
+  "endcard": "v2",
+  "ask": "COMMENT KARO: 1, 2 YA 3!",
+  "loopAt": 37.55,
+  "objective": {
+   "text": "₹50,000 KA PHONE BACHAO",
+   "from": -1
+  },
+  "meter": {
+   "label": "SHORT CIRCUIT",
+   "keys": [
+    [
+     0,
+     20
+    ],
+    [
+     3.652,
+     30
+    ],
+    [
+     9.233,
+     45
+    ],
+    [
+     15.703,
+     55
+    ],
+    [
+     21.925,
+     65
+    ],
+    [
+     27.654,
+     75
+    ],
+    [
+     30.494,
+     82
+    ],
+    [
+     31.615,
+     90
+    ],
+    [
+     37.54,
+     90
+    ],
+    [
+     37.55,
+     20
+    ],
+    [
+     42.55,
+     20
+    ]
+   ]
+  },
+  "options": [
+   {
+    "n": 1,
+    "text": "CHAWAL MEIN DAAL DO",
+    "at": 11.28,
+    "hi": [
+     [
+      30.494,
+      31.094
+     ],
+     [
+      34.336,
+      34.736000000000004
+     ]
+    ]
+   },
+   {
+    "n": 2,
+    "text": "SWITCH OFF + PORT NEECHE",
+    "at": 16.86,
+    "hi": [
+     [
+      31.094,
+      31.694
+     ],
+     [
+      34.736000000000004,
+      35.136
+     ]
+    ]
+   },
+   {
+    "n": 3,
+    "text": "HAIR DRYER SE SUKHAO",
+    "at": 23.72,
+    "hi": [
+     [
+      31.694,
+      32.294
+     ],
+     [
+      35.136,
+      35.736000000000004
+     ]
+    ]
+   }
+  ],
+  "cards": [
+   {
+    "lines": [
+     "PHONE PAANI MEIN",
+     "GIR GAYA!"
+    ],
+    "accent": "#ff4d4d",
+    "from": -1,
+    "to": 3.55,
+    "y": 330,
+    "size": 88
+   },
+   {
+    "lines": [
+     "90% LOG YAHAN",
+     "GALTI KARTE HAIN!"
+    ],
+    "accent": "#ff4d4d",
+    "from": 5.71,
+    "to": 9.23,
+    "y": 330,
+    "size": 80
+   },
+   {
+    "lines": [
+     "TUM"
+    ],
+    "accent": "#ffd23f",
+    "arrow": true,
+    "from": 30.49,
+    "to": 31.61,
+    "y": 320,
+    "size": 120
+   },
+   {
+    "lines": [
+     "1, 2 YA 3?"
+    ],
+    "accent": "#ffd23f",
+    "blink": true,
+    "from": 31.61,
+    "to": 33.54,
+    "y": 360,
+    "size": 130
+   },
+   {
+    "lines": [
+     "COMMENT KARO",
+     "1, 2 YA 3"
+    ],
+    "accent": "#7ee08a",
+    "arrow": true,
+    "from": 33.54,
+    "to": 36.05,
+    "y": 360,
+    "size": 118
+   }
+  ]
+ }
+}

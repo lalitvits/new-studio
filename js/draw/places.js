@@ -2,6 +2,7 @@
 // World units: floor line y = 0, up is negative, x roughly -900..900.
 import { roundRect, drawProp } from './props.js';
 import { hash, noise1 } from '../util.js';
+import { bathroomPlace as bathroom } from './bathroom.js';
 
 const INK = '#1f1a2e';
 let SOFT = false; // set per drawPlace call: series.look === 'real'
@@ -1205,9 +1206,9 @@ function dining(ctx, layer, t, o) {
   }
 }
 
-const PLACES = { dining, room, door, street, shop, office, house, village, carside, underpass, carflood, kitchen, flat, lift, shaft, coolerroom };
-const WITH_OVER = new Set(['village', 'carside', 'underpass', 'carflood', 'kitchen', 'flat', 'lift', 'coolerroom', 'dining']);
-const WITH_FAR = new Set(['kitchen', 'flat', 'lift', 'coolerroom', 'dining']);
+const PLACES = { dining, room, door, street, shop, office, house, village, carside, underpass, carflood, kitchen, flat, lift, shaft, coolerroom, bathroom };
+const WITH_OVER = new Set(['village', 'carside', 'underpass', 'carflood', 'kitchen', 'flat', 'lift', 'coolerroom', 'dining', 'bathroom']);
+const WITH_FAR = new Set(['kitchen', 'flat', 'lift', 'coolerroom', 'dining', 'bathroom']);
 export const hasFar = (place) => WITH_FAR.has(place);
 export function drawPlace(ctx, place, layer, t, o = {}) {
   if (layer === 'over' && !WITH_OVER.has(place)) return;
