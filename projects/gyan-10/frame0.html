@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Frame 0 · Gyan #10</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap"><style>body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { bathroom, phone, bucket } from './set.js'; import { drawRealCharacter } from '../../js/draw/real.js'; import { pose } from '../../js/draw/character.js';
+const c = document.getElementById('c').getContext('2d'); await document.fonts.load('900 100px "Baloo 2"').catch(() => {});
+const cast = (await (await fetch('../real-style/cast.json')).json()).characters, t = 0.4;
+const P = (id, x, y, u, po) => { const h = cast.find((q) => q.id === id); drawRealCharacter(c, h, pose({ t, view: 'three', ...po }), { x, y, height: u * 1000 / ((h.height || 1) * (h.age === 'child' ? 0.74 : 1)), ink: '#2a1a1e', outline: 6 }); };
+bathroom(c, t);
+P('c_tum', 290, 1560, 1.0, { expr: 'scream', arm: 'head', facing: 1, lookX: 1, lookY: 1 });
+{ const x = 720, y = 1850, u = 1.2, r = (X, Y) => ({ x: (X - x) / u, y: (Y - y) / u }); P('c_bunty', x, y, u, { expr: 'shocked', arm: 'reach', facing: 1, lookX: -1.5, lookY: 1.5, reach: r(850, 960), reachL: r(600, 950) }); }
+bucket(c, 520, 1215, 400, t, () => phone(c, 510, 1040, 1.2, -0.2, t));
+const v = c.createRadialGradient(540, 900, 600, 540, 900, 1250); v.addColorStop(0, 'rgba(10,15,40,0)'); v.addColorStop(1, 'rgba(10,15,40,0.6)'); c.fillStyle = v; c.fillRect(0, 0, 1080, 1920);
+const T = (s, x, y, z, k) => { c.font = `900 ${z}px "Baloo 2"`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = z * 0.24; c.strokeStyle = '#000'; c.strokeText(s, x, y); c.fillStyle = k; c.fillText(s, x, y); };
+const pill = (s, x, y, z, bg, right) => { c.font = `900 ${z}px "Baloo 2"`; const w = c.measureText(s).width + z * 1.3, X = right ? x - w : x; c.beginPath(); c.roundRect(X, y - z * 0.8, w, z * 1.6, z); c.fillStyle = bg; c.fill(); c.fillStyle = '#fff'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(s, X + z * 0.65, y + 3); };
+pill('Gyan #10', 40, 108, 34, 'rgba(31,26,46,0.92)'); pill('₹50,000 KA PHONE BACHAO', 40, 188, 28, '#2a9d8f'); pill('SHORT CIRCUIT 20%', 1040, 108, 34, 'rgba(31,26,46,0.92)', true); c.fillStyle = 'rgba(255,255,255,0.4)'; c.fillRect(700, 160, 340, 14); c.fillStyle = '#fff'; c.fillRect(700, 160, 68, 14);
+T('PHONE PAANI MEIN', 540, 290, 92, '#fff'); T('GIR GAYA!', 540, 392, 108, '#ff4d4d'); window.done = true;
+</script></body></html>
