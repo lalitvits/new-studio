@@ -8,7 +8,9 @@ const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 ctx.fillStyle = '#fff3d6'; ctx.fillRect(0, 0, 2000, 1760);
 const views = [['front', 'front', 1], ['three', '3/4', 1], ['side', 'side', 1], ['back', 'back', 1]];
 const exprs = ['neutral', 'happy', 'sad', 'thinking', 'shocked', 'laugh'];
-cast.characters.forEach((c, row) => {
+// a cast can bring its own sheet: { sheet: [{ c, x, y, h, label, pose, fx }] } (figures that sit or fly do not fit the default grid)
+if (cast.sheet) { const by = Object.fromEntries(cast.characters.map((c) => [c.id, c])); cast.sheet.forEach((q) => { const po = pose({ t: 0.3, view: 'front', expr: 'neutral', ...q.pose }); po.fx = q.fx || {}; po.lt = 99; drawCharacter(ctx, by[q.c], po, { x: q.x, y: q.y, height: q.h, ink: cast.series.ink, outline: cast.series.outline }); ctx.fillStyle = '#5a0f12'; ctx.font = '900 26px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(q.label, q.x, q.y + 44); }); }
+else cast.characters.forEach((c, row) => {
   const y0 = row * 880;
   ctx.fillStyle = '#5a0f12'; ctx.font = '900 40px "DK Deva", sans-serif'; ctx.fillText(c.name, 30, y0 + 50); ctx.font = '700 24px "DK Deva", sans-serif'; ctx.fillText(c.brief.slice(0, 80), 30, y0 + 84);
   views.forEach(([v, label], i) => {

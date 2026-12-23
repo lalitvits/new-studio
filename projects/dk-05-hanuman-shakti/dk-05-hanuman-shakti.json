@@ -1,0 +1,2917 @@
+{
+ "id": "p_dk05",
+ "name": "dharam.gita.gyan #5 · हनुमान जी अपनी शक्ति क्यों भूल गए थे?",
+ "script": {
+  "title": "dharam.gita.gyan #5 · हनुमान जी अपनी शक्ति क्यों भूल गए थे?",
+  "limit": 45,
+  "wps": 2.4,
+  "lines": [
+   {
+    "speaker": "SUTRADHAR",
+    "text": "हनुमान जी चुप क्यों बैठे थे? वे अपनी ही शक्ति भूल चुके थे!",
+    "voiceText": "हनुमान जी चुप क्यों बैठे थे? वे अपनी ही शक्ति भूल चुके थे!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "सीता माता की खोज… और सामने सौ योजन का समुद्र।",
+    "voiceText": "सीता माता की खोज… और सामने सौ योजन का समुद्र।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "किसी को पार जाने का भरोसा नहीं था।",
+    "voiceText": "किसी को पार जाने का भरोसा नहीं था।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "तभी बूढ़े जाम्बवान बोले:",
+    "voiceText": "तभी बूढ़े जाम्बवान बोले:",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "JAMBAVAN",
+    "text": "चुप क्यों हो, बलवान? ऐसा कौन सा काम है, जो तुमसे न हो सके?",
+    "voiceText": "चुप क्यों हो, बलवान? ऐसा कौन सा काम है, जो तुमसे न हो सके?",
+    "punch": false,
+    "beatAfter": 0.5,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "सुनते ही हनुमान जी को अपनी शक्ति याद आ गई!",
+    "voiceText": "सुनते ही हनुमान जी को अपनी शक्ति याद आ गई!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "शरीर पर्वत जैसा हुआ… और वे समुद्र लाँघने उड़ चले!",
+    "voiceText": "शरीर पर्वत जैसा हुआ… और वे समुद्र लाँघने उड़ चले!",
+    "punch": false,
+    "beatAfter": 0.7,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "शक्ति आपमें भी है। आज किसी अपने को याद दिलाओ: तुम कर सकते हो!",
+    "voiceText": "शक्ति आपमें भी है। आज किसी अपने को याद दिलाओ: तुम कर सकते हो!",
+    "punch": false,
+    "beatAfter": 0.3,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "ऐसी कथा रोज़? फ़ॉलो करो! कमेंट में लिखो: जय बजरंगबली!",
+    "voiceText": "ऐसी कथा रोज़? फ़ॉलो करो! कमेंट में लिखो: जय बजरंगबली!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ],
+  "frame0": "Hanuman ji alone on a rock, head bowed, before huge waves. Problem: he has forgotten his own strength.",
+  "feeling": "goosebumps",
+  "hookText": "",
+  "ending": "Sunrise, Hanuman ji bows with joined palms, petals; source card.",
+  "drift": "See script.md."
+ },
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.26,
+    "end": 0.695
+   },
+   {
+    "t": 0.718,
+    "end": 0.935
+   },
+   {
+    "t": 0.946,
+    "end": 1.236
+   },
+   {
+    "t": 1.251,
+    "end": 1.541
+   },
+   {
+    "t": 1.556,
+    "end": 1.846
+   },
+   {
+    "t": 1.861,
+    "end": 2.079
+   },
+   {
+    "t": 2.4,
+    "end": 2.593
+   },
+   {
+    "t": 2.603,
+    "end": 2.925
+   },
+   {
+    "t": 2.942,
+    "end": 3.135
+   },
+   {
+    "t": 3.146,
+    "end": 3.467
+   },
+   {
+    "t": 3.484,
+    "end": 3.742
+   },
+   {
+    "t": 3.756,
+    "end": 4.013
+   },
+   {
+    "t": 4.027,
+    "end": 4.22
+   },
+   {
+    "t": 4.472,
+    "end": 4.883
+   },
+   {
+    "t": 4.904,
+    "end": 5.315
+   },
+   {
+    "t": 5.337,
+    "end": 5.644
+   },
+   {
+    "t": 5.661,
+    "end": 6.071
+   },
+   {
+    "t": 6.093,
+    "end": 6.503
+   },
+   {
+    "t": 6.525,
+    "end": 7.038
+   },
+   {
+    "t": 7.065,
+    "end": 7.373
+   },
+   {
+    "t": 7.389,
+    "end": 7.903
+   },
+   {
+    "t": 7.93,
+    "end": 8.238
+   },
+   {
+    "t": 8.254,
+    "end": 8.87
+   },
+   {
+    "t": 9.147,
+    "end": 9.397
+   },
+   {
+    "t": 9.41,
+    "end": 9.597
+   },
+   {
+    "t": 9.607,
+    "end": 9.857
+   },
+   {
+    "t": 9.87,
+    "end": 10.119
+   },
+   {
+    "t": 10.133,
+    "end": 10.32
+   },
+   {
+    "t": 10.329,
+    "end": 10.641
+   },
+   {
+    "t": 10.658,
+    "end": 10.907
+   },
+   {
+    "t": 10.92,
+    "end": 11.108
+   },
+   {
+    "t": 11.359,
+    "end": 11.765
+   },
+   {
+    "t": 11.786,
+    "end": 12.192
+   },
+   {
+    "t": 12.213,
+    "end": 12.924
+   },
+   {
+    "t": 12.961,
+    "end": 13.367
+   },
+   {
+    "t": 13.62,
+    "end": 13.831
+   },
+   {
+    "t": 13.854,
+    "end": 14.171
+   },
+   {
+    "t": 14.206,
+    "end": 14.417
+   },
+   {
+    "t": 14.44,
+    "end": 14.809
+   },
+   {
+    "t": 15.19,
+    "end": 15.556
+   },
+   {
+    "t": 15.596,
+    "end": 15.962
+   },
+   {
+    "t": 16.003,
+    "end": 16.277
+   },
+   {
+    "t": 16.307,
+    "end": 16.673
+   },
+   {
+    "t": 16.714,
+    "end": 17.079
+   },
+   {
+    "t": 17.31,
+    "end": 17.465
+   },
+   {
+    "t": 17.482,
+    "end": 17.792
+   },
+   {
+    "t": 17.826,
+    "end": 17.93
+   },
+   {
+    "t": 17.941,
+    "end": 18.096
+   },
+   {
+    "t": 18.113,
+    "end": 18.371
+   },
+   {
+    "t": 19.142,
+    "end": 19.478
+   },
+   {
+    "t": 19.496,
+    "end": 19.697
+   },
+   {
+    "t": 19.708,
+    "end": 20.111
+   },
+   {
+    "t": 20.132,
+    "end": 20.334
+   },
+   {
+    "t": 20.345,
+    "end": 20.546
+   },
+   {
+    "t": 20.557,
+    "end": 20.893
+   },
+   {
+    "t": 20.91,
+    "end": 21.246
+   },
+   {
+    "t": 21.264,
+    "end": 21.533
+   },
+   {
+    "t": 21.547,
+    "end": 21.749
+   },
+   {
+    "t": 21.759,
+    "end": 22.028
+   },
+   {
+    "t": 22.283,
+    "end": 22.664
+   },
+   {
+    "t": 22.684,
+    "end": 23.141
+   },
+   {
+    "t": 23.165,
+    "end": 23.47
+   },
+   {
+    "t": 23.486,
+    "end": 23.791
+   },
+   {
+    "t": 23.807,
+    "end": 24.112
+   },
+   {
+    "t": 24.128,
+    "end": 24.357
+   },
+   {
+    "t": 24.369,
+    "end": 24.826
+   },
+   {
+    "t": 24.85,
+    "end": 25.231
+   },
+   {
+    "t": 25.251,
+    "end": 25.556
+   },
+   {
+    "t": 25.572,
+    "end": 25.877
+   },
+   {
+    "t": 26.84,
+    "end": 27.181
+   },
+   {
+    "t": 27.219,
+    "end": 27.56
+   },
+   {
+    "t": 27.598,
+    "end": 27.768
+   },
+   {
+    "t": 27.787,
+    "end": 28.015
+   },
+   {
+    "t": 28.37,
+    "end": 28.529
+   },
+   {
+    "t": 28.547,
+    "end": 28.812
+   },
+   {
+    "t": 28.841,
+    "end": 29.106
+   },
+   {
+    "t": 29.136,
+    "end": 29.295
+   },
+   {
+    "t": 29.312,
+    "end": 29.524
+   },
+   {
+    "t": 29.548,
+    "end": 29.919
+   },
+   {
+    "t": 30.28,
+    "end": 30.442
+   },
+   {
+    "t": 30.62,
+    "end": 30.768
+   },
+   {
+    "t": 30.785,
+    "end": 31.032
+   },
+   {
+    "t": 31.06,
+    "end": 31.258
+   },
+   {
+    "t": 31.848,
+    "end": 32.139
+   },
+   {
+    "t": 32.155,
+    "end": 32.446
+   },
+   {
+    "t": 32.461,
+    "end": 32.753
+   },
+   {
+    "t": 33.088,
+    "end": 33.302
+   },
+   {
+    "t": 33.313,
+    "end": 33.527
+   },
+   {
+    "t": 33.848,
+    "end": 34.113
+   },
+   {
+    "t": 34.127,
+    "end": 34.286
+   },
+   {
+    "t": 34.295,
+    "end": 34.507
+   },
+   {
+    "t": 34.778,
+    "end": 35.088
+   },
+   {
+    "t": 35.105,
+    "end": 35.725
+   }
+  ],
+  "heard": [
+   {
+    "w": "हनुमान",
+    "start": 0.26,
+    "end": 0.695
+   },
+   {
+    "w": "जी",
+    "start": 0.718,
+    "end": 0.935
+   },
+   {
+    "w": "चुप",
+    "start": 0.946,
+    "end": 1.236
+   },
+   {
+    "w": "क्यों",
+    "start": 1.251,
+    "end": 1.541
+   },
+   {
+    "w": "बैठे",
+    "start": 1.556,
+    "end": 1.846
+   },
+   {
+    "w": "थे",
+    "start": 1.861,
+    "end": 2.079
+   },
+   {
+    "w": "वे",
+    "start": 2.4,
+    "end": 2.593
+   },
+   {
+    "w": "अपनी",
+    "start": 2.603,
+    "end": 2.925
+   },
+   {
+    "w": "ही",
+    "start": 2.942,
+    "end": 3.135
+   },
+   {
+    "w": "शक्ति",
+    "start": 3.146,
+    "end": 3.467
+   },
+   {
+    "w": "भूल",
+    "start": 3.484,
+    "end": 3.742
+   },
+   {
+    "w": "चुके",
+    "start": 3.756,
+    "end": 4.013
+   },
+   {
+    "w": "थे",
+    "start": 4.027,
+    "end": 4.22
+   },
+   {
+    "w": "सीता",
+    "start": 4.472,
+    "end": 4.883
+   },
+   {
+    "w": "माता",
+    "start": 4.904,
+    "end": 5.315
+   },
+   {
+    "w": "की",
+    "start": 5.337,
+    "end": 5.644
+   },
+   {
+    "w": "खोज…",
+    "start": 5.661,
+    "end": 6.071
+   },
+   {
+    "w": "और",
+    "start": 6.093,
+    "end": 6.503
+   },
+   {
+    "w": "सामने",
+    "start": 6.525,
+    "end": 7.038
+   },
+   {
+    "w": "सौ",
+    "start": 7.065,
+    "end": 7.373
+   },
+   {
+    "w": "योजन",
+    "start": 7.389,
+    "end": 7.903
+   },
+   {
+    "w": "का",
+    "start": 7.93,
+    "end": 8.238
+   },
+   {
+    "w": "समुद्र।",
+    "start": 8.254,
+    "end": 8.87
+   },
+   {
+    "w": "किसी",
+    "start": 9.147,
+    "end": 9.397
+   },
+   {
+    "w": "को",
+    "start": 9.41,
+    "end": 9.597
+   },
+   {
+    "w": "पार",
+    "start": 9.607,
+    "end": 9.857
+   },
+   {
+    "w": "जाने",
+    "start": 9.87,
+    "end": 10.119
+   },
+   {
+    "w": "का",
+    "start": 10.133,
+    "end": 10.32
+   },
+   {
+    "w": "भरोसा",
+    "start": 10.329,
+    "end": 10.641
+   },
+   {
+    "w": "नहीं",
+    "start": 10.658,
+    "end": 10.907
+   },
+   {
+    "w": "था।",
+    "start": 10.92,
+    "end": 11.108
+   },
+   {
+    "w": "तभी",
+    "start": 11.359,
+    "end": 11.765
+   },
+   {
+    "w": "बूढ़े",
+    "start": 11.786,
+    "end": 12.192
+   },
+   {
+    "w": "जाम्बवान",
+    "start": 12.213,
+    "end": 12.924
+   },
+   {
+    "w": "बोले",
+    "start": 12.961,
+    "end": 13.367
+   },
+   {
+    "w": "चुप",
+    "start": 13.642,
+    "end": 13.691
+   },
+   {
+    "w": "क्यों",
+    "start": 13.693,
+    "end": 13.741
+   },
+   {
+    "w": "हो",
+    "start": 13.744,
+    "end": 13.78
+   },
+   {
+    "w": "बलवान",
+    "start": 13.972,
+    "end": 14.78
+   },
+   {
+    "w": "ऐसा",
+    "start": 15.192,
+    "end": 15.602
+   },
+   {
+    "w": "कौन",
+    "start": 15.623,
+    "end": 16.033
+   },
+   {
+    "w": "सा",
+    "start": 16.054,
+    "end": 16.362
+   },
+   {
+    "w": "काम",
+    "start": 16.378,
+    "end": 16.787
+   },
+   {
+    "w": "है",
+    "start": 16.809,
+    "end": 17.116
+   },
+   {
+    "w": "जो",
+    "start": 17.312,
+    "end": 17.486
+   },
+   {
+    "w": "तुमसे",
+    "start": 17.495,
+    "end": 17.786
+   },
+   {
+    "w": "न",
+    "start": 17.801,
+    "end": 17.975
+   },
+   {
+    "w": "हो",
+    "start": 17.984,
+    "end": 18.159
+   },
+   {
+    "w": "सके",
+    "start": 18.168,
+    "end": 18.4
+   },
+   {
+    "w": "सुनते",
+    "start": 19.142,
+    "end": 19.478
+   },
+   {
+    "w": "ही",
+    "start": 19.496,
+    "end": 19.697
+   },
+   {
+    "w": "हनुमान",
+    "start": 19.708,
+    "end": 20.111
+   },
+   {
+    "w": "जी",
+    "start": 20.132,
+    "end": 20.334
+   },
+   {
+    "w": "को",
+    "start": 20.345,
+    "end": 20.546
+   },
+   {
+    "w": "अपनी",
+    "start": 20.557,
+    "end": 20.893
+   },
+   {
+    "w": "शक्ति",
+    "start": 20.91,
+    "end": 21.246
+   },
+   {
+    "w": "याद",
+    "start": 21.264,
+    "end": 21.533
+   },
+   {
+    "w": "आ",
+    "start": 21.547,
+    "end": 21.749
+   },
+   {
+    "w": "गई",
+    "start": 21.759,
+    "end": 22.028
+   },
+   {
+    "w": "शरीर",
+    "start": 22.283,
+    "end": 22.664
+   },
+   {
+    "w": "पर्वत",
+    "start": 22.684,
+    "end": 23.141
+   },
+   {
+    "w": "जैसा",
+    "start": 23.165,
+    "end": 23.47
+   },
+   {
+    "w": "हुआ…",
+    "start": 23.486,
+    "end": 23.791
+   },
+   {
+    "w": "और",
+    "start": 23.807,
+    "end": 24.112
+   },
+   {
+    "w": "वे",
+    "start": 24.128,
+    "end": 24.357
+   },
+   {
+    "w": "समुद्र",
+    "start": 24.369,
+    "end": 24.826
+   },
+   {
+    "w": "लाँघने",
+    "start": 24.85,
+    "end": 25.231
+   },
+   {
+    "w": "उड़",
+    "start": 25.251,
+    "end": 25.556
+   },
+   {
+    "w": "चले",
+    "start": 25.572,
+    "end": 25.877
+   },
+   {
+    "w": "शक्ति",
+    "start": 26.837,
+    "end": 26.976
+   },
+   {
+    "w": "आपमें",
+    "start": 26.983,
+    "end": 27.122
+   },
+   {
+    "w": "भी",
+    "start": 27.129,
+    "end": 27.213
+   },
+   {
+    "w": "है।",
+    "start": 27.217,
+    "end": 27.301
+   },
+   {
+    "w": "आज",
+    "start": 27.305,
+    "end": 27.416
+   },
+   {
+    "w": "किसी",
+    "start": 27.422,
+    "end": 27.533
+   },
+   {
+    "w": "अपने",
+    "start": 27.539,
+    "end": 27.678
+   },
+   {
+    "w": "को",
+    "start": 27.686,
+    "end": 27.769
+   },
+   {
+    "w": "याद",
+    "start": 27.773,
+    "end": 27.885
+   },
+   {
+    "w": "दिलाओ",
+    "start": 27.89,
+    "end": 28.029
+   },
+   {
+    "w": "तुम",
+    "start": 28.377,
+    "end": 29.073
+   },
+   {
+    "w": "कर",
+    "start": 29.109,
+    "end": 29.805
+   },
+   {
+    "w": "सकते",
+    "start": 29.842,
+    "end": 30.712
+   },
+   {
+    "w": "हो",
+    "start": 30.757,
+    "end": 31.279
+   },
+   {
+    "w": "ऐसी",
+    "start": 31.848,
+    "end": 32.139
+   },
+   {
+    "w": "कथा",
+    "start": 32.155,
+    "end": 32.446
+   },
+   {
+    "w": "रोज़",
+    "start": 32.461,
+    "end": 32.753
+   },
+   {
+    "w": "फ़ॉलो",
+    "start": 33.088,
+    "end": 33.302
+   },
+   {
+    "w": "करो",
+    "start": 33.313,
+    "end": 33.527
+   },
+   {
+    "w": "कमेंट",
+    "start": 33.848,
+    "end": 34.113
+   },
+   {
+    "w": "में",
+    "start": 34.127,
+    "end": 34.286
+   },
+   {
+    "w": "लिखो",
+    "start": 34.295,
+    "end": 34.507
+   },
+   {
+    "w": "जय",
+    "start": 34.778,
+    "end": 35.088
+   },
+   {
+    "w": "बजरंगबली",
+    "start": 35.105,
+    "end": 35.725
+   }
+  ],
+  "audioName": "dk-05-hanuman-shakti.wav",
+  "offset": 0,
+  "geminiVoices": {
+   "SUTRADHAR": [
+    "Charon",
+    ""
+   ],
+   "JAMBAVAN": [
+    "Algenib",
+    ""
+   ]
+  },
+  "batch": {
+   "speakers": {
+    "A": {
+     "name": "Sutradhar",
+     "voice": "Charon"
+    },
+    "B": {
+     "name": "Jambavan",
+     "voice": "Algenib"
+    }
+   },
+   "cast": {
+    "SUTRADHAR": {
+     "speaker": "A",
+     "pitch": 0,
+     "tempo": 1.12
+    },
+    "JAMBAVAN": {
+     "speaker": "B",
+     "pitch": -1,
+     "tempo": 1.05
+    }
+   },
+   "style": "Direction: Sutradhar is a deep, warm, grown-up storyteller. He opens quietly, with real curiosity and a little sadness, as if sharing a secret; heavy and hushed on 'सौ योजन का समुद्र' and 'भरोसा नहीं था'; then wonder rises on 'अपनी शक्ति याद आ गई', and full, soaring, goosebump energy on 'शरीर पर्वत जैसा हुआ' and 'समुद्र लाँघने उड़ चले'; warm, close and personal on the lesson, firm and loving on 'तुम कर सकते हो'; joyful and devoted on 'जय बजरंगबली'. Jambavan is a very old, kind and mighty elder: slow, deep, gravelly, loving, each word a challenge that lifts the listener; never comic. Natural everyday Hindi, short natural pauses between lines. Say each line only once."
+  },
+  "engine": "gemini-batch:1-request",
+  "audioDuration": 40.38
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "sagar",
+   "angle": "medium",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "sad",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "sit",
+      "bow": 1,
+      "gadaRest": true,
+      "aura": 0.12
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Hanuman sits silent before the ocean",
+   "visual": "hanuman ji chup",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffd7a0",
+    "cool": "#1c3850",
+    "coolAmt": 0.2,
+    "warmAmt": 0.12,
+    "bloom": 0.1,
+    "shafts": 0.0,
+    "dust": 14,
+    "vignette": 0.44
+   },
+   "path": [
+    {
+     "x": 0,
+     "y": -500,
+     "z": 1.62
+    },
+    {
+     "at": 0.1,
+     "x": 0,
+     "y": -560,
+     "z": 0.94,
+     "dur": 1.9
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 0,
+    "word": 6
+   },
+   "offset": 0,
+   "place": "sagar",
+   "angle": "closeup",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "sad",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "sit",
+      "bow": 1,
+      "gadaRest": true,
+      "aura": 0.12
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "his gada leans on the rock",
+   "visual": "shakti bhool gaye",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffd7a0",
+    "cool": "#1c3850",
+    "coolAmt": 0.2,
+    "warmAmt": 0.12,
+    "bloom": 0.1,
+    "shafts": 0.0,
+    "dust": 14,
+    "vignette": 0.44
+   },
+   "path": [
+    {
+     "x": 190,
+     "y": -250,
+     "z": 1.9
+    },
+    {
+     "at": 0.1,
+     "x": 50,
+     "y": -470,
+     "z": 1.8,
+     "dur": 2.07
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 1,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "sagar",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "sad",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "sit",
+      "bow": 1,
+      "gadaRest": true,
+      "aura": 0.12,
+      "ring": true
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the ring he carries for Sita Mata",
+   "visual": "sita mata ki khoj",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffd7a0",
+    "cool": "#1c3850",
+    "coolAmt": 0.2,
+    "warmAmt": 0.12,
+    "bloom": 0.1,
+    "shafts": 0.0,
+    "dust": 14,
+    "vignette": 0.44
+   },
+   "path": [
+    {
+     "x": 0,
+     "y": -400,
+     "z": 1.5
+    },
+    {
+     "at": 0.1,
+     "x": 0,
+     "y": -395,
+     "z": 2.15,
+     "dur": 1.62
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "trigger": {
+    "line": 1,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "sagar",
+   "angle": "wide",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "sad",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "sit",
+      "bow": 1,
+      "gadaRest": true,
+      "aura": 0.12
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "a hundred yojanas of water",
+   "visual": "sau yojan ka samudra",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffd7a0",
+    "cool": "#1c3850",
+    "coolAmt": 0.2,
+    "warmAmt": 0.12,
+    "bloom": 0.1,
+    "shafts": 0.0,
+    "dust": 14,
+    "vignette": 0.44
+   },
+   "wipe": "whip",
+   "fx": {
+    "shake": 0.8
+   },
+   "path": [
+    {
+     "x": 0,
+     "y": -520,
+     "z": 0.95
+    },
+    {
+     "at": 0.1,
+     "x": 0,
+     "y": -720,
+     "z": 0.6,
+     "dur": 3.05
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "trigger": {
+    "line": 2,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "sagar",
+   "angle": "medium",
+   "move": "pan",
+   "chars": [
+    {
+     "id": "c_angad",
+     "x": -0.5,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "sad",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "sit",
+      "bow": 0.75
+     }
+    },
+    {
+     "id": "c_van",
+     "x": 0.45,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "sad",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "sit",
+      "bow": 0.9
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "nobody trusts himself to cross",
+   "visual": "kisi ko bharosa nahin",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffd7a0",
+    "cool": "#1c3850",
+    "coolAmt": 0.2,
+    "warmAmt": 0.12,
+    "bloom": 0.1,
+    "shafts": 0.0,
+    "dust": 14,
+    "vignette": 0.44
+   },
+   "path": [
+    {
+     "x": -230,
+     "y": -360,
+     "z": 1.45
+    },
+    {
+     "at": 0.1,
+     "x": 200,
+     "y": -350,
+     "z": 1.3,
+     "dur": 2.21
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "trigger": {
+    "line": 3,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "sagar",
+   "angle": "medium",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_jamb",
+     "x": -0.98,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "fx": {}
+    },
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "sad",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "sit",
+      "bow": 1,
+      "gadaRest": true,
+      "aura": 0.12
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "old Jambavan steps up",
+   "visual": "boodhe jambavan",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffd7a0",
+    "cool": "#1c3850",
+    "coolAmt": 0.2,
+    "warmAmt": 0.12,
+    "bloom": 0.1,
+    "shafts": 0.0,
+    "dust": 14,
+    "vignette": 0.44
+   },
+   "wipe": "whip",
+   "calm": 0.05,
+   "path": [
+    {
+     "x": -150,
+     "y": -470,
+     "z": 0.86
+    },
+    {
+     "at": 0.1,
+     "x": -330,
+     "y": -560,
+     "z": 1.2,
+     "dur": 2.26
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "trigger": {
+    "line": 4,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "sagar",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_jamb",
+     "x": -0.98,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "speak",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "fx": {}
+    },
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "sad",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "sit",
+      "bow": 1,
+      "gadaRest": true,
+      "aura": 0.12
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "why are you silent, mighty one?",
+   "visual": "chup kyon ho",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffd7a0",
+    "cool": "#1c3850",
+    "coolAmt": 0.2,
+    "warmAmt": 0.12,
+    "bloom": 0.1,
+    "shafts": 0.0,
+    "dust": 14,
+    "vignette": 0.44
+   },
+   "calm": 0.1,
+   "path": [
+    {
+     "x": -470,
+     "y": -640,
+     "z": 1.6
+    },
+    {
+     "at": 0.1,
+     "x": -480,
+     "y": -670,
+     "z": 2.0,
+     "dur": 1.57
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "trigger": {
+    "line": 4,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "sagar",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_jamb",
+     "x": -0.98,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "speak",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "fx": {}
+    },
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "sit",
+      "bow": 1,
+      "gadaRest": true,
+      "aura": 0.12,
+      "bowTo": 0.35,
+      "bowAt": 0.7,
+      "bowDur": 1.0,
+      "look": -0.7
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "what task is there",
+   "visual": "kaun sa kaam",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffd7a0",
+    "cool": "#1c3850",
+    "coolAmt": 0.2,
+    "warmAmt": 0.12,
+    "bloom": 0.1,
+    "shafts": 0.0,
+    "dust": 14,
+    "vignette": 0.44
+   },
+   "calm": 0.15,
+   "path": [
+    {
+     "x": -270,
+     "y": -520,
+     "z": 1.0
+    },
+    {
+     "at": 0.1,
+     "x": -200,
+     "y": -500,
+     "z": 1.14,
+     "dur": 2.12
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "trigger": {
+    "line": 4,
+    "word": 9
+   },
+   "offset": 0,
+   "place": "sagar",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "thinking",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "sit",
+      "bow": 0.35,
+      "gadaRest": true,
+      "aura": 0.12,
+      "bowTo": 0,
+      "bowAt": 0.2,
+      "bowDur": 0.9,
+      "look": -0.4
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "that you cannot do?",
+   "visual": "jo tumse na ho sake",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffd7a0",
+    "cool": "#1c3850",
+    "coolAmt": 0.2,
+    "warmAmt": 0.12,
+    "bloom": 0.1,
+    "shafts": 0.0,
+    "dust": 14,
+    "vignette": 0.44
+   },
+   "calm": 0.2,
+   "path": [
+    {
+     "x": 0,
+     "y": -520,
+     "z": 1.6
+    },
+    {
+     "at": 0.1,
+     "x": 0,
+     "y": -540,
+     "z": 2.3,
+     "dur": 1.83
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "trigger": {
+    "line": 5,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "sagar",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "sit",
+      "bow": 0,
+      "gadaRest": true,
+      "aura": {
+       "from": 0.12,
+       "to": 0.9,
+       "at": 0.1,
+       "dur": 1.2
+      },
+      "josh": 0.7,
+      "gadaShine": 0.5,
+      "sparks": 0.3
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "hearing it, light wakes in him",
+   "visual": "sunte hi",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.06,
+    "warmAmt": 0.26,
+    "bloom": 0.2,
+    "shafts": 0.12,
+    "dust": 30,
+    "vignette": 0.32
+   },
+   "calmAnim": {
+    "from": 0.1,
+    "dur": 1.2,
+    "to": 0.35,
+    "base": 0.2
+   },
+   "path": [
+    {
+     "x": 0,
+     "y": -530,
+     "z": 1.9
+    },
+    {
+     "at": 0.1,
+     "x": 0,
+     "y": -500,
+     "z": 1.35,
+     "dur": 1.41
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "trigger": {
+    "line": 5,
+    "word": 5
+   },
+   "offset": 0,
+   "place": "sagar",
+   "angle": "medium",
+   "move": "rise",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "lift",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "stand",
+      "josh": 0.8,
+      "aura": 0.9,
+      "sparks": 0,
+      "wind": 0.8
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "his strength returns, the gada rises",
+   "visual": "shakti yaad aa gayi",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.06,
+    "warmAmt": 0.26,
+    "bloom": 0.2,
+    "shafts": 0.12,
+    "dust": 30,
+    "vignette": 0.32
+   },
+   "wipe": "whip",
+   "fx": {
+    "shake": 0.12
+   },
+   "calmAnim": {
+    "from": 0.0,
+    "dur": 1.2,
+    "to": 0.2,
+    "base": 0.55
+   },
+   "path": [
+    {
+     "x": 0,
+     "y": -420,
+     "z": 1.35
+    },
+    {
+     "at": 0.1,
+     "x": -20,
+     "y": -560,
+     "z": 0.98,
+     "dur": 1.73
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "trigger": {
+    "line": 6,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "sagar",
+   "angle": "low",
+   "move": "rise",
+   "chars": [
+    {
+     "id": "c_angad",
+     "x": -0.78,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "stand",
+      "look": 0.6
+     }
+    },
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "neutral",
+     "arm": "gada",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "stand",
+      "josh": 0.7,
+      "aura": 0.8,
+      "wind": 1,
+      "grow": {
+       "from": 1.0,
+       "to": 2.5,
+       "at": 0.05,
+       "dur": 1.27
+      }
+     }
+    },
+    {
+     "id": "c_jamb",
+     "x": 0.98,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "fx": {},
+     "front": true
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "his body grows like a mountain",
+   "visual": "parvat jaisa",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.06,
+    "warmAmt": 0.26,
+    "bloom": 0.2,
+    "shafts": 0.12,
+    "dust": 30,
+    "vignette": 0.32
+   },
+   "calm": 0.8,
+   "fx": {
+    "shake": 0.1
+   },
+   "path": [
+    {
+     "x": 0,
+     "y": -480,
+     "z": 0.98
+    },
+    {
+     "at": 0.1,
+     "x": 0,
+     "y": -960,
+     "z": 0.5,
+     "dur": 1.52
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "trigger": {
+    "line": 6,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "sagar",
+   "angle": "wide",
+   "move": "rise",
+   "chars": [
+    {
+     "id": "c_jamb",
+     "x": -0.95,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "abhay",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "fx": {}
+    },
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "lift",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "stand",
+      "josh": 0.6,
+      "aura": 0.9,
+      "wind": 1,
+      "sparks": 0,
+      "grow": {
+       "from": 1.5,
+       "to": 1.3,
+       "at": 0,
+       "dur": 1
+      },
+      "rise": {
+       "from": 0,
+       "to": 2300,
+       "at": 0.3,
+       "dur": 0.95
+      }
+     }
+    },
+    {
+     "id": "c_angad",
+     "x": 0.95,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "stand"
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "he leaps",
+   "visual": "samudra laanghne",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.06,
+    "warmAmt": 0.26,
+    "bloom": 0.2,
+    "shafts": 0.12,
+    "dust": 30,
+    "vignette": 0.32
+   },
+   "calm": 0.9,
+   "fx": {
+    "shake": 0.35
+   },
+   "path": [
+    {
+     "x": 0,
+     "y": -640,
+     "z": 0.72
+    },
+    {
+     "at": 0.3,
+     "x": 0,
+     "y": -1150,
+     "z": 0.66,
+     "dur": 1.04
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "trigger": {
+    "line": 6,
+    "word": 7
+   },
+   "offset": 0,
+   "place": "gagan",
+   "angle": "wide",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "fly",
+      "aura": 0.6
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "flying over the sea",
+   "visual": "ud chale",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.06,
+    "warmAmt": 0.26,
+    "bloom": 0.2,
+    "shafts": 0.12,
+    "dust": 30,
+    "vignette": 0.32
+   },
+   "calm": 1,
+   "wipe": "whip",
+   "path": [
+    {
+     "x": -60,
+     "y": -470,
+     "z": 0.74
+    },
+    {
+     "at": 0.1,
+     "x": 40,
+     "y": -330,
+     "z": 1.02,
+     "dur": 1.99
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "trigger": {
+    "line": 7,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "gagan",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "serene",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "fly",
+      "aura": 0.6
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the strength is in you too",
+   "visual": "shakti aapmein bhi",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.06,
+    "warmAmt": 0.26,
+    "bloom": 0.2,
+    "shafts": 0.12,
+    "dust": 30,
+    "vignette": 0.32
+   },
+   "calm": 1,
+   "path": [
+    {
+     "x": 190,
+     "y": -440,
+     "z": 1.35
+    },
+    {
+     "at": 0.1,
+     "x": 225,
+     "y": -440,
+     "z": 1.62,
+     "dur": 1.53
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "trigger": {
+    "line": 7,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "sagar",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_angad",
+     "x": 0.42,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "stand",
+      "look": -0.5
+     }
+    },
+    {
+     "id": "c_jamb",
+     "x": -0.36,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "abhay",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "fx": {}
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "be the one who reminds",
+   "visual": "yaad dilao",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.06,
+    "warmAmt": 0.26,
+    "bloom": 0.2,
+    "shafts": 0.12,
+    "dust": 30,
+    "vignette": 0.32
+   },
+   "calm": 1,
+   "petals": 0.4,
+   "path": [
+    {
+     "x": -60,
+     "y": -480,
+     "z": 1.0
+    },
+    {
+     "at": 0.1,
+     "x": -110,
+     "y": -560,
+     "z": 1.22,
+     "dur": 1.91
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "trigger": {
+    "line": 7,
+    "word": 10
+   },
+   "offset": 0,
+   "place": "gagan",
+   "angle": "medium",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "fly",
+      "aura": 0.6
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "you can do it",
+   "visual": "tum kar sakte ho",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.06,
+    "warmAmt": 0.26,
+    "bloom": 0.2,
+    "shafts": 0.12,
+    "dust": 30,
+    "vignette": 0.32
+   },
+   "calm": 1,
+   "petals": 0.5,
+   "path": [
+    {
+     "x": 20,
+     "y": -340,
+     "z": 1.15
+    },
+    {
+     "at": 0.1,
+     "x": -20,
+     "y": -330,
+     "z": 0.92,
+     "dur": 1.57
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "trigger": {
+    "line": 8,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "sagar",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "gada",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "stand",
+      "aura": 0.7,
+      "wind": 0.5
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "follow karo",
+   "visual": "follow",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.06,
+    "warmAmt": 0.26,
+    "bloom": 0.2,
+    "shafts": 0.12,
+    "dust": 30,
+    "vignette": 0.32
+   },
+   "calm": 1,
+   "petals": 1.0,
+   "path": [
+    {
+     "x": -40,
+     "y": -470,
+     "z": 1.05
+    },
+    {
+     "at": 0.1,
+     "x": 20,
+     "y": -450,
+     "z": 0.96,
+     "dur": 2.0
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "trigger": {
+    "line": 8,
+    "word": 5
+   },
+   "offset": 0,
+   "place": "sagar",
+   "angle": "medium",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "serene",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "fx": {
+      "pose": "stand",
+      "aura": 0.8,
+      "wind": 0.4
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "jai bajrangbali",
+   "visual": "jai bajrangbali",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.06,
+    "warmAmt": 0.26,
+    "bloom": 0.2,
+    "shafts": 0.12,
+    "dust": 30,
+    "vignette": 0.32
+   },
+   "calm": 1,
+   "petals": 1.2,
+   "path": [
+    {
+     "x": 20,
+     "y": -460,
+     "z": 0.98
+    },
+    {
+     "at": 0.1,
+     "x": 0,
+     "y": -480,
+     "z": 1.14,
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "trigger": {
+    "line": 8,
+    "word": 9
+   },
+   "offset": 1.07,
+   "place": "verse",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "source card",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  }
+ ],
+ "series": {
+  "name": "dharam.gita.gyan",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "SUTRADHAR": "#ffffff",
+   "JAMBAVAN": "#ffe08a"
+  },
+  "shake": 0.16,
+  "grade": {
+   "warm": "#ffcf8f",
+   "cool": "#24406b",
+   "coolAmt": 0.06,
+   "warmAmt": 0.26,
+   "bloom": 0.2,
+   "shafts": 0.12,
+   "dust": 30,
+   "vignette": 0.32
+  }
+ },
+ "characters": [
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hair": "short",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_hanuman",
+   "name": "Hanuman",
+   "brief": "Hanuman ji: golden fur, strong, gold mukut, kundal, Vaishnava tilak, janeu, tulsi garland, saffron short dhoti, gada, tail",
+   "body": "round",
+   "height": 1.0,
+   "skin": "#d8964a",
+   "lip": "#efae84",
+   "hairColor": "#8a4a20",
+   "shirt": "#e8841f",
+   "pants": "#ee8a22",
+   "accent": "#c22a1c",
+   "accessory": "hanuman"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hair": "short",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_jamb",
+   "name": "Jambavan",
+   "brief": "Jambavan: aged king of the bears, dark fur, silver muzzle and beard, staff, maroon cloth, small mukut",
+   "body": "round",
+   "height": 1.02,
+   "skin": "#5d4638",
+   "hairColor": "#d9d2c8",
+   "shirt": "#8a2a2c",
+   "pants": "#e6cf9e",
+   "accent": "#a3202a",
+   "accessory": "jambavan"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hair": "short",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_angad",
+   "name": "Angad",
+   "brief": "Angad, the young prince of the vanaras: brown fur, small gold mukut",
+   "body": "slim",
+   "height": 0.84,
+   "skin": "#a8703c",
+   "lip": "#e2a280",
+   "hairColor": "#6a3c1a",
+   "shirt": "#3f7d3a",
+   "pants": "#4c8a4a",
+   "accent": "#1f5f8b",
+   "accessory": "vanar+yuvraj"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hair": "short",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_van",
+   "name": "Vanar",
+   "brief": "a vanara of the search party: grey-brown fur, cloth headband",
+   "body": "slim",
+   "height": 0.8,
+   "skin": "#8c7258",
+   "lip": "#d9a184",
+   "hairColor": "#54402c",
+   "shirt": "#8a5a2c",
+   "pants": "#b8763a",
+   "accent": "#a3202a",
+   "accessory": "vanar"
+  }
+ ],
+ "ideas": [
+  {
+   "title": "हनुमान जी की शक्ति",
+   "feeling": "courage",
+   "structure": "silence → impossible task → reminder → rise → lesson",
+   "pain": "self-doubt",
+   "sendTo": "a friend or child who has lost confidence",
+   "hero": "Hanuman",
+   "twist": "he only needed to be reminded",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "score": {
+  "hook": {
+   "v": 2,
+   "r": ""
+  },
+  "open": {
+   "v": 1,
+   "r": ""
+  },
+  "escalation": {
+   "v": 1,
+   "r": ""
+  },
+  "specific": {
+   "v": 1,
+   "r": ""
+  },
+  "twist": {
+   "v": 2,
+   "r": ""
+  },
+  "reaction": {
+   "v": 1,
+   "r": ""
+  },
+  "ending": {
+   "v": 1,
+   "r": ""
+  },
+  "length": {
+   "v": 1,
+   "r": ""
+  }
+ },
+ "hud": {
+  "follow": {
+   "handle": "@dharam.gita.gyan",
+   "from": 31.75,
+   "to": 36.17,
+   "tapAt": 33.09,
+   "y": 1480
+  },
+  "loopAt": 45.38,
+  "verse": {
+   "title": "रामचरितमानस · किष्किन्धाकाण्ड",
+   "lines": [
+    "कवन सो काज कठिन जग माहीं।",
+    "जो नहिं होइ तात तुम्ह पाहीं॥"
+   ],
+   "meaning": "संसार में ऐसा कौन सा कठिन काम है, जो तुमसे न हो सके?",
+   "handle": "@dharam.gita.gyan"
+  },
+  "cards": [
+   {
+    "lines": [
+     "हनुमान जी",
+     "चुप क्यों थे?"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 84,
+    "y": 1560,
+    "from": 0.1,
+    "to": 3.76
+   },
+   {
+    "lines": [
+     "सौ योजन का समुद्र"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 84,
+    "y": 330,
+    "from": 7.07,
+    "to": 9.05
+   },
+   {
+    "lines": [
+     "जाम्बवान"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 80,
+    "y": 1560,
+    "from": 11.79,
+    "to": 13.52
+   },
+   {
+    "lines": [
+     "शक्ति याद आ गई!"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 92,
+    "y": 1560,
+    "from": 20.91,
+    "to": 22.18,
+    "glow": false
+   },
+   {
+    "lines": [
+     "पर्वत जैसा रूप"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 84,
+    "y": 1560,
+    "from": 22.68,
+    "to": 23.71
+   },
+   {
+    "lines": [
+     "तुम कर",
+     "सकते हो!"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 104,
+    "y": 1520,
+    "from": 30.28,
+    "to": 31.7,
+    "glow": false
+   },
+   {
+    "lines": [
+     "कमेंट करें:",
+     "जय बजरंगबली"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 78,
+    "y": 250,
+    "from": 33.9,
+    "to": 36.07
+   }
+  ]
+ },
+ "post": {
+  "title": "हनुमान जी अपनी शक्ति क्यों भूल गए थे? 🙏",
+  "caption": "हनुमान जी अपनी शक्ति क्यों भूल गए थे? 🙏 रामचरितमानस की कथा\n\n👇 कमेंट में लिखें: जय बजरंगबली 🚩\n\nकथा के अनुसार हनुमान जी को अपना बल याद नहीं था। सामने सौ योजन का समुद्र था और वे चुप बैठे थे। तभी जाम्बवान जी ने उन्हें याद दिलाया कि वे क्या कर सकते हैं।\nसीख: कभी-कभी शक्ति नहीं, बस याद दिलाने वाला चाहिए। ✨\n\n📖 कवन सो काज कठिन जग माहीं। जो नहिं होइ तात तुम्ह पाहीं॥\n(रामचरितमानस, किष्किन्धाकाण्ड)\n\n🔔 ऐसी कथाएँ रोज़ पाने के लिए @dharam.gita.gyan को Follow करें, और भेजें उसे जिसे आज यह सुनना ज़रूरी है: तुम कर सकते हो।\n\n#Hanuman #HanumanJi #JaiBajrangbali #Ramcharitmanas #SanatanDharma #DharamGitaGyan",
+  "description": "हनुमान जी को जाम्बवान ने शक्ति याद दिलाई | रामचरितमानस",
+  "hashtags": "#Hanuman #HanumanJi #JaiBajrangbali #Ramcharitmanas #SanatanDharma #DharamGitaGyan",
+  "ask": "कमेंट में लिखें: जय बजरंगबली",
+  "pinned": "आपको मुश्किल समय में किसने याद दिलाया कि आप कर सकते हैं? उनका नाम लिखो 🙏",
+  "coverTime": 21.55
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ },
+ "sounds": [
+  {
+   "id": "a_sea",
+   "name": "Sea",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: sea loop.wav by PospecStudio",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/PospecStudio/sounds/621786/",
+   "until": 24.85,
+   "file": "sfx/sea.mp3",
+   "gain": -6.1
+  },
+  {
+   "id": "a_wind",
+   "name": "Wind",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Strong Winds inside house 01 by khenshom",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/khenshom/sounds/623604/",
+   "until": 19.14,
+   "file": "sfx/wind.mp3",
+   "gain": -14.4
+  },
+  {
+   "id": "a_wind2",
+   "name": "Wind in flight",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 24.85,
+   "source": "Freesound: Strong Winds inside house 01 by khenshom",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/khenshom/sounds/623604/",
+   "until": 28.37,
+   "file": "sfx/wind.mp3",
+   "gain": -8.4
+  },
+  {
+   "id": "a_sea2",
+   "name": "Sea at sunrise",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 28.37,
+   "source": "Freesound: sea loop.wav by PospecStudio",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/PospecStudio/sounds/621786/",
+   "until": 40.38,
+   "file": "sfx/sea.mp3",
+   "gain": -11.1
+  },
+  {
+   "id": "a_gull",
+   "name": "Gulls",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 28.37,
+   "source": "Freesound: GullsChatter.wav by LouisDirector",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/LouisDirector/sounds/331685/",
+   "until": 40.38,
+   "file": "sfx/gulls.mp3",
+   "gain": -20.2
+  },
+  {
+   "id": "a_flute",
+   "name": "Bansuri",
+   "kind": "music",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Flute Sargams by roguentropy",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/roguentropy/sounds/844538/",
+   "until": 40.38,
+   "file": "sfx/flute.mp3",
+   "gain": -22.4
+  },
+  {
+   "id": "a_tabla",
+   "name": "Tabla: strength returns",
+   "kind": "music",
+   "shot": 0,
+   "offset": 20.56,
+   "source": "Freesound: duggi-8 by Sycopation",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sycopation/sounds/738147/",
+   "until": 26.84,
+   "file": "sfx/tabla.mp3",
+   "gain": -20.5
+  },
+  {
+   "id": "a_rum",
+   "name": "Rumble: he grows",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 22.18,
+   "source": "Freesound: Low Sub Deep Whoosh Rumble by susssounds",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/susssounds/sounds/752217/",
+   "until": 24.11,
+   "file": "sfx/rumble.mp3",
+   "gain": -12.9
+  },
+  {
+   "id": "a_boom",
+   "name": "Drum hit: he stands",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 20.51,
+   "source": "Freesound: Trailer_end_4.wav by DneproMan",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/DneproMan/sounds/204725/",
+   "until": 22.76,
+   "file": "sfx/dhol.mp3",
+   "gain": -22.0
+  },
+  {
+   "id": "a_boom2",
+   "name": "Drum hit: the leap",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 24.11,
+   "source": "Freesound: Trailer_end_4.wav by DneproMan",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/DneproMan/sounds/204725/",
+   "until": 25.81,
+   "file": "sfx/dhol.mp3",
+   "gain": -22.0
+  },
+  {
+   "id": "a_conch",
+   "name": "Conch",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 24.65,
+   "source": "Freesound: Conch.wav by RoofDog",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/RoofDog/sounds/78974/",
+   "until": 26.79,
+   "file": "sfx/conch.mp3",
+   "gain": -13.8
+  },
+  {
+   "id": "a_c1",
+   "name": "Chime: his eyes open",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 19.24,
+   "source": "Freesound: Shine Chime by Qvantor",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Qvantor/sounds/879797/",
+   "until": "",
+   "file": "sfx/chime.mp3",
+   "gain": -18.0
+  },
+  {
+   "id": "a_c2",
+   "name": "Chime: the ring",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 4.67,
+   "source": "Freesound: Shine Chime by Qvantor",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Qvantor/sounds/879797/",
+   "until": "",
+   "file": "sfx/chime.mp3",
+   "gain": -22.0
+  },
+  {
+   "id": "w1",
+   "name": "Whip: the ocean",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 5.79,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 5.3
+  },
+  {
+   "id": "w2",
+   "name": "Whip: Jambavan",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 11.06,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 4.3
+  },
+  {
+   "id": "w3",
+   "name": "Whip: he stands",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 20.26,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 6
+  },
+  {
+   "id": "w4",
+   "name": "Whip: flight",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 24.55,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 6
+  },
+  {
+   "id": "a_bell",
+   "name": "Temple bell",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 36.22,
+   "source": "Freesound: BELLS 05 by ganapataye",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/ganapataye/sounds/390203/",
+   "until": 40.38,
+   "file": "sfx/bell.mp3",
+   "gain": -9.4
+  }
+ ]
+}

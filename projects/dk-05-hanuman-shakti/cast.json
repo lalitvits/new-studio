@@ -1,0 +1,229 @@
+{
+ "series": {
+  "name": "dharam.gita.gyan",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "SUTRADHAR": "#ffffff",
+   "JAMBAVAN": "#ffe08a"
+  },
+  "shake": 0.16
+ },
+ "characters": [
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hair": "short",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_hanuman",
+   "name": "Hanuman",
+   "brief": "Hanuman ji: golden fur, strong, gold mukut, kundal, Vaishnava tilak, janeu, tulsi garland, saffron short dhoti, gada, tail",
+   "body": "round",
+   "height": 1.0,
+   "skin": "#d8964a",
+   "lip": "#efae84",
+   "hairColor": "#8a4a20",
+   "shirt": "#e8841f",
+   "pants": "#ee8a22",
+   "accent": "#c22a1c",
+   "accessory": "hanuman"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hair": "short",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_jamb",
+   "name": "Jambavan",
+   "brief": "Jambavan: aged king of the bears, dark fur, silver muzzle and beard, staff, maroon cloth, small mukut",
+   "body": "round",
+   "height": 1.02,
+   "skin": "#5d4638",
+   "hairColor": "#d9d2c8",
+   "shirt": "#8a2a2c",
+   "pants": "#e6cf9e",
+   "accent": "#a3202a",
+   "accessory": "jambavan"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hair": "short",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_angad",
+   "name": "Angad",
+   "brief": "Angad, the young prince of the vanaras: brown fur, small gold mukut",
+   "body": "slim",
+   "height": 0.84,
+   "skin": "#a8703c",
+   "lip": "#e2a280",
+   "hairColor": "#6a3c1a",
+   "shirt": "#3f7d3a",
+   "pants": "#4c8a4a",
+   "accent": "#1f5f8b",
+   "accessory": "vanar+yuvraj"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hair": "short",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_van",
+   "name": "Vanar",
+   "brief": "a vanara of the search party: grey-brown fur, cloth headband",
+   "body": "slim",
+   "height": 0.8,
+   "skin": "#8c7258",
+   "lip": "#d9a184",
+   "hairColor": "#54402c",
+   "shirt": "#8a5a2c",
+   "pants": "#b8763a",
+   "accent": "#a3202a",
+   "accessory": "vanar"
+  }
+ ],
+ "sheet": [
+  {
+   "c": "c_hanuman",
+   "x": 260,
+   "y": 800,
+   "h": 600,
+   "label": "Hanuman · front",
+   "pose": {
+    "arm": "down"
+   }
+  },
+  {
+   "c": "c_hanuman",
+   "x": 690,
+   "y": 800,
+   "h": 600,
+   "label": "3/4 · abhay",
+   "pose": {
+    "view": "three",
+    "arm": "abhay",
+    "expr": "happy"
+   },
+   "fx": {
+    "aura": 0.7
+   }
+  },
+  {
+   "c": "c_hanuman",
+   "x": 1130,
+   "y": 800,
+   "h": 600,
+   "label": "gada",
+   "pose": {
+    "arm": "gada"
+   },
+   "fx": {
+    "josh": 0.7
+   }
+  },
+  {
+   "c": "c_hanuman",
+   "x": 1620,
+   "y": 800,
+   "h": 720,
+   "label": "silent, strength forgotten",
+   "pose": {
+    "expr": "sad"
+   },
+   "fx": {
+    "pose": "sit",
+    "bow": 1,
+    "gadaRest": true,
+    "aura": 0.1
+   }
+  },
+  {
+   "c": "c_hanuman",
+   "x": 350,
+   "y": 1500,
+   "h": 480,
+   "label": "flight",
+   "pose": {
+    "expr": "happy"
+   },
+   "fx": {
+    "pose": "fly",
+    "aura": 0.6
+   }
+  },
+  {
+   "c": "c_hanuman",
+   "x": 800,
+   "y": 1660,
+   "h": 560,
+   "label": "pranam",
+   "pose": {
+    "arm": "pranam",
+    "expr": "serene"
+   }
+  },
+  {
+   "c": "c_jamb",
+   "x": 1190,
+   "y": 1660,
+   "h": 580,
+   "label": "Jambavan",
+   "pose": {
+    "view": "three",
+    "arm": "speak",
+    "expr": "happy"
+   }
+  },
+  {
+   "c": "c_angad",
+   "x": 1550,
+   "y": 1660,
+   "h": 580,
+   "label": "Angad",
+   "pose": {
+    "arm": "pranam",
+    "expr": "happy"
+   }
+  },
+  {
+   "c": "c_van",
+   "x": 1830,
+   "y": 1660,
+   "h": 580,
+   "label": "Vanar",
+   "pose": {
+    "arm": "down",
+    "expr": "happy"
+   }
+  }
+ ]
+}

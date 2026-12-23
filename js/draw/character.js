@@ -1,6 +1,7 @@
 import { drawHuman } from './human.js';
 import { drawEpic } from './epic.js';
 import { drawGanesha, drawVyasa } from './ganesh.js';
+import { drawHanuman, drawJambavan } from './hanuman.js';
 // A character is code + data (RULES 8.5): design params from the locked sheet + a pose contract per frame.
 // Drawn in "units": feet at (0,0), total height ~100 units, y up = negative.
 import { drawProp } from './props.js';
@@ -178,6 +179,8 @@ function drawHair(ctx, c, r, turn, back, front, ink, lw) {
 }
 
 export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#1f1a2e', outline = 5, shadow = true } = {}) {
+  if (c.style === 'epic' && /hanuman|vanar/.test(c.accessory || '')) return drawHanuman(ctx, c, po, { x, y, height, shadow });
+  if (c.style === 'epic' && c.accessory === 'jambavan') return drawJambavan(ctx, c, po, { x, y, height, shadow });
   if (c.style === 'epic' && c.accessory === 'ganesha') return drawGanesha(ctx, c, po, { x, y, height, shadow });
   if (c.style === 'epic' && c.accessory === 'vyasa') return drawVyasa(ctx, c, po, { x, y, height, shadow });
   if (c.style === 'epic') return drawEpic(ctx, c, po, { x, y, height, shadow }); // crowned heroes of the epics, same realistic drawing
