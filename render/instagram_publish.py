@@ -30,7 +30,11 @@ API = os.environ.get("IG_API", "")  # chosen from the token below when not set
 RUPLOAD = os.environ.get("IG_RUPLOAD", "https://rupload.facebook.com/ig-api-upload/v23.0")
 
 
-def call(method, url, params=None, data=None, headers=None):
+class IGError(Exception):
+    pass
+
+
+def call(method, url, params=None, data=None, headers=None, soft=False):
     if params:
         url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, data=data, method=method, headers=headers or {})
@@ -44,6 +48,8 @@ def call(method, url, params=None, data=None, headers=None):
             msg = f"{err.get('message')} (code {err.get('code')}, subcode {err.get('error_subcode')})" if err else body[:500]
         except Exception:
             msg = body[:500]
+        if soft:
+            raise IGError(f"HTTP {e.code}: {msg}")
         sys.exit(f"Instagram said HTTP {e.code}: {msg}")
 
 
@@ -78,16 +84,26 @@ def main():
         params = dict(auth, media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true")
         if os.environ.get("COVER_URL"):
             params["cover_url"] = os.environ["COVER_URL"]
-        c = call("POST", f"{API}/{user}/media", params)
-        cid = c["id"]
         video = os.path.join(folder, meta.get("video", "video.mp4"))
-        size = os.path.getsize(video)
-        with open(video, "rb") as f:
-            r = call("POST", c.get("uri") or f"{RUPLOAD}/{cid}", data=f.read(),
-                     headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)})
-        if not r.get("success", True):
-            sys.exit(f"Video upload failed: {r}")
-        print(f"uploaded {size / 1e6:.1f} MB to container {cid}")
+        body = open(video, "rb").read()
+        # The upload server sometimes answers "ProcessingFailedError" for a good file: try again with a new container.
+        # Nothing is published in this step, so a retry can never post twice.
+        for n, wait in enumerate((20, 45, 90, 0), 1):
+            c = call("POST", f"{API}/{user}/media", params)
+            cid = c["id"]
+            try:
+                r = call("POST", c.get("uri") or f"{RUPLOAD}/{cid}", data=body, soft=True,
+                         headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(body))})
+                if r.get("success", True):
+                    break
+                why = str(r)
+            except (IGError, urllib.error.URLError, OSError) as e:
+                why = str(e)
+            print(f"upload try {n} failed: {why}", flush=True)
+            if not wait:
+                sys.exit(f"Video upload failed {n} times, nothing was posted. Last answer: {why}")
+            time.sleep(wait)
+        print(f"uploaded {len(body) / 1e6:.1f} MB to container {cid} (try {n})")
     else:
         cid = draft_id
     for _ in range(60):  # up to ~10 minutes of processing
