@@ -2069,13 +2069,13 @@
    "path": [
     {
      "x": 14,
-     "y": -495,
+     "y": -567,
      "z": 1.1
     },
     {
      "at": 0.05,
      "x": 14,
-     "y": -504,
+     "y": -572,
      "z": 1.18,
      "dur": 4
     }
@@ -2572,13 +2572,16 @@
    },
    {
     "lines": [
-     "FAMILY KO BHEJO!"
+     "SHOUTOUT!",
+     "@riiu__x3",
+     "@veenabhairwani",
+     "@gaurav_core.exe"
     ],
     "accent": "#ffd23f",
-    "from": 34.84,
+    "from": 33.02,
     "to": 37.1,
-    "y": 340,
-    "size": 92
+    "y": 480,
+    "size": 108
    }
   ]
  }

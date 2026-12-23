@@ -3,7 +3,7 @@
 
 Answer: 1, Didi. Cool running tap water for 20 minutes; take off watch / rings, never pull stuck cloth; cover loosely with
 cling film; doctor for burns on hand / face, big or deep burns, and for children. No ice, no toothpaste, no ghee.
-Sources: NHS "Burns and scalds", British Red Cross. Script approved by the creator. No shoutout (usernames not available).
+Sources: NHS "Burns and scalds", British Red Cross. Script approved by the creator.
 
 Run:  python3 projects/gyan-08-part2/make_project.py               (Gemini voice: ONE request, cached)
 """
@@ -33,6 +33,7 @@ LINES = [
     ("NARRATOR", "Haath ya chehra jala ho, ya bachcha jala ho, toh doctor ko zaroor dikhao!", "हाथ या चेहरा जला हो, या बच्चा जला हो, तो डॉक्टर को ज़रूर दिखाओ!"),
     ("NARRATOR", "Agli paheli ke liye follow karo! Aur ye video abhi family ko bhejo!", "अगली पहेली के लिए फ़ॉलो करो! और ये वीडियो अभी फ़ैमिली को भेजो!"),
 ]
+WINNERS = ["@riiu__x3", "@veenabhairwani", "@gaurav_core.exe"]  # answered 1 under Part 1 (creator's screenshot)
 GEMINI_VOICES = {"NARRATOR": ["Puck", ""], "DIDI": ["Kore", ""], "CHHOTU": ["Kore", ""]}
 BATCH = {
     "speakers": {"A": {"name": "Aman", "voice": "Puck"}, "B": {"name": "Riya", "voice": "Kore"}},
@@ -140,7 +141,7 @@ def main():
     shot(6, 0, "closeup", "drift", [PA("scared", -0.05, arm="phone", held="phone")], tilt=-3, path=F(-10, -646, 2.0, 820, 2.25), action="Papa calls the doctor", visual="haath chehra bachcha jala doctor")
     shot(6, W(6, "toh"), "medium", "drift", [PA("scared", -0.3, arm="phone", held="phone", armNow=True), CH("neutral", 0.26, -1, arm="burn", armNow=True, cool=True)], path=F(0, -590, 1.7, 820, 1.85), action="Chhotu goes to the doctor too", visual="doctor zaroor dikhao")
     # 15 the family, relieved
-    shot(7, 0, "wide", "drift", [DI("happy", -0.66), PA("happy", -0.24), CH("happy", 0.12, arm="wave"), DA("happy", 0.68, -1)], path=F(14, -640, 1.1, 800, 1.18, 4), action="follow, share", visual="agli paheli follow family bhejo")
+    shot(7, 0, "wide", "drift", [DI("happy", -0.66), PA("happy", -0.24), CH("happy", 0.12, arm="wave"), DA("happy", 0.68, -1)], path=F(14, -640, 1.1, 880, 1.18, 4), action="follow, share", visual="agli paheli follow family bhejo")
     last = len(words[7]) - 1
     card_off = round(end_t - at(7, last) + 0.35, 2)
     shot(7, last, "medium", "drift", [], place="mascot", offset=card_off, action="end card", visual="")
@@ -170,7 +171,7 @@ def main():
                dict(lines=["CLING FILM SE DHAKO"], accent="#7ee08a", **{"from": R2(wr)}, to=R2(aah), y=300, size=80),
                dict(lines=["JALAN KAM!"], accent="#7ee08a", **{"from": R2(aah)}, to=R2(at(6, 0)), y=340, size=100),
                dict(lines=["DOCTOR KO", "ZAROOR DIKHAO!"], accent="#ffd23f", **{"from": R2(at(6, 0))}, to=R2(at(7, 0)), y=340, size=84),
-               dict(lines=["FAMILY KO BHEJO!"], accent="#ffd23f", **{"from": R2(at(7, W(7, "Aur")))}, to=R2(at(7, last) + card_off), y=340, size=92)],
+               dict(lines=["SHOUTOUT!"] + WINNERS, accent="#ffd23f", **{"from": R2(at(7, 0))}, to=R2(at(7, last) + card_off), y=480, size=108)],
     )
     p["sounds"] = sounds(at, W, end_t, at(7, last) + card_off)
     json.dump(p, open(tmp, "w"), indent=1, ensure_ascii=False)

@@ -4,8 +4,12 @@
  "video": "video.mp4",
  "cover": "cover.jpg",
  "coverFrom": "projects/gyan-08-part2/gyan-08-part2_cover_9x16.png",
- "winners": [],
+ "winners": [
+  "@riiu__x3",
+  "@veenabhairwani",
+  "@gaurav_core.exe"
+ ],
  "account": "gyan.chordas",
- "sizeMB": 32.2,
+ "sizeMB": 32.6,
  "problems": []
 }
