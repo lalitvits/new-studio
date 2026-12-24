@@ -1,5 +1,5 @@
 **श्रीकृष्ण के उतरते ही अर्जुन का रथ राख क्यों हो गया?** (dharam.gita.gyan #6) · 130 words · 52.5 s with the source card, voice 47.4 s (limit 56, creator asked ~50)
-Status: sheets made and checked; waiting for the creator's OK before rendering
+Status: rendered (out/dk-06-rath-raakh.mp4), cover dk-06-rath-raakh_cover_9x16.png (t 2.9)
 *Frame 0: Arjun with Gandiva stares at his chariot as smoke and first flames rise from it at sunset; Krishna calm beside him* · share test 4/4 · feeling: suspense → goosebumps → gratitude
 Source: Mahabharata, Shalya Parva, ch. 62 (Ganguli). NOT checked against the text in this session (the site blocks automated reading); the creator chose to go on from memory.
 Hanuman ji as the chariot's guardian: belief, said as "मान्यता है" (creator asked for Hanuman ji in the reveal).
