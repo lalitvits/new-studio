@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <title>Frame renderer (used by the cloud render)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
-<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<style>@font-face{font-family:"DK Deva";font-weight:700;src:url("../css/fonts/noto-sans-devanagari-devanagari-700-normal.woff2") format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:"DK Deva";font-weight:900;src:url("../css/fonts/noto-sans-devanagari-devanagari-900-normal.woff2") format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+html,body{margin:0;background:#000}canvas{display:block}</style>
 <script type="importmap">{"imports":{"three":"../js/world3d/vendor/three.module.min.js","three/addons/lines/":"../js/world3d/vendor/lines/"}}</script>
 </head>
 <body>
@@ -32,6 +34,8 @@
   };
   window.timelineInfo = () => ({ duration: TL.duration, shots: TL.shots.map((s) => ({ i: s.i, start: s.start, end: s.end })) });
   await document.fonts.load('900 80px "Baloo 2"').catch(() => {});
+  await document.fonts.load('900 80px "DK Deva"', 'कर्म').catch(() => {});
+  await document.fonts.load('700 80px "DK Deva"', 'कर्म').catch(() => {});
   await document.fonts.ready;
   window.ready = true;
 </script>

@@ -1,0 +1,82 @@
+{
+ "flute": {
+  "id": 844538,
+  "name": "Flute Sargams",
+  "username": "roguentropy",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/roguentropy/sounds/844538/",
+  "duration": 15.1859
+ },
+ "bell": {
+  "id": 390203,
+  "name": "BELLS 05",
+  "username": "ganapataye",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/ganapataye/sounds/390203/",
+  "duration": 13.4934
+ },
+ "chime": {
+  "id": 879797,
+  "name": "Shine Chime",
+  "username": "Qvantor",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Qvantor/sounds/879797/",
+  "duration": 2.36729
+ },
+ "birds": {
+  "id": 669105,
+  "name": "Australian Bush Morning Bird Atmos",
+  "username": "theauteurist",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/theauteurist/sounds/669105/",
+  "duration": 50.7588
+ },
+ "whoosh": {
+  "id": 737238,
+  "name": "Gritty woosh",
+  "username": "Sadiquecat",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+  "duration": 0.506458
+ },
+ "write": {
+  "id": 461702,
+  "name": "Pencil writing on paper INT 01 MS",
+  "username": "leonelmail",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/leonelmail/sounds/461702/",
+  "duration": 34.0256
+ },
+ "snap": {
+  "id": 683793,
+  "name": "Twigs Breaking",
+  "username": "Elements-Library",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Elements-Library/sounds/683793/",
+  "duration": 1.77198
+ },
+ "dip": {
+  "id": 792932,
+  "name": "Slow Single Water Drop Splash",
+  "username": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/qubodup/sounds/792932/",
+  "duration": 0.331917
+ },
+ "tabla": {
+  "id": 738147,
+  "name": "duggi-8",
+  "username": "Sycopation",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Sycopation/sounds/738147/",
+  "duration": 4.0
+ },
+ "night": {
+  "id": 268962,
+  "name": "Cicada Insects 8_26_13 8_06 PM.wav",
+  "username": "harryScary",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/harryScary/sounds/268962/",
+  "duration": 41.0746
+ }
+}

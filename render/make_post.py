@@ -20,6 +20,15 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 
+def channel_for(name):
+    """The page a project belongs to: channel.json, or its 'pages' entry whose key starts the project's name (dk- = @dharam.gita.gyan)."""
+    channel = json.load(open(os.path.join(ROOT, "channel.json")))
+    for prefix, page in channel.get("pages", {}).items():
+        if name.startswith(prefix):
+            return page
+    return channel
+
+
 def winners_of(p):
     if p.get("winners"):
         return [w if w.startswith("@") else "@" + w for w in p["winners"]]
@@ -48,7 +57,7 @@ def build_caption(p, channel):
         parts.append(post["ask"].strip() + " 👇")
     handle = "@" + channel["instagram"].lstrip("@")
     if handle not in "\n".join(parts):
-        parts.append(f"Follow {handle} for more Gyan 💡")
+        parts.append(channel.get("follow") or f"Follow {handle} for more Gyan 💡")
     tags = []
     for t in (post.get("hashtags", "").split() + channel.get("always_hashtags", [])):
         if t.startswith("#") and t.lower() not in [x.lower() for x in tags] and t.lower() not in "\n".join(parts).lower().split():
@@ -64,7 +73,7 @@ def build_caption(p, channel):
     first = caption.split("\n")[0]
     if len(first) > 125:
         problems.append(f"first line is {len(first)} chars; Instagram cuts it at ~125, put the topic words (e.g. 'lift phans gayi') first")
-    if not re.search(r"[1-3]\b|comment|jawaab|answer", first, re.I):
+    if "follow" not in channel and not re.search(r"[1-3]\b|comment|jawaab|answer", first, re.I):
         problems.append("first line has no topic/answer hook (RULES 14: topic words and the comment ask first)")
     return caption, problems
 
@@ -79,7 +88,7 @@ def main():
     video = os.path.abspath(args[args.index("--video") + 1]) if "--video" in args else os.path.join(ROOT, "out", name + ".mp4")
     if not os.path.exists(video):
         sys.exit(f"no video at {video}: render it first")
-    channel = json.load(open(os.path.join(ROOT, "channel.json")))
+    channel = channel_for(name)
     out = os.path.join(ROOT, "publish", name)
     os.makedirs(out, exist_ok=True)
     shutil.copyfile(video, os.path.join(out, "video.mp4"))
@@ -96,7 +105,7 @@ def main():
     open(os.path.join(out, "caption.txt"), "w").write(caption + "\n")
     meta = {"name": name, "project": os.path.relpath(proj, ROOT), "video": "video.mp4", "cover": "cover.jpg", "coverFrom": cover_src,
             "winners": winners_of(p), "account": channel["instagram"], "sizeMB": round(os.path.getsize(video) / 1e6, 1), "problems": problems}
-    pinned = (p.get("post") or {}).get("pinned") or "Kal ka jawaab chahiye? Follow karo @%s aur apna jawaab (1, 2 ya 3) comment karo 👇" % channel["instagram"].lstrip("@")
+    pinned = (p.get("post") or {}).get("pinned") or channel.get("pinned") or "Kal ka jawaab chahiye? Follow karo @%s aur apna jawaab (1, 2 ya 3) comment karo 👇" % channel["instagram"].lstrip("@")
     open(os.path.join(out, "pinned_comment.txt"), "w").write(pinned + "\n")
     json.dump(meta, open(os.path.join(out, "post.json"), "w"), indent=1, ensure_ascii=False)
     print(f"publish/{name}: video {meta['sizeMB']} MB, cover from {cover_src}, caption {len(caption)} chars, winners {meta['winners'] or 'none'}")

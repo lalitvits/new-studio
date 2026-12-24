@@ -1,5 +1,17 @@
 {
   "instagram": "gyan.chordas",
-  "always_hashtags": ["#gyan"],
-  "note": "Channel settings used by render/make_post.py (caption) and the end card (hud.handle)."
+  "always_hashtags": [
+    "#gyan"
+  ],
+  "pages": {
+    "dk-": {
+      "instagram": "dharam.gita.gyan",
+      "always_hashtags": [
+        "#DharamGitaGyan"
+      ],
+      "follow": "🔔 ऐसी कथाएँ रोज़ पाने के लिए @dharam.gita.gyan को Follow करें",
+      "pinned": "कमेंट में लिखें: 🙏 और बताएँ, इस कथा से आज आपने क्या सीखा?"
+    }
+  },
+  "note": "Channel settings used by render/make_post.py (caption) and the end card (hud.handle). 'pages': projects whose name starts with the key belong to that page instead."
 }

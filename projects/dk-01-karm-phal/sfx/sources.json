@@ -1,0 +1,74 @@
+{
+ "river": {
+  "id": 853672,
+  "name": "The sound of a babbling brook",
+  "username": "hoshisato",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/hoshisato/sounds/853672/",
+  "duration": 31.496
+ },
+ "birds": {
+  "id": 669105,
+  "name": "Australian Bush Morning Bird Atmos",
+  "username": "theauteurist",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/theauteurist/sounds/669105/",
+  "duration": 50.7588
+ },
+ "grass": {
+  "id": 571952,
+  "name": "Footsteps_Gravel+Dirt_4",
+  "username": "Joao_Janz",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Joao_Janz/sounds/571952/",
+  "duration": 8.78931
+ },
+ "dig": {
+  "id": 675977,
+  "name": "S04-30 Digging with shovel; poking ground.wav",
+  "username": "craigsmith",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/craigsmith/sounds/675977/",
+  "duration": 5.69723
+ },
+ "pour": {
+  "id": 164050,
+  "name": "pouring_water.mp3",
+  "username": "Mullnet",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Mullnet/sounds/164050/",
+  "duration": 3.08498
+ },
+ "chime": {
+  "id": 879797,
+  "name": "Shine Chime",
+  "username": "Qvantor",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Qvantor/sounds/879797/",
+  "duration": 2.36729
+ },
+ "bite": {
+  "id": 682094,
+  "name": "Bite 1.wav",
+  "username": "HenKonen",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/HenKonen/sounds/682094/",
+  "duration": 0.30059
+ },
+ "bell": {
+  "id": 390203,
+  "name": "BELLS 05",
+  "username": "ganapataye",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/ganapataye/sounds/390203/",
+  "duration": 13.4934
+ },
+ "flute": {
+  "id": 844538,
+  "name": "Flute Sargams",
+  "username": "roguentropy",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/roguentropy/sounds/844538/",
+  "duration": 15.1859
+ }
+}

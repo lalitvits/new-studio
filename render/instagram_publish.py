@@ -69,7 +69,7 @@ def main():
     draft_id = a[a.index("--draft-id") + 1] if "--draft-id" in a and a[a.index("--draft-id") + 1:] else ""
     token, user = os.environ.get("IG_ACCESS_TOKEN", ""), os.environ.get("IG_USER_ID", "")
     if not token or not user:
-        sys.exit("Missing secrets: add IG_ACCESS_TOKEN and IG_USER_ID in the repository's Settings → Secrets and variables → Actions.")
+        sys.exit("Missing secrets: add IG_ACCESS_TOKEN and IG_USER_ID (for dk- videos: DK_IG_ACCESS_TOKEN and DK_IG_USER_ID) in the repository's Settings → Secrets and variables → Actions.")
     global API
     if not API:  # Instagram Login tokens start with "IG"; Facebook Login / Unified login (system user) tokens with "EA"
         API = "https://graph.instagram.com/v23.0" if token.startswith("IG") else "https://graph.facebook.com/v23.0"
@@ -79,6 +79,12 @@ def main():
         sys.exit("Fix these first (re-run render/make_post.py): " + "; ".join(meta["problems"]))
     caption = open(os.path.join(folder, "caption.txt")).read().strip()
     auth = {"access_token": token}
+    try:  # never post to the wrong page: the key must belong to the account this video was packed for
+        owner = call("GET", f"{API}/{user}", dict(auth, fields="username"), soft=True).get("username", "")
+    except (IGError, urllib.error.URLError, OSError) as e:
+        sys.exit(f"Could not check which account the key belongs to, nothing was sent: {e}")
+    if owner.lower() != meta["account"].lstrip("@").lower():
+        sys.exit(f"Wrong account: this video is for @{meta['account']}, but the key belongs to @{owner}. Nothing was sent.")
 
     if not draft_id:
         params = dict(auth, media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true")

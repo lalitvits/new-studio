@@ -1,0 +1,58 @@
+{
+ "flute": {
+  "id": 844538,
+  "name": "Flute Sargams",
+  "username": "roguentropy",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/roguentropy/sounds/844538/",
+  "duration": 15.1859
+ },
+ "bell": {
+  "id": 390203,
+  "name": "BELLS 05",
+  "username": "ganapataye",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/ganapataye/sounds/390203/",
+  "duration": 13.4934
+ },
+ "chime": {
+  "id": 879797,
+  "name": "Shine Chime",
+  "username": "Qvantor",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Qvantor/sounds/879797/",
+  "duration": 2.36729
+ },
+ "birds": {
+  "id": 669105,
+  "name": "Australian Bush Morning Bird Atmos",
+  "username": "theauteurist",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/theauteurist/sounds/669105/",
+  "duration": 50.7588
+ },
+ "wind": {
+  "id": 623604,
+  "name": "Strong Winds inside house 01",
+  "username": "khenshom",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/khenshom/sounds/623604/",
+  "duration": 39.5745
+ },
+ "whoosh": {
+  "id": 737238,
+  "name": "Gritty woosh",
+  "username": "Sadiquecat",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+  "duration": 0.506458
+ },
+ "breeze": {
+  "id": 734663,
+  "name": "Wind - Soft breeze",
+  "username": "Vrymaa",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Vrymaa/sounds/734663/",
+  "duration": 8.6729
+ }
+}

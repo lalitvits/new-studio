@@ -11,6 +11,7 @@ import { clamp, ease, noise1, lerp, hash } from '../util.js';
 export const W = 1080, H = 1920;
 const CHAR_H = 720;
 const DISSOLVE = 0.5;
+const WHIP = 0.42; // seconds of a whip-pan transition, centred on the cut
 
 function camFor(p, entry, lt) {
   const s = entry.shot;
@@ -169,15 +170,16 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     }
     const heldText = s.prop.kind === sc.held ? s.prop.text : '';
     const po = pose({
-      view: sc.view, facing, expr: sc.expr, arm: sc.arm, armT: sc.arm === 'down' ? 1 : ease.antic(gestT), held: sc.held || 'none',
+      view: sc.view, facing, expr: sc.expr, arm: sc.arm, armT: sc.arm === 'down' ? 1 : sc.arm === 'pranam' && ch.style ? ease.inOut(clamp((lt - 0.05) / 0.75, 0, 1)) : ease.antic(gestT), held: sc.held || 'none',
       heldText, talk, blink: sc.expr === 'shocked' && lt < 1 ? 0 : life.blink, lookX: sc.lookUpAt !== undefined && lt >= sc.lookUpAt ? lookX * 0.3 : lookX,
       lookY: sc.lookUpAt !== undefined && lt >= sc.lookUpAt ? -1.8 : life.lookY,
       tilt: life.sway * 0.4 + talk * 0.15, lean: moving ? 0.3 : 0,
       walk: moving ? 1 : 0, walkPhase: lt * (sc.runTo ? 14 : 9), squash, browPop, t, cool: !!sc.cool, ...(sc.reach && { reach: sc.reach }), ...(sc.reachL && { reachL: sc.reachL }), ...(sc.handMode && { handMode: sc.handMode }),
     });
+    po.fx = sc.fx; po.lt = lt; // timed acts of a seated figure (ganesh.js)
     ctx.save();
     if (sc.y && !inFg) { const cy = sc.clipY ?? -210; ctx.beginPath(); ctx.rect(x - 900, -4000, 1800, 4000 + cy); ctx.clip(); } // seated in the car: nothing below the sill
-    if (inFg) { ctx.translate((opts.cam?.cx || 0) * 1.45 - 330, 560); ctx.scale(1.6, 1.6); }
+    if (inFg) { ctx.translate((opts.cam?.cx || 0) * 1.45 + (sc.fgX ?? -330), sc.fgY ?? 560); const k = sc.fgS ?? 1.6; ctx.scale(k, k); }
     const dOpts = { x: inFg ? 0 : x, y: inFg ? 0 : charY(sc, lt), height: CHAR_H * (sc.scale || 1), ink: p0.ink, outline: p0.outline, shadow: !sc.y };
     const r = p.series.look === 'real' ? drawRealCharacter(ctx, sc.choke ? { ...ch, skin: flush(ch.skin, 0.5 * Math.min(1, sc.choke)) } : ch, po, dOpts) : p.series.look === 'rich' && !inFg ? richChar(ctx, (c2) => drawCharacter(c2, ch, po, dOpts), x, dOpts.y) : drawCharacter(ctx, ch, po, dOpts);
     if (sc.soot && !inFg) { // after a blast: soot smudges on the face, frizzled smoking hair
@@ -230,7 +232,7 @@ function drawMacro(ctx, p, entry, lt, t, S) {
   const G = { thali: [-330, -60, 700], bucket: [-260, -80, 700], gasknob: null, cloth: null, phone: [-205, 60, 760], battery: [-430, -120, 760], lock: [-300, 20, 620], buckle: [-150, 300, 700], hammer: [-75, 170, 760],
     sack: [-320, -60, 700], paper: [-300, -100, 760], key: [-180, -20, 600], cup: [-240, -60, 700], vent: null }[kind] ?? [-205, 60, 760];
   if (REAL_MACROS[kind]) { REAL_MACROS[kind](ctx, Math.max(0, lt), { cast: (id) => p.characters.find((c) => c.id === id), t, prop: s.prop }); return; }
-  if (!G || s.prop.noHand) { drawProp(ctx, kind, { size: kind === 'sign' ? 520 : 760, text: s.prop.text, t: ['cornerhit', 'laminated', 'gasknob', 'engine', 'spill', 'oilwater', 'spark', 'regulator', 'liftdisplay', 'doorgap', 'timer5', 'waterplug', 'gapfall', 'shaftroof', 'glass', 'fingermouth', 'heimlich', 'chaispill', 'toothpaste', 'tapwater', 'icerub'].includes(kind) ? lt : t, ink, lw: 9 }); return; }
+  if (!G || s.prop.noHand) { drawProp(ctx, kind, { size: kind === 'sign' ? 520 : kind === 'birdeye' ? 400 : s.prop.size || 760, text: s.prop.text, t: ['cornerhit', 'laminated', 'gasknob', 'engine', 'spill', 'oilwater', 'spark', 'regulator', 'liftdisplay', 'doorgap', 'timer5', 'waterplug', 'gapfall', 'shaftroof', 'glass', 'fingermouth', 'heimlich', 'chaispill', 'toothpaste', 'tapwater', 'icerub', 'soilwater', 'seedpalm', 'birdeye'].includes(kind) ? lt : t, ink, lw: 9 }); return; }
   // arm from the bottom: one jointed drawing (forearm + cuff over the wrist), fist closes over the prop
   ctx.lineCap = 'round';
   ctx.strokeStyle = ink; ctx.lineWidth = 200; ctx.beginPath(); ctx.moveTo(170, 1200); ctx.lineTo(70, 330); ctx.stroke();
@@ -278,7 +280,9 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
     fireball: since('fireball'), coverAt: since('cover'), noKadhai: s.noKadhai, spread: s.spread || 0, tap: s.tap, soot: s.soot, fgClear: s.fgClear,
     gas: s.gasmeter ? meterAt(p, t) / 100 : (s.gasLevel || 0), doorOpen: s.doorAt === undefined ? true : lt - s.doorAt, dark: s.dark, leak: s.leak ?? true, fanOn: s.fanOn, windowsOpen: s.windowsOpen,
     floorText: s.floorCount ? String(Math.min(s.floorCount[1], s.floorCount[0] + Math.floor(Math.max(0, lt) / (s.floorCount[2] || 1)))) : s.floorText, lightOff: s.lightOff, flicker: since('flicker'), fanOff: s.fanOff, heat: s.heatmeter ? meterAt(p, t) / 100 : (s.heat || 0), doorGap: s.doorGap === undefined ? 0 : clamp((lt - s.doorGap) / 0.8, 0, 1) * 0.6, alarmOn: s.alarmOn,
-    look: p.series.look, bucket: s.bucket ? [...s.bucket.slice(0, 3), Math.max(0, lt) + (s.bucket[3] || 0)] : undefined, oilTip: s.oilTip ? [...s.oilTip.slice(0, 4), lt + (s.oilTip[4] || 0)] : undefined, shock: s.shockmeter ? meterAt(p, t) / 100 : (s.shock || 0), mcbOff: since('mcb'), wet: s.wet, blast: since('blast'), doorsLevel: s.doorsLevel, airflow: s.airflow, o2: s.o2meter ? meterAt(p, t) / 100 : undefined, glassX: s.glassX, spoon: s.spoon };
+    look: p.series.look, bucket: s.bucket ? [...s.bucket.slice(0, 3), Math.max(0, lt) + (s.bucket[3] || 0)] : undefined, oilTip: s.oilTip ? [...s.oilTip.slice(0, 4), lt + (s.oilTip[4] || 0)] : undefined, shock: s.shockmeter ? meterAt(p, t) / 100 : (s.shock || 0), mcbOff: since('mcb'), wet: s.wet, blast: since('blast'), doorsLevel: s.doorsLevel, airflow: s.airflow, o2: s.o2meter ? meterAt(p, t) / 100 : undefined, glassX: s.glassX, spoon: s.spoon,
+    grow: s.growAnim ? clamp((lt - s.growAnim.from) / s.growAnim.dur, 0, 1) * (s.growAnim.to ?? 1) + (s.growAnim.base || 0) : (s.grow || 0), sprout: s.sproutAnim ? clamp((lt - s.sproutAnim.from) / s.sproutAnim.dur, 0, 1) : (s.sprout || 0), planted: s.planted, seedDown: s.seedDown, petals: s.petals, fireflies: s.fireflies, gada: s.gada,
+    calm: s.calmAnim ? ease.inOut(clamp((lt - s.calmAnim.from) / s.calmAnim.dur, 0, 1)) * (s.calmAnim.to ?? 1) + (s.calmAnim.base || 0) : (s.calm || 0), thoughts: s.thoughts, thoughtX: s.thoughtX, thoughtY: s.thoughtY, thoughtS: s.thoughtS, thoughtK: s.thoughts ? ease.out(clamp(lt / 0.8, 0, 1)) : 1, doorLight: s.doorAnim ? clamp((lt - s.doorAnim.from) / s.doorAnim.dur, 0, 1) : (s.doorLight || 0), phoneOff: s.phoneOff };
   if (fireD !== null) po.fire = clamp(fireD / 1.2, 0, 1) + (s.fireLevel || 0);
   if (s.carMove) po.carX = (s.carX || 0) + carOffset(s, lt);
   if (s.carMove && po.tumX !== undefined) po.tumX = s.tumX;
@@ -289,17 +293,28 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
   } else if (s.place === 'product') {
     drawProduct(ctx, p, s, lt, t, S);
     info.heads.push({ name: 'product', x: W / 2, y: H * 0.45, r: 200 });
+  } else if (s.place === 'verse') {
+    drawVerseCard(ctx, p, lt, t, S);
+    info.heads.push({ name: 'verse', x: W / 2, y: H * 0.45, r: 200 });
   } else if (s.place === 'mascot') {
     if (p.hud?.endcard === 'v2') drawEndCard2(ctx, p, lt, t, S); else drawMascot(ctx, p, lt, t, S);
     info.heads.push({ name: 'mascot', x: W / 2, y: H * 0.45, r: 200 });
   } else if (s.angle === 'macro') {
-    blurLayer(ctx, 10, (b, s2) => {
-      layerTransform(b, s2, { z: 1.6, cx: Math.sin(t * 0.4) * 60, cy: -900 }, 0.6, shake);
+    // rack focus: s.rack = {from:'bg'|'prop', at, dur}; k 0 = background sharp, 1 = prop sharp
+    const rk = s.rack ? ease.inOut(clamp((lt - (s.rack.at || 0)) / (s.rack.dur || 0.9), 0, 1)) : 1;
+    const k = s.rack && s.rack.from === 'prop' ? 1 - rk : rk;     // 1 = focus on the prop (bg blurred)
+    const bgDraw = (b, s2, zz) => {
+      layerTransform(b, s2, { z: zz, cx: Math.sin(t * 0.4) * 60, cy: -900 }, 0.6, shake);
       drawPlace(b, s.place, 'far', t, po); drawPlace(b, s.place, 'bg', t, po); drawPlace(b, s.place, 'mid', t, po);
-    });
+    };
+    blurLayer(ctx, 10, (b, s2) => bgDraw(b, s2, 1.6));
+    if (k < 0.999) { ctx.save(); ctx.globalAlpha = 1 - k; bgDraw(ctx, S, 1.6); ctx.restore(); }
     ctx.setTransform(S, 0, 0, S, 0, 0);
     ctx.fillStyle = 'rgba(20,10,40,0.18)'; ctx.fillRect(0, 0, W, H);
-    drawMacro(ctx, p, entry, lt, t, S);
+    if (k < 0.999 && s.rack) { // prop soft while the background is in focus
+      ctx.save(); ctx.globalAlpha = 1 - k; blurLayer(ctx, 9, (b, s2) => drawMacro(b, p, entry, lt, t, s2)); ctx.restore();
+      ctx.save(); ctx.globalAlpha = k; drawMacro(ctx, p, entry, lt, t, S); ctx.restore();
+    } else drawMacro(ctx, p, entry, lt, t, S);
     info.heads.push({ name: 'hand', x: W / 2, y: H * 0.6, r: 100, hand: true });
   } else {
     if (hasFar(s.place)) { layerTransform(ctx, S, cam, 0.32, shake); drawPlace(ctx, s.place, 'far', t, po); }
@@ -563,6 +578,53 @@ function drawProduct(ctx, p, s, lt, t, S) {
   }
 }
 
+
+// ---------- follow pill: page picture, @handle, FOLLOW button; stays up long enough to read ----------
+// hud.follow = { handle, from, to, tapAt, y }: slides in once, the button is pressed when the voice says it
+function drawFollowPill(ctx, f, t) {
+  const S = ctx.getTransform().a;
+  const k = ease.out(clamp((t - f.from) / 0.4, 0, 1)); if (k <= 0) return;
+  const y = f.y || 1400, w = 960, h = 132, tap = f.tapAt !== undefined ? Math.max(0, 1 - Math.abs(t - f.tapAt - 0.2) / 0.2) : 0, on = f.tapAt !== undefined && t > f.tapAt + 0.2;
+  ctx.save(); ctx.globalAlpha = k; ctx.translate(W / 2, y + (1 - k) * 60);
+  ctx.shadowColor = 'rgba(30,5,0,0.45)'; ctx.shadowBlur = 26 * S; ctx.shadowOffsetY = 8 * S; ctx.fillStyle = '#fffaf0'; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, h / 2); ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.lineWidth = 5; ctx.strokeStyle = '#e59a1f'; ctx.stroke();
+  // page picture: a lamp on a lotus
+  ctx.save(); ctx.translate(-w / 2 + h / 2, 0); const r = h / 2 - 12, g = ctx.createRadialGradient(0, -8, 4, 0, 0, r); g.addColorStop(0, '#ffcf5c'); g.addColorStop(1, '#d9480f'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
+  ctx.fillStyle = '#ffe49a'; ctx.strokeStyle = '#b5650f'; ctx.lineWidth = 1.5; for (const a of [-1.15, 1.15, -0.6, 0.6, 0]) { ctx.save(); ctx.translate(0, 26); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-13, -16, 0, -36); ctx.quadraticCurveTo(13, -16, 0, 0); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  const fl = Math.sin(t * 9) * 1.5; ctx.fillStyle = '#fffbe0'; ctx.beginPath(); ctx.moveTo(0, -12); ctx.quadraticCurveTo(-10, -20, fl, -40); ctx.quadraticCurveTo(10, -20, 0, -12); ctx.fill(); ctx.restore();
+  const bw = 236, bh = 84, bx = w / 2 - bw / 2 - 26;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; let sz = 58; ctx.font = `900 ${sz}px "Baloo 2", "DK Deva", sans-serif`; while (ctx.measureText(f.handle).width > w - bw - h - 50 && sz > 24) { sz -= 1; ctx.font = `900 ${sz}px "Baloo 2", "DK Deva", sans-serif`; } ctx.fillStyle = '#4a120c'; ctx.fillText(f.handle, -w / 2 + h + 6, 4);
+  ctx.translate(bx, 0); ctx.scale(1 - tap * 0.1, 1 - tap * 0.1); ctx.fillStyle = on ? '#2f7d3b' : '#d9480f'; ctx.beginPath(); ctx.roundRect(-bw / 2, -bh / 2, bw, bh, bh / 2); ctx.fill(); ctx.textAlign = 'center'; ctx.font = '900 46px "Baloo 2", "DK Deva", sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText('FOLLOW', 0, 4);
+  ctx.restore(); ctx.globalAlpha = 1;
+}
+
+// ---------- dharam.gita.gyan verse card: the shloka, its source and a one-line meaning, flute-quiet, petals drifting ----------
+function drawVerseCard(ctx, p, lt, t, S) {
+  const v = (p.hud && p.hud.verse) || {};
+  ctx.setTransform(S, 0, 0, S, 0, 0);
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5a0f12'); g.addColorStop(0.55, '#8a2a14'); g.addColorStop(1, '#d9480f');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const gl = ctx.createRadialGradient(W / 2, 760, 40, W / 2, 760, 900); gl.addColorStop(0, `rgba(255,214,120,${0.55 + 0.08 * Math.sin(t * 1.6)})`); gl.addColorStop(1, 'rgba(255,200,90,0)');
+  ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(W / 2, 760); ctx.rotate(t * 0.04); ctx.strokeStyle = 'rgba(255,214,120,0.16)'; ctx.lineWidth = 6; for (let i = 0; i < 16; i++) { ctx.rotate(Math.PI / 8); ctx.beginPath(); ctx.moveTo(300, 0); ctx.lineTo(1100, 0); ctx.stroke(); } ctx.restore();
+  for (let i = 0; i < 26; i++) { const x = (i * 211 + t * (24 + (i % 5) * 9)) % (W + 200) - 100, y = ((i * 397 + t * (50 + (i % 4) * 18)) % (H + 200)) - 100; ctx.save(); ctx.translate(x, y); ctx.rotate(t * (0.8 + (i % 3) * 0.4) + i); ctx.beginPath(); ctx.ellipse(0, 0, 15, 7, 0, 0, 7); ctx.fillStyle = i % 3 ? '#ffb000' : '#f28c28'; ctx.globalAlpha = 0.85; ctx.fill(); ctx.restore(); }
+  ctx.globalAlpha = 1;
+  const a = clamp(lt / 0.6, 0, 1);
+  const FONTD = '"DK Deva", "Baloo 2", sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  const line = (txt, y, size, col, w = 900, ow = 0) => { let sz = size; ctx.font = `${w} ${sz}px ${FONTD}`; while (ctx.measureText(txt).width > 900 && sz > 20) { sz *= 0.95; ctx.font = `${w} ${sz}px ${FONTD}`; }
+    if (ow) { ctx.lineWidth = ow; ctx.strokeStyle = '#3a0d0a'; ctx.strokeText(txt, W / 2, y); } ctx.fillStyle = col; ctx.fillText(txt, W / 2, y); };
+  ctx.globalAlpha = a;
+  line('ॐ', 330, 150, '#ffd24a', 900);
+  line(v.title || '', 480, 54, '#ffe9a8', 900, 8);
+  (v.lines || []).forEach((l, i) => { ctx.globalAlpha = clamp((lt - 0.35 - i * 0.3) / 0.5, 0, 1); line(l, 700 + i * 125, 78, '#fff3d6', 900, 12); });
+  ctx.globalAlpha = clamp((lt - 1.5) / 0.5, 0, 1); // the meaning, broken into lines that stay large enough to read
+  { ctx.font = `700 50px ${FONTD}`; const rows = ['']; for (const w of String(v.meaning || '').split(' ')) { const q = rows[rows.length - 1] ? rows[rows.length - 1] + ' ' + w : w; if (ctx.measureText(q).width > 900) rows.push(w); else rows[rows.length - 1] = q; } rows.forEach((r, i) => line(r, 1215 + i * 72, 50, '#ffd9b0', 700, 8)); }
+  if (p.hud.follow) drawFollowPill(ctx, { ...p.hud.follow, from: Math.min(p.hud.follow.from, t - 1), y: 1480 }, t); // already on screen when the card arrives
+  else { ctx.globalAlpha = clamp((lt - 2.2) / 0.5, 0, 1); line(v.handle || '', 1420, 48, '#ffc83d', 900, 8); }
+  ctx.globalAlpha = 1;
+}
+
 // ---------- end sting: the series mascot pops up ----------
 // End card v2 (Gyan ChorDas): the bulb is OFF, clicks ON with a flash ("gyan aaya"), the name, ONE ask, and a follow
 // pill that gets tapped. Everything sits above the bottom 20% where the platforms draw their buttons. Short (~1.4 s).
@@ -736,6 +798,7 @@ export function drawHud(ctx, p, t, minimal = false) {
       ctx.stroke(); ctx.restore();
     }
   });
+  if (hud.follow && t >= hud.follow.from && t < (hud.follow.to ?? 1e9)) drawFollowPill(ctx, hud.follow, t);
   for (const c of hud.cards || []) {
     if (t < c.from || t >= c.to) continue;
     const k = ease.antic(clamp((t - c.from) / 0.35, 0, 1));
@@ -744,8 +807,9 @@ export function drawHud(ctx, p, t, minimal = false) {
     ctx.font = `900 ${c.size || 78}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     (c.lines || [c.text]).forEach((ln, i, arr) => {
       const y = (i - (arr.length - 1) / 2) * (c.size || 78) * 1.1;
-      ctx.lineWidth = 20; ctx.strokeStyle = '#000'; ctx.strokeText(ln, 0, y);
-      ctx.fillStyle = i === arr.length - 1 && c.accent ? c.accent : '#fff'; ctx.fillText(ln, 0, y);
+      ctx.lineWidth = 20; ctx.strokeStyle = c.stroke || '#000'; ctx.strokeText(ln, 0, y);
+      if (c.glow) { ctx.save(); ctx.shadowColor = c.glowColor || '#ffe27a'; ctx.shadowBlur = 40 + 14 * Math.sin(t * 4 + i); ctx.fillStyle = '#fff3b0'; ctx.fillText(ln, 0, y); ctx.fillText(ln, 0, y); ctx.restore(); }
+      ctx.fillStyle = i === arr.length - 1 && c.accent ? c.accent : (c.glow ? '#fff3b0' : '#fff'); ctx.fillText(ln, 0, y);
     });
     if (c.arrow) { // bouncing arrow under the text, pointing at the person below
       const y = (c.lines || [1]).length * (c.size || 78) * 0.55 + 16 + Math.abs(Math.sin(t * 6)) * 16; ctx.beginPath(); ctx.moveTo(-22, y); ctx.lineTo(22, y); ctx.lineTo(22, y + 40); ctx.lineTo(54, y + 40); ctx.lineTo(0, y + 96); ctx.lineTo(-54, y + 40); ctx.lineTo(-22, y + 40); ctx.closePath();
@@ -775,6 +839,99 @@ function blurLayer(ctx, factor, draw) {
   ctx.restore();
 }
 
+// ---------- whip-pan: directional smear of a rendered frame (src) onto ctx; amt 0..1 ----------
+let whipTmp = null;
+function whipSmear(ctx, src, amt, dir, t) {
+  const cw = ctx.canvas.width, chh = ctx.canvas.height;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  ctx.drawImage(src, 0, 0);
+  const N = 16, span = cw * 0.55 * amt;
+  if (span > 2) {
+    for (let i = 1; i < N; i++) { // running average of N shifted copies = uniform horizontal blur
+      ctx.globalAlpha = 1 / (i + 1);
+      const off = ((i / (N - 1)) - 0.5) * span * dir;
+      ctx.drawImage(src, off, 0);
+    }
+    // a little vertical stretch gives the speed feel; light streaks on top
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'screen';
+    for (let i = 0; i < 9; i++) {
+      const y = hash(i * 5 + 1) * chh, hh = (3 + hash(i * 3 + 2) * 10) * (cw / W), x = ((hash(i + 7) + t * 3 * dir) % 1 + 1) % 1;
+      const len = cw * (0.35 + hash(i * 11) * 0.5) * amt;
+      const g = ctx.createLinearGradient(x * cw - len * dir, 0, x * cw, 0);
+      g.addColorStop(0, 'rgba(255,230,170,0)'); g.addColorStop(1, `rgba(255,236,190,${0.35 * amt})`);
+      ctx.fillStyle = g; ctx.fillRect(Math.min(x * cw, x * cw - len * dir), y, len, hh);
+    }
+  }
+  ctx.restore();
+}
+
+// ---------- colour grade: warm light / cool shade split, bloom, light shafts, dust, vignette ----------
+// p.series.grade = { warm:'#ffb25a', cool:'#2a2f6b', bloom:0.3, shafts:0.1, dust:30, vignette:0.45, sat:1.08 }
+// per-shot grade: sh.grade overrides the series grade; sh.gradeTo = {at, dur, ...values} ramps to new values (hex colours and numbers)
+const hexRgb = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+function gradeFor(base, sh, lt) {
+  const a = { ...base, ...(sh.grade || {}) };
+  if (!sh.gradeTo) return a;
+  const k = ease.inOut(clamp((lt - (sh.gradeTo.at || 0)) / (sh.gradeTo.dur || 1), 0, 1)), out = { ...a };
+  for (const key of Object.keys(sh.gradeTo)) {
+    if (key === 'at' || key === 'dur') continue;
+    const from = a[key], to = sh.gradeTo[key];
+    if (typeof to === 'number') out[key] = lerp(from ?? 0, to, k);
+    else if (typeof to === 'string' && to[0] === '#') { const A = hexRgb(from && from[0] === '#' ? from : to), B = hexRgb(to); out[key] = `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',')})`; }
+  }
+  return out;
+}
+let bloomC = null;
+function colorGrade(ctx, g, t) {
+  const cw = ctx.canvas.width, chh = ctx.canvas.height, S = cw / W;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (g.bloom) { // blurred, brightened copy added back with 'screen'
+    const bw = Math.ceil(cw / 8), bh = Math.ceil(chh / 8);
+    if (!bloomC || bloomC.width !== bw) bloomC = makeCanvas(bw, bh);
+    const b = bloomC.getContext('2d'); b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, bw, bh);
+    b.filter = 'brightness(1.15) contrast(1.7) saturate(1.2) blur(2px)'; b.drawImage(ctx.canvas, 0, 0, bw, bh); b.filter = 'none';
+    ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = g.bloom; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(bloomC, 0, 0, cw, chh);
+  }
+  ctx.globalAlpha = 1;
+  if (g.warm) { // warm key light from the upper left
+    const gr = ctx.createRadialGradient(cw * 0.25, chh * 0.18, 0, cw * 0.25, chh * 0.18, chh * 0.85);
+    gr.addColorStop(0, g.warm); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = g.warmAmt ?? 0.85; ctx.fillStyle = gr; ctx.fillRect(0, 0, cw, chh);
+  }
+  if (g.cool) { // cool shade pools in the lower right and the bottom
+    const gr = ctx.createLinearGradient(cw * 0.2, chh * 0.45, cw * 0.9, chh);
+    gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, g.cool);
+    ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = g.coolAmt ?? 0.38; ctx.fillStyle = gr; ctx.fillRect(0, 0, cw, chh);
+  }
+  if (g.shafts) { // slow light shafts slanting down from the top left
+    ctx.globalCompositeOperation = 'screen';
+    for (let i = 0; i < 4; i++) {
+      const x0 = (0.05 + i * 0.22 + 0.03 * Math.sin(t * 0.3 + i)) * cw, wdt = (0.07 + 0.03 * i % 2) * cw;
+      const gr = ctx.createLinearGradient(x0, 0, x0 + chh * 0.35, chh * 0.75);
+      gr.addColorStop(0, `rgba(255,225,150,${g.shafts})`); gr.addColorStop(1, 'rgba(255,225,150,0)');
+      ctx.globalAlpha = 0.75 + 0.25 * Math.sin(t * 0.7 + i * 2); ctx.fillStyle = gr;
+      ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0 + wdt, 0); ctx.lineTo(x0 + wdt + chh * 0.38, chh * 0.78); ctx.lineTo(x0 + chh * 0.3, chh * 0.78); ctx.closePath(); ctx.fill();
+    }
+  }
+  if (g.dust) { // drifting golden motes
+    ctx.globalCompositeOperation = 'screen';
+    for (let i = 0; i < g.dust; i++) {
+      const x = ((hash(i * 3 + 1) + t * (0.012 + hash(i) * 0.02) + 0.02 * Math.sin(t + i)) % 1 + 1) % 1, y = ((hash(i * 7 + 2) - t * (0.01 + hash(i + 4) * 0.02)) % 1 + 1) % 1;
+      const r = (2 + hash(i * 5) * 4.5) * S;
+      ctx.globalAlpha = (0.25 + 0.5 * hash(i * 9)) * (0.6 + 0.4 * Math.sin(t * 2 + i * 1.7));
+      ctx.fillStyle = '#ffe8b0'; ctx.beginPath(); ctx.arc(x * cw, y * chh, r, 0, 7); ctx.fill();
+    }
+  }
+  if (g.vignette) {
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    const gr = ctx.createRadialGradient(cw / 2, chh / 2, chh * 0.3, cw / 2, chh / 2, chh * 0.78);
+    gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(30,8,10,${g.vignette})`);
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, cw, chh);
+  }
+  ctx.restore();
+}
+
 let scratch = null;
 function scratchCanvas(w, h) {
   if (!scratch) scratch = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(w, h) : Object.assign(document.createElement('canvas'), { width: w, height: h });
@@ -801,7 +958,16 @@ export function renderFrame(ctx, p, tl, t, opts = {}) {
   // dissolve: centered on the cut, so the new picture is half-in exactly on its word
   const next = tl.shots[k + 1];
   const prev = tl.shots[k - 1];
-  if (prev && t - cur.start < DISSOLVE / 2) {
+  const wj = tl.shots.findIndex((x, j) => j > 0 && x.shot.wipe === 'whip' && Math.abs(t - x.start) < WHIP / 2);
+  if (wj > 0) { // whip-pan: the picture smears sideways, the cut hides in the blur
+    const wsh = tl.shots[wj], u = clamp((t - wsh.start) / WHIP + 0.5, 0, 1);
+    const src = scratchCanvas(ctx.canvas.width, ctx.canvas.height), sctx = src.getContext('2d');
+    sctx.setTransform(1, 0, 0, 1, 0, 0);
+    const inf2 = { heads: [] };
+    drawShot(sctx, p, tl, u < 0.5 ? tl.shots[wj - 1] : wsh, t, opts, inf2);
+    whipSmear(ctx, src, Math.pow(Math.sin(Math.PI * u), 1.3), wsh.shot.whipDir === 'right' ? -1 : 1, t);
+    info.heads = inf2.heads;
+  } else if (prev && t - cur.start < DISSOLVE / 2) {
     drawShot(ctx, p, tl, prev, t, opts, { heads: [] });
     const sc = scratchCanvas(ctx.canvas.width, ctx.canvas.height);
     const sctx = sc.getContext('2d');
@@ -822,11 +988,15 @@ export function renderFrame(ctx, p, tl, t, opts = {}) {
   } else {
     drawShot(ctx, p, tl, cur, t, opts, info);
   }
-  ctx.setTransform(S, 0, 0, S, 0, 0);
   const curPlace = tl.shots.length ? tl.shots[shotAt(tl, t)].shot.place : '';
+  if (p.series.grade && !['product', 'mascot', 'verse', 'dash'].includes(curPlace)) {
+    const csh = tl.shots[shotAt(tl, t)], sh = csh.shot;
+    colorGrade(ctx, sh.grade || sh.gradeTo ? gradeFor(p.series.grade, sh, t - csh.start) : p.series.grade, t);
+  }
+  ctx.setTransform(S, 0, 0, S, 0, 0);
   // loop: from hud.loopAt the top bar replays from 0, so the last frame matches frame 0 (seamless replay)
   const hudT = p.hud?.loopAt !== undefined && t >= p.hud.loopAt ? t - p.hud.loopAt : t;
-  drawHud(ctx, p, hudT, ['product', 'mascot'].includes(curPlace));
+  drawHud(ctx, p, hudT, ['product', 'mascot', 'verse'].includes(curPlace));
   if (opts.captions !== false) drawCaptions(ctx, p, tl, t);
   if (p.script.hookText && t < 3.2) drawHook(ctx, p, t);
   if (opts.safe) drawSafe(ctx);

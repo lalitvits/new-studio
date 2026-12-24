@@ -1,0 +1,71 @@
+{
+ "series": {
+  "name": "dharam.gita.gyan",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "SUTRADHAR": "#ffffff",
+   "GANESHA": "#ffe08a",
+   "VYASA": "#ffffff"
+  },
+  "shake": 0.16
+ },
+ "characters": [
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hair": "bun",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_ganesh",
+   "name": "Ganesha",
+   "brief": "Ganesha seated at a low writing desk: four arms (goad, noose), gold mukut, trunk to his left, yellow dhoti, mushak",
+   "body": "round",
+   "height": 1.12,
+   "skin": "#e9a183",
+   "hairColor": "#4a2415",
+   "shirt": "#c8321e",
+   "pants": "#f2b632",
+   "accent": "#a3202a",
+   "accessory": "ganesha"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hair": "bun",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_vyas",
+   "name": "Vyasa",
+   "brief": "Maharshi Vyasa: old sage, dark skin, white beard and topknot, saffron cloth, rudraksha",
+   "body": "slim",
+   "height": 1.1,
+   "skin": "#9a6440",
+   "hairColor": "#e8e0d4",
+   "shirt": "#e8841f",
+   "pants": "#efdcb4",
+   "accent": "#d9641e",
+   "accessory": "vyasa",
+   "lip": "#8f4a3c"
+  }
+ ]
+}

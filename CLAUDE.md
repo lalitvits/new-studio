@@ -1,6 +1,12 @@
-# Project: 2D animated comedy Shorts / Reels
+# Project: 2D animated Shorts / Reels for two pages
 
-You help make short (15-35 s) vertical 2D cartoon comedy videos for Instagram Reels / YouTube Shorts.
+| Page | Content | Read before working | Projects |
+|---|---|---|---|
+| **@gyan.chordas** | comedy, survival paheli (15-35 s) | `RULES.md` | `projects/gyan-*` |
+| **@dharam.gita.gyan** | Hindu gods, Gita, dharma stories | `RULES.md` **and** `RULES-DHARMA.md` (start at its section 0) | `projects/dk-*` |
+
+**First decide which page the request is for.** Gods, Gita, Ramayana, Mahabharata, bhakti, "Hindu page", "dharam page" = @dharam.gita.gyan;
+paheli, survival, Gyan / Papa / Chhotu = @gyan.chordas. Ask only if it is really unclear. Never mix the casts, looks, handles or accounts.
 
 ## First, always
 **Read `RULES.md` fully before starting any new video, and again before showing any result.** It is the quality bar:
@@ -47,3 +53,10 @@ untracked `.env`. If a key is needed, name the secret and say where to add it.
   the "comment 1, 2 ya 3" ask first in the caption, and give the pinned comment from `publish/<name>/pinned_comment.txt`.
 - Post once a day, Part 2 about 2 days after Part 1. Caption first line = topic words, under ~125 characters.
 - vidIQ's Instagram connection is another account (@chintukiduniaofficial): never present its numbers as ours. Our public stats: `vidiq_ig_profile` / `vidiq_ig_profile_reels` with handle `gyan.chordas`.
+
+## Page dharam.gita.gyan (Hindu gods, Gita, dharma)
+Where `RULES-DHARMA.md` and `RULES.md` differ, `RULES-DHARMA.md` wins: no comedy, a source for every verse and story, respect and
+timeline checks, its own look, voices and palette. The Gyan cast, the Part 1 / Part 2 format, the "comment 1, 2 ya 3" ask and the growth notes above do not apply.
+After a finished video: same two buttons and the same steps as above; the `dk-` folder name sends it to @dharam.gita.gyan (secrets
+`DK_IG_ACCESS_TOKEN`, `DK_IG_USER_ID`). If those are not added yet, say so and give the video, cover, caption and pinned comment for posting by hand.
+Never post it to @gyan.chordas.

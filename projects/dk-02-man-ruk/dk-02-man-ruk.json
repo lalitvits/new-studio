@@ -1,0 +1,3012 @@
+{
+ "id": "p_dk02",
+ "name": "dharam.gita.gyan #2 · मन को कैसे रोकें",
+ "script": {
+  "title": "dharam.gita.gyan #2 · मन को कैसे रोकें",
+  "limit": 62,
+  "wps": 2.4,
+  "lines": [
+   {
+    "speaker": "SUTRADHAR",
+    "text": "कुरुक्षेत्र का मैदान… दुनिया का सबसे बड़ा धनुर्धर अर्जुन, आज एक हवा से हार गया!",
+    "voiceText": "कुरुक्षेत्र का मैदान… दुनिया का सबसे बड़ा धनुर्धर अर्जुन, आज एक हवा से हार गया!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "वही अर्जुन, जो चिड़िया की आँख भेद देता था। पर अपना मन… नहीं।",
+    "voiceText": "वही अर्जुन, जो चिड़िया की आँख भेद देता था। पर अपना मन… नहीं।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "थककर बोला: \"हे कृष्ण, मन तो हवा जैसा चंचल है। इसे रोकना, हवा को मुट्ठी में बाँधने जैसा है!\"",
+    "voiceText": "थककर बोला: \"हे कृष्ण, मन तो हवा जैसा चंचल है। इसे रोकना, हवा को मुट्ठी में बाँधने जैसा है!\"",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "आज हमारा भी यही हाल है: रात को सौ विचार!",
+    "voiceText": "आज हमारा भी यही हाल है: रात को सौ विचार!",
+    "punch": false,
+    "beatAfter": 0.3,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "श्रीकृष्ण मुस्कुराए।",
+    "voiceText": "श्रीकृष्ण मुस्कुराए।",
+    "punch": false,
+    "beatAfter": 0.2,
+    "gap": ""
+   },
+   {
+    "speaker": "KRISHNA",
+    "text": "सच है अर्जुन, मन चंचल है। पर वश में आता है, दो चीज़ों से।",
+    "voiceText": "सच है अर्जुन, मन चंचल है। पर वश में आता है, दो चीज़ों से।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "KRISHNA",
+    "text": "पहला, अभ्यास। तीर भी तो रोज़ के अभ्यास से सधा था।",
+    "voiceText": "पहला, अभ्यास। तीर भी तो रोज़ के अभ्यास से सधा था।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "KRISHNA",
+    "text": "दूसरा, वैराग्य। जो बस में नहीं, उसे जाने दो।",
+    "voiceText": "दूसरा, वैराग्य। जो बस में नहीं, उसे जाने दो।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "अर्जुन ने गहरी साँस ली… और तूफ़ान थम गया।",
+    "voiceText": "अर्जुन ने गहरी साँस ली… और तूफ़ान थम गया।",
+    "punch": false,
+    "beatAfter": 0.5,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "आज रात मन भटके, तो डाँटना मत। रोज़ थोड़ा ध्यान, जो बस में नहीं उसे जाने दो, और मन को प्यार से लौटा लाना।",
+    "voiceText": "आज रात मन भटके, तो डाँटना मत। रोज़ थोड़ा ध्यान, जो बस में नहीं उसे जाने दो, और मन को प्यार से लौटा लाना।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "ऐसी कथा रोज़? फ़ॉलो करो! कमेंट में लिखो: जय श्री कृष्ण!",
+    "voiceText": "ऐसी कथा रोज़? फ़ॉलो करो! कमेंट में लिखो: जय श्री कृष्ण!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ],
+  "frame0": "Arjun in a storm of glowing wind, grabbing at the gusts with bare hands, exhausted and frustrated. Problem: the restless mind cannot be caught.",
+  "feeling": "relief",
+  "hookText": "",
+  "ending": "Arjun breathes, the storm turns to golden dawn; verse card Gita 6.35.",
+  "drift": "Source script ~150 words → 73 (limit 40 s). Dropped the repeated 'उसने श्रीकृष्ण से साफ़ कह दिया'; Krishna's formula kept as 'अभ्यास और वैराग्य'. Wind/thought-bubbles are symbols. Follow + comment ask moved into the voice. 'नामुमकिन' in the title is not Arjun's word (he says सुदुष्कर, very hard) → post title uses 'मेरे बस की बात नहीं'."
+ },
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.27,
+    "end": 0.486
+   },
+   {
+    "t": 0.498,
+    "end": 0.579
+   },
+   {
+    "t": 0.583,
+    "end": 0.719
+   },
+   {
+    "t": 0.726,
+    "end": 0.861
+   },
+   {
+    "t": 0.868,
+    "end": 0.949
+   },
+   {
+    "t": 0.953,
+    "end": 1.089
+   },
+   {
+    "t": 1.096,
+    "end": 1.204
+   },
+   {
+    "t": 1.21,
+    "end": 1.399
+   },
+   {
+    "t": 1.409,
+    "end": 1.571
+   },
+   {
+    "t": 1.9,
+    "end": 2.67
+   },
+   {
+    "t": 2.71,
+    "end": 3.48
+   },
+   {
+    "t": 3.521,
+    "end": 4.291
+   },
+   {
+    "t": 4.331,
+    "end": 4.909
+   },
+   {
+    "t": 4.939,
+    "end": 5.709
+   },
+   {
+    "t": 5.75,
+    "end": 6.519
+   },
+   {
+    "t": 6.808,
+    "end": 7.078
+   },
+   {
+    "t": 7.092,
+    "end": 7.497
+   },
+   {
+    "t": 7.848,
+    "end": 8.084
+   },
+   {
+    "t": 8.097,
+    "end": 8.49
+   },
+   {
+    "t": 8.51,
+    "end": 8.746
+   },
+   {
+    "t": 8.759,
+    "end": 9.073
+   },
+   {
+    "t": 9.09,
+    "end": 9.405
+   },
+   {
+    "t": 9.421,
+    "end": 9.736
+   },
+   {
+    "t": 9.752,
+    "end": 9.988
+   },
+   {
+    "t": 10.001,
+    "end": 10.315
+   },
+   {
+    "t": 10.332,
+    "end": 10.725
+   },
+   {
+    "t": 10.746,
+    "end": 11.06
+   },
+   {
+    "t": 11.077,
+    "end": 11.392
+   },
+   {
+    "t": 11.655,
+    "end": 12.06
+   },
+   {
+    "t": 12.081,
+    "end": 12.351
+   },
+   {
+    "t": 12.685,
+    "end": 12.849
+   },
+   {
+    "t": 12.858,
+    "end": 13.131
+   },
+   {
+    "t": 13.515,
+    "end": 13.719
+   },
+   {
+    "t": 13.729,
+    "end": 13.882
+   },
+   {
+    "t": 13.89,
+    "end": 14.093
+   },
+   {
+    "t": 14.103,
+    "end": 14.306
+   },
+   {
+    "t": 14.317,
+    "end": 14.571
+   },
+   {
+    "t": 14.584,
+    "end": 14.737
+   },
+   {
+    "t": 14.745,
+    "end": 14.948
+   },
+   {
+    "t": 14.958,
+    "end": 15.212
+   },
+   {
+    "t": 15.545,
+    "end": 15.938
+   },
+   {
+    "t": 15.959,
+    "end": 16.253
+   },
+   {
+    "t": 16.269,
+    "end": 16.76
+   },
+   {
+    "t": 16.785,
+    "end": 17.08
+   },
+   {
+    "t": 17.095,
+    "end": 17.586
+   },
+   {
+    "t": 17.612,
+    "end": 18.005
+   },
+   {
+    "t": 18.025,
+    "end": 18.32
+   },
+   {
+    "t": 18.585,
+    "end": 18.826
+   },
+   {
+    "t": 18.838,
+    "end": 19.14
+   },
+   {
+    "t": 19.156,
+    "end": 19.337
+   },
+   {
+    "t": 19.346,
+    "end": 19.587
+   },
+   {
+    "t": 19.6,
+    "end": 19.841
+   },
+   {
+    "t": 19.854,
+    "end": 20.035
+   },
+   {
+    "t": 20.395,
+    "end": 21.19
+   },
+   {
+    "t": 21.232,
+    "end": 21.828
+   },
+   {
+    "t": 21.86,
+    "end": 22.456
+   },
+   {
+    "t": 22.488,
+    "end": 23.482
+   },
+   {
+    "t": 24.077,
+    "end": 25.203
+   },
+   {
+    "t": 25.262,
+    "end": 26.388
+   },
+   {
+    "t": 26.888,
+    "end": 27.341
+   },
+   {
+    "t": 27.365,
+    "end": 27.705
+   },
+   {
+    "t": 27.723,
+    "end": 28.402
+   },
+   {
+    "t": 28.778,
+    "end": 28.866
+   },
+   {
+    "t": 28.87,
+    "end": 28.979
+   },
+   {
+    "t": 28.985,
+    "end": 29.051
+   },
+   {
+    "t": 29.054,
+    "end": 29.142
+   },
+   {
+    "t": 29.146,
+    "end": 29.234
+   },
+   {
+    "t": 29.238,
+    "end": 29.304
+   },
+   {
+    "t": 29.307,
+    "end": 29.395
+   },
+   {
+    "t": 29.399,
+    "end": 29.465
+   },
+   {
+    "t": 29.798,
+    "end": 30.177
+   },
+   {
+    "t": 30.197,
+    "end": 30.703
+   },
+   {
+    "t": 30.729,
+    "end": 31.108
+   },
+   {
+    "t": 31.387,
+    "end": 33.695
+   },
+   {
+    "t": 34.137,
+    "end": 34.205
+   },
+   {
+    "t": 34.209,
+    "end": 34.255
+   },
+   {
+    "t": 34.257,
+    "end": 34.292
+   },
+   {
+    "t": 34.293,
+    "end": 34.328
+   },
+   {
+    "t": 34.329,
+    "end": 34.375
+   },
+   {
+    "t": 34.378,
+    "end": 34.412
+   },
+   {
+    "t": 34.414,
+    "end": 34.483
+   },
+   {
+    "t": 34.486,
+    "end": 34.52
+   },
+   {
+    "t": 34.522,
+    "end": 34.568
+   },
+   {
+    "t": 34.571,
+    "end": 34.605
+   },
+   {
+    "t": 34.856,
+    "end": 35.407
+   },
+   {
+    "t": 35.766,
+    "end": 35.991
+   },
+   {
+    "t": 36.003,
+    "end": 36.115
+   },
+   {
+    "t": 36.121,
+    "end": 36.272
+   },
+   {
+    "t": 36.279,
+    "end": 36.392
+   },
+   {
+    "t": 36.398,
+    "end": 36.548
+   },
+   {
+    "t": 36.876,
+    "end": 37.08
+   },
+   {
+    "t": 37.09,
+    "end": 37.294
+   },
+   {
+    "t": 37.305,
+    "end": 37.458
+   },
+   {
+    "t": 37.715,
+    "end": 38.165
+   },
+   {
+    "t": 38.188,
+    "end": 38.413
+   },
+   {
+    "t": 38.425,
+    "end": 38.8
+   },
+   {
+    "t": 38.82,
+    "end": 39.12
+   },
+   {
+    "t": 39.136,
+    "end": 39.361
+   },
+   {
+    "t": 39.373,
+    "end": 39.673
+   },
+   {
+    "t": 39.688,
+    "end": 40.063
+   },
+   {
+    "t": 40.083,
+    "end": 40.383
+   },
+   {
+    "t": 40.399,
+    "end": 40.699
+   },
+   {
+    "t": 41.462,
+    "end": 41.737
+   },
+   {
+    "t": 41.751,
+    "end": 42.026
+   },
+   {
+    "t": 42.041,
+    "end": 42.316
+   },
+   {
+    "t": 42.33,
+    "end": 42.674
+   },
+   {
+    "t": 43.022,
+    "end": 43.26
+   },
+   {
+    "t": 43.273,
+    "end": 43.67
+   },
+   {
+    "t": 43.691,
+    "end": 44.009
+   },
+   {
+    "t": 44.025,
+    "end": 44.343
+   },
+   {
+    "t": 44.36,
+    "end": 44.677
+   },
+   {
+    "t": 44.694,
+    "end": 45.091
+   },
+   {
+    "t": 45.462,
+    "end": 45.656
+   },
+   {
+    "t": 45.666,
+    "end": 45.924
+   },
+   {
+    "t": 45.938,
+    "end": 46.132
+   },
+   {
+    "t": 46.142,
+    "end": 46.4
+   },
+   {
+    "t": 46.414,
+    "end": 46.672
+   },
+   {
+    "t": 46.686,
+    "end": 46.944
+   },
+   {
+    "t": 46.958,
+    "end": 47.152
+   },
+   {
+    "t": 47.482,
+    "end": 47.775
+   },
+   {
+    "t": 47.79,
+    "end": 48.083
+   },
+   {
+    "t": 48.098,
+    "end": 48.318
+   },
+   {
+    "t": 48.329,
+    "end": 48.695
+   },
+   {
+    "t": 48.715,
+    "end": 48.934
+   },
+   {
+    "t": 48.946,
+    "end": 49.239
+   },
+   {
+    "t": 49.254,
+    "end": 49.547
+   },
+   {
+    "t": 49.809,
+    "end": 50.098
+   },
+   {
+    "t": 50.113,
+    "end": 50.401
+   },
+   {
+    "t": 50.416,
+    "end": 50.704
+   },
+   {
+    "t": 51.039,
+    "end": 51.229
+   },
+   {
+    "t": 51.239,
+    "end": 51.429
+   },
+   {
+    "t": 51.759,
+    "end": 52.04
+   },
+   {
+    "t": 52.055,
+    "end": 52.224
+   },
+   {
+    "t": 52.233,
+    "end": 52.458
+   },
+   {
+    "t": 52.789,
+    "end": 53.058
+   },
+   {
+    "t": 53.072,
+    "end": 53.341
+   },
+   {
+    "t": 53.356,
+    "end": 53.692
+   }
+  ],
+  "heard": [
+   {
+    "w": "कुरुक्षेत्र",
+    "start": 0.27,
+    "end": 0.486
+   },
+   {
+    "w": "का",
+    "start": 0.498,
+    "end": 0.579
+   },
+   {
+    "w": "मैदान…",
+    "start": 0.583,
+    "end": 0.719
+   },
+   {
+    "w": "दुनिया",
+    "start": 0.726,
+    "end": 0.861
+   },
+   {
+    "w": "का",
+    "start": 0.868,
+    "end": 0.949
+   },
+   {
+    "w": "सबसे",
+    "start": 0.953,
+    "end": 1.089
+   },
+   {
+    "w": "बड़ा",
+    "start": 1.096,
+    "end": 1.204
+   },
+   {
+    "w": "धनुर्धर",
+    "start": 1.21,
+    "end": 1.399
+   },
+   {
+    "w": "अर्जुन",
+    "start": 1.409,
+    "end": 1.571
+   },
+   {
+    "w": "आज",
+    "start": 1.9,
+    "end": 2.67
+   },
+   {
+    "w": "एक",
+    "start": 2.71,
+    "end": 3.48
+   },
+   {
+    "w": "हवा",
+    "start": 3.521,
+    "end": 4.291
+   },
+   {
+    "w": "से",
+    "start": 4.331,
+    "end": 4.909
+   },
+   {
+    "w": "हार",
+    "start": 4.939,
+    "end": 5.709
+   },
+   {
+    "w": "गया",
+    "start": 5.75,
+    "end": 6.519
+   },
+   {
+    "w": "वही",
+    "start": 6.808,
+    "end": 7.078
+   },
+   {
+    "w": "अर्जुन",
+    "start": 7.092,
+    "end": 7.497
+   },
+   {
+    "w": "जो",
+    "start": 7.848,
+    "end": 8.084
+   },
+   {
+    "w": "चिड़िया",
+    "start": 8.097,
+    "end": 8.49
+   },
+   {
+    "w": "की",
+    "start": 8.51,
+    "end": 8.746
+   },
+   {
+    "w": "आँख",
+    "start": 8.759,
+    "end": 9.073
+   },
+   {
+    "w": "भेद",
+    "start": 9.09,
+    "end": 9.405
+   },
+   {
+    "w": "देता",
+    "start": 9.421,
+    "end": 9.736
+   },
+   {
+    "w": "था।",
+    "start": 9.752,
+    "end": 9.988
+   },
+   {
+    "w": "पर",
+    "start": 10.001,
+    "end": 10.315
+   },
+   {
+    "w": "अपना",
+    "start": 10.332,
+    "end": 10.725
+   },
+   {
+    "w": "मन…",
+    "start": 10.746,
+    "end": 11.06
+   },
+   {
+    "w": "नहीं।",
+    "start": 11.077,
+    "end": 11.392
+   },
+   {
+    "w": "थककर",
+    "start": 11.655,
+    "end": 12.06
+   },
+   {
+    "w": "बोला",
+    "start": 12.081,
+    "end": 12.351
+   },
+   {
+    "w": "हे",
+    "start": 12.685,
+    "end": 12.849
+   },
+   {
+    "w": "कृष्ण",
+    "start": 12.858,
+    "end": 13.131
+   },
+   {
+    "w": "मन",
+    "start": 13.515,
+    "end": 13.719
+   },
+   {
+    "w": "तो",
+    "start": 13.729,
+    "end": 13.882
+   },
+   {
+    "w": "हवा",
+    "start": 13.89,
+    "end": 14.093
+   },
+   {
+    "w": "जैसा",
+    "start": 14.103,
+    "end": 14.306
+   },
+   {
+    "w": "चंचल",
+    "start": 14.317,
+    "end": 14.571
+   },
+   {
+    "w": "है।",
+    "start": 14.584,
+    "end": 14.737
+   },
+   {
+    "w": "इसे",
+    "start": 14.745,
+    "end": 14.948
+   },
+   {
+    "w": "रोकना",
+    "start": 14.958,
+    "end": 15.212
+   },
+   {
+    "w": "हवा",
+    "start": 15.545,
+    "end": 15.938
+   },
+   {
+    "w": "को",
+    "start": 15.959,
+    "end": 16.253
+   },
+   {
+    "w": "मुट्ठी",
+    "start": 16.269,
+    "end": 16.76
+   },
+   {
+    "w": "में",
+    "start": 16.785,
+    "end": 17.08
+   },
+   {
+    "w": "बाँधने",
+    "start": 17.095,
+    "end": 17.586
+   },
+   {
+    "w": "जैसा",
+    "start": 17.612,
+    "end": 18.005
+   },
+   {
+    "w": "है",
+    "start": 18.025,
+    "end": 18.32
+   },
+   {
+    "w": "आज",
+    "start": 18.585,
+    "end": 18.826
+   },
+   {
+    "w": "हमारा",
+    "start": 18.838,
+    "end": 19.14
+   },
+   {
+    "w": "भी",
+    "start": 19.156,
+    "end": 19.337
+   },
+   {
+    "w": "यही",
+    "start": 19.346,
+    "end": 19.587
+   },
+   {
+    "w": "हाल",
+    "start": 19.6,
+    "end": 19.841
+   },
+   {
+    "w": "है",
+    "start": 19.854,
+    "end": 20.035
+   },
+   {
+    "w": "रात",
+    "start": 20.395,
+    "end": 21.19
+   },
+   {
+    "w": "को",
+    "start": 21.232,
+    "end": 21.828
+   },
+   {
+    "w": "सौ",
+    "start": 21.86,
+    "end": 22.456
+   },
+   {
+    "w": "विचार",
+    "start": 22.488,
+    "end": 23.482
+   },
+   {
+    "w": "श्रीकृष्ण",
+    "start": 24.077,
+    "end": 25.203
+   },
+   {
+    "w": "मुस्कुराए।",
+    "start": 25.262,
+    "end": 26.388
+   },
+   {
+    "w": "सच",
+    "start": 26.888,
+    "end": 27.341
+   },
+   {
+    "w": "है",
+    "start": 27.365,
+    "end": 27.705
+   },
+   {
+    "w": "अर्जुन",
+    "start": 27.723,
+    "end": 28.402
+   },
+   {
+    "w": "मन",
+    "start": 28.778,
+    "end": 28.866
+   },
+   {
+    "w": "चंचल",
+    "start": 28.87,
+    "end": 28.979
+   },
+   {
+    "w": "है।",
+    "start": 28.985,
+    "end": 29.051
+   },
+   {
+    "w": "पर",
+    "start": 29.054,
+    "end": 29.142
+   },
+   {
+    "w": "वश",
+    "start": 29.146,
+    "end": 29.234
+   },
+   {
+    "w": "में",
+    "start": 29.238,
+    "end": 29.304
+   },
+   {
+    "w": "आता",
+    "start": 29.307,
+    "end": 29.395
+   },
+   {
+    "w": "है",
+    "start": 29.399,
+    "end": 29.465
+   },
+   {
+    "w": "दो",
+    "start": 29.798,
+    "end": 30.177
+   },
+   {
+    "w": "चीज़ों",
+    "start": 30.197,
+    "end": 30.703
+   },
+   {
+    "w": "से।",
+    "start": 30.729,
+    "end": 31.108
+   },
+   {
+    "w": "पहला",
+    "start": 31.387,
+    "end": 33.695
+   },
+   {
+    "w": "अभ्यास।",
+    "start": 34.137,
+    "end": 34.205
+   },
+   {
+    "w": "तीर",
+    "start": 34.209,
+    "end": 34.255
+   },
+   {
+    "w": "भी",
+    "start": 34.257,
+    "end": 34.292
+   },
+   {
+    "w": "तो",
+    "start": 34.293,
+    "end": 34.328
+   },
+   {
+    "w": "रोज़",
+    "start": 34.329,
+    "end": 34.375
+   },
+   {
+    "w": "के",
+    "start": 34.378,
+    "end": 34.412
+   },
+   {
+    "w": "अभ्यास",
+    "start": 34.414,
+    "end": 34.483
+   },
+   {
+    "w": "से",
+    "start": 34.486,
+    "end": 34.52
+   },
+   {
+    "w": "सधा",
+    "start": 34.522,
+    "end": 34.568
+   },
+   {
+    "w": "था।",
+    "start": 34.571,
+    "end": 34.605
+   },
+   {
+    "w": "दूसरा",
+    "start": 34.856,
+    "end": 35.407
+   },
+   {
+    "w": "वैराग्य।",
+    "start": 35.766,
+    "end": 35.991
+   },
+   {
+    "w": "जो",
+    "start": 36.003,
+    "end": 36.115
+   },
+   {
+    "w": "बस",
+    "start": 36.121,
+    "end": 36.272
+   },
+   {
+    "w": "में",
+    "start": 36.279,
+    "end": 36.392
+   },
+   {
+    "w": "नहीं",
+    "start": 36.398,
+    "end": 36.548
+   },
+   {
+    "w": "उसे",
+    "start": 36.876,
+    "end": 37.08
+   },
+   {
+    "w": "जाने",
+    "start": 37.09,
+    "end": 37.294
+   },
+   {
+    "w": "दो।",
+    "start": 37.305,
+    "end": 37.458
+   },
+   {
+    "w": "अर्जुन",
+    "start": 37.715,
+    "end": 38.165
+   },
+   {
+    "w": "ने",
+    "start": 38.188,
+    "end": 38.413
+   },
+   {
+    "w": "गहरी",
+    "start": 38.425,
+    "end": 38.8
+   },
+   {
+    "w": "साँस",
+    "start": 38.82,
+    "end": 39.12
+   },
+   {
+    "w": "ली…",
+    "start": 39.136,
+    "end": 39.361
+   },
+   {
+    "w": "और",
+    "start": 39.373,
+    "end": 39.673
+   },
+   {
+    "w": "तूफ़ान",
+    "start": 39.688,
+    "end": 40.063
+   },
+   {
+    "w": "थम",
+    "start": 40.083,
+    "end": 40.383
+   },
+   {
+    "w": "गया।",
+    "start": 40.399,
+    "end": 40.699
+   },
+   {
+    "w": "आज",
+    "start": 41.462,
+    "end": 41.737
+   },
+   {
+    "w": "रात",
+    "start": 41.751,
+    "end": 42.026
+   },
+   {
+    "w": "मन",
+    "start": 42.041,
+    "end": 42.316
+   },
+   {
+    "w": "भटके",
+    "start": 42.33,
+    "end": 42.674
+   },
+   {
+    "w": "तो",
+    "start": 43.022,
+    "end": 43.26
+   },
+   {
+    "w": "डाँटना",
+    "start": 43.273,
+    "end": 43.67
+   },
+   {
+    "w": "मत।",
+    "start": 43.691,
+    "end": 44.009
+   },
+   {
+    "w": "रोज़",
+    "start": 44.025,
+    "end": 44.343
+   },
+   {
+    "w": "थोड़ा",
+    "start": 44.36,
+    "end": 44.677
+   },
+   {
+    "w": "ध्यान",
+    "start": 44.694,
+    "end": 45.091
+   },
+   {
+    "w": "जो",
+    "start": 45.462,
+    "end": 45.656
+   },
+   {
+    "w": "बस",
+    "start": 45.666,
+    "end": 45.924
+   },
+   {
+    "w": "में",
+    "start": 45.938,
+    "end": 46.132
+   },
+   {
+    "w": "नहीं",
+    "start": 46.142,
+    "end": 46.4
+   },
+   {
+    "w": "उसे",
+    "start": 46.414,
+    "end": 46.672
+   },
+   {
+    "w": "जाने",
+    "start": 46.686,
+    "end": 46.944
+   },
+   {
+    "w": "दो",
+    "start": 46.958,
+    "end": 47.152
+   },
+   {
+    "w": "और",
+    "start": 47.482,
+    "end": 47.775
+   },
+   {
+    "w": "मन",
+    "start": 47.79,
+    "end": 48.083
+   },
+   {
+    "w": "को",
+    "start": 48.098,
+    "end": 48.318
+   },
+   {
+    "w": "प्यार",
+    "start": 48.329,
+    "end": 48.695
+   },
+   {
+    "w": "से",
+    "start": 48.715,
+    "end": 48.934
+   },
+   {
+    "w": "लौटा",
+    "start": 48.946,
+    "end": 49.239
+   },
+   {
+    "w": "लाना।",
+    "start": 49.254,
+    "end": 49.547
+   },
+   {
+    "w": "ऐसी",
+    "start": 49.809,
+    "end": 50.098
+   },
+   {
+    "w": "कथा",
+    "start": 50.113,
+    "end": 50.401
+   },
+   {
+    "w": "रोज़",
+    "start": 50.416,
+    "end": 50.704
+   },
+   {
+    "w": "फ़ॉलो",
+    "start": 51.039,
+    "end": 51.229
+   },
+   {
+    "w": "करो",
+    "start": 51.239,
+    "end": 51.429
+   },
+   {
+    "w": "कमेंट",
+    "start": 51.759,
+    "end": 52.04
+   },
+   {
+    "w": "में",
+    "start": 52.055,
+    "end": 52.224
+   },
+   {
+    "w": "लिखो",
+    "start": 52.233,
+    "end": 52.458
+   },
+   {
+    "w": "जय",
+    "start": 52.789,
+    "end": 53.058
+   },
+   {
+    "w": "श्री",
+    "start": 53.072,
+    "end": 53.341
+   },
+   {
+    "w": "कृष्ण",
+    "start": 53.356,
+    "end": 53.692
+   }
+  ],
+  "audioName": "dk-02-man-ruk.wav",
+  "offset": 0,
+  "geminiVoices": {
+   "SUTRADHAR": [
+    "Charon",
+    ""
+   ],
+   "KRISHNA": [
+    "Achird",
+    ""
+   ]
+  },
+  "batch": {
+   "speakers": {
+    "A": {
+     "name": "Sutradhar",
+     "voice": "Charon"
+    },
+    "B": {
+     "name": "Kanha",
+     "voice": "Achird"
+    }
+   },
+   "cast": {
+    "SUTRADHAR": {
+     "speaker": "A",
+     "pitch": 0,
+     "tempo": 1.1
+    },
+    "KRISHNA": {
+     "speaker": "B",
+     "pitch": -1,
+     "tempo": 1.08
+    }
+   },
+   "style": "Direction: Sutradhar is a deep, warm, grown-up storyteller, like a devotional katha narrator: calm, resonant, with real feeling. He starts dramatic and a little breathless for the storm (Arjun's defeat), quotes Arjun's words with a tired, helpless ache, says 'overthinking' with a rueful half-smile, then turns soft, hopeful and gentle for the lesson, and ends warm and inviting. Kanha is the grown-up Shri Krishna: serene, smiling, unhurried, deeply kind, his voice low and melodic, never scolding; he pauses slightly before 'अभ्यास' and 'वैराग्य' so the two words land. Natural Hindi pronunciation and rhythm, expressive intonation, short natural pauses between lines. Say each line only once."
+  },
+  "engine": "gemini-batch:1-request",
+  "audioDuration": 59.45
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "wide",
+   "move": "crane",
+   "chars": [
+    {
+     "id": "c_arjun",
+     "x": -0.15,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "weary",
+     "arm": "reach",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Kurukshetra storm; Arjun grabs at the wind",
+   "visual": "kurukshetra toofan",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#8fb0ff",
+    "cool": "#0a1030",
+    "coolAmt": 0.5,
+    "warmAmt": 0.7,
+    "bloom": 0.2,
+    "shafts": 0.0,
+    "dust": 16,
+    "vignette": 0.5
+   },
+   "bow": true,
+   "path": [
+    {
+     "x": -60,
+     "y": -640,
+     "z": 0.8
+    },
+    {
+     "at": 0.2,
+     "x": -20,
+     "y": -520,
+     "z": 1.2,
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 0,
+    "word": 9
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_arjun",
+     "x": -0.15,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "weary",
+     "arm": "reach",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "hawa se haar gaya",
+   "visual": "hawa se haar",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#8fb0ff",
+    "cool": "#0a1030",
+    "coolAmt": 0.5,
+    "warmAmt": 0.7,
+    "bloom": 0.2,
+    "shafts": 0.0,
+    "dust": 16,
+    "vignette": 0.5
+   },
+   "bow": true,
+   "path": [
+    {
+     "x": -40,
+     "y": -590,
+     "z": 1.5
+    },
+    {
+     "at": 0.2,
+     "x": -40,
+     "y": -520,
+     "z": 1.08,
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 1,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_arjun",
+     "x": -0.3,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "aim",
+     "held": "dhanush",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "flashback: the archer",
+   "visual": "dhanurdhar",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "wipe": "whip",
+   "calm": 1,
+   "grade": {
+    "warm": "#ffc89a",
+    "cool": "#1f2f6b",
+    "coolAmt": 0.16,
+    "warmAmt": 0.35,
+    "bloom": 0.16,
+    "shafts": 0.08,
+    "dust": 34,
+    "vignette": 0.4
+   },
+   "path": [
+    {
+     "x": 0,
+     "y": -520,
+     "z": 1.12
+    },
+    {
+     "at": 0.2,
+     "x": 20,
+     "y": -540,
+     "z": 1.3,
+     "dur": 1.2889999999999997
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "trigger": {
+    "line": 1,
+    "word": 3
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [],
+   "prop": {
+    "kind": "birdeye",
+    "text": "",
+    "noHand": true
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "chidiya ki aankh, the arrow hits",
+   "visual": "chidiya ki aankh",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 1,
+   "grade": {
+    "warm": "#ffc89a",
+    "cool": "#1f2f6b",
+    "coolAmt": 0.16,
+    "warmAmt": 0.35,
+    "bloom": 0.16,
+    "shafts": 0.08,
+    "dust": 34,
+    "vignette": 0.4
+   }
+  },
+  {
+   "id": "s5",
+   "trigger": {
+    "line": 1,
+    "word": 9
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_arjun",
+     "x": -0.15,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "weary",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "but not his own mind",
+   "visual": "apna man nahin",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "wipe": "whip",
+   "grade": {
+    "warm": "#8fb0ff",
+    "cool": "#0a1030",
+    "coolAmt": 0.5,
+    "warmAmt": 0.7,
+    "bloom": 0.2,
+    "shafts": 0.0,
+    "dust": 16,
+    "vignette": 0.5
+   },
+   "path": [
+    {
+     "x": -78,
+     "y": -590,
+     "z": 1.45
+    },
+    {
+     "at": 0.1,
+     "x": -78,
+     "y": -600,
+     "z": 1.8,
+     "dur": 1.654
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "trigger": {
+    "line": 2,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_arjun",
+     "x": -0.15,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "scared",
+     "arm": "head",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "he Krishna, man chanchal",
+   "visual": "he krishna",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#8fb0ff",
+    "cool": "#0a1030",
+    "coolAmt": 0.5,
+    "warmAmt": 0.7,
+    "bloom": 0.2,
+    "shafts": 0.0,
+    "dust": 16,
+    "vignette": 0.5
+   },
+   "thoughts": true,
+   "thoughtX": -78,
+   "thoughtY": -715,
+   "thoughtS": 1.0,
+   "path": [
+    {
+     "x": -78,
+     "y": -590,
+     "z": 1.35
+    },
+    {
+     "at": 0.1,
+     "x": -78,
+     "y": -600,
+     "z": 1.6,
+     "dur": 3.09
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "trigger": {
+    "line": 2,
+    "word": 10
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_arjun",
+     "x": -0.15,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "weary",
+     "arm": "reach",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "hawa ko mutthi mein",
+   "visual": "mutthi",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#8fb0ff",
+    "cool": "#0a1030",
+    "coolAmt": 0.5,
+    "warmAmt": 0.7,
+    "bloom": 0.2,
+    "shafts": 0.0,
+    "dust": 16,
+    "vignette": 0.5
+   },
+   "bow": true,
+   "path": [
+    {
+     "x": -30,
+     "y": -560,
+     "z": 1.3
+    },
+    {
+     "at": 0.2,
+     "x": 0,
+     "y": -500,
+     "z": 0.98,
+     "dur": 3.8400000000000016
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "trigger": {
+    "line": 3,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_arjun",
+     "x": -0.2,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "weary",
+     "arm": "head",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "hamara bhi yahi haal, raat ko sau vichar",
+   "visual": "raat sau vichar",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#8fb0ff",
+    "cool": "#0a1030",
+    "coolAmt": 0.5,
+    "warmAmt": 0.7,
+    "bloom": 0.2,
+    "shafts": 0.0,
+    "dust": 16,
+    "vignette": 0.5
+   },
+   "thoughts": true,
+   "thoughtX": -104,
+   "thoughtY": -715,
+   "thoughtS": 1.0,
+   "path": [
+    {
+     "x": -90,
+     "y": -540,
+     "z": 1.0
+    },
+    {
+     "at": 0.2,
+     "x": -90,
+     "y": -580,
+     "z": 1.35,
+     "dur": 5.492000000000001
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "trigger": {
+    "line": 4,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "reaction",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_krishna",
+     "x": 0.3,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "down",
+     "held": "flute",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Krishna smiles",
+   "visual": "krishna muskuraye",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#8fb0ff",
+    "cool": "#0a1030",
+    "coolAmt": 0.5,
+    "warmAmt": 0.7,
+    "bloom": 0.2,
+    "shafts": 0.0,
+    "dust": 16,
+    "vignette": 0.5
+   },
+   "calm": 0.05,
+   "path": [
+    {
+     "x": 150,
+     "y": -590,
+     "z": 1.35
+    },
+    {
+     "at": 0.1,
+     "x": 150,
+     "y": -625,
+     "z": 2.05,
+     "dur": 2.811
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "trigger": {
+    "line": 5,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "low",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_krishna",
+     "x": 0.1,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "abhay",
+     "held": "flute",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "sach hai Arjun; the storm calms",
+   "visual": "sach hai arjun",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "wipe": "whip",
+   "grade": {
+    "warm": "#8fb0ff",
+    "cool": "#0a1030",
+    "coolAmt": 0.5,
+    "warmAmt": 0.7,
+    "bloom": 0.2,
+    "shafts": 0.0,
+    "dust": 16,
+    "vignette": 0.5
+   },
+   "gradeTo": {
+    "warm": "#ffc89a",
+    "cool": "#1f2f6b",
+    "coolAmt": 0.16,
+    "warmAmt": 0.35,
+    "bloom": 0.16,
+    "shafts": 0.08,
+    "dust": 34,
+    "vignette": 0.4,
+    "at": 0.2,
+    "dur": 4.2
+   },
+   "calmAnim": {
+    "from": 0.2,
+    "dur": 4.2,
+    "to": 0.85
+   },
+   "path": [
+    {
+     "x": 80,
+     "y": -480,
+     "z": 0.92
+    },
+    {
+     "at": 0.1,
+     "x": 60,
+     "y": -560,
+     "z": 1.35,
+     "dur": 4.4
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "trigger": {
+    "line": 6,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_krishna",
+     "x": 0.15,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "down",
+     "held": "flute",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "pehla, abhyas",
+   "visual": "abhyas",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 0.85,
+   "calmAnim": {
+    "from": 0,
+    "dur": 2.8220000000000027,
+    "to": 0.15,
+    "base": 0.85
+   },
+   "path": [
+    {
+     "x": 80,
+     "y": -590,
+     "z": 1.4
+    },
+    {
+     "at": 0.1,
+     "x": 80,
+     "y": -600,
+     "z": 1.75,
+     "dur": 2.8220000000000027
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "trigger": {
+    "line": 6,
+    "word": 2
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_arjun",
+     "x": -0.3,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "aim",
+     "held": "dhanush",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "teer bhi abhyas se sadha",
+   "visual": "teer abhyas",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 1,
+   "path": [
+    {
+     "x": 0,
+     "y": -540,
+     "z": 1.3
+    },
+    {
+     "at": 0.2,
+     "x": 20,
+     "y": -510,
+     "z": 1.05,
+     "dur": 0.6469999999999985
+    }
+   ],
+   "petals": 0.5
+  },
+  {
+   "id": "s13",
+   "trigger": {
+    "line": 7,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_arjun",
+     "x": -0.4,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "give",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_krishna",
+     "x": 0.42,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "flute",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "dusra, vairagya: let it pass",
+   "visual": "vairagya",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 0.95,
+   "path": [
+    {
+     "x": 0,
+     "y": -520,
+     "z": 1.02
+    },
+    {
+     "at": 0.2,
+     "x": 0,
+     "y": -560,
+     "z": 1.22,
+     "dur": 2.8590000000000018
+    }
+   ],
+   "petals": 0.6
+  },
+  {
+   "id": "s14",
+   "trigger": {
+    "line": 8,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_arjun",
+     "x": -0.15,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "serene",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "deep breath",
+   "visual": "gehri saans",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "wipe": "whip",
+   "calm": 1,
+   "path": [
+    {
+     "x": -78,
+     "y": -590,
+     "z": 1.4
+    },
+    {
+     "at": 0.1,
+     "x": -78,
+     "y": -600,
+     "z": 1.75,
+     "dur": 1.6579999999999941
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "trigger": {
+    "line": 8,
+    "word": 5
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "wide",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_arjun",
+     "x": -0.36,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_krishna",
+     "x": 0.38,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "flute",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the storm is over; dawn",
+   "visual": "toofan tham gaya",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 1,
+   "petals": 0.8,
+   "path": [
+    {
+     "x": 0,
+     "y": -540,
+     "z": 1.2
+    },
+    {
+     "at": 0.2,
+     "x": 0,
+     "y": -560,
+     "z": 0.8,
+     "dur": 2.0890000000000057
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "trigger": {
+    "line": 9,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_arjun",
+     "x": -0.36,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_krishna",
+     "x": 0.38,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "flute",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "aaj raat man bhatke to daantna mat",
+   "visual": "daantna mat",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 1,
+   "petals": 0.9,
+   "path": [
+    {
+     "x": 0,
+     "y": -540,
+     "z": 1.02
+    },
+    {
+     "at": 0.2,
+     "x": 0,
+     "y": -560,
+     "z": 1.2,
+     "dur": 2.5629999999999953
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "trigger": {
+    "line": 9,
+    "word": 7
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_arjun",
+     "x": -0.15,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "serene",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "1 dhyan",
+   "visual": "dhyan",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 1,
+   "path": [
+    {
+     "x": -78,
+     "y": -590,
+     "z": 1.4
+    },
+    {
+     "at": 0.1,
+     "x": -78,
+     "y": -600,
+     "z": 1.65,
+     "dur": 1.4370000000000047
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "trigger": {
+    "line": 9,
+    "word": 10
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_arjun",
+     "x": -0.15,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "give",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "2 jane do",
+   "visual": "jane do",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 1,
+   "petals": 0.8,
+   "path": [
+    {
+     "x": -20,
+     "y": -540,
+     "z": 1.25
+    },
+    {
+     "at": 0.2,
+     "x": 0,
+     "y": -520,
+     "z": 1.05,
+     "dur": 2.019999999999996
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "trigger": {
+    "line": 9,
+    "word": 17
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_krishna",
+     "x": 0.15,
+     "enterFrom": 0,
+     "view": "front",
+     "expr": "happy",
+     "arm": "down",
+     "held": "flute",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "3 pyaar se lauta lana",
+   "visual": "pyaar",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 1,
+   "petals": 0.5,
+   "path": [
+    {
+     "x": 80,
+     "y": -590,
+     "z": 1.4
+    },
+    {
+     "at": 0.1,
+     "x": 80,
+     "y": -600,
+     "z": 1.7,
+     "dur": 2.326999999999998
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "trigger": {
+    "line": 10,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_arjun",
+     "x": -0.36,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_krishna",
+     "x": 0.38,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "flute",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "follow karo",
+   "visual": "follow",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 1,
+   "petals": 1.0,
+   "path": [
+    {
+     "x": 0,
+     "y": -540,
+     "z": 1.15
+    },
+    {
+     "at": 0.2,
+     "x": 0,
+     "y": -520,
+     "z": 1.0,
+     "dur": 1.9500000000000028
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "trigger": {
+    "line": 10,
+    "word": 5
+   },
+   "offset": 0,
+   "place": "kurukshetra",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_arjun",
+     "x": -0.36,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_krishna",
+     "x": 0.38,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "flute",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "jai shri krishna",
+   "visual": "jai shri krishna",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "calm": 1,
+   "petals": 1.0,
+   "path": [
+    {
+     "x": 0,
+     "y": -520,
+     "z": 1.0
+    },
+    {
+     "at": 0.2,
+     "x": 0,
+     "y": -550,
+     "z": 1.18,
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "trigger": {
+    "line": 10,
+    "word": 10
+   },
+   "offset": 1.09,
+   "place": "verse",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Gita 6.35",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  }
+ ],
+ "series": {
+  "name": "dharam.gita.gyan",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "KRISHNA": "#ffffff",
+   "SUTRADHAR": "#ffffff",
+   "NARRATOR": "#ffffff"
+  },
+  "shake": 0.16,
+  "grade": {
+   "warm": "#ffc89a",
+   "cool": "#1f2f6b",
+   "coolAmt": 0.16,
+   "warmAmt": 0.35,
+   "bloom": 0.16,
+   "shafts": 0.08,
+   "dust": 34,
+   "vignette": 0.4
+  }
+ },
+ "characters": [
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "id": "c_krishna",
+   "name": "Krishna",
+   "brief": "Grown Krishna: serene, shyam-blue skin, long wavy hair, gold mukut with mor-pankh, vaishnav tilak, vaijayanti garland, peetambar dhoti and uttariya, bansuri",
+   "body": "tall",
+   "height": 0.94,
+   "hair": "bun",
+   "skin": "#6f96c4",
+   "hairColor": "#15121a",
+   "shirt": "#86a8d1",
+   "pants": "#eeb52c",
+   "accent": "#d9531e",
+   "accessory": "krishna",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "lip": "#a8566e"
+  },
+  {
+   "id": "c_arjun",
+   "name": "Arjun",
+   "brief": "Grown warrior: broad-shouldered, moustache, long hair, tall gold kirita, gold kavach over maroon tunic, arm guards, cream dhoti with maroon sash, quiver",
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "body": "warrior",
+   "height": 0.93,
+   "hair": "bun",
+   "skin": "#b9794c",
+   "hairColor": "#1a110d",
+   "shirt": "#7d1f2a",
+   "pants": "#eadcb8",
+   "accent": "#9c2531",
+   "accessory": "arjun+mustache+quiver",
+   "captionColor": "#ffd9a0",
+   "style": "epic",
+   "lip": "#97503f"
+  }
+ ],
+ "ideas": [
+  {
+   "title": "मन को कैसे रोकें",
+   "feeling": "relief",
+   "structure": "defeat → why it hurts → formula → calm → verse",
+   "pain": "overthinking at night",
+   "sendTo": "a friend who cannot sleep",
+   "hero": "Arjun",
+   "twist": "the storm calms when Krishna raises his hand",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "score": {
+  "hook": {
+   "v": 2,
+   "r": ""
+  },
+  "open": {
+   "v": 1,
+   "r": ""
+  },
+  "escalation": {
+   "v": 1,
+   "r": ""
+  },
+  "specific": {
+   "v": 1,
+   "r": ""
+  },
+  "twist": {
+   "v": 1,
+   "r": ""
+  },
+  "reaction": {
+   "v": 1,
+   "r": ""
+  },
+  "ending": {
+   "v": 2,
+   "r": ""
+  },
+  "length": {
+   "v": 1,
+   "r": ""
+  }
+ },
+ "hud": {
+  "follow": {
+   "handle": "@dharam.gita.gyan",
+   "from": 49.71,
+   "to": 54.45,
+   "tapAt": 51.04,
+   "y": 1480
+  },
+  "loopAt": 64.45,
+  "verse": {
+   "title": "भगवद्गीता · अध्याय 6 · श्लोक 35",
+   "lines": [
+    "असंशयं महाबाहो",
+    "मनो दुर्निग्रहं चलम्।",
+    "अभ्यासेन तु कौन्तेय",
+    "वैराग्येण च गृह्यते॥"
+   ],
+   "meaning": "मन चंचल है, पर अभ्यास और वैराग्य से वश में होता है।",
+   "handle": "@dharam.gita.gyan"
+  },
+  "cards": [
+   {
+    "lines": [
+     "अर्जुन भी",
+     "हार गया!"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 84,
+    "y": 330,
+    "from": 0.15,
+    "to": 1.7
+   },
+   {
+    "lines": [
+     "हवा को मुट्ठी में बाँधना",
+     "= मन को रोकना"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 66,
+    "y": 330,
+    "from": 14.84,
+    "to": 18.48
+   },
+   {
+    "lines": [
+     "अभ्यास"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 130,
+    "y": 330,
+    "from": 34.19,
+    "to": 34.76,
+    "glow": true
+   },
+   {
+    "lines": [
+     "वैराग्य"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 130,
+    "y": 330,
+    "from": 35.82,
+    "to": 37.62,
+    "glow": true
+   },
+   {
+    "lines": [
+     "आज की सीख",
+     "ध्यान · जाने दो · प्यार"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 64,
+    "y": 1540,
+    "from": 44.12,
+    "to": 49.71
+   },
+   {
+    "lines": [
+     "कमेंट करें:",
+     "जय श्री कृष्ण"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 84,
+    "y": 330,
+    "from": 51.81,
+    "to": 54.25
+   }
+  ]
+ },
+ "post": {
+  "title": "अर्जुन ने कहा: 'ये मेरे बस की बात नहीं!' मन को कैसे रोकें? · गीता 6.35",
+  "caption": "अर्जुन ने कहा: 'ये मेरे बस की बात नहीं!' Overthinking कैसे रोकें? · गीता 6.35 | श्रीकृष्ण की सीख\n\n👇 आज मन अशांत है? कमेंट में लिखें: जय श्री कृष्ण 🙏\n\nअर्जुन ने कहा था कि मन को रोकना हवा को मुट्ठी में बांधने जैसा कठिन है (गीता 6.34)। श्रीकृष्ण ने डाँटा नहीं, मुस्कुराकर माना कि हाँ, मन चंचल है, पर दो चीज़ों से वश में आता है: अभ्यास (रोज़ थोड़ा ध्यान) और वैराग्य (सरल अर्थ: जो हमारे बस में नहीं, उसे पकड़कर न रखना)। 🌬️🪷\n\n📖 भगवद्गीता 6.35\nअसंशयं महाबाहो मनो दुर्निग्रहं चलम्।\nअभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते॥\nअर्थ: निःसंदेह मन चंचल और कठिनता से वश में होने वाला है, पर अभ्यास और वैराग्य से वश में किया जाता है।\n\n🔔 ऐसी कथाएँ रोज़ पाने के लिए @dharam.gita.gyan को Follow करें, और भेजें उसे जिसका मन आज भटक रहा है।\n(तूफ़ान, चमकती हवा, विचारों के बुलबुले और चिड़िया की आँख वाला दृश्य प्रतीकात्मक कार्टून चित्रण हैं।)\n\n#BhagavadGita #GitaGyan #ShriKrishna #Arjuna #Overthinking #SanatanDharma #DharamGitaGyan #MindControl",
+  "description": "मन को कैसे रोकें | गीता 6.35",
+  "hashtags": "#BhagavadGita #GitaGyan #ShriKrishna #Arjuna #Overthinking #SanatanDharma #DharamGitaGyan #MindControl",
+  "ask": "कमेंट में लिखें: जय श्री कृष्ण",
+  "pinned": "आज आपका मन किस बात पर सबसे ज़्यादा भटक रहा है? कमेंट में लिखो, और ऐसी कथाओं के लिए Follow करो 🙏",
+  "coverTime": 1.4
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ },
+ "sounds": [
+  {
+   "id": "a_wind",
+   "name": "Storm wind",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Strong Winds inside house 01 by khenshom",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/khenshom/sounds/623604/",
+   "until": 29.69,
+   "file": "sfx/wind.mp3",
+   "gain": -4.2
+  },
+  {
+   "id": "a_breeze",
+   "name": "Soft breeze, the storm settles",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 27.49,
+   "source": "Freesound: Wind - Soft breeze by Vrymaa",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Vrymaa/sounds/734663/",
+   "until": 59.45,
+   "file": "sfx/breeze.mp3",
+   "gain": 2.3
+  },
+  {
+   "id": "a_flute",
+   "name": "Bansuri, calm",
+   "kind": "music",
+   "shot": 0,
+   "offset": 28.09,
+   "source": "Freesound: Flute Sargams by roguentropy",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/roguentropy/sounds/844538/",
+   "until": 59.45,
+   "file": "sfx/flute.mp3",
+   "gain": -22.2
+  },
+  {
+   "id": "a_birds",
+   "name": "Dawn birds",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 39.37,
+   "source": "Freesound: Australian Bush Morning Bird Atmos by theauteurist",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/theauteurist/sounds/669105/",
+   "until": 59.45,
+   "file": "sfx/birds.mp3",
+   "gain": -10.1
+  },
+  {
+   "id": "w_3",
+   "name": "Whip: into the spinning thoughts",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 6.51,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 6
+  },
+  {
+   "id": "w_7",
+   "name": "Whip: Krishna raises his hand",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 26.59,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 6
+  },
+  {
+   "id": "w_11",
+   "name": "Whip: the breath",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 37.42,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 6
+  },
+  {
+   "id": "w_15",
+   "name": "Whip: verse card",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 54.15,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 6
+  },
+  {
+   "id": "a_ch1",
+   "name": "Chime: abhyas",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 34.19,
+   "source": "Freesound: Shine Chime by Qvantor",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Qvantor/sounds/879797/",
+   "until": "",
+   "file": "sfx/chime.mp3",
+   "gain": -17.8
+  },
+  {
+   "id": "a_ch2",
+   "name": "Chime: vairagya",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 35.82,
+   "source": "Freesound: Shine Chime by Qvantor",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Qvantor/sounds/879797/",
+   "until": "",
+   "file": "sfx/chime.mp3",
+   "gain": -17.8
+  },
+  {
+   "id": "a_ch3",
+   "name": "Chime: the deep breath",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 37.97,
+   "source": "Freesound: Shine Chime by Qvantor",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Qvantor/sounds/879797/",
+   "until": "",
+   "file": "sfx/chime.mp3",
+   "gain": -19.8
+  },
+  {
+   "id": "a_bell",
+   "name": "Temple bell, verse card",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 54.55,
+   "source": "Freesound: BELLS 05 by ganapataye",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/ganapataye/sounds/390203/",
+   "until": 59.45,
+   "file": "sfx/bell.mp3",
+   "gain": -9.2
+  }
+ ]
+}

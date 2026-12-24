@@ -125,6 +125,8 @@ You can also run that workflow yourself from the repository's **Actions** tab: p
 4. GitHub → repository **Settings → Secrets and variables → Actions → New repository secret**:
    `IG_ACCESS_TOKEN` = the token, `IG_USER_ID` = the Instagram account's ID (Business settings → Accounts →
    Instagram accounts → @gyan.chordas). Never paste the token in a chat or a file.
+   For **@dharam.gita.gyan** (videos named `dk-*`) do steps 1-4 for that account and name the secrets
+   `DK_IG_ACCESS_TOKEN` and `DK_IG_USER_ID`. A `dk-*` video never uses the @gyan.chordas key.
 5. The script picks Facebook's or Instagram's API from the token itself, so a 60-day Instagram Login token
    (starts with "IG") also works; that one must be renewed before it runs out.
 
