@@ -277,8 +277,17 @@ have weight: they settle after stopping.
 - New person: add an entry in the same format, check it on both sheets next to the others, get the creator's OK, then lock.
 - Never mix looks in one video. Finished videos keep their old look (no `look` field = the old drawing).
 - Real-look heads are smaller: frame closer (zoom about 1.2x the old value), faces above the caption band.
-- Rooms: `coolerroom` is furnished for this look. Before using another place, add the same kind of detail behind `if (SOFT)` in `places.js`
+- Rooms: `coolerroom`, `dining`, `kitchen` and `bathroom` were used in this look (Gyan #7-#10). Before using another place, add the same kind of detail behind `if (SOFT)` in `places.js`
   (wallpaper, pictures, shelf, skirting) and look at it at full size.
+
+### 8.0a Start a Gyan video in a new chat (what is ready in the code)
+- Copy the newest Part 1 (`projects/gyan-10`) or Part 2 (`projects/gyan-08-part2`): `make_project.py`, thumbnail, `sfx/`. 3D: `projects/gyan-09`.
+- **Close-ups in the real look** (`js/draw/realmacro.js`, used as `prop.kind`): phone `realwetphone, realrice, realoff, realport, realdryer` ·
+  burn `realburn, realtap, realice, realpaste, realwatch, realcloth, realwrap` · choking `realdrink, realfinger, realback, realthrust, realpop`.
+  A new topic gets its own macros in the same file.
+- **Topics done** (do not repeat): #2 car in flood water, #3 oil fire, #4 gas leak, #5 stuck lift, #6 cooler shock, #7 choking, #8 hot-oil burn,
+  #9 seizure (3D), #10 wet phone. Part 2 not made yet: #9, #10. Update this line with every new video.
+- The gods and epic characters (`epic.js`, `ganesh.js`, `hanuman.js`, `human.js`) belong to @dharam.gita.gyan (`RULES-DHARMA.md`), never to a Gyan video.
 
 ### 8.0b 3D rooms (first used in Gyan #9)
 - `series.world3d = "projects/<name>/scene.js"`; shots with `place: "world3d"` are drawn by that scene, captions/HUD/end card stay the normal ones.
