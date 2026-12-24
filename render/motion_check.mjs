@@ -12,9 +12,9 @@ await pg.goto(`http://127.0.0.1:${srv.address().port}/render/frame.html`); await
 const info = await pg.evaluate(([p]) => window.setup(p, null, 60), [project]);
 const res = await pg.evaluate(async (dur) => {
   const c = document.getElementById('c'), s = document.createElement('canvas'); s.width = 108; s.height = 192; const sx = s.getContext('2d', { willReadFrequently: true });
-  const grab = (t) => { const r = window.renderAt(t); sx.drawImage(c, 0, 0, 108, 192); return { d: sx.getImageData(0, 0, 108, 192).data, r }; };
+  const grab = async (t) => { const r = await window.renderAt(t); sx.drawImage(c, 0, 0, 108, 192); return { d: sx.getImageData(0, 0, 108, 192).data, r }; };
   const out = [];
-  for (let t = 0; t < dur - 0.1; t += 0.25) { const a = grab(t), b2 = grab(t + 1 / 3); let n = 0; for (let i = 0; i < a.d.length; i += 4) { const d = Math.abs(a.d[i] - b2.d[i]) + Math.abs(a.d[i + 1] - b2.d[i + 1]) + Math.abs(a.d[i + 2] - b2.d[i + 2]); if (d > 12) n++; }
+  for (let t = 0; t < dur - 0.1; t += 0.25) { const a = await grab(t), b2 = await grab(t + 1 / 3); let n = 0; for (let i = 0; i < a.d.length; i += 4) { const d = Math.abs(a.d[i] - b2.d[i]) + Math.abs(a.d[i + 1] - b2.d[i + 1]) + Math.abs(a.d[i + 2] - b2.d[i + 2]); if (d > 12) n++; }
     out.push({ t, moving: n / (a.d.length / 4), person: a.r.personVisible, shot: a.r.shot }); }
   return out;
 }, info.duration);

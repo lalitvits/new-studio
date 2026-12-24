@@ -171,7 +171,7 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     const heldText = s.prop.kind === sc.held ? s.prop.text : '';
     const po = pose({
       view: sc.view, facing, expr: sc.expr, arm: sc.arm, armT: sc.arm === 'down' ? 1 : sc.arm === 'pranam' && ch.style ? ease.inOut(clamp((lt - 0.05) / 0.75, 0, 1)) : ease.antic(gestT), held: sc.held || 'none',
-      heldText, talk, blink: sc.expr === 'shocked' && lt < 1 ? 0 : life.blink, lookX: sc.lookUpAt !== undefined && lt >= sc.lookUpAt ? lookX * 0.3 : lookX,
+      heldText, talk, blink: (sc.expr === 'shocked' && lt < 1) || sc.noBlink ? 0 : life.blink, lookX: sc.lookUpAt !== undefined && lt >= sc.lookUpAt ? lookX * 0.3 : lookX,
       lookY: sc.lookUpAt !== undefined && lt >= sc.lookUpAt ? -1.8 : life.lookY,
       tilt: life.sway * 0.4 + talk * 0.15, lean: moving ? 0.3 : 0,
       walk: moving ? 1 : 0, walkPhase: lt * (sc.runTo ? 14 : 9), squash, browPop, t, cool: !!sc.cool, ...(sc.reach && { reach: sc.reach }), ...(sc.reachL && { reachL: sc.reachL }), ...(sc.handMode && { handMode: sc.handMode }),
@@ -282,7 +282,7 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
     floorText: s.floorCount ? String(Math.min(s.floorCount[1], s.floorCount[0] + Math.floor(Math.max(0, lt) / (s.floorCount[2] || 1)))) : s.floorText, lightOff: s.lightOff, flicker: since('flicker'), fanOff: s.fanOff, heat: s.heatmeter ? meterAt(p, t) / 100 : (s.heat || 0), doorGap: s.doorGap === undefined ? 0 : clamp((lt - s.doorGap) / 0.8, 0, 1) * 0.6, alarmOn: s.alarmOn,
     look: p.series.look, bucket: s.bucket ? [...s.bucket.slice(0, 3), Math.max(0, lt) + (s.bucket[3] || 0)] : undefined, oilTip: s.oilTip ? [...s.oilTip.slice(0, 4), lt + (s.oilTip[4] || 0)] : undefined, shock: s.shockmeter ? meterAt(p, t) / 100 : (s.shock || 0), mcbOff: since('mcb'), wet: s.wet, blast: since('blast'), doorsLevel: s.doorsLevel, airflow: s.airflow, o2: s.o2meter ? meterAt(p, t) / 100 : undefined, glassX: s.glassX, spoon: s.spoon,
     grow: s.growAnim ? clamp((lt - s.growAnim.from) / s.growAnim.dur, 0, 1) * (s.growAnim.to ?? 1) + (s.growAnim.base || 0) : (s.grow || 0), sprout: s.sproutAnim ? clamp((lt - s.sproutAnim.from) / s.sproutAnim.dur, 0, 1) : (s.sprout || 0), planted: s.planted, seedDown: s.seedDown, petals: s.petals, fireflies: s.fireflies, gada: s.gada,
-    calm: s.calmAnim ? ease.inOut(clamp((lt - s.calmAnim.from) / s.calmAnim.dur, 0, 1)) * (s.calmAnim.to ?? 1) + (s.calmAnim.base || 0) : (s.calm || 0), thoughts: s.thoughts, thoughtX: s.thoughtX, thoughtY: s.thoughtY, thoughtS: s.thoughtS, thoughtK: s.thoughts ? ease.out(clamp(lt / 0.8, 0, 1)) : 1, doorLight: s.doorAnim ? clamp((lt - s.doorAnim.from) / s.doorAnim.dur, 0, 1) : (s.doorLight || 0), phoneOff: s.phoneOff };
+    calm: s.calmAnim ? ease.inOut(clamp((lt - s.calmAnim.from) / s.calmAnim.dur, 0, 1)) * (s.calmAnim.to ?? 1) + (s.calmAnim.base || 0) : (s.calm || 0), thoughts: s.thoughts, thoughtX: s.thoughtX, thoughtY: s.thoughtY, thoughtS: s.thoughtS, thoughtK: s.thoughts ? ease.out(clamp(lt / 0.8, 0, 1)) : 1, doorLight: s.doorAnim ? clamp((lt - s.doorAnim.from) / s.doorAnim.dur, 0, 1) : (s.doorLight || 0), phoneOff: s.phoneOff, rath: s.rath, lt };
   if (fireD !== null) po.fire = clamp(fireD / 1.2, 0, 1) + (s.fireLevel || 0);
   if (s.carMove) po.carX = (s.carX || 0) + carOffset(s, lt);
   if (s.carMove && po.tumX !== undefined) po.tumX = s.tumX;

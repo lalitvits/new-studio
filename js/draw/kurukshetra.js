@@ -7,7 +7,7 @@ const mx = (a, b, k, al = 1) => { const A = px(a), B = px(b); return `rgba(${A.m
 function puff(ctx, x, y, r, col0, col1, sq = 0.62) { ctx.save(); ctx.translate(x, y); ctx.scale(1, sq); const g = ctx.createRadialGradient(-r * 0.25, -r * 0.35, r * 0.05, 0, 0, r); g.addColorStop(0, col0); g.addColorStop(0.55, col1); g.addColorStop(1, col1.replace(/[\d.]+\)$/, '0)')); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.restore(); }
 function goldV(ctx, x0, x1, k) { const g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, mx('#4a3a3a', '#9a5f16', k)); g.addColorStop(0.35, mx('#a48a62', '#ffe596', k)); g.addColorStop(0.6, mx('#7c6244', '#e6aa36', k)); g.addColorStop(1, mx('#34282e', '#80500f', k)); return g; }
 
-function wheel(ctx, x, y, r, k) {
+export function wheel(ctx, x, y, r, k) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(0.2);
   const wood = mx('#2f2430', '#7a451c', k), dark = mx('#17121e', '#3c1f0c', k);
   ctx.lineWidth = r * 0.17; ctx.strokeStyle = dark; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke(); ctx.lineWidth = r * 0.12; ctx.strokeStyle = wood; ctx.stroke();
@@ -17,7 +17,7 @@ function wheel(ctx, x, y, r, k) {
   ctx.restore();
 }
 
-function horse(ctx, x, y, s, k, t, ph, wind) { // side view, facing right; feet at y
+export function horse(ctx, x, y, s, k, t, ph, wind) { // side view, facing right; feet at y
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); const nod = Math.sin(t * 1.4 + ph) * 0.03, lite = mx('#a9afcc', '#fffaf0', k), mid = mx('#787fa3', '#eadfca', k), dk = mx('#4a5075', '#b79f82', k), ln = mx('#1d2140', '#6a4c34', k);
   const g = ctx.createLinearGradient(0, -310, 0, -110); g.addColorStop(0, lite); g.addColorStop(0.55, mid); g.addColorStop(1, dk);
   const leg = (lx, up, far, lift) => { ctx.fillStyle = far ? dk : mid; ctx.strokeStyle = ln; ctx.lineWidth = 2.6; const b = up ? -8 : 8; ctx.beginPath(); ctx.moveTo(lx - 21, -168); ctx.bezierCurveTo(lx - 18, -120, lx - 10 + b * 0.4, -100, lx - 9, -82 - lift); ctx.lineTo(lx - 7, -26 - lift); ctx.lineTo(lx - 11, -12 - lift); ctx.lineTo(lx + 12, -12 - lift); ctx.lineTo(lx + 6, -28 - lift); ctx.lineTo(lx + 8, -84 - lift); ctx.bezierCurveTo(lx + 12, -104, lx + 22, -126, lx + 24, -168); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = mx('#20223a', '#4a3322', k); ctx.beginPath(); ctx.moveTo(lx - 11, -13 - lift); ctx.lineTo(lx + 12, -13 - lift); ctx.lineTo(lx + 17, -lift); ctx.lineTo(lx - 14, -lift); ctx.closePath(); ctx.fill(); };
