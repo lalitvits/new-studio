@@ -43,6 +43,10 @@ untracked `.env`. If a key is needed, name the secret and say where to add it.
   `gh api -X POST repos/lalitvits/new-studio/actions/workflows/instagram.yml/dispatches -f ref=<branch> -f 'inputs[name]=<name>' -f 'inputs[mode]=post|draft'`.
   Report the run's result (permalink, or the draft id). A draft is uploaded and checked but not posted (Instagram's
   API has no app drafts); "Post this draft" within 24 h uses `inputs[draft_id]`.
+- **Schedule for a time** (creator gives a time, India time): pack + push as above, then
+  `gh api -X POST repos/lalitvits/new-studio/actions/workflows/instagram-schedule.yml/dispatches -f ref=<default branch> -f 'inputs[action]=add' -f 'inputs[name]=<name>' -f 'inputs[at]=2026-12-26 19:00' -f 'inputs[mode]=post' -f 'inputs[ref]=<branch with publish/<name>>'`.
+  The scheduler (`.github/workflows/instagram-schedule.yml`, list in `publish/schedule.json` on the default branch) checks every 15 min,
+  so a post can go out up to ~20 min late; more than 6 h late it is skipped. `inputs[action]=cancel` removes one. Say the time back in IST.
 - Part 2 videos: put the commenters who answered right in the project (`winners` or the SHOUTOUT card) so they are in
   the video AND tagged in the caption. Write the answer explanation in `post.caption`.
 - Needs repository secrets `IG_ACCESS_TOKEN` and `IG_USER_ID` (see README, "Posting to Instagram"). Never ask for

@@ -1,0 +1,97 @@
+name: Instagram scheduler
+
+# Posts at a set time. The list is publish/schedule.json (render/schedule_post.py). Every 15 minutes this looks for
+# posts whose time has come, marks each "sent" and commits that first (so it can never go out twice), then starts the
+# "Instagram (post or draft)" workflow for it. GitHub may start a scheduled run 5-20 minutes late when it is busy.
+# Add a post from the Actions tab (Run workflow: name, time in India time, mode), or ask Claude to add it.
+on:
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'add = schedule a post, cancel = remove it, check = only look for due posts'
+        required: true
+        default: 'add'
+        type: choice
+        options: [add, cancel, check]
+      name:
+        description: 'Video folder in publish/, e.g. gyan-09-part2'
+        required: false
+        default: ''
+      at:
+        description: 'India time, e.g. 2026-12-26 19:00'
+        required: false
+        default: ''
+      mode:
+        description: 'post = publish at that time, draft = upload and check only'
+        required: true
+        default: 'post'
+        type: choice
+        options: [post, draft]
+      ref:
+        description: 'Branch that holds publish/<name>/ (empty = default branch)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: instagram-schedule
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}   # the list always lives on the default branch
+      - name: Add or cancel
+        if: github.event_name == 'workflow_dispatch' && inputs.action != 'check'
+        env:
+          ACTION: ${{ inputs.action }}
+          NAME: ${{ inputs.name }}
+          AT: ${{ inputs.at }}
+          MODE: ${{ inputs.mode }}
+          REF: ${{ inputs.ref }}
+        run: |
+          if [ "$ACTION" = add ]; then python3 render/schedule_post.py add "$NAME" "$AT" --mode "$MODE" --ref "$REF"; else python3 render/schedule_post.py cancel "$NAME"; fi
+          python3 render/schedule_post.py list >> "$GITHUB_STEP_SUMMARY"
+      - name: Send what is due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DEFAULT: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name "instagram-scheduler"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 render/schedule_post.py due > due.json
+          python3 - <<'EOF'
+          import json, os, subprocess
+          d = json.load(open("due.json"))
+          for p in d["late"]:
+              subprocess.run(["python3", "render/schedule_post.py", "mark", p["name"], "skipped", "more than 6 h late, not sent"], check=True)
+          for p in d["due"]:
+              subprocess.run(["python3", "render/schedule_post.py", "mark", p["name"], "sent", "Instagram workflow started"], check=True)
+          json.dump(d["due"], open("send.json", "w"))
+          EOF
+          if ! git diff --quiet; then
+            git add publish/schedule.json && git commit -q -m "Scheduler: update publish/schedule.json" && git push -q origin "HEAD:$DEFAULT"
+          fi
+          python3 - <<'EOF'
+          import json, os, subprocess
+          for p in json.load(open("send.json")):
+              ref = p.get("ref") or os.environ["DEFAULT"]
+              r = subprocess.run(["gh", "api", "-X", "POST", f"repos/{os.environ['REPO']}/actions/workflows/instagram.yml/dispatches",
+                                  "-f", f"ref={ref}", "-f", f"inputs[name]={p['name']}", "-f", f"inputs[mode]={p['mode']}"], capture_output=True, text=True)
+              ok = r.returncode == 0
+              print(("started " if ok else "FAILED to start ") + f"{p['name']} ({p['mode']}) on {ref} " + r.stderr.strip())
+              if not ok:
+                  subprocess.run(["python3", "render/schedule_post.py", "mark", p["name"], "failed", "could not start the Instagram workflow"], check=True)
+          EOF
+          if ! git diff --quiet; then
+            git add publish/schedule.json && git commit -q -m "Scheduler: a post could not start" && git push -q origin "HEAD:$DEFAULT"
+          fi
+          python3 render/schedule_post.py list >> "$GITHUB_STEP_SUMMARY" || true
