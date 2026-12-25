@@ -1,0 +1,22 @@
+{
+ "series": { "name": "mohframe", "look": "folk", "outline": 4, "ink": "#120c14", "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": ["#0d1424", "#1d2b45", "#3b5a7a", "#9fb7c9", "#ff9a3c", "#ffd27a", "#6e1a1f", "#2f5a3a", "#c9b9a0", "#120c14"],
+  "captionColors": { "NARRATOR": "#f3ead8" }, "shake": 0.18 },
+ "characters": [
+  { "id": "c_boy", "name": "Raghu", "style": "folk", "kind": "boy", "height": 0.95, "locked": false, "noBlink": true, "ash": 0.6,
+    "brief": "Raghu, 16, the only human in the village: thin, messy black hair, ash on his skin, off-white kurta, maroon shawl with small gold diamonds, never blinks",
+    "skin": "#b98a68", "hairColor": "#141012", "shirt": "#d9cdb4", "pants": "#cfc3a8", "accent": "#6e1a1f", "captionColor": "#f3ead8" },
+  { "id": "c_amma", "name": "Amma", "style": "folk", "kind": "amma", "height": 0.92, "locked": false, "bindi": true, "bangles": true, "earrings": true,
+    "brief": "Amma: thin woman, dark green sari with a maroon border, pallu over her head, green bangles, a calm smile that is a little wrong",
+    "skin": "#a97856", "hairColor": "#1a1212", "shirt": "#2f5a3a", "accent": "#6e1a1f", "captionColor": "#f3ead8" },
+  { "id": "c_mukhiya", "name": "Mukhiya", "style": "folk", "kind": "mukhiya", "height": 1.0, "locked": false, "bald": true, "old": 1,
+    "brief": "Mukhiya, the pishach chief: very old, bald, gaunt, long ears, yellow slit eyes, maroon cloth over a bony chest, long nails",
+    "skin": "#8a7c74", "hairColor": "#b7b0a6", "pants": "#3a2a26", "accent": "#7a1c1c", "captionColor": "#f3ead8" },
+  { "id": "c_pujari", "name": "Pujari", "style": "folk", "kind": "pujari", "height": 1.0, "locked": false, "beard": true, "browWhite": true,
+    "brief": "Pujari of the temple: old, white hair and short white beard, tripundra on the forehead, rudraksha, janeu, saffron dhoti",
+    "skin": "#b0805c", "hairColor": "#e8e2d6", "pants": "#d9772a", "accent": "#efe6d2", "captionColor": "#f3ead8" },
+  { "id": "c_pis", "name": "Pishach", "style": "folk", "kind": "pishach", "height": 0.97, "locked": false,
+    "brief": "The villagers (pishach): grey skin, ribs, torn brown rag, matted hair, yellow eyes, run on all fours",
+    "skin": "#7d7f80", "hairColor": "#1b1716", "pants": "#4a3a2e", "accent": "#4a3a2e", "captionColor": "#f3ead8" }
+ ]
+}

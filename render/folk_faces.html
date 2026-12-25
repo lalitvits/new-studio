@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0}</style></head><body><canvas id="c" width="2400" height="1000"></canvas>
+<script type="module">
+import { drawCharacter, pose } from '../js/draw/character.js';
+const cast = await (await fetch(new URLSearchParams(location.search).get('cast'))).json();
+const ctx = document.getElementById('c').getContext('2d'); ctx.fillStyle = '#121a2a'; ctx.fillRect(0, 0, 2400, 1000);
+const ex = [['neutral', {}], ['scared', { tear: 0.7 }], ['creepy', { smile: 1 }], ['sniff', { sniff: 1 }], ['shocked', {}]];
+cast.characters.forEach((c, i) => { [0, 1].forEach((r) => { const [e, fx] = r ? ex[[1, 2, 3, 4, 2][i]] : ex[0]; const po = pose({ view: 'front', expr: e, t: 0.5 }); po.fx = fx;
+  ctx.save(); ctx.beginPath(); ctx.rect(i * 480, r * 500, 480, 500); ctx.clip(); drawCharacter(ctx, c, po, { x: i * 480 + 240, y: r * 500 + 1880, height: 1600, shadow: false }); ctx.restore(); }); });
+window.done = true;
+</script></body></html>

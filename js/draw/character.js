@@ -1,4 +1,5 @@
 import { drawHuman } from './human.js';
+import { drawFolk } from './folk.js';
 import { drawEpic } from './epic.js';
 import { drawGanesha, drawVyasa } from './ganesh.js';
 import { drawHanuman, drawJambavan } from './hanuman.js';
@@ -18,7 +19,7 @@ const BODY = {
 export const has = (c, a) => String(c.accessory || '').split('+').includes(a);
 
 export function proportions(c) {
-  if (c.style === 'real' || c.style === 'epic') return { sw: 26, hw: 24, leg: 54, torso: 33.5, headR: 11.8, shoulderY: -87.5, headY: -106, total: 119, hipY: -54 };
+  if (c.style === 'real' || c.style === 'epic' || c.style === 'folk') return { sw: 26, hw: 24, leg: 54, torso: 33.5, headR: 11.8, shoulderY: -87.5, headY: -106, total: 119, hipY: -54 };
   const b = { ...(BODY[c.body] || BODY.slim) };
   let headR = 19;
   if (c.age === 'child') { b.leg *= 0.78; b.torso *= 0.82; b.sw *= 0.9; b.hw *= 0.9; headR = 20.5; }
@@ -186,6 +187,7 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
   if (c.style === 'epic' && c.accessory === 'ganesha') return drawGanesha(ctx, c, po, { x, y, height, shadow });
   if (c.style === 'epic' && c.accessory === 'vyasa') return drawVyasa(ctx, c, po, { x, y, height, shadow });
   if (c.style === 'epic') return drawEpic(ctx, c, po, { x, y, height, shadow }); // crowned heroes of the epics, same realistic drawing
+  if (c.style === 'folk') return drawFolk(ctx, c, po, { x, y, height, shadow }); // mohframe night look (folk.js)
   if (c.style === 'real') return drawHuman(ctx, c, po, { x, y, height, shadow }); // semi-realistic people, opt-in per character
   const P = proportions(c);
   const ageScale = c.age === 'child' ? 0.72 : 1;

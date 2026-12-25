@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:"DK Deva";font-weight:900;src:url("../css/fonts/noto-sans-devanagari-devanagari-900-normal.woff2") format("woff2")}body{margin:0}</style></head>
+<body><canvas id="c" width="2400" height="2200"></canvas>
+<script type="module">
+// Turnaround + poses for a "folk" (night) cast: 5 rows x [front, 3/4, side, + pose cells]
+import { drawCharacter, pose } from '../js/draw/character.js';
+const cast = await (await fetch(new URLSearchParams(location.search).get('cast'))).json();
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const g = ctx.createLinearGradient(0, 0, 0, 2200); g.addColorStop(0, '#16233a'); g.addColorStop(1, '#0b0f1a'); ctx.fillStyle = g; ctx.fillRect(0, 0, 2400, 2200);
+const extra = { c_boy: [['scared', 'down', 'none', {}], ['scared', 'diya', 'none', { tear: 0.6 }], ['neutral', 'palm', 'kangan', {}], ['scared', 'run', 'none', { run: 1 }, true]],
+  c_amma: [['creepy', 'down', 'none', { smile: 1 }], ['neutral', 'whisper', 'none', {}], ['smile', 'thali', 'thali', {}], ['neutral', 'rub', 'none', {}]],
+  c_mukhiya: [['creepy', 'down', 'none', { smile: 1 }], ['sniff', 'down', 'none', { sniff: 1 }], ['neutral', 'diyaFace', 'none', {}], ['angry', 'claw', 'none', { pose: 'hunch' }]],
+  c_pujari: [['scared', 'tremble', 'kangan', {}], ['shocked', 'diyaFace', 'none', {}], ['sad', 'down', 'none', {}], ['neutral', 'bell', 'none', {}]],
+  c_pis: [['angry', 'claw', 'none', { pose: 'hunch' }], ['creepy', 'eat', 'none', { pose: 'sit', smile: 1 }], ['angry', 'down', 'none', { pose: 'crawl' }, true], ['neutral', 'down', 'none', {}]] };
+cast.characters.forEach((c, row) => {
+  const y0 = row * 440, base = y0 + 410;
+  ctx.fillStyle = '#ffd27a'; ctx.font = '900 30px sans-serif'; ctx.fillText(c.name, 20, y0 + 36); ctx.fillStyle = '#c9d4e0'; ctx.font = '600 18px sans-serif'; ctx.fillText(c.brief.slice(0, 120), 20, y0 + 60);
+  [['front', 'front'], ['three', '3/4'], ['side', 'side']].forEach(([v, l], i) => { const x = 140 + i * 230;
+    drawCharacter(ctx, c, pose({ view: v, expr: 'neutral', t: 0.3 }), { x, y: base, height: 300 }); ctx.fillStyle = '#8fa3b8'; ctx.font = '700 18px sans-serif'; ctx.fillText(l, x - 14, base + 24); });
+  (extra[c.id] || []).forEach(([e, arm, held, fx, moving], i) => { const x = 900 + i * 300 + (fx.pose === 'crawl' ? 40 : 0);
+    const po = pose({ view: arm === 'run' || fx.pose === 'crawl' ? 'side' : 'front', expr: e, arm, held, t: 1.2, walk: moving ? 1 : 0, walkPhase: 0.8 }); po.fx = fx;
+    drawCharacter(ctx, c, po, { x, y: base, height: 300 }); ctx.fillStyle = '#8fa3b8'; ctx.font = '700 18px sans-serif'; ctx.fillText(`${e} · ${fx.pose || arm}`, x - 60, base + 24); });
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.beginPath(); ctx.moveTo(0, y0 + 438); ctx.lineTo(2400, y0 + 438); ctx.stroke();
+});
+window.done = true;
+</script></body></html>
