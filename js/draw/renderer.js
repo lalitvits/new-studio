@@ -3,6 +3,7 @@
 import { drawCharacter, pose, lifeFor, proportions } from './character.js';
 import { drawRealCharacter } from './real.js';
 import { REAL_MACROS } from './realmacro.js';
+import { PISHACH_MACROS } from './pishach.js';
 import { drawPlace, drawDog, waterY, hasFar } from './places.js';
 import { drawProp, setFont, roundRect, FONT } from './props.js';
 import { shotAt, wordAt } from '../analysis.js';
@@ -23,7 +24,7 @@ function camFor(p, entry, lt) {
   const mc = main ? p.characters.find((c) => c.id === main.id) : null;
   const P = mc ? proportions(mc) : null;
   const hScale = mc ? (CHAR_H * (mc.height || 1) * (mc.age === 'child' ? 0.72 : 1)) / 100 : 7.2;
-  const headY = (P ? P.headY * hScale : -600) + (main ? charY(main, lt) : 0);
+  const headY = (P ? P.headY * hScale : -600) + (main ? charY(main, lt) : 0) + (main?.fx?.pose === 'sit' ? 41 * hScale : main?.fx?.pose === 'hunch' ? 14 * hScale : 0) * (main?.scale || 1);
   let c;
   switch (s.angle) {
     case 'wide': c = { z: 0.82, cx: mx * 0.4, cy: -600 }; break;
@@ -88,7 +89,7 @@ function charX(sc, lt, s) {
 
 // vertical offset: seated inside the car (sc.y) and ducking down from sc.duckAt seconds
 function charY(sc, lt) {
-  let y = sc.y || 0;
+  let y = (sc.y || 0) + (sc.dy || 0); // dy: placed further back (up the screen), not clipped like a car seat
   if (sc.duckAt !== undefined && sc.duckAt !== null && sc.duckAt !== '') y += 190 * ease.antic(clamp((lt - sc.duckAt) / 0.45, 0, 1));
   if (sc.riseAt !== undefined && sc.riseAt !== null && sc.riseAt !== '') y -= (sc.rise ?? 300) * ease.inOut(clamp((lt - sc.riseAt) / 0.9, 0, 1)); // climbs up and out
   return y;
@@ -147,7 +148,7 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     if (!ch) return;
     const life = lifeFor(ch, t);
     const x = charX(sc, lt, s) + (sc.electro ? Math.sin(t * 70) * 7 + Math.sin(t * 43) * 4 : 0) + (sc.choke ? Math.sin(t * 24) * 4 * Math.min(1, sc.choke) : 0); // electrocuted: fast shake
-    const moving = isMoving(sc, lt);
+    const moving = isMoving(sc, lt) || !!sc.running; // sc.running: runs on the spot while the place streams past (pishach.js gali)
     const gestT = sc.armNow ? 1 : clamp(lt / 0.36, 0, 1); // armNow: the pose is already there when the shot starts (frame 0)
     const talk = speakingAmount(p, tl, sc, t, opts);
     let squash = 0, browPop = 0;
@@ -174,14 +175,14 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
       heldText, talk, blink: sc.expr === 'shocked' && lt < 1 ? 0 : life.blink, lookX: sc.lookUpAt !== undefined && lt >= sc.lookUpAt ? lookX * 0.3 : lookX,
       lookY: sc.lookUpAt !== undefined && lt >= sc.lookUpAt ? -1.8 : life.lookY,
       tilt: life.sway * 0.4 + talk * 0.15, lean: moving ? 0.3 : 0,
-      walk: moving ? 1 : 0, walkPhase: lt * (sc.runTo ? 14 : 9), squash, browPop, t, cool: !!sc.cool, ...(sc.reach && { reach: sc.reach }), ...(sc.reachL && { reachL: sc.reachL }), ...(sc.handMode && { handMode: sc.handMode }),
+      walk: moving ? 1 : 0, walkPhase: lt * (sc.runTo || sc.running ? 14 : 9) + (sc.phase || 0), squash, browPop, t, cool: !!sc.cool, ...(sc.reach && { reach: sc.reach }), ...(sc.reachL && { reachL: sc.reachL }), ...(sc.handMode && { handMode: sc.handMode }),
     });
     po.fx = sc.fx; po.lt = lt; // timed acts of a seated figure (ganesh.js)
     ctx.save();
     if (sc.y && !inFg) { const cy = sc.clipY ?? -210; ctx.beginPath(); ctx.rect(x - 900, -4000, 1800, 4000 + cy); ctx.clip(); } // seated in the car: nothing below the sill
     if (inFg) { ctx.translate((opts.cam?.cx || 0) * 1.45 + (sc.fgX ?? -330), sc.fgY ?? 560); const k = sc.fgS ?? 1.6; ctx.scale(k, k); }
     const dOpts = { x: inFg ? 0 : x, y: inFg ? 0 : charY(sc, lt), height: CHAR_H * (sc.scale || 1), ink: p0.ink, outline: p0.outline, shadow: !sc.y };
-    const r = p.series.look === 'real' ? drawRealCharacter(ctx, sc.choke ? { ...ch, skin: flush(ch.skin, 0.5 * Math.min(1, sc.choke)) } : ch, po, dOpts) : p.series.look === 'rich' && !inFg ? richChar(ctx, (c2) => drawCharacter(c2, ch, po, dOpts), x, dOpts.y) : drawCharacter(ctx, ch, po, dOpts);
+    const r = p.series.look === 'folk' && !inFg ? folkChar(ctx, (c2) => drawCharacter(c2, ch, po, dOpts), x, dOpts.y, s.key, sc.scale || 1, sc.lit) : p.series.look === 'real' ? drawRealCharacter(ctx, sc.choke ? { ...ch, skin: flush(ch.skin, 0.5 * Math.min(1, sc.choke)) } : ch, po, dOpts) : p.series.look === 'rich' && !inFg ? richChar(ctx, (c2) => drawCharacter(c2, ch, po, dOpts), x, dOpts.y) : drawCharacter(ctx, ch, po, dOpts);
     if (sc.soot && !inFg) { // after a blast: soot smudges on the face, frizzled smoking hair
       const hx2 = x, hy2 = r.headY, hr = r.headR;
       ctx.save(); ctx.fillStyle = 'rgba(40,35,35,0.55)';
@@ -232,6 +233,7 @@ function drawMacro(ctx, p, entry, lt, t, S) {
   const G = { thali: [-330, -60, 700], bucket: [-260, -80, 700], gasknob: null, cloth: null, phone: [-205, 60, 760], battery: [-430, -120, 760], lock: [-300, 20, 620], buckle: [-150, 300, 700], hammer: [-75, 170, 760],
     sack: [-320, -60, 700], paper: [-300, -100, 760], key: [-180, -20, 600], cup: [-240, -60, 700], vent: null }[kind] ?? [-205, 60, 760];
   if (REAL_MACROS[kind]) { REAL_MACROS[kind](ctx, Math.max(0, lt), { cast: (id) => p.characters.find((c) => c.id === id), t, prop: s.prop }); return; }
+  if (PISHACH_MACROS[kind]) { PISHACH_MACROS[kind](ctx, Math.max(0, lt), { cast: (id) => p.characters.find((c) => c.id === id), t, prop: s.prop }); return; }
   if (!G || s.prop.noHand) { drawProp(ctx, kind, { size: kind === 'sign' ? 520 : kind === 'birdeye' ? 400 : s.prop.size || 760, text: s.prop.text, t: ['cornerhit', 'laminated', 'gasknob', 'engine', 'spill', 'oilwater', 'spark', 'regulator', 'liftdisplay', 'doorgap', 'timer5', 'waterplug', 'gapfall', 'shaftroof', 'glass', 'fingermouth', 'heimlich', 'chaispill', 'toothpaste', 'tapwater', 'icerub', 'soilwater', 'seedpalm', 'birdeye'].includes(kind) ? lt : t, ink, lw: 9 }); return; }
   // arm from the bottom: one jointed drawing (forearm + cuff over the wrist), fist closes over the prop
   ctx.lineCap = 'round';
@@ -284,6 +286,9 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
     grow: s.growAnim ? clamp((lt - s.growAnim.from) / s.growAnim.dur, 0, 1) * (s.growAnim.to ?? 1) + (s.growAnim.base || 0) : (s.grow || 0), sprout: s.sproutAnim ? clamp((lt - s.sproutAnim.from) / s.sproutAnim.dur, 0, 1) : (s.sprout || 0), planted: s.planted, seedDown: s.seedDown, petals: s.petals, fireflies: s.fireflies, gada: s.gada,
     calm: s.calmAnim ? ease.inOut(clamp((lt - s.calmAnim.from) / s.calmAnim.dur, 0, 1)) * (s.calmAnim.to ?? 1) + (s.calmAnim.base || 0) : (s.calm || 0), thoughts: s.thoughts, thoughtX: s.thoughtX, thoughtY: s.thoughtY, thoughtS: s.thoughtS, thoughtK: s.thoughts ? ease.out(clamp(lt / 0.8, 0, 1)) : 1, doorLight: s.doorAnim ? clamp((lt - s.doorAnim.from) / s.doorAnim.dur, 0, 1) : (s.doorLight || 0), phoneOff: s.phoneOff };
   if (fireD !== null) po.fire = clamp(fireD / 1.2, 0, 1) + (s.fireLevel || 0);
+  if (s.set) Object.assign(po, s.set); // place options of a project's own places (pishach.js)
+  if (s.setAnim) for (const [key, a] of Object.entries(s.setAnim)) po[key] = lerp(a.from, a.to, ease.inOut(clamp((lt - (a.at || 0)) / (a.dur || 1), 0, 1)));
+  if (fx.bell !== undefined) po.bell = since('bell');
   if (s.carMove) po.carX = (s.carX || 0) + carOffset(s, lt);
   if (s.carMove && po.tumX !== undefined) po.tumX = s.tumX;
   ctx.save();
@@ -386,6 +391,33 @@ function richChar(ctx, draw, x, y) {
     g.addColorStop(0, 'rgba(60,20,30,0.20)'); g.addColorStop(1, 'rgba(60,20,30,0)');
     L.fillStyle = g; L.fillRect(x - r.headR * 2, r.headY, r.headR * 4, r.headR * 2);
   }
+  L.globalCompositeOperation = 'source-over';
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(charLayer, 0, 0); ctx.restore();
+  return r;
+}
+
+// "folk" night look: the figure sits in moonlight (cool, dark) with a warm rim from the fire / diya on the side of s.key.x (world x)
+// s.key = { x, col: 'r,g,b', amt 0-1, night 0-1 }; sc.lit 0-1 brightens one figure (the one holding the diya)
+function folkChar(ctx, draw, x, y, key = {}, sc = 1, lit = 0) {
+  const cw = ctx.canvas.width, chh = ctx.canvas.height;
+  if (!charLayer) charLayer = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(cw, chh) : Object.assign(document.createElement('canvas'), { width: cw, height: chh });
+  if (charLayer.width !== cw || charLayer.height !== chh) { charLayer.width = cw; charLayer.height = chh; }
+  const L = charLayer.getContext('2d');
+  L.setTransform(1, 0, 0, 1, 0, 0); L.globalCompositeOperation = 'source-over'; L.globalAlpha = 1; L.clearRect(0, 0, cw, chh);
+  L.setTransform(ctx.getTransform());
+  const r = draw(L);
+  const hh = CHAR_H * sc, kx = key.x ?? x - 900, side = Math.sign(kx - x) || -1, col = key.col || '255,150,70', amt = (key.amt ?? 0.55) * (1 - lit * 0.3), night = (key.night ?? 0.45) * (1 - lit * 0.6);
+  L.globalCompositeOperation = 'source-atop';
+  L.fillStyle = `rgba(14,20,48,${night * 0.55})`; L.fillRect(x - hh, y - hh * 1.6, hh * 2, hh * 1.7);  // moonlight: the whole figure cooler and darker
+  let g = L.createLinearGradient(x + side * hh * 0.24, 0, x - side * hh * 0.24, 0);   // shade: dark moonlit blue away from the light
+  g.addColorStop(0, 'rgba(12,18,45,0)'); g.addColorStop(0.45, `rgba(12,18,45,${night * 0.5})`); g.addColorStop(1, `rgba(8,12,35,${night})`);
+  L.fillStyle = g; L.fillRect(x - hh, y - hh * 1.5, hh * 2, hh * 1.6);
+  g = L.createLinearGradient(0, y - hh * 0.6, 0, y); g.addColorStop(0, 'rgba(8,10,25,0)'); g.addColorStop(1, `rgba(8,10,25,${0.35 * night + 0.1})`);
+  L.fillStyle = g; L.fillRect(x - hh, y - hh * 0.6, hh * 2, hh * 0.62);
+  L.globalCompositeOperation = 'lighter';                                              // warm rim on the side facing the fire
+  g = L.createLinearGradient(x + side * hh * 0.2, 0, x, 0); g.addColorStop(0, `rgba(${col},${0.45 * amt})`); g.addColorStop(1, `rgba(${col},0)`);
+  L.globalCompositeOperation = 'source-atop'; L.fillStyle = g; L.fillRect(x - hh, y - hh * 1.5, hh * 2, hh * 1.6);
+  if (r && r.headR && lit > 0) { g = L.createRadialGradient(x, r.headY + r.headR * 0.6, 0, x, r.headY, r.headR * 2.2); g.addColorStop(0, `rgba(255,190,110,${0.35 * lit})`); g.addColorStop(1, 'rgba(255,190,110,0)'); L.fillStyle = g; L.fillRect(x - r.headR * 3, r.headY - r.headR * 3, r.headR * 6, r.headR * 6); }
   L.globalCompositeOperation = 'source-over';
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(charLayer, 0, 0); ctx.restore();
   return r;
