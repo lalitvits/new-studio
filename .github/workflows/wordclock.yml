@@ -37,6 +37,7 @@ jobs:
           mkdir -p out
           python render/wordclock.py "$AUDIO" "$MODEL" $LANGUAGE > out/words.json
           python -c "import json; d=json.load(open('out/words.json')); print(' '.join(w['word'] for w in d['words']))" >> "$GITHUB_STEP_SUMMARY"
+          echo "WORDS_JSON_BEGIN"; python -c "import json; print(json.dumps(json.load(open('out/words.json')), ensure_ascii=False))"; echo "WORDS_JSON_END"
       - uses: actions/upload-artifact@v4
         with:
           name: word-clock
