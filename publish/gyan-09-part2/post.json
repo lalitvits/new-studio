@@ -1,0 +1,15 @@
+{
+ "name": "gyan-09-part2",
+ "project": "projects/gyan-09-part2/gyan-09-part2.json",
+ "video": "video.mp4",
+ "cover": "cover.jpg",
+ "coverFrom": "projects/gyan-09-part2/gyan-09-part2_cover_9x16.png",
+ "winners": [
+  "@aryankodare",
+  "@its_egoistic_rv",
+  "@veenabhairwani"
+ ],
+ "account": "gyan.chordas",
+ "sizeMB": 42.7,
+ "problems": []
+}
