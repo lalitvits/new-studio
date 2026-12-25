@@ -1,0 +1,1395 @@
+{
+ "id": "p_gyan09p2",
+ "name": "Gyan #9 Part 2 · Mirgi Ka Daura: Sahi Jawaab",
+ "created": "2026-12-25T00:00:00Z",
+ "series": {
+  "name": "Gyan ChorDas",
+  "outline": 5,
+  "ink": "#1f1a2e",
+  "font": "Baloo 2, Arial Rounded MT Bold, Arial Black, sans-serif",
+  "palette": [
+   "#1b1f5e",
+   "#3d4250",
+   "#e63946",
+   "#ffd23f",
+   "#34608c",
+   "#8d99ae",
+   "#2e8b57",
+   "#e5679a",
+   "#7ee08a",
+   "#f8f4e8"
+  ],
+  "captionColors": {
+   "NARRATOR": "#ffffff",
+   "PAPA": "#7ec8ff",
+   "MUMMY": "#ffa6c9",
+   "DIDI": "#ffe08a",
+   "CHHOTU": "#7ee08a",
+   "PRIYA": "#7fe6dc",
+   "ROHAN": "#ffd08a"
+  },
+  "shake": 0.2,
+  "look": "real",
+  "world3d": "projects/gyan-09-part2/scene.js"
+ },
+ "ideas": [
+  {
+   "title": "Seizure first aid: the answer",
+   "feeling": "panic then relief",
+   "structure": "wrong 1, wrong 3, right 2, warning",
+   "pain": "everyone has seen the shoe-to-the-nose remedy",
+   "sendTo": "friends group",
+   "hero": "Priya",
+   "twist": "doing less (no spoon, no holding) is the right help",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "script": {
+  "title": "Gyan #9 Part 2 · Mirgi Ka Daura: Sahi Jawaab",
+  "limit": 45,
+  "wps": 3.0,
+  "frame0": "3D drawing room: Rohan shaking on the rug, Chacha with the spoon, Bunty with the glass, Priya kneeling, Tum hands on head",
+  "feeling": "panic then relief",
+  "hookText": "SAHI JAWAAB KYA HAI?",
+  "ending": "All relieved, SHOUTOUT card, follow + send, end card, loop to frame 0.",
+  "drift": "Script approved by the creator. Timing the seizure, staying until awake and when to call 112 added to the Part 1 answer.",
+  "lines": [
+   {
+    "speaker": "NARRATOR",
+    "text": "Rohan ko mirgi ka daura pada hai! Dekho, kiski salah sahi thi!",
+    "voiceText": "रोहन को मिर्गी का दौरा पड़ा है! देखो, किसकी सलाह सही थी!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Number 1, chammach aur joota? Galat! Chammach se daant toot sakte hain, joota bekaar hai!",
+    "voiceText": "नंबर एक, चम्मच और जूता? गलत! चम्मच से दाँत टूट सकते हैं, जूता बेकार है!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Number 3, haath-pair pakadna? Galat! Isse haddi toot sakti hai, aur paani saans mein ja sakta hai!",
+    "voiceText": "नंबर तीन, हाथ-पैर पकड़ना? गलत! इससे हड्डी टूट सकती है, और पानी साँस में जा सकता है!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "PRIYA",
+    "text": "Sahi jawaab, number 2! Nokeeli cheezein hatao, sar ke neeche kuch naram rakho, aur karwat par lita do!",
+    "voiceText": "सही जवाब, नंबर दो! नुकीली चीज़ें हटाओ, सर के नीचे कुछ नरम रखो, और करवट पर लिटा दो!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "PRIYA",
+    "text": "Muh mein kuch mat daalo! Ghadi mein time dekho, aur hosh aane tak saath raho!",
+    "voiceText": "मुँह में कुछ मत डालो! घड़ी में टाइम देखो, और होश आने तक साथ रहो!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "ROHAN",
+    "text": "Main... theek hoon. Shukriya, Priya!",
+    "voiceText": "मैं... ठीक हूँ। शुक्रिया, प्रिया!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Daura paanch minute se lamba ho, dobara aaye, ya pehli baar ho, toh 112 par call karo!",
+    "voiceText": "दौरा पाँच मिनट से लंबा हो, दोबारा आए, या पहली बार हो, तो एक सौ बारह पर कॉल करो!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Agli paheli ke liye follow karo! Aur ye video apne doston ko bhejo!",
+    "voiceText": "अगली पहेली के लिए फ़ॉलो करो! और ये वीडियो अपने दोस्तों को भेजो!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ],
+  "versions": []
+ },
+ "score": {
+  "hook": {
+   "v": 0,
+   "r": ""
+  },
+  "open": {
+   "v": 0,
+   "r": ""
+  },
+  "escalation": {
+   "v": 0,
+   "r": ""
+  },
+  "specific": {
+   "v": 0,
+   "r": ""
+  },
+  "twist": {
+   "v": 0,
+   "r": ""
+  },
+  "reaction": {
+   "v": 0,
+   "r": ""
+  },
+  "ending": {
+   "v": 0,
+   "r": ""
+  },
+  "length": {
+   "v": 0,
+   "r": ""
+  }
+ },
+ "characters": [
+  {
+   "id": "c_tum",
+   "name": "Tum",
+   "brief": "you, at the stove with the jhara; hook: grey kurta",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d9a07a",
+   "hairColor": "#1c140f",
+   "shirt": "#8d99ae",
+   "pants": "#495057",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_rohan",
+   "name": "Rohan",
+   "brief": "22, your best friend, mid-joke when it happens; hook: thick curls, bright orange shirt",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "curly",
+   "eyes": "round",
+   "skin": "#cf946c",
+   "hairColor": "#2a1a12",
+   "shirt": "#e8793a",
+   "pants": "#4a5b7a",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_chacha",
+   "name": "Chacha",
+   "brief": "48, loud, sure of every old remedy; hook: black moustache, maroon kurta, cream pyjama",
+   "age": "adult",
+   "body": "stocky",
+   "height": 1,
+   "head": "square",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#b97f58",
+   "hairColor": "#1c140f",
+   "shirt": "#8a2f3c",
+   "pants": "#d9cdb4",
+   "accent": "#ffd23f",
+   "accessory": "mustache",
+   "captionColor": "#ff9c8a",
+   "direction": "loud, bossy, panicky",
+   "locked": true
+  },
+  {
+   "id": "c_priya",
+   "name": "Priya",
+   "brief": "21, nursing student, stays calm; hook: long open hair, teal kurti",
+   "age": "adult",
+   "body": "slim",
+   "height": 0.97,
+   "head": "oval",
+   "hair": "long",
+   "eyes": "round",
+   "skin": "#dba47c",
+   "hairColor": "#1c140f",
+   "shirt": "#1f9a94",
+   "pants": "#f0e6d2",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#7fe6dc",
+   "direction": "firm, quick, clear",
+   "locked": true
+  },
+  {
+   "id": "c_bunty",
+   "name": "Bunty",
+   "brief": "13, strong opinions, no training; hook: blue cap, yellow-green tee",
+   "age": "child",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "cap",
+   "eyes": "round",
+   "skin": "#c98d68",
+   "hairColor": "#1c140f",
+   "shirt": "#a9b83a",
+   "pants": "#5a4a6a",
+   "accent": "#2f6fd0",
+   "accessory": "none",
+   "captionColor": "#d9e86a",
+   "direction": "fast, shouting",
+   "locked": true
+  }
+ ],
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.27,
+    "end": 0.588
+   },
+   {
+    "t": 0.604,
+    "end": 0.786
+   },
+   {
+    "t": 0.795,
+    "end": 1.113
+   },
+   {
+    "t": 1.129,
+    "end": 1.311
+   },
+   {
+    "t": 1.321,
+    "end": 1.638
+   },
+   {
+    "t": 1.655,
+    "end": 1.927
+   },
+   {
+    "t": 1.941,
+    "end": 2.168
+   },
+   {
+    "t": 2.41,
+    "end": 2.97
+   },
+   {
+    "t": 3.14,
+    "end": 3.512
+   },
+   {
+    "t": 3.532,
+    "end": 3.904
+   },
+   {
+    "t": 3.924,
+    "end": 4.243
+   },
+   {
+    "t": 4.26,
+    "end": 4.526
+   },
+   {
+    "t": 4.765,
+    "end": 5.183
+   },
+   {
+    "t": 5.205,
+    "end": 5.361
+   },
+   {
+    "t": 5.369,
+    "end": 5.891
+   },
+   {
+    "t": 5.918,
+    "end": 6.179
+   },
+   {
+    "t": 6.193,
+    "end": 6.557
+   },
+   {
+    "t": 6.577,
+    "end": 6.942
+   },
+   {
+    "t": 6.961,
+    "end": 7.482
+   },
+   {
+    "t": 7.51,
+    "end": 7.718
+   },
+   {
+    "t": 7.729,
+    "end": 8.094
+   },
+   {
+    "t": 8.114,
+    "end": 8.426
+   },
+   {
+    "t": 8.443,
+    "end": 8.808
+   },
+   {
+    "t": 8.827,
+    "end": 9.14
+   },
+   {
+    "t": 9.156,
+    "end": 9.521
+   },
+   {
+    "t": 9.541,
+    "end": 9.958
+   },
+   {
+    "t": 9.98,
+    "end": 10.24
+   },
+   {
+    "t": 10.474,
+    "end": 10.916
+   },
+   {
+    "t": 10.939,
+    "end": 11.105
+   },
+   {
+    "t": 11.114,
+    "end": 11.722
+   },
+   {
+    "t": 11.754,
+    "end": 12.251
+   },
+   {
+    "t": 12.277,
+    "end": 12.664
+   },
+   {
+    "t": 12.684,
+    "end": 13.016
+   },
+   {
+    "t": 13.033,
+    "end": 13.42
+   },
+   {
+    "t": 13.44,
+    "end": 13.772
+   },
+   {
+    "t": 13.789,
+    "end": 14.176
+   },
+   {
+    "t": 14.196,
+    "end": 14.473
+   },
+   {
+    "t": 14.487,
+    "end": 14.763
+   },
+   {
+    "t": 14.778,
+    "end": 15.165
+   },
+   {
+    "t": 15.185,
+    "end": 15.572
+   },
+   {
+    "t": 15.592,
+    "end": 15.924
+   },
+   {
+    "t": 15.941,
+    "end": 16.162
+   },
+   {
+    "t": 16.174,
+    "end": 16.561
+   },
+   {
+    "t": 16.581,
+    "end": 16.857
+   },
+   {
+    "t": 17.112,
+    "end": 17.425
+   },
+   {
+    "t": 17.442,
+    "end": 17.86
+   },
+   {
+    "t": 18.152,
+    "end": 18.629
+   },
+   {
+    "t": 18.654,
+    "end": 18.832
+   },
+   {
+    "t": 19.132,
+    "end": 19.52
+   },
+   {
+    "t": 19.54,
+    "end": 19.971
+   },
+   {
+    "t": 19.994,
+    "end": 20.296
+   },
+   {
+    "t": 20.512,
+    "end": 20.713
+   },
+   {
+    "t": 20.724,
+    "end": 20.885
+   },
+   {
+    "t": 20.894,
+    "end": 21.216
+   },
+   {
+    "t": 21.233,
+    "end": 21.475
+   },
+   {
+    "t": 21.488,
+    "end": 21.77
+   },
+   {
+    "t": 21.785,
+    "end": 22.067
+   },
+   {
+    "t": 22.202,
+    "end": 22.407
+   },
+   {
+    "t": 22.418,
+    "end": 22.746
+   },
+   {
+    "t": 22.764,
+    "end": 22.969
+   },
+   {
+    "t": 22.98,
+    "end": 23.226
+   },
+   {
+    "t": 23.239,
+    "end": 23.403
+   },
+   {
+    "t": 23.661,
+    "end": 23.742
+   },
+   {
+    "t": 23.746,
+    "end": 23.842
+   },
+   {
+    "t": 23.847,
+    "end": 23.944
+   },
+   {
+    "t": 23.949,
+    "end": 24.029
+   },
+   {
+    "t": 24.033,
+    "end": 24.145
+   },
+   {
+    "t": 24.311,
+    "end": 24.488
+   },
+   {
+    "t": 24.497,
+    "end": 24.648
+   },
+   {
+    "t": 24.656,
+    "end": 24.808
+   },
+   {
+    "t": 24.816,
+    "end": 24.992
+   },
+   {
+    "t": 25.311,
+    "end": 25.702
+   },
+   {
+    "t": 25.723,
+    "end": 26.192
+   },
+   {
+    "t": 26.216,
+    "end": 26.686
+   },
+   {
+    "t": 26.71,
+    "end": 27.101
+   },
+   {
+    "t": 27.122,
+    "end": 27.669
+   },
+   {
+    "t": 27.698,
+    "end": 28.167
+   },
+   {
+    "t": 28.438,
+    "end": 28.742
+   },
+   {
+    "t": 29.128,
+    "end": 29.144
+   },
+   {
+    "t": 29.144,
+    "end": 29.157
+   },
+   {
+    "t": 29.468,
+    "end": 30.086
+   },
+   {
+    "t": 30.498,
+    "end": 31.6
+   },
+   {
+    "t": 31.883,
+    "end": 32.278
+   },
+   {
+    "t": 32.299,
+    "end": 32.75
+   },
+   {
+    "t": 32.774,
+    "end": 33.226
+   },
+   {
+    "t": 33.25,
+    "end": 33.475
+   },
+   {
+    "t": 33.487,
+    "end": 33.883
+   },
+   {
+    "t": 33.903,
+    "end": 34.129
+   },
+   {
+    "t": 34.141,
+    "end": 34.593
+   },
+   {
+    "t": 34.617,
+    "end": 34.955
+   },
+   {
+    "t": 34.973,
+    "end": 35.199
+   },
+   {
+    "t": 35.211,
+    "end": 35.606
+   },
+   {
+    "t": 35.627,
+    "end": 35.966
+   },
+   {
+    "t": 35.983,
+    "end": 36.209
+   },
+   {
+    "t": 36.221,
+    "end": 36.503
+   },
+   {
+    "t": 36.518,
+    "end": 36.801
+   },
+   {
+    "t": 36.815,
+    "end": 37.098
+   },
+   {
+    "t": 37.113,
+    "end": 37.451
+   },
+   {
+    "t": 37.469,
+    "end": 37.808
+   },
+   {
+    "t": 38.066,
+    "end": 38.22
+   },
+   {
+    "t": 38.228,
+    "end": 38.434
+   },
+   {
+    "t": 38.445,
+    "end": 38.548
+   },
+   {
+    "t": 38.554,
+    "end": 38.708
+   },
+   {
+    "t": 38.716,
+    "end": 38.922
+   },
+   {
+    "t": 38.933,
+    "end": 39.088
+   },
+   {
+    "t": 39.306,
+    "end": 39.643
+   },
+   {
+    "t": 39.661,
+    "end": 39.93
+   },
+   {
+    "t": 39.945,
+    "end": 40.417
+   },
+   {
+    "t": 40.441,
+    "end": 40.846
+   },
+   {
+    "t": 40.867,
+    "end": 41.407
+   },
+   {
+    "t": 41.435,
+    "end": 41.705
+   },
+   {
+    "t": 41.719,
+    "end": 42.191
+   }
+  ],
+  "heard": [
+   {
+    "w": "Rohan",
+    "start": 0.27,
+    "end": 0.588
+   },
+   {
+    "w": "ko",
+    "start": 0.604,
+    "end": 0.786
+   },
+   {
+    "w": "mirgi",
+    "start": 0.795,
+    "end": 1.113
+   },
+   {
+    "w": "ka",
+    "start": 1.129,
+    "end": 1.311
+   },
+   {
+    "w": "daura",
+    "start": 1.321,
+    "end": 1.638
+   },
+   {
+    "w": "pada",
+    "start": 1.655,
+    "end": 1.927
+   },
+   {
+    "w": "hai",
+    "start": 1.941,
+    "end": 2.168
+   },
+   {
+    "w": "Dekho",
+    "start": 2.41,
+    "end": 2.97
+   },
+   {
+    "w": "kiski",
+    "start": 3.14,
+    "end": 3.512
+   },
+   {
+    "w": "salah",
+    "start": 3.532,
+    "end": 3.904
+   },
+   {
+    "w": "sahi",
+    "start": 3.924,
+    "end": 4.243
+   },
+   {
+    "w": "thi",
+    "start": 4.26,
+    "end": 4.526
+   },
+   {
+    "w": "Number",
+    "start": 4.765,
+    "end": 5.183
+   },
+   {
+    "w": "1",
+    "start": 5.205,
+    "end": 5.361
+   },
+   {
+    "w": "chammach",
+    "start": 5.369,
+    "end": 5.891
+   },
+   {
+    "w": "aur",
+    "start": 5.918,
+    "end": 6.179
+   },
+   {
+    "w": "joota",
+    "start": 6.193,
+    "end": 6.557
+   },
+   {
+    "w": "Galat",
+    "start": 6.577,
+    "end": 6.942
+   },
+   {
+    "w": "Chammach",
+    "start": 6.961,
+    "end": 7.482
+   },
+   {
+    "w": "se",
+    "start": 7.51,
+    "end": 7.718
+   },
+   {
+    "w": "daant",
+    "start": 7.729,
+    "end": 8.094
+   },
+   {
+    "w": "toot",
+    "start": 8.114,
+    "end": 8.426
+   },
+   {
+    "w": "sakte",
+    "start": 8.443,
+    "end": 8.808
+   },
+   {
+    "w": "hain",
+    "start": 8.827,
+    "end": 9.14
+   },
+   {
+    "w": "joota",
+    "start": 9.156,
+    "end": 9.521
+   },
+   {
+    "w": "bekaar",
+    "start": 9.541,
+    "end": 9.958
+   },
+   {
+    "w": "hai",
+    "start": 9.98,
+    "end": 10.24
+   },
+   {
+    "w": "Number",
+    "start": 10.474,
+    "end": 10.916
+   },
+   {
+    "w": "3",
+    "start": 10.939,
+    "end": 11.105
+   },
+   {
+    "w": "haath-pair",
+    "start": 11.114,
+    "end": 11.722
+   },
+   {
+    "w": "pakadna",
+    "start": 11.754,
+    "end": 12.251
+   },
+   {
+    "w": "Galat",
+    "start": 12.277,
+    "end": 12.664
+   },
+   {
+    "w": "Isse",
+    "start": 12.684,
+    "end": 13.016
+   },
+   {
+    "w": "haddi",
+    "start": 13.033,
+    "end": 13.42
+   },
+   {
+    "w": "toot",
+    "start": 13.44,
+    "end": 13.772
+   },
+   {
+    "w": "sakti",
+    "start": 13.789,
+    "end": 14.176
+   },
+   {
+    "w": "hai",
+    "start": 14.196,
+    "end": 14.473
+   },
+   {
+    "w": "aur",
+    "start": 14.487,
+    "end": 14.763
+   },
+   {
+    "w": "paani",
+    "start": 14.778,
+    "end": 15.165
+   },
+   {
+    "w": "saans",
+    "start": 15.185,
+    "end": 15.572
+   },
+   {
+    "w": "mein",
+    "start": 15.592,
+    "end": 15.924
+   },
+   {
+    "w": "ja",
+    "start": 15.941,
+    "end": 16.162
+   },
+   {
+    "w": "sakta",
+    "start": 16.174,
+    "end": 16.561
+   },
+   {
+    "w": "hai",
+    "start": 16.581,
+    "end": 16.857
+   },
+   {
+    "w": "Sahi",
+    "start": 17.112,
+    "end": 17.425
+   },
+   {
+    "w": "jawaab",
+    "start": 17.442,
+    "end": 17.86
+   },
+   {
+    "w": "number",
+    "start": 18.152,
+    "end": 18.629
+   },
+   {
+    "w": "2",
+    "start": 18.654,
+    "end": 18.832
+   },
+   {
+    "w": "Nokeeli",
+    "start": 19.132,
+    "end": 19.52
+   },
+   {
+    "w": "cheezein",
+    "start": 19.54,
+    "end": 19.971
+   },
+   {
+    "w": "hatao",
+    "start": 19.994,
+    "end": 20.296
+   },
+   {
+    "w": "sar",
+    "start": 20.512,
+    "end": 20.713
+   },
+   {
+    "w": "ke",
+    "start": 20.724,
+    "end": 20.885
+   },
+   {
+    "w": "neeche",
+    "start": 20.894,
+    "end": 21.216
+   },
+   {
+    "w": "kuch",
+    "start": 21.233,
+    "end": 21.475
+   },
+   {
+    "w": "naram",
+    "start": 21.488,
+    "end": 21.77
+   },
+   {
+    "w": "rakho",
+    "start": 21.785,
+    "end": 22.067
+   },
+   {
+    "w": "aur",
+    "start": 22.202,
+    "end": 22.407
+   },
+   {
+    "w": "karwat",
+    "start": 22.418,
+    "end": 22.746
+   },
+   {
+    "w": "par",
+    "start": 22.764,
+    "end": 22.969
+   },
+   {
+    "w": "lita",
+    "start": 22.98,
+    "end": 23.226
+   },
+   {
+    "w": "do",
+    "start": 23.239,
+    "end": 23.403
+   },
+   {
+    "w": "Muh",
+    "start": 23.661,
+    "end": 23.742
+   },
+   {
+    "w": "mein",
+    "start": 23.746,
+    "end": 23.842
+   },
+   {
+    "w": "kuch",
+    "start": 23.847,
+    "end": 23.944
+   },
+   {
+    "w": "mat",
+    "start": 23.949,
+    "end": 24.029
+   },
+   {
+    "w": "daalo",
+    "start": 24.033,
+    "end": 24.145
+   },
+   {
+    "w": "Ghadi",
+    "start": 24.311,
+    "end": 24.488
+   },
+   {
+    "w": "mein",
+    "start": 24.497,
+    "end": 24.648
+   },
+   {
+    "w": "time",
+    "start": 24.656,
+    "end": 24.808
+   },
+   {
+    "w": "dekho",
+    "start": 24.816,
+    "end": 24.992
+   },
+   {
+    "w": "aur",
+    "start": 25.311,
+    "end": 25.702
+   },
+   {
+    "w": "hosh",
+    "start": 25.723,
+    "end": 26.192
+   },
+   {
+    "w": "aane",
+    "start": 26.216,
+    "end": 26.686
+   },
+   {
+    "w": "tak",
+    "start": 26.71,
+    "end": 27.101
+   },
+   {
+    "w": "saath",
+    "start": 27.122,
+    "end": 27.669
+   },
+   {
+    "w": "raho",
+    "start": 27.698,
+    "end": 28.167
+   },
+   {
+    "w": "Main",
+    "start": 28.438,
+    "end": 28.742
+   },
+   {
+    "w": "theek",
+    "start": 29.128,
+    "end": 29.144
+   },
+   {
+    "w": "hoon",
+    "start": 29.144,
+    "end": 29.157
+   },
+   {
+    "w": "Shukriya",
+    "start": 29.468,
+    "end": 30.086
+   },
+   {
+    "w": "Priya",
+    "start": 30.498,
+    "end": 31.6
+   },
+   {
+    "w": "Daura",
+    "start": 31.883,
+    "end": 32.278
+   },
+   {
+    "w": "paanch",
+    "start": 32.299,
+    "end": 32.75
+   },
+   {
+    "w": "minute",
+    "start": 32.774,
+    "end": 33.226
+   },
+   {
+    "w": "se",
+    "start": 33.25,
+    "end": 33.475
+   },
+   {
+    "w": "lamba",
+    "start": 33.487,
+    "end": 33.883
+   },
+   {
+    "w": "ho",
+    "start": 33.903,
+    "end": 34.129
+   },
+   {
+    "w": "dobara",
+    "start": 34.141,
+    "end": 34.593
+   },
+   {
+    "w": "aaye",
+    "start": 34.617,
+    "end": 34.955
+   },
+   {
+    "w": "ya",
+    "start": 34.973,
+    "end": 35.199
+   },
+   {
+    "w": "pehli",
+    "start": 35.211,
+    "end": 35.606
+   },
+   {
+    "w": "baar",
+    "start": 35.627,
+    "end": 35.966
+   },
+   {
+    "w": "ho",
+    "start": 35.983,
+    "end": 36.209
+   },
+   {
+    "w": "toh",
+    "start": 36.221,
+    "end": 36.503
+   },
+   {
+    "w": "112",
+    "start": 36.518,
+    "end": 36.801
+   },
+   {
+    "w": "par",
+    "start": 36.815,
+    "end": 37.098
+   },
+   {
+    "w": "call",
+    "start": 37.113,
+    "end": 37.451
+   },
+   {
+    "w": "karo",
+    "start": 37.469,
+    "end": 37.808
+   },
+   {
+    "w": "Agli",
+    "start": 38.066,
+    "end": 38.22
+   },
+   {
+    "w": "paheli",
+    "start": 38.228,
+    "end": 38.434
+   },
+   {
+    "w": "ke",
+    "start": 38.445,
+    "end": 38.548
+   },
+   {
+    "w": "liye",
+    "start": 38.554,
+    "end": 38.708
+   },
+   {
+    "w": "follow",
+    "start": 38.716,
+    "end": 38.922
+   },
+   {
+    "w": "karo",
+    "start": 38.933,
+    "end": 39.088
+   },
+   {
+    "w": "Aur",
+    "start": 39.306,
+    "end": 39.643
+   },
+   {
+    "w": "ye",
+    "start": 39.661,
+    "end": 39.93
+   },
+   {
+    "w": "video",
+    "start": 39.945,
+    "end": 40.417
+   },
+   {
+    "w": "apne",
+    "start": 40.441,
+    "end": 40.846
+   },
+   {
+    "w": "doston",
+    "start": 40.867,
+    "end": 41.407
+   },
+   {
+    "w": "ko",
+    "start": 41.435,
+    "end": 41.705
+   },
+   {
+    "w": "bhejo",
+    "start": 41.719,
+    "end": 42.191
+   }
+  ],
+  "audioName": "gyan-09-part2.wav",
+  "offset": 0,
+  "geminiVoices": {
+   "NARRATOR": [
+    "Puck",
+    ""
+   ],
+   "PRIYA": [
+    "Kore",
+    ""
+   ],
+   "ROHAN": [
+    "Puck",
+    ""
+   ]
+  },
+  "placeholderVoices": {
+   "NARRATOR": [
+    "hi+m3",
+    178,
+    45
+   ],
+   "PRIYA": [
+    "hi+f4",
+    185,
+    60
+   ],
+   "ROHAN": [
+    "hi+m1",
+    160,
+    40
+   ]
+  },
+  "batch": {
+   "speakers": {
+    "A": {
+     "name": "Aman",
+     "voice": "Puck"
+    },
+    "B": {
+     "name": "Riya",
+     "voice": "Kore"
+    }
+   },
+   "cast": {
+    "NARRATOR": {
+     "speaker": "A",
+     "pitch": 0,
+     "tempo": 0.88
+    },
+    "PRIYA": {
+     "speaker": "B",
+     "pitch": 0.5,
+     "tempo": 0.88
+    },
+    "ROHAN": {
+     "speaker": "A",
+     "pitch": 2,
+     "tempo": 0.9
+    }
+   },
+   "style": "Aman tells the answer like an urgent, confident quiz host; his line that starts with Main is a young man waking up, weak and tired, then thankful. Riya is a calm, firm, quick nursing student giving first-aid orders.",
+   "cuts": [
+    [
+     0.02,
+     3.75
+    ],
+    [
+     4.26,
+     9.1
+    ],
+    [
+     9.57,
+     15.16
+    ],
+    [
+     15.67,
+     21.19
+    ],
+    [
+     21.6,
+     25.56
+    ],
+    [
+     26.15,
+     29.42
+    ],
+    [
+     30.1,
+     35.27
+    ],
+    [
+     35.81,
+     39.46
+    ]
+   ]
+  },
+  "engine": "gemini-batch:1-request"
+ },
+ "shots": [],
+ "sounds": [],
+ "winners": [
+  "@aryankodare",
+  "@its_egoistic_rv",
+  "@veenabhairwani"
+ ],
+ "post": {
+  "title": "Mirgi ka daura pade toh kya karein? Sahi jawaab",
+  "caption": "Mirgi ka daura pade toh kya karein? Sahi jawaab: 2 ✅\n\n✅ 2. Nokeeli cheezein hatao, sar ke neeche kuch naram rakho, karwat par litao. Muh mein kuch mat daalo, time dekho, aur hosh aane tak saath raho.\n❌ 1. Chammach ya joota: chammach se daant toot sakte hain, joota ya pyaaz sunghane se kuch nahi hota.\n❌ 3. Haath-pair pakadna: haddi ya maaspeshi mein chot lag sakti hai; chehre par paani saans mein ja sakta hai.\n\n⚠️ Daura 5 minute se lamba ho, dobara aaye, ya pehli baar ho, toh 112 par call karo.",
+  "description": "Part 2: sahi jawaab number 2. #gyan #firstaid #mirgi",
+  "hashtags": "#mirgi #epilepsy #firstaid #gyan #hindireels",
+  "ask": "Ye video apne doston ko bhejo!",
+  "pinned": "Kal nayi paheli aayegi! Follow karo 👇 Kya tumne kabhi kisi ko daura padte dekha hai?",
+  "coverTime": 0
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ }
+}

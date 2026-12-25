@@ -160,7 +160,7 @@ def main(project_path, out_dir):
     full = gv.trim(full)
     lines = p["script"]["lines"]
     weights = [len(re.sub(r"\W", "", l.get("voiceText") or l["text"])) for l in lines]
-    cuts = split_lines(full, weights)
+    cuts = [tuple(c) for c in batch["cuts"]] if batch.get("cuts") else split_lines(full, weights)  # cuts: hand-checked [start, end] per line, when the automatic split is wrong
 
     out, clock, heard, t = [np.zeros(int(SR * 0.25), np.float32)], [], [], 0.25
     report = []
