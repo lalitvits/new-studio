@@ -81,7 +81,7 @@ export async function build(p) {
     [c.dekho - 0.25, [-0.58, 1.1, 1.6], [-0.62, 0.28, 0.55], 840, 48, -0.02],          // push in
     [c.dekho + 0.55, ...wide(0.15, 2.35, 4.25), 0],                                    // "Dekho": up to the wide, everyone
     [c.l2 - 0.15, ...wide(-0.05, 2.2, 4.0), 0],
-    [c.l2 + 0.3, [-0.1, 1.0, 1.85], [-0.45, 0.55, 0.45], 900, 54, -0.04],               // "Number 1": Chacha with the spoon
+    [c.l2 + 0.3, [0.15, 1.45, 2.6], [-0.4, 0.62, 0.45], 820, 58, -0.04],               // "Number 1": Chacha with the spoon
     [c.chammach + 0.1, [-0.5, 1.05, 1.55], HEAD, 820, 46, 0.05],                       // macro: spoon at the mouth
     [c.galat1 + 0.3, [-0.56, 1.0, 1.45], HEAD, 820, 45, 0.02],
     [c.joota - 0.1, [-0.2, 1.15, 2.2], [0.0, 0.45, 0.55], 900, 54, 0],                 // "joota bekaar": follow the shoe thrown right
@@ -99,14 +99,14 @@ export async function build(p) {
     [c.karwat - 0.1, [-0.5, 0.9, 2.05], [-0.62, 0.28, 0.78], 850, 50, 0.03],
     [c.karwat + 0.35, [-0.25, 1.35, 3.95], [-0.35, 0.4, 0.6], 1000, 60, 0],             // wide front: turned on his side
     [c.l5 - 0.15, [-0.2, 1.25, 3.5], [-0.4, 0.4, 0.6], 1000, 58, 0],
-    [c.l5 + 0.25, [-0.15, 1.15, 2.4], [-0.62, 0.75, 0.45], 900, 54, 0.04],              // Priya stops the spoon
-    [c.ghadi - 0.1, [-0.2, 1.1, 2.25], [-0.65, 0.72, 0.45], 900, 52, 0.02],
+    [c.l5 + 0.25, [-0.1, 1.4, 2.45], [-0.7, 0.62, 0.5], 820, 62, 0.04],              // Priya stops the spoon
+    [c.ghadi - 0.1, [-0.15, 1.35, 2.3], [-0.7, 0.62, 0.5], 820, 60, 0.02],
     [c.ghadi + 0.25, [-1.0, 1.0, 1.95], [-0.95, 0.55, 0.6], 960, 50, -0.03],            // the watch counts
     [c.hosh - 0.1, [-1.05, 1.0, 1.85], [-0.95, 0.55, 0.6], 960, 48, -0.01],
     [c.hosh + 0.3, [-1.55, 0.85, 2.0], [-0.85, 0.42, 0.6], 940, 54, 0.03],              // Priya kneels by him
     [c.l6 - 0.3, [-1.45, 0.8, 1.85], [-0.8, 0.4, 0.6], 940, 52, 0.01],
-    [c.l6, [-1.15, 0.38, 1.3], HEAD, 820, 46, -0.03],                                  // floor level: Rohan wakes up
-    [c.l7 - 0.3, [-1.05, 0.36, 1.2], HEAD, 820, 44, 0],
+    [c.l6, [-1.4, 0.55, 1.65], [-0.62, 0.3, 0.6], 740, 50, -0.03],                                  // floor level: Rohan wakes up
+    [c.l7 - 0.3, [-1.3, 0.5, 1.5], [-0.62, 0.3, 0.6], 740, 48, 0],
     [c.l7 + wp, [-0.3, 1.45, 0.95], faceT, 860, 54, -0.04],                            // whip to Tum with the phone
     [c.call - 0.4, [-0.38, 1.5, 0.62], faceT, 860, 52, 0.02],
     [c.call + 0.2, [-0.4, 1.5, 0.55], faceT, 860, 50, 0],
@@ -127,7 +127,7 @@ export async function build(p) {
     // a card slides in from the top right at a, out again at b
     const at = (m, a, b, to, dx, dy, roll = 0, wob = 0) => { m.visible = inn(t, a, b + 0.3); if (!m.visible) return; const k = 1 - ramp(t, a, 0.28) + ramp(t, b, 0.3); m.position.set(...to).addScaledVector(R, dx + k * 0.5 + Math.sin(t * 9) * wob).addScaledVector(U, dy + k * 0.5 + Math.sin(t * 7 + 1) * wob).addScaledVector(Z, 0.18); m.userData.roll = roll; };
     at(spoon, -1, c.dekho + 0.05, mouth, 0.205, 0.085, 0, 0.012); at(spoon2, c.chammach - 0.25, c.galat1 + 0.1, mouth, 0.205, 0.085, 0, 0.012);
-    at(spoon5, c.l5 - 0.25, c.l5 + 0.75, mouth, 0.205, 0.085 + ramp(t, c.l5 + 0.35, 0.3) * 0.05, 0, 0.012); // tried again, stopped by Priya
+    at(spoon5, c.l5 - 0.25, c.l5 + 0.75, [-0.6, 0.33, 0.66], 0.24, 0.12 + ramp(t, c.l5 + 0.35, 0.3) * 0.06, 0, 0.012); // tried again, stopped by Priya
     at(shoe, c.chammach + 0.35, c.joota - 0.05, nose, 0.27, 0.07, 0, 0.012);
     at(tumbler, c.paani - 0.35, c.l4 - 0.1, mouth, 0.2, 0.2, 0, 0.008);
     // the thrown shoe: flies right, spins and lands on the rug
@@ -139,7 +139,7 @@ export async function build(p) {
     front(phone, c.call - 0.55, c.l8 - 0.1, 0.05, -0.02);
     room.key.intensity = 26 + (t < c.l4 ? Math.sin(t * 9) * 2 : 0);
   };
-  const spoon5 = armCard(chacha.shirt, chacha.skin, (g, h) => { g.save(); g.translate(h.x, h.y); g.rotate(-Math.PI * 0.27); g.fillStyle = '#d5dce6'; g.beginPath(); g.roundRect(-300, -15, 330, 30, 14); g.fill(); stroke(g); g.beginPath(); g.ellipse(-350, 0, 92, 56, 0, 0, 7); g.fillStyle = '#e9eef5'; g.fill(); stroke(g); g.restore(); }, 0.62);
+  const spoon5 = armCard(chacha.shirt, chacha.skin, (g, h) => { g.save(); g.translate(h.x, h.y); g.rotate(-Math.PI * 0.27); g.fillStyle = '#d5dce6'; g.beginPath(); g.roundRect(-300, -15, 330, 30, 14); g.fill(); stroke(g); g.beginPath(); g.ellipse(-350, 0, 92, 56, 0, 0, 7); g.fillStyle = '#e9eef5'; g.fill(); stroke(g); g.beginPath(); g.ellipse(-352, 4, 62, 34, 0, 0, 7); g.fillStyle = '#b3bdcc'; g.fill(); g.restore(); }, 0.62);
   const shotCanvas = document.createElement('canvas'); shotCanvas.width = W; shotCanvas.height = H; const g2 = shotCanvas.getContext('2d'); let last = null;
   w.r.shadowMap.autoUpdate = false;
   return (ctx, t, opts, timeline) => {
