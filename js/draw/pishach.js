@@ -193,7 +193,10 @@ function eyeMacro(ctx, lt, o) { // one huge human eye, the diya flame close, cou
   const ix = 10 + Math.sin(lt * 0.7) * 6, iy = -20;
   const ig = ctx.createRadialGradient(ix, iy, 20, ix, iy, 150); ig.addColorStop(0, '#2a1408'); ig.addColorStop(0.3, '#6a3a18'); ig.addColorStop(0.8, '#4a2410'); ig.addColorStop(1, '#140804'); ctx.fillStyle = ig; ctx.beginPath(); ctx.arc(ix, iy, 150, 0, 7); ctx.fill();
   ctx.strokeStyle = 'rgba(160,100,50,0.4)'; ctx.lineWidth = 2; for (let i = 0; i < 40; i++) { const a = i / 40 * 7; ctx.beginPath(); ctx.moveTo(ix + Math.cos(a) * 60, iy + Math.sin(a) * 60); ctx.lineTo(ix + Math.cos(a) * 140, iy + Math.sin(a) * 140); ctx.stroke(); }
-  const pr = 62 - k * 20; ctx.fillStyle = '#050202'; ctx.beginPath(); ctx.arc(ix, iy, pr, 0, 7); ctx.fill();
+  const turn = prop.turnAt === undefined ? 0 : c01((lt - prop.turnAt) / 1.3); // the boy's eye turns: yellow iris, slit pupil (pishach)
+  const pr = (62 - k * 20) * (1 - turn); ctx.fillStyle = '#050202'; ctx.beginPath(); ctx.arc(ix, iy, pr, 0, 7); ctx.fill();
+  if (turn > 0) { ctx.globalAlpha = turn; const yg = ctx.createRadialGradient(ix, iy, 10, ix, iy, 150); yg.addColorStop(0, '#fff6a0'); yg.addColorStop(0.5, '#f2c21a'); yg.addColorStop(1, '#8a5a06'); ctx.fillStyle = yg; ctx.beginPath(); ctx.arc(ix, iy, 150, 0, 7); ctx.fill();
+    ctx.fillStyle = '#050202'; ctx.beginPath(); ctx.ellipse(ix, iy, 6 + 26 * (1 - turn), 120, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
   if (k > 0 && !dark) { flameShape(ctx, ix - 40, iy - 10, 16, 60, t, 3); }
   ctx.fillStyle = 'rgba(255,255,250,0.9)'; ctx.beginPath(); ctx.arc(ix + 60, iy - 60, 18, 0, 7); ctx.fill();
   // water line, then the tear wells up
@@ -206,7 +209,8 @@ function eyeMacro(ctx, lt, o) { // one huge human eye, the diya flame close, cou
     const dg = ctx.createRadialGradient(tx - 14, ty - 10, 2, tx - 10, ty, 40); dg.addColorStop(0, '#ffffff'); dg.addColorStop(0.5, 'rgba(210,230,255,0.9)'); dg.addColorStop(1, 'rgba(150,180,230,0.5)'); ctx.fillStyle = dg; ctx.beginPath(); ctx.moveTo(tx - 10, ty - 60); ctx.quadraticCurveTo(tx + 30, ty + 10, tx - 10, ty + 34); ctx.quadraticCurveTo(tx - 50, ty + 10, tx - 10, ty - 60); ctx.fill(); }
   // the diya in front, out of focus at the left edge
   if (k > 0) { ctx.save(); ctx.filter = 'blur(6px)'; ctx.translate(-470, 380); ctx.scale(34, 34); ctx.restore(); glow(ctx, -470, 300, 500, '255,150,60', 0.45 * (1 - dark)); if (!dark) { ctx.save(); ctx.filter = 'blur(5px)'; flameShape(ctx, -470, 420, 70, 280, t, 5); ctx.restore(); } }
-  if (dark) { ctx.fillStyle = `rgba(0,0,0,${dark * 0.9})`; ctx.fillRect(-1200, -1500, 2400, 3000); }
+  if (turn > 0) glow(ctx, ix, iy, 420, '255,200,40', 0.45 * turn * (0.85 + 0.15 * Math.sin(lt * 6)));
+  if (dark) { ctx.fillStyle = `rgba(0,0,0,${dark * 0.97})`; ctx.fillRect(-1200, -1500, 2400, 3000); }
 }
 
 function taper(ctx, x0, y0, x1, y1, w0, w1, col, dark = 0.35) { const a = Math.atan2(y1 - y0, x1 - x0), nx = -Math.sin(a), ny = Math.cos(a);

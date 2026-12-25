@@ -53,7 +53,7 @@ export function kangan(ctx, x, y, r, t, tilt = 0.35) {
 }
 
 function eye(ctx, x, y, w, dir, open, f, po, c) {
-  const pis = c.kind === 'pishach' || c.kind === 'mukhiya', glow = po.fx?.glow ?? (pis ? 1 : 0);
+  const pis = c.kind === 'pishach' || c.kind === 'mukhiya' || !!po.fx?.yellow, glow = po.fx?.glow ?? (pis ? 1 : 0); // fx.yellow: anyone's eyes turn
   ctx.save(); ctx.translate(x, y); ctx.scale(dir * w, 1);
   const up = 1.5 * open, lo = 0.65 * Math.min(1, open + 0.25);
   const shape = () => { ctx.beginPath(); ctx.moveTo(-2.15, 0.35); ctx.bezierCurveTo(-1.3, -up * 0.95, 0.7, -up * 1.3, 2.25, -0.25); ctx.bezierCurveTo(1.3, lo * 1.2, -0.9, lo * 1.35, -2.15, 0.35); ctx.closePath(); };

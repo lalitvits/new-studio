@@ -71,9 +71,9 @@ BOY, AMMA, MUKH, PUJ, PIS = "c_boy", "c_amma", "c_mukhiya", "c_pujari", "c_pis"
 SIT = dict(pose="sit")
 
 # 1 frame 0: Raghu sits at the feast between grey villagers, staring at his roti; push in
-shot(0, 0, "feast", "medium", "push-in", [sc(PIS, x=-0.6, dy=-40, scale=0.95, view="three", facing=1, expr="creepy", arm="eat", fx=dict(SIT, smile=0.7)), sc(BOY, x=0, expr="scared", fx=SIT, lit=0.2),
-     sc(PIS, x=0.6, dy=-40, scale=0.95, view="three", facing=-1, expr="neutral", arm="eat", fx=SIT, phase=1.3)], key=FIRE, grade=NIGHT,
-     set=dict(fireX=-900, plates=[[-310, 90, "meat", 0.8], [0, 110, "roti", 0.9], [310, 90, "meat", 0.8]], fgPlates=False), path=cam((0, -330, 1.45), (0, -380, 1.9), g(0, 0, 0, 7)), action="frame 0: meat on every plate, roti on his", visual="sirf meri thali mein roti")
+shot(0, 0, "feast", "medium", "push-in", [sc(PIS, x=-0.4, dy=-50, scale=0.95, view="three", facing=1, expr="creepy", arm="eat", fx=dict(SIT, smile=0.7)), sc(BOY, x=0, expr="scared", fx=SIT, lit=0.2),
+     sc(PIS, x=0.4, dy=-50, scale=0.95, view="three", facing=-1, expr="neutral", arm="eat", fx=SIT, phase=1.3)], key=FIRE, grade=NIGHT,
+     set=dict(fireX=-900, plates=[[-310, 90, "meat", 0.8], [0, 110, "roti", 0.9], [310, 90, "meat", 0.8]], fgPlates=False), path=cam((0, -330, 1.2), (0, -420, 2.1), g(0, 0, 0, 7) * 0.8), action="frame 0: meat on every plate, roti on his", visual="sirf meri thali mein roti")
 # 2 the row of plates: grey hands in the meat ... his roti
 shot(0, 7, "feast", "macro", "push-in", [sc(BOY)], prop=dict(kind="platerow", text="", dur=g(0, 7, 0, 11) + 0.4), action="plates: meat, meat, meat, roti", visual="roti")
 # 3 Amma leans to his ear
@@ -122,15 +122,14 @@ shot(12, 0, "feast", "macro", "push-in", [sc(BOY)], prop=dict(kind="kanganpalm",
 shot(13, 0, "feast", "closeup", "dolly-in", [sc(AMMA, x=0, view="three", facing=1, arm="whisper", expr="scared")], key=dict(x=-600, col="150,170,220", amt=0.6, night=0.7), grade=NIGHT, set=dict(fireX=-1500, fgPlates=False, dark=0.55),
      action="'run, don't stop till the temple'", visual="mandir tak mat rukna")
 # 18 he runs
-shot(14, 0, "gali", "medium", "follow", [sc(BOY, x=0, view="side", facing=1, expr="scared", arm="run", running=True, fx=dict(run=1, pant=1))], key=dict(x=0, col="150,170,220", amt=0.4, night=0.55), grade=NIGHT, set=dict(rush=1),
-     fx=dict(shake=0.0), action="he runs", visual="main bhaaga")
+shot(14, 0, "gali", "medium", "follow", [sc(BOY, x=0, view="side", facing=1, expr="scared", arm="run", running=True, fx=dict(run=1, pant=1))], key=dict(x=0, col="150,170,220", amt=0.4, night=0.55), grade=NIGHT, set=dict(rush=2.2), zoom=1.35, tilt=-5, action="he runs", visual="main bhaaga")
 # 19 behind him the whole village on all fours
 shot(14, 3, "gali", "low", "push-in", [sc(PIS, x=-0.55, dy=-60, scale=1.2, view="side", facing=1, expr="angry", running=True, fx=dict(pose="crawl", glow=1)), sc(PIS, x=0.4, scale=1.35, view="side", facing=1, expr="angry", running=True, phase=1.6, fx=dict(pose="crawl", glow=1)),
-     sc(PIS, x=-0.05, dy=-150, scale=1.0, view="side", facing=1, expr="angry", running=True, phase=0.7, fx=dict(pose="crawl", glow=1))], key=dict(x=0, col="150,170,220", amt=0.4, night=0.55), grade=NIGHT, set=dict(rush=1.3), camY=-300, zoom=1.1,
+     sc(PIS, x=-0.05, dy=-150, scale=1.0, view="side", facing=1, expr="angry", running=True, phase=0.7, fx=dict(pose="crawl", glow=1))], key=dict(x=0, col="150,170,220", amt=0.4, night=0.55), grade=NIGHT, set=dict(rush=2.6), camY=-300, zoom=1.1, tilt=6,
      action="the village runs on all fours", visual="chaaron haath-pairon par")
 # 20 both in one frame: the chase
-shot(14, 6, "gali", "wide", "follow", [sc(PIS, x=-0.55, scale=1.25, view="side", facing=1, expr="angry", running=True, fx=dict(pose="crawl", glow=1)), sc(PIS, x=-1.0, dy=-90, scale=1.05, view="side", facing=1, running=True, phase=2.1, fx=dict(pose="crawl", glow=1)),
-     sc(BOY, x=0.45, view="side", facing=1, expr="scared", arm="run", running=True, fx=dict(run=1, pant=1))], key=dict(x=0, col="150,170,220", amt=0.4, night=0.55), grade=NIGHT, set=dict(rush=1.2), zoom=1.3, camY=-420, camX=0, action="the chase", visual="daud raha tha")
+shot(14, 6, "gali", "wide", "follow", [sc(PIS, x=-0.4, enterFrom=-1.2, scale=1.25, view="side", facing=1, expr="angry", running=True, fx=dict(pose="crawl", glow=1)), sc(PIS, x=-1.0, dy=-90, scale=1.05, view="side", facing=1, running=True, phase=2.1, fx=dict(pose="crawl", glow=1)),
+     sc(BOY, x=0.45, view="side", facing=1, expr="scared", arm="run", running=True, fx=dict(run=1, pant=1))], key=dict(x=0, col="150,170,220", amt=0.4, night=0.55), grade=NIGHT, set=dict(rush=2.4), tilt=-4, zoom=1.3, camY=-420, camX=0, action="the chase", visual="daud raha tha")
 # 21 he rings the temple bell
 shot(15, 0, "mandir", "medium", "dolly-in", [sc(BOY, x=0.05, view="three", facing=1, arm="bell", expr="scared", fx=dict(pant=1))], key=dict(x=0, col="255,160,70", amt=0.8, night=0.3), grade=TEMPLE, set=dict(bellX=300),
      fx=dict(bell=round(at(15, 3) - at(15, 0), 2), shake=round(at(15, 3) - at(15, 0), 2)), camX=150, action="he rings the bell", visual="ghanti bajai")
@@ -163,21 +162,26 @@ shot(21, 4, "hut", "macro", "push-in", [sc(AMMA)], prop=dict(kind="rotimemory", 
 shot(22, 0, "mandir", "wide", "push-in", [], set=dict(door=True, crowd=0.9), grade=NIGHT, camY=-420, zoom=1.7, action="a voice outside", visual="aawaaz aayi")
 # 34 Amma in the door with a thali
 shot(23, 0, "mandir", "medium", "dolly-in", [sc(AMMA, x=0, expr="smile", arm="thali", held="thali", fx=dict(smile=0.5))], key=dict(x=300, col="255,170,80", amt=0.7, night=0.6), grade=NIGHT, set=dict(door=True, crowd=0.9),
-     camY=-560, action="'beta, are you hungry?'", visual="bhookh lagi hai na")
+     path=cam((0, -520, 1.05), (0, -640, 2.3), g(23, 0, 24, 0) - 0.2), action="'beta, are you hungry?'", visual="bhookh lagi hai na")
 # 35 why did Amma not eat me?
 shot(24, 0, "mandir", "closeup", "push-in", [sc(BOY, x=0, view="three", facing=1, expr="scared")], key=dict(x=-400, col="255,160,70", amt=0.8, night=0.4), grade=TEMPLE, action="why did she not eat me?", visual="khaya kyon nahin")
 # 36 Amma's smile
-shot(24, 6, "mandir", "closeup", "push-in", [sc(AMMA, x=0, expr="creepy", arm="thali", held="thali", fx=dict(smile=1))], key=dict(x=300, col="255,170,80", amt=0.7, night=0.6), grade=NIGHT, set=dict(door=True, crowd=0.9), camY=-660,
+shot(24, 6, "mandir", "closeup", "push-in", [sc(AMMA, x=0, expr="creepy", arm="thali", held="thali", fx=dict(smile=1, yellow=True, glow=0.8))], key=dict(x=300, col="255,170,80", amt=0.7, night=0.6), grade=NIGHT, set=dict(door=True, crowd=0.9), camY=-660,
      action="the secret in part 2", visual="bhaag do")
-# 37 follow ... and don't blink till then: his eye
-shot(24, 12, "mandir", "macro", "push-in", [sc(BOY)], prop=dict(kind="eyeclose", text=""), action="follow, don't blink", visual="follow")
+# 37 follow: the yard full of eyes behind Amma
+shot(24, 12, "mandir", "wide", "push-in", [sc(AMMA, x=0, dy=-60, scale=0.8, expr="creepy", arm="thali", held="thali", fx=dict(smile=1, yellow=True))], set=dict(door=True, crowd=1), grade=NIGHT, camY=-480, zoom=1.5,
+     action="follow", visual="follow")
+# 38 ... and don't blink till then: his own eye turns yellow, push in, cut to black
+d38 = AUDIO - at(24, 18)
+shot(24, 18, "mandir", "macro", "push-in", [sc(BOY)], prop=dict(kind="eyeclose", text="", diya=0, turnAt=round(at(24, 20) - at(24, 18) + 0.3, 2), darkAt=round(end_t - at(24, 18) + 3.2, 2)),
+     path=cam((0, -500, 1.0), (0, -500, 1.9), d38 - 1, 0.2), fx=dict(punch=[round(at(24, 20) - at(24, 18) + 0.3, 2)]), action="his eye turns: the roti made him one of them", visual="palak mat jhapkana")
 
 P["shots"] = shots; P["voice"]["audioDuration"] = AUDIO
 P["series"] = dict(CAST["series"], grade=NIGHT); P["characters"] = CAST["characters"]
 P["series"]["captionColors"] = {N: "#f3ead8", MU: "#ffd23f", AM: "#9fe3a8", PU: "#ffb36b"}
 def card(lines, a, b, size=84, y=330, accent="#ffd23f"): return dict(lines=lines, accent=accent, stroke="#1a0606", size=size, y=y, **{"from": round(a, 2)}, to=round(b, 2))
-P["hud"] = dict(follow=dict(handle="@mohframe", **{"from": round(at(24, 12) - 0.1, 2)}, to=AUDIO, tapAt=round(at(24, 13), 2), y=1480),
-                cards=[card(["पिशाच गाँव"], 0.1, at(1, 0) - 0.1, size=96, y=300), card(["भाग 2 में..."], at(24, 9), AUDIO, size=88, y=300)])
+P["hud"] = dict(follow=dict(handle="@mohframe", **{"from": round(at(24, 12) - 0.1, 2)}, to=round(end_t + 3, 2), tapAt=round(at(24, 13), 2), y=1480),
+                cards=[card(["पिशाच गाँव"], 0.1, at(1, 0) - 0.1, size=96, y=300), card(["भाग 2 में..."], at(24, 9), end_t + 3, size=88, y=300)])
 P["post"] = dict(title="पिशाच गाँव · भाग 1", caption="local use only", hashtags="", ask="", pinned="", coverTime=round(at(9, 0) + 0.5, 2))
 P["ideas"] = []; P["chosenIdea"] = 0; P["score"] = {}; P["checks"] = {}; P["approvals"] = dict(script=True, sheets=False); P["sounds"] = []
 json.dump(P, open(os.path.join(HERE, NAME + ".json"), "w"), indent=1, ensure_ascii=False)
