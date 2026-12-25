@@ -1,0 +1,207 @@
+// Gyan #11: one continuous 3D scene, a car on a foggy night highway. build(project) returns draw(ctx, t, opts, timeline) -> heads on screen (for the QA).
+// Moments come from project.series.cues (real word times). Units: metres, y up, the car drives towards -z. Right-hand drive (India):
+// Tum drives on the right, Priya beside him, Rohan behind Priya, Bunty behind Tum. The car is in the left lane; the white edge line is at x = -1.6.
+import { World, THREE, TEX } from '../../js/world3d/set.js';
+import { hand } from '../../js/draw/real.js';
+import { suvBody } from '../../js/world3d/car.js';
+
+const W = 1080, H = 1920, cl = (x) => Math.min(1, Math.max(0, x)), sm = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, mix = (a, b, k) => a + (b - a) * k, mixv = (a, b, k) => a.map((v, i) => mix(v, b[i], k));
+const inn = (t, a, b) => t >= a && t < b, ramp = (t, a, d) => sm((t - a) / d);
+// piecewise smooth value: keys [[t, v], ...]
+const track = (keys) => (t) => { if (t <= keys[0][0]) return keys[0][1]; for (let i = 0; i < keys.length - 1; i++) { const [a, va] = keys[i], [b, vb] = keys[i + 1]; if (t < b) return mix(va, vb, sm((t - a) / Math.max(1e-3, b - a))); } return keys[keys.length - 1][1]; };
+
+export async function build(p) {
+  const c = p.series.cues, who = (id) => p.characters.find((x) => x.id === id), w = new World(W, H), S = w.scene;
+  let env = null, rate = 60, tl = null;
+  const talk = (name, t) => { if (!tl || !env) return 0; const L = tl.lines.find((l) => l.speaker === name && t >= l.start - 0.05 && t < l.end + 0.1); return L ? cl((env[Math.round(t * rate)] || 0) * 1.7) : 0; };
+  const life = (t, s) => ({ blink: (t * 0.31 + s * 0.37) % 1 < 0.035 ? 1 : 0, lean: Math.sin(t * 1.7 + s) * 0.18, tilt: Math.sin(t * 1.1 + s * 2) * 0.35 });
+  const loopT = (t) => (t >= c.loop ? t - c.loop : t); // the last 0.3 s replays frame 0, so the loop is seamless
+
+  // ---- the story, as values over time ----
+  const speed = track([[0, 15], [c.speed, 15], [c.speed + 1.6, 6], [c.high, 6], [c.high + 1.2, 11], [c.left, 11], [c.roko + 1.0, 0], [c.loop, 0]]); // m/s
+  const dist = []; for (let i = 0, d = 0; i <= Math.ceil((c.loop + 1) * 60); i++) { dist.push(d); d += speed(i / 60) / 60; }
+  const road = (t) => dist[Math.min(dist.length - 1, Math.max(0, Math.round(t * 60)))];
+  const beam = track([[0, 0.6], [c.band, 0.6], [c.band + 0.3, 0.55], [c.low, 0.55], [c.low + 0.35, 0], [c.high, 0], [c.high + 0.3, 1], [c.left, 1], [c.roko, 1], [c.roko + 0.4, 0.6]]); // 0 low, 1 high
+  const fogLamp = (t) => (inn(t, c.fog, c.high) ? ramp(t, c.fog, 0.25) : 0);
+  const hazOn = (t) => inn(t, c.horn + 0.3, c.band + 0.1) || inn(t, c.hazard4, c.l5 + 0.2) || inn(t, c.hazard5, c.l7 + 4);
+  const blink = (t) => (hazOn(t) && ((t - c.horn) % 0.8 + 0.8) % 0.8 < 0.42 ? 1 : 0);
+  const fogD = track([[0, 0.085], [c.highway, 0.1], [c.kohra - 0.2, 0.16], [c.kohra + 0.4, 0.24], [c.horn, 0.27], [c.high, 0.29], [c.khatarnak, 0.32]]);
+  const carX = track([[0, 0], [c.left, 0], [c.roko + 0.9, -1.25]]);
+  const wheelTurn = (t) => (inn(t, c.left - 0.1, c.roko + 1) ? Math.sin(cl((t - c.left) / (c.roko + 1 - c.left)) * Math.PI) * 1.1 : 0) + Math.sin(t * 0.9) * 0.05;
+  const truckZ = track([[0, 22], [c.peeche, 18], [c.horn + 0.6, 12], [c.l3, 16], [c.l5, 26], [c.roko + 1, 20], [c.khatarnak, 9], [c.l7, 6.5], [c.card, 5.2]]); // metres behind the car
+  const hornFlash = (t) => Math.max(...[0.05, c.horn, c.khatarnak].map((a) => (t > a && t < a + 1.2 ? Math.exp(-(t - a) * 2.2) : 0)));
+  const fogWall = (t) => mix(-34, 4, cl(t / (c.kohra + 0.3))); // the white wall rolls in over the road and swallows the car on "kohra"
+
+  // ---- highway outside ----
+  S.background = new THREE.Color('#3a3f4e'); S.fog = new THREE.FogExp2('#5d6374', 0.03); S.add(new THREE.HemisphereLight('#7c86b8', '#1a1a24', 0.85));
+  const roadTex = TEX.paint(256, 1024, (g) => { g.fillStyle = '#34343c'; g.fillRect(0, 0, 256, 1024); for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${i % 2 ? 255 : 0},${i % 2 ? 255 : 0},${i % 2 ? 255 : 0},0.05)`; g.fillRect((i * 97) % 256, (i * 233) % 1024, 3, 3); } }); roadTex.repeat.set(1, 12);
+  const roadM = new THREE.Mesh(new THREE.PlaneGeometry(8, 240), new THREE.MeshLambertMaterial({ map: roadTex })); roadM.rotation.x = -Math.PI / 2; roadM.position.set(1.8, -0.35, -60); roadM.receiveShadow = true; S.add(roadM);
+  const dirt = new THREE.Mesh(new THREE.PlaneGeometry(30, 240), new THREE.MeshLambertMaterial({ color: '#2b2a22' })); dirt.rotation.x = -Math.PI / 2; dirt.position.set(1.8, -0.37, -60); S.add(dirt);
+  const lineMat = new THREE.MeshLambertMaterial({ color: '#f2f2ea', emissive: '#3a3a36' }), edge = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 240), lineMat); edge.rotation.x = -Math.PI / 2; edge.position.set(-1.6, -0.345, -60); S.add(edge);
+  const dashes = []; for (let i = 0; i < 40; i++) { const d = new THREE.Mesh(new THREE.PlaneGeometry(0.13, 3), lineMat); d.rotation.x = -Math.PI / 2; S.add(d); dashes.push(d); }
+  const studs = []; for (let i = 0; i < 30; i++) { const s = w.glow(0, 0, 0, 0.16, 0xffd27a, 0.9); s.material.fog = true; studs.push(s); }
+  const props = []; // trees, a km stone, a sign: they pass by
+  const tree = (x) => { const g = new THREE.Group(); S.add(g); const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 2.4, 8), new THREE.MeshLambertMaterial({ color: '#2a2018' })); tr.position.y = 0.85; g.add(tr); for (let k = 0; k < 3; k++) { const cn = new THREE.Mesh(new THREE.SphereGeometry(1.1 - k * 0.2, 10, 8), new THREE.MeshLambertMaterial({ color: k % 2 ? '#1f3326' : '#263d2c' })); cn.position.set((k - 1) * 0.5, 2.3 + k * 0.5, 0); g.add(cn); } props.push({ g, x, z0: -props.length * 13.7 }); };
+  for (let i = 0; i < 16; i++) tree(i % 2 ? -4.4 - (i % 3) * 0.8 : 7.6 + (i % 3) * 0.6);
+  const sign = new THREE.Group(); S.add(sign); w.box(0, -0.35, 0, 0.08, 1.7, 0.08, '#cfcfcf', { parent: sign, ink: 1.4 }); const signFace = w.box(0, 1.1, 0, 1.4, 0.7, 0.05, TEX.paint(280, 140, (g) => { g.fillStyle = '#1d7a3a'; g.fillRect(0, 0, 280, 140); g.strokeStyle = '#fff'; g.lineWidth = 6; g.strokeRect(8, 8, 264, 124); g.fillStyle = '#fff'; g.font = '900 44px sans-serif'; g.textAlign = 'center'; g.fillText('DELHI', 140, 62); g.fillText('42 km', 140, 114); }), { parent: sign, ink: 1.4 }); signFace.material.emissive = new THREE.Color('#203a28');
+  props.push({ g: sign, x: -2.8, z0: -26 });
+  const wallG = new THREE.Group(); S.add(wallG); const puffs = [];
+  for (let i = 0; i < 26; i++) { const s = w.glow(0, 0, 0, 1, 0xdfe3ec, 0); s.material.blending = THREE.NormalBlending; s.material.fog = false; wallG.add(s); puffs.push({ s, x: -4 + (i % 9) * 1.4, y: 0.2 + Math.floor(i / 9) * 1.5, z: (i * 0.73) % 3, r: 4 + (i % 4) }); }
+
+  // light beam: bright at the lamp, fading along its length and towards its edges (no hard cone outline)
+  const beamMat = (col, op) => { const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Color(col) }, o: { value: op } },
+    vertexShader: 'varying float l; varying vec3 n; varying vec3 e; void main(){ l = uv.y; vec4 p = modelViewMatrix * vec4(position, 1.0); n = normalize(normalMatrix * normal); e = normalize(-p.xyz); gl_Position = projectionMatrix * p; }',
+    fragmentShader: 'uniform vec3 c; uniform float o; varying float l; varying vec3 n; varying vec3 e; void main(){ float f = pow(abs(dot(normalize(n), normalize(e))), 2.5); gl_FragColor = vec4(c, o * 1.6 * f * l * l); }' }); m.opacity = op; m.onBeforeRender = () => {}; return m; };
+  const showBeam = (m) => { m.material.uniforms.o.value = m.material.opacity; };
+  // ---- the car (a group that drifts left when Bunty's advice is taken) ----
+  const car = new THREE.Group(); S.add(car);
+  const B = (x, y, z, ww, hh, dd, look, o = {}) => w.box(x, y, z, ww, hh, dd, look, { parent: car, ...o });
+  const paint = '#b8262f', paintD = '#8a1c25', trim = '#141419', seat = '#2c2d36', seat2 = '#3a3b47';
+  const body = suvBody(w, car);
+  B(0, 0.22, 0.3, 1.5, 0.03, 2.6, '#22222a', { ink: 0 }); // cabin floor (hides everything below the seats)
+  for (const s of [-1, 1]) { B(s * 0.735, 0.22, 0.3, 0.03, 0.63, 2.3, '#33343f', { ink: 1.2 }); B(s * 0.7, 0.62, 0.0, 0.05, 0.05, 0.6, '#4c4e5c', { ink: 1 }); } // door trims, armrests
+  B(0, 1.585, 0.45, 1.46, 0.01, 1.85, '#4a4a55', { ink: 0 }); // headliner
+  // dashboard, cluster, steering wheel, mirror, seats
+  B(0, 0.4, -0.86, 1.5, 0.42, 0.42, '#1b1b22', { ink: 2 }); B(0, 0.82, -0.98, 1.5, 0.05, 0.2, '#25252e', { ink: 1.5 });
+  const clusterC = document.createElement('canvas'); clusterC.width = 256; clusterC.height = 128; const clusterT = new THREE.CanvasTexture(clusterC); clusterT.colorSpace = THREE.SRGBColorSpace;
+  const cluster = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.21), new THREE.MeshBasicMaterial({ map: clusterT, fog: false })); cluster.position.set(0.36, 0.76, -0.645); cluster.rotation.x = -0.35; car.add(cluster);
+  const paintCluster = (t, v) => { const g = clusterC.getContext('2d'); g.fillStyle = '#07070c'; g.fillRect(0, 0, 256, 128); for (const [cx, val, max] of [[70, v * 3.6, 180], [186, 2.4 + v * 0.1, 7]]) { g.strokeStyle = '#2c6fd6'; g.lineWidth = 6; g.beginPath(); g.arc(cx, 72, 50, Math.PI * 0.8, Math.PI * 2.2); g.stroke(); const a = Math.PI * 0.8 + (val / max) * Math.PI * 1.4; g.strokeStyle = '#ff5b3a'; g.lineWidth = 5; g.beginPath(); g.moveTo(cx, 72); g.lineTo(cx + Math.cos(a) * 44, 72 + Math.sin(a) * 44); g.stroke(); }
+    g.fillStyle = '#e8f0ff'; g.font = '900 26px sans-serif'; g.textAlign = 'center'; g.fillText(String(Math.round(v * 3.6)), 70, 112); g.font = '800 14px sans-serif'; g.fillText('km/h', 70, 60);
+    if (blink(t)) { g.fillStyle = '#ff9a1f'; g.beginPath(); g.moveTo(128, 10); g.lineTo(146, 40); g.lineTo(110, 40); g.closePath(); g.fill(); }
+    g.fillStyle = beam(t) > 0.5 ? '#3b82ff' : '#39d36a'; g.beginPath(); g.arc(128, 70, 10, 0, 7); g.fill(); if (fogLamp(t) > 0.5) { g.fillStyle = '#39d36a'; g.fillRect(118, 92, 20, 8); } clusterT.needsUpdate = true; };
+  const wheel = new THREE.Group(); car.add(wheel); wheel.position.set(0.36, 0.86, -0.5); wheel.rotation.x = -0.45;
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.028, 10, 36), new THREE.MeshLambertMaterial({ color: '#16161c' })); wheel.add(rim); w.ink(rim.geometry, rim, 1.4);
+  for (const a of [0, 2.2, 4.1]) { const sp = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.18, 0.02), new THREE.MeshLambertMaterial({ color: '#2a2a33' })); sp.position.set(Math.sin(a) * 0.09, Math.cos(a) * 0.09, 0); sp.rotation.z = -a; wheel.add(sp); }
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.04, 16), new THREE.MeshLambertMaterial({ color: '#2a2a33' })); hub.rotation.x = Math.PI / 2; wheel.add(hub);
+  const mirC = document.createElement('canvas'); mirC.width = 320; mirC.height = 110; const mirT = new THREE.CanvasTexture(mirC); mirT.colorSpace = THREE.SRGBColorSpace;
+  const mirror = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.103), new THREE.MeshBasicMaterial({ map: mirT, fog: false })); mirror.position.set(0.02, 1.36, -0.595); mirror.rotation.set(-0.08, 0.12, 0); car.add(mirror); const mirParts = [mirror, B(0.02, 1.4, -0.64, 0.03, 0.14, 0.03, trim, { ink: 1 })];
+  mirParts.push(B(0.02, 1.3, -0.635, 0.33, 0.12, 0.02, '#2a2b33', { ink: 1.4 }));
+  const paintMirror = (t, near) => { const g = mirC.getContext('2d'), q = g.createLinearGradient(0, 0, 0, 110); q.addColorStop(0, '#262a36'); q.addColorStop(1, '#3a4050'); g.fillStyle = q; g.fillRect(0, 0, 320, 110);
+    const f = hornFlash(t); for (const x of [110, 210]) { const r = 10 + near * 30 + f * 16, gl = g.createRadialGradient(x, 64, 0, x, 64, r); gl.addColorStop(0, 'rgba(255,255,240,1)'); gl.addColorStop(0.35, 'rgba(255,246,210,0.8)'); gl.addColorStop(1, 'rgba(255,240,200,0)'); g.fillStyle = gl; g.fillRect(0, 0, 320, 110); }
+    g.fillStyle = 'rgba(6,6,12,0.92)'; g.fillRect(0, 96, 320, 14); g.beginPath(); g.ellipse(70, 110, 46, 40, 0, Math.PI, 0); g.ellipse(250, 110, 42, 36, 0, Math.PI, 0); g.fill(); g.strokeStyle = '#0c0c12'; g.lineWidth = 12; g.strokeRect(0, 0, 320, 110); g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 3; g.beginPath(); g.moveTo(20, 90); g.lineTo(90, 14); g.stroke(); mirT.needsUpdate = true; };
+  for (const [x, z] of [[0.36, 0.08], [-0.36, 0.08]]) { B(x, 0.25, z - 0.25, 0.56, 0.32, 0.5, seat, { ink: 1.6 }); B(x, 0.55, z + 0.12, 0.54, 0.5, 0.12, seat2, { ink: 1.6 }); }
+  B(0, 0.25, 0.95, 1.4, 0.32, 0.5, seat, { ink: 1.6 }); B(0, 0.55, 1.28, 1.42, 0.68, 0.16, seat2, { ink: 1.6 }); B(0, 0.3, -0.25, 0.22, 0.4, 0.6, '#1b1b22', { ink: 1.4 }); // back seat, centre console
+  for (let i = 0; i < 4; i++) { const ba = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 12), new THREE.MeshLambertMaterial({ color: ['#ffd23f', '#e63946', '#3fb0ff', '#7ee08a'][i], emissive: '#222' })); ba.position.set(-0.05 + (i % 2) * 0.12, 1.25 - (i >> 1) * 0.1, 1.42); car.add(ba); } // party balloons on the parcel shelf
+  const wsGlass = new THREE.Mesh(new THREE.PlaneGeometry(1.48, 1.0), new THREE.MeshBasicMaterial({ color: '#c9d4e6', transparent: true, opacity: 0.08, depthWrite: false, fog: false })); wsGlass.position.set(0, 1.21, -0.8); wsGlass.rotation.x = 0.63; car.add(wsGlass);
+  const wipers = [-0.35, 0.3].map((x) => { const g = new THREE.Group(); g.position.set(x, 0.85, -1.1); g.rotation.x = 0.63; car.add(g); const b = new THREE.Mesh(new THREE.BoxGeometry(0.011, 0.55, 0.011), new THREE.MeshLambertMaterial({ color: '#0d0d10' })); b.position.y = 0.31; g.add(b); return g; });
+  // lights: headlamps (beam cones + spot lights), fog lamps, hazards (4 corners + a cabin glow), tail lamps
+  const cone = (x, y, z, r, len, col) => { const geo = new THREE.ConeGeometry(r, len, 28, 1, true); geo.translate(0, -len / 2, 0); geo.rotateX(Math.PI / 2); const m = new THREE.Mesh(geo, beamMat(col, 0.3)); m.position.set(x, y, z); car.add(m); return m; };
+  const heads = [-0.62, 0.62].map((x) => { const g = w.glow(x, 0.44, -2.26, 0.55, 0xfff2cc, 0.8, car); g.material.fog = false; const b = cone(x, 0.44, -2.24, 1.4, 9, 0xfff0c8); const sp = new THREE.SpotLight('#fff2d0', 0, 26, 0.5, 0.6, 1.1); sp.position.set(x, 0.44, -2.24); car.add(sp); car.add(sp.target); return { g, b, sp }; });
+  const fogLs = [-0.6, 0.6].map((x) => { const g = w.glow(x, 0.06, -2.3, 0.5, 0xfff0b0, 0, car); g.material.fog = false; const b = cone(x, 0.06, -2.26, 2.2, 5, 0xfff0b0); return { g, b }; });
+  const haz = [[-0.8, 0.45, -2.2], [0.8, 0.45, -2.2], [-0.72, 0.53, 2.32], [0.72, 0.53, 2.32], [-1.02, 0.95, -0.88], [1.02, 0.95, -0.88]].map(([x, y, z]) => { const g = w.glow(x, y, z, 0.9, 0xff9a1f, 0, car); g.material.fog = false; return g; });
+  const tails = [-0.62, 0.62].map((x) => { const g = w.glow(x, 0.6, 2.34, 0.6, 0xff3030, 0.7, car); g.material.fog = false; return g; });
+  const cabin = new THREE.PointLight('#8fa6ff', 2.2, 3.2, 1.6); cabin.position.set(0, 1.05, -0.4); car.add(cabin); const hazL = new THREE.PointLight('#ff9a1f', 0, 3.5, 1.4); hazL.position.set(0, 1.0, 0.2); car.add(hazL);
+  const moon = new THREE.DirectionalLight('#a9bcff', 1.1); moon.position.set(-5, 7, -6); S.add(moon);
+  // ---- the truck behind: only its lights cut through the fog ----
+  const truck = new THREE.Group(); S.add(truck); w.box(-0.2, 0, 0, 2.5, 2.8, 2.2, '#d9722a', { parent: truck, ink: 2.4 }); w.box(-0.2, 1.55, -1.12, 2.1, 0.8, 0.04, '#1b2230', { parent: truck, ink: 2 }); w.box(-0.2, 0.55, -1.12, 1.2, 0.7, 0.04, '#2a2a30', { parent: truck, ink: 2 }); w.box(-0.2, 0.1, -1.2, 2.6, 0.3, 0.2, '#e8c23a', { parent: truck, ink: 2 }); w.box(-0.2, 2.45, -1.13, 2.0, 0.3, 0.04, TEX.paint(400, 60, (g) => { g.fillStyle = '#c2271f'; g.fillRect(0, 0, 400, 60); g.fillStyle = '#ffe27a'; g.font = '900 40px sans-serif'; g.textAlign = 'center'; g.fillText('SHUBH YATRA', 200, 45); }), { parent: truck, ink: 1.6 });
+  const tLights = [-1.0, 0.6].map((x) => { const g = w.glow(x, 1.0, -1.3, 2.4, 0xfff6dc, 0.9, truck); g.material.fog = false; return g; }); const tBeams = [-1.0, 0.6].map((x) => { const geo = new THREE.ConeGeometry(2.6, 16, 28, 1, true); geo.translate(0, -8, 0); geo.rotateX(Math.PI / 2); const m = new THREE.Mesh(geo, beamMat(0xfff6dc, 0.18)); m.position.set(x, 1.0, -1.15); m.rotation.x = -0.06; truck.add(m); return m; });
+  const tSpot = new THREE.SpotLight('#fff6dc', 0, 30, 0.45, 0.7, 1.2); tSpot.position.set(-0.2, 0.6, -1.2); truck.add(tSpot); truck.add(tSpot.target); tSpot.target.position.set(-0.2, 0, -20);
+
+  // ---- people: seated (the floor of the cabin hides the legs) ----
+  const tum = who('c_tum'), priya = who('c_priya'), rohan = who('c_rohan'), bunty = who('c_bunty');
+  const SEAT = { t: [0.36, -0.36, 0.06], p: [-0.36, -0.37, 0.06], r: [-0.4, -0.37, 0.98], b: [0.4, -0.1, 0.98] }, HEADY = { t: 1.2, p: 1.18, r: 1.19, b: 1.08 };
+  const behind = (x, z) => w.cam.position.z - car.position.z > z + 0.25 && Math.abs(w.cam.position.x - x) < 1.6; // camera behind this person: draw the back
+  const speaker = (t) => (inn(t, c.l3 - 0.1, c.l4 - 0.1) ? 'p' : inn(t, c.l4 - 0.1, c.l5 - 0.1) ? 'r' : inn(t, c.l5 - 0.1, c.l6) ? 'b' : 't');
+  const look = (me, t) => { const s = speaker(t); if (s === me) return { facing: 1, lookX: 0 }; const to = { t: 1, p: -1, r: -1, b: 1 }[s], back = { r: 1, b: 1 }[s] && !{ r: 1, b: 1 }[me]; return { facing: to * (me === 'p' || me === 'r' ? 1 : 1), lookX: to * (back ? 1.4 : 1.1), lookY: back ? -0.3 : 0 }; };
+  const view = (me, t) => (behind(SEAT[me][0], SEAT[me][2]) ? 'back' : speaker(t) === me || me === 't' ? 'front' : 'three');
+  const glare = (t) => beam(t) * cl((fogD(t) - 0.12) / 0.15) * (inn(t, c.high, c.left) ? 1 : 0);
+  const X = (me, t) => ({ dx: carX(t) });
+  const grip = (k, t) => { const a = wheelTurn(t), x = k * 0.19 * Math.cos(a), y = k * 0.19 * Math.sin(a); return [0.36 + x + carX(t), 0.86 + y * 0.9, -0.5 - y * 0.43]; }; // the hands at a quarter to three on the rim
+  const onRim = (k, t) => { const q = grip(k, t), C = w.cam.position, z = SEAT.t[2]; if (C.z > -0.7) return null; const u = (z - C.z) / (q[2] - C.z); return { x: -(C.x + (q[0] - C.x) * u - SEAT.t[0] - carX(t)) / 0.00172, y: -(C.y + (q[1] - C.y) * u - SEAT.t[1]) / 0.00172 }; }; // the same point seen from the camera, on Tum's own card
+  w.person(tum, ...SEAT.t, (t) => { t = loopT(t); const sq = glare(t) > 0.5 && inn(t, c.high, c.hazard4); const wt = wheelTurn(t) * 120;
+    return { ...life(t, 1), ...X('t', t), view: view('t', t), expr: sq ? 'angry' : inn(t, c.tum - 0.2, c.card) ? 'scared' : t < c.kohra - 0.2 ? 'shocked' : inn(t, c.horn - 0.2, c.l3) ? 'scream' : 'scared', arm: 'reach',
+      reach: onRim(-1, t) || { x: 120 + wt * 0.3, y: -620 }, reachL: onRim(1, t) || { x: -120 + wt * 0.3, y: -620 }, ...(speaker(t) === 't' ? { lookX: inn(t, c.peeche, c.l3) ? 0.6 : 0, lookY: inn(t, c.peeche, c.l3) ? -0.8 : 0 } : { lookX: look('t', t).lookX }), facing: 1, tilt: Math.sin(t * 1.3) * 0.25 + (t > c.l7 ? Math.sin(t * 2.5) * 0.4 : 0) }; }, 0xffffff);
+  w.person(priya, ...SEAT.p, (t) => { t = loopT(t); const me = speaker(t) === 'p';
+    return { ...life(t, 3), ...X('p', t), view: view('p', t), ...look('p', t), expr: me ? (t < c.low ? 'angry' : 'neutral') : t > c.high && t < c.l6 ? 'angry' : 'scared', talk: talk('PRIYA', t), arm: me && inn(t, c.band - 0.2, c.low) ? 'point' : t > c.l6 ? 'head' : 'down' }; }, 0xffffff);
+  w.person(rohan, ...SEAT.r, (t) => { t = loopT(t); const me = speaker(t) === 'r';
+    return { ...life(t, 5), ...X('r', t), view: view('r', t), ...look('r', t), expr: me ? (t < c.andhera ? 'smug' : 'angry') : t > c.l6 ? 'scared' : 'smug', talk: talk('ROHAN', t), arm: me ? (t > c.high - 0.2 ? 'point' : 'shrug') : t > c.khatarnak ? 'head' : 'down' }; }, 0xffffff);
+  w.person(bunty, ...SEAT.b, (t) => { t = loopT(t); const me = speaker(t) === 'b';
+    return { ...life(t, 4), ...X('b', t), view: view('b', t), ...look('b', t), expr: me ? 'scream' : t > c.l6 ? 'scared' : t > c.horn ? 'scared' : 'happy', talk: talk('BUNTY', t), arm: me ? (inn(t, c.left - 0.2, c.hazard5) ? 'point' : 'head') : t > c.l6 ? 'head' : 'down', facing: me && inn(t, c.left - 0.2, c.hazard5) ? -1 : look('b', t).facing }; }, 0xffffff);
+  const people = w.people.slice();
+  const fists = [-1, 1].map((k) => w.card(256, 256, 0.15, (g) => { g.clearRect(0, 0, 256, 256); g.translate(128, 128); g.scale(4, 4); hand(g, { x: 0, y: 0 }, -Math.PI / 2 - k * 0.5, tum.skin, k, 'fist'); }));
+
+  // ---- camera: [time, position, target, screen y of the target, fov, roll]; positions relative to the car; a short gap between two keys is a whip ----
+  const fT = [0.36, HEADY.t, 0.06], fP = [-0.36, HEADY.p, 0.06], fR = [-0.4, HEADY.r, 0.98], fB = [0.4, HEADY.b, 0.98], wp = 0.17;
+  const K = [
+    [0, [0.3, 1.18, -1.75], fT, 880, 54, 0.02],                                              // frame 0: Tum's scared face through the windscreen, fog racing past
+    [c.party - 0.1, [0.38, 1.15, -1.5], fT, 900, 50, -0.02],
+    [c.highway - 0.3, [0.4, 1.14, -1.42], fT, 900, 50, 0],
+    [c.highway + 0.35, [0.05, 1.42, 0.75], [0.15, 0.95, -6], 760, 60, 0],                     // round behind him: the white wall swallows the road
+    [c.kohra + 0.4, [0.1, 1.38, 0.5], [0.18, 0.95, -6], 780, 54, 0.02],                     // pushed in as the white swallows the road
+    [c.l2 - 0.1, [0.12, 1.37, 0.45], [0.2, 0.95, -6], 780, 54, 0],
+    [c.l2 + 0.45, [0.42, 1.12, -1.55], fT, 900, 50, 0.03],                                   // from the bonnet, looking in at Tum: scared, can't see
+    [c.peeche - 0.3, [0.38, 1.1, -1.42], fT, 900, 48, -0.02],
+    [c.peeche + 0.15, [0.12, 1.29, 0.2], [0.02, 1.35, -0.6], 760, 46, 0],                  // the rear-view mirror: truck lights
+    [c.horn, [0.1, 1.3, 0.1], [0.02, 1.35, -0.6], 760, 40, 0.02],
+    [c.l3 - 0.2, [0.08, 1.3, 0.05], [0.02, 1.35, -0.6], 760, 38, -0.02],
+    [c.l3 + wp, [0.02, 1.2, -0.78], fP, 790, 70, -0.04],                                     // whip: Priya, front seat
+    [c.band - 0.1, [-0.02, 1.19, -0.76], fP, 790, 68, -0.02],
+    [c.low - 0.2, [-0.06, 1.18, -0.74], fP, 790, 67, 0],
+    [c.low + 0.25, [-2.3, 0.8, -5.6], [0.0, 0.5, -0.8], 960, 50, 0],                          // outside, three-quarter front: beams dip, fog lamps come on
+    [c.safed - 0.35, [-1.7, 0.7, -5.0], [0.0, 0.5, -0.8], 960, 50, 0.01],
+    [c.safed + 0.1, [-2.2, 0.1, -5.4], [-0.6, 0.45, -1.0], 900, 48, 0.03],                    // low on the white edge line, the car follows it
+    [c.l4 - 0.2, [-2.0, 0.14, -4.8], [-0.6, 0.45, -1.0], 900, 48, 0.01],
+    [c.l4 + wp, [0.0, 1.1, -0.22], fR, 790, 56, 0.05],                                       // whip: Rohan on the back seat, low angle
+    [c.high - 0.2, [0.0, 1.08, -0.08], fR, 790, 54, 0.03],
+    [c.high + 0.15, [0.15, 1.3, 0.7], [0.0, 0.95, -6], 820, 60, 0],                            // over the shoulders: high beam = a white wall
+    [c.hazard4 - 0.1, [0.12, 1.32, 0.85], [0.0, 0.95, -6], 820, 62, 0.02],
+    [c.hazard4 + 0.5, [2.7, 1.25, 5.6], [0.0, 0.6, 0.6], 900, 48, 0],                          // outside, behind: hazards blinking in the fog
+    [c.l5 - 0.2, [2.3, 1.2, 5.1], [0.0, 0.6, 0.6], 900, 48, 0],
+    [c.l5 + wp, [0.18, 1.36, 0.42], fB, 830, 76, -0.06],                                       // whip: Bunty from above
+    [c.left - 0.3, [0.2, 1.37, 0.5], fB, 830, 74, -0.03],
+    [c.left + 0.4, [-3.0, 3.0, -4.9], [0.0, 0.4, 0.2], 860, 50, 0],                           // high wide: the car pulls onto the shoulder and stops
+    [c.kohra5, [-2.7, 2.7, -4.7], [0.0, 0.4, 0.2], 860, 50, 0.01],
+    [c.l6 - 0.1, [-2.6, 2.4, -4.5], [0.0, 0.4, 0.2], 860, 50, 0],
+    [c.l6 + 0.6, [1.6, 1.5, -6.0], [0.33, 0.8, 2.0], 900, 58, 0],                               // front: the truck's lights loom behind the stopped car
+    [c.khatarnak + 0.2, [1.55, 1.4, -5.4], [0.4, 0.8, 2.0], 900, 56, -0.02],
+    [c.tum - 0.5, [1.5, 1.3, -5.0], [0.45, 0.85, 2.0], 900, 54, -0.02],
+    [c.tum - 0.15, [0.5, 1.2, -1.5], fT, 900, 52, 0],                                          // in on Tum
+    [c.l7 + 0.2, [0.42, 1.2, -1.32], fT, 900, 50, 0.02],
+    [c.aur, [0.4, 1.2, -1.26], fT, 910, 50, -0.01],
+    [c.card + 0.5, [0.38, 1.2, -1.14], fT, 910, 50, 0],
+  ];
+  const camAt = (t) => { let i = 0; while (i < K.length - 2 && t >= K[i + 1][0]) i++; const a = K[i], b = K[i + 1], k = sm((t - a[0]) / (b[0] - a[0])); return { p: mixv(a[1], b[1], k), l: mixv(a[2], b[2], k), y: mix(a[3], b[3], k), f: mix(a[4], b[4], k), r: mix(a[5], b[5], k) }; };
+  const place = (t) => { t = loopT(t); const q = camAt(t), C = w.cam, x0 = carX(t), shake = hornFlash(t) * 0.02 + (inn(t, c.kohra - 0.2, c.kohra + 0.6) ? 0.006 : 0), rum = speed(t) / 15 * 0.004;
+    C.position.set(q.p[0] + x0 + Math.sin(t * 1.3) * 0.01 + Math.sin(t * 53) * shake, q.p[1] + Math.sin(t * 1.9) * 0.01 + Math.sin(t * 37) * rum + Math.sin(t * 61) * shake, q.p[2]); C.up.set(0, 1, 0); C.lookAt(q.l[0] + x0, q.l[1], q.l[2]); C.rotateZ(q.r); C.fov = q.f; C.setViewOffset(W, H, 0, 960 - q.y, W, H); C.updateMatrixWorld(); };
+  const outside = (t) => { const q = camAt(t); return Math.abs(q.p[0]) > 0.85 || q.p[2] < -1.0 || q.p[2] > 2.3; };
+
+  // ---- everything that moves ----
+  const v = new THREE.Vector3();
+  const stage = (t) => {
+    t = loopT(t); const d = road(t), x0 = carX(t), bm = beam(t), bl = blink(t), fl = fogLamp(t), near = cl((22 - truckZ(t)) / 17);
+    car.position.set(x0, Math.sin(t * 23) * 0.004 * speed(t) / 15, 0); car.rotation.y = -wheelTurn(t) * 0.06;
+    S.fog.density = fogD(t) * (outside(t) ? (inn(t, c.l6, c.tum) ? 0.25 : 0.42) : 1); body.wheels.forEach((g) => { g.rotation.x = -d / 0.34; });
+    roadTex.offset.y = (d / 20) % 1; dashes.forEach((m, i) => m.position.set(1.95, -0.345, 20 - ((i * 6 + d) % 240))); studs.forEach((s, i) => s.position.set(-1.68, -0.32, 20 - ((i * 8 + d) % 240)));
+    props.forEach((o) => o.g.position.set(o.x, -0.35, 24 - (((o.z0 * -1) + d) % 220)));
+    const wz = fogWall(t); puffs.forEach((o) => { o.s.position.set(o.x + Math.sin(t * 0.4 + o.x) * 0.5, o.y, wz - o.z); o.s.scale.set(o.r * 1.8, o.r * 1.1, 1); o.s.material.opacity = 0.28 * (t < c.kohra + 0.6 ? 1 - ramp(t, c.kohra - 0.1, 0.7) : 0); });
+    heads.forEach((h) => { h.b.scale.set(mix(0.7, 1.25, bm), mix(0.7, 1.25, bm), mix(0.55, 1.5, bm)); h.b.rotation.x = mix(-0.2, -0.02, bm); h.b.material.opacity = 0.12 + bm * 0.22; h.g.scale.setScalar(0.6 + bm * 0.5); h.sp.intensity = 20 + bm * 25; h.sp.angle = mix(0.42, 0.55, bm); h.sp.target.position.set(h.sp.position.x, mix(-0.4, 0.3, bm), mix(-8, -25, bm)); });
+    fogLs.forEach((f) => { f.g.material.opacity = fl * 0.9; f.b.material.opacity = fl * 0.22; f.b.rotation.x = -0.12; f.b.scale.set(1, 0.35, 1); });
+    haz.forEach((g) => { g.material.opacity = bl * 0.95; }); hazL.intensity = bl * 2.6; tails.forEach((g) => { g.material.opacity = 0.55 + bl * 0.35; });
+    truck.position.set(t > c.left && t < c.l7 ? 0.6 : 0.2, 0, truckZ(t)); truck.visible = outside(t) || t < c.l3; const tb = 0.55 + near * 0.45 + hornFlash(t) * 0.6; tLights.forEach((g) => { g.scale.setScalar(2.0 + near * 2.4 + hornFlash(t) * 1.5); g.material.opacity = Math.min(1, tb); }); tBeams.forEach((m) => { m.material.opacity = 0.05 + near * 0.1; }); tSpot.intensity = 10 + near * 50;
+    for (const m of [...heads.map((h) => h.b), ...fogLs.map((f) => f.b), ...tBeams]) showBeam(m);
+    wipers.forEach((g, i) => { g.rotation.z = camAt(t).p[2] > 0 && !outside(t) ? 1.5 - Math.abs(Math.sin(t * 1.9 + i * 0.15)) * 1.7 : 1.5; });
+    mirParts.forEach((m) => { m.visible = !outside(t); }); // from outside it would cover faces
+    paintCluster(t, speed(t)); paintMirror(t, near);
+    const cool = new THREE.Color('#b9c4f0').lerp(new THREE.Color('#ffc07a'), bl * 0.45).lerp(new THREE.Color('#ffffff'), glare(t) * 0.35 + hornFlash(t) * 0.3);
+    people.forEach((pp) => pp.m.material.color.copy(cool)); fists.forEach((m) => m.material.color.copy(cool));
+    fists.forEach((m, i) => { const q = grip(i ? 1 : -1, t); m.visible = true; m.position.set(q[0], q[1], q[2] + (w.cam.position.z < -0.6 ? -0.04 : 0.04)); m.userData.roll = 0; });
+    rim.rotation.z = 0; wheel.children.forEach((ch) => { if (ch !== rim) ch.rotation.y = 0; }); wheel.rotation.z = wheelTurn(t);
+  };
+  const shotCanvas = document.createElement('canvas'); shotCanvas.width = W; shotCanvas.height = H; const g2 = shotCanvas.getContext('2d'); let last = null;
+  w.r.shadowMap.enabled = false;
+  return (ctx, t, opts, timeline) => {
+    env = opts.env || null; rate = opts.envRate || 60; tl = timeline;
+    if (last !== t) { last = t; place(t); stage(t); const T = loopT(t);
+      const a = camAt(T), b = camAt(T + 1 / 60), ang = Math.hypot(...a.l.map((x, i) => (x - a.p[i]) - (b.l[i] - b.p[i]))) * 0.12 + Math.hypot(...a.p.map((x, i) => x - b.p[i])) * 0.5, n = Math.min(10, Math.max(1, Math.round(ang * 55)));
+      w.draw(t); g2.globalAlpha = 1; g2.drawImage(w.r.domElement, 0, 0);
+      for (let i = 1; i < n; i++) { place(t + (i / n) * (0.6 / 30)); w.shoot(); g2.globalAlpha = 1 / (i + 1); g2.drawImage(w.r.domElement, 0, 0); } g2.globalAlpha = 1; place(t);
+      // high beam in fog: the light bounces back as a white wall in front of the eyes
+      const fwd = new THREE.Vector3(); w.cam.getWorldDirection(fwd); const gl = glare(T) * cl(-fwd.z) * (outside(T) ? 0.4 : 1), hf = hornFlash(T) * 0.2;
+      if (gl > 0.02) { const q = g2.createRadialGradient(W / 2, H * 0.42, 40, W / 2, H * 0.42, H * 0.55); q.addColorStop(0, `rgba(255,255,250,${0.95 * gl})`); q.addColorStop(0.5, `rgba(240,244,250,${0.6 * gl})`); q.addColorStop(1, `rgba(220,226,240,${0.15 * gl})`); g2.fillStyle = q; g2.fillRect(0, 0, W, H); }
+      if (blink(T)) { g2.fillStyle = 'rgba(255,150,40,0.09)'; g2.fillRect(0, 0, W, H); }
+      if (hf > 0.01) { g2.fillStyle = `rgba(255,250,235,${hf})`; g2.fillRect(0, 0, W, H); }
+      const q = g2.createRadialGradient(W / 2, H * 0.48, H * 0.25, W / 2, H * 0.48, H * 0.66); q.addColorStop(0, 'rgba(8,8,20,0)'); q.addColorStop(1, 'rgba(8,8,20,0.6)'); g2.fillStyle = q; g2.fillRect(0, 0, W, H); }
+    ctx.drawImage(shotCanvas, 0, 0, ctx.canvas.width, ctx.canvas.height);
+    const out = []; for (const k of ['t', 'p', 'r', 'b']) { const s = SEAT[k]; v.set(s[0] + carX(loopT(t)), HEADY[k], s[2]); const dd = v.distanceTo(w.cam.position); v.project(w.cam); if (v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05) out.push({ x: (v.x + 1) * W / 2, y: (1 - v.y) * H / 2, r: 200 / dd }); } return out;
+  };
+}
