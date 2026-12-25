@@ -44,9 +44,9 @@ WINNERS = ["@aryankodare", "@its_egoistic_rv", "@veenabhairwani"]  # answered 2 
 GEMINI_VOICES = {"NARRATOR": ["Puck", ""], "PRIYA": ["Kore", ""], "ROHAN": ["Puck", ""]}
 BATCH = {
     "speakers": {"A": {"name": "Aman", "voice": "Puck"}, "B": {"name": "Riya", "voice": "Kore"}},
-    "cast": {"NARRATOR": {"speaker": "A", "pitch": 0, "tempo": 0.88},
-             "PRIYA": {"speaker": "B", "pitch": 0.5, "tempo": 0.88},
-             "ROHAN": {"speaker": "A", "pitch": 2, "tempo": 0.9}},
+    "cast": {"NARRATOR": {"speaker": "A", "pitch": 0, "tempo": 1.0},
+             "PRIYA": {"speaker": "B", "pitch": 0.5, "tempo": 1.0},
+             "ROHAN": {"speaker": "A", "pitch": 2, "tempo": 0.95}},
     "style": "Aman tells the answer like an urgent, confident quiz host; his line that starts with Main is a young man waking up, "
              "weak and tired, then thankful. Riya is a calm, firm, quick nursing student giving first-aid orders.",
     # the automatic split put "Shukriya, Priya" into line 7; these cuts were checked by transcribing each clip
@@ -70,7 +70,7 @@ def main():
         "chosenIdea": 0,
         "script": {"title": "Gyan #9 Part 2 · Mirgi Ka Daura: Sahi Jawaab", "limit": 45, "wps": 3.0,
                    "frame0": "3D drawing room: Rohan shaking on the rug, Chacha with the spoon, Bunty with the glass, Priya kneeling, Tum hands on head",
-                   "feeling": "panic then relief", "hookText": "SAHI JAWAAB KYA HAI?", "ending": "All relieved, SHOUTOUT card, follow + send, end card, loop to frame 0.",
+                   "feeling": "panic then relief", "hookText": "", "ending": "All relieved, SHOUTOUT card, follow + send, end card, loop to frame 0.",
                    "drift": "Script approved by the creator. Timing the seizure, staying until awake and when to call 112 added to the Part 1 answer.",
                    "lines": [{"speaker": sp, "text": tx, "voiceText": vt, "punch": False, "beatAfter": 0, "gap": ""} for sp, tx, vt in LINES],
                    "versions": []},
@@ -85,7 +85,20 @@ def main():
         "checks": {}, "approvals": {"script": True, "sheets": False},
     }
     tmp = os.path.join(HERE, NAME + ".json")
-    json.dump(p, open(tmp, "w"), ensure_ascii=False)
+    if "--no-voice" in sys.argv:  # keep the voice and word clock already made (no request, no speech-to-text)
+        old = json.load(open(tmp))["voice"]
+        p["voice"].update({k: old[k] for k in ("source", "clock", "heard", "audioName", "offset", "engine") if k in old})
+        clock_fix(p)
+        json.dump(p, open(tmp, "w"), ensure_ascii=False)
+    else:
+        json.dump(p, open(tmp, "w"), ensure_ascii=False)
+        voice(p, tmp)
+    if "--voice-only" in sys.argv:
+        return
+    build(json.load(open(tmp)), tmp)
+
+
+def voice(p, tmp):
     mode = sys.argv[sys.argv.index("--voice") + 1] if "--voice" in sys.argv else "batch"
     engine = {"espeak": "placeholder_voice.py", "lines": "gemini_voice.py"}.get(mode, "gemini_voice_batch.py")
     env = dict(os.environ)
@@ -93,9 +106,22 @@ def main():
     env.setdefault("GEMINI_TTS_MODEL", "gemini-3.8-flash-lite-tts")
     env.setdefault("GEMINI_TTS_FALLBACKS", "gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts,gemini-3.8-flash-tts")
     subprocess.run([sys.executable, os.path.join(ROOT, "render", engine), tmp, HERE], check=True, env=env)
-    if "--voice-only" in sys.argv:
-        return
-    p = json.load(open(tmp))
+    q = json.load(open(tmp))
+    clock_fix(q)
+    json.dump(q, open(tmp, "w"), ensure_ascii=False)
+
+
+def clock_fix(p):
+    """Real word times from Whisper (words.json from the Word clock action) replace the estimated ones, when present."""
+    path = os.path.join(HERE, "words.json")
+    if os.path.exists(path):
+        sys.path.insert(0, os.path.join(ROOT, "render"))
+        import align_words  # noqa: E402
+        p["voice"]["clock"], p["voice"]["heard"] = align_words.align(p, json.load(open(path)))
+        p["voice"]["source"] = "whisper"  # the timeline uses the clock as real only with this value
+
+
+def build(p, tmp):
     clock = p["voice"]["clock"]
     words = [l["text"].split() for l in p["script"]["lines"]]
     tokens = [(li, wi) for li, ws in enumerate(words) for wi, _ in enumerate(ws)]
