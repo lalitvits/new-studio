@@ -77,8 +77,9 @@ jobs:
               subprocess.run(["python3", "render/schedule_post.py", "mark", p["name"], "sent", "Instagram workflow started"], check=True)
           json.dump(d["due"], open("send.json", "w"))
           EOF
-          if ! git diff --quiet; then
-            git add publish/schedule.json && git commit -q -m "Scheduler: update publish/schedule.json" && git push -q origin "HEAD:$DEFAULT"
+          git add publish/schedule.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then   # also a new list file (git diff alone does not see it)
+            git commit -q -m "Scheduler: update publish/schedule.json" && git push -q origin "HEAD:$DEFAULT"
           fi
           python3 - <<'EOF'
           import json, os, subprocess
@@ -91,7 +92,8 @@ jobs:
               if not ok:
                   subprocess.run(["python3", "render/schedule_post.py", "mark", p["name"], "failed", "could not start the Instagram workflow"], check=True)
           EOF
-          if ! git diff --quiet; then
-            git add publish/schedule.json && git commit -q -m "Scheduler: a post could not start" && git push -q origin "HEAD:$DEFAULT"
+          git add publish/schedule.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Scheduler: a post could not start" && git push -q origin "HEAD:$DEFAULT"
           fi
           python3 render/schedule_post.py list >> "$GITHUB_STEP_SUMMARY" || true
