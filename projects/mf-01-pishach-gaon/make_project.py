@@ -180,8 +180,8 @@ P["shots"] = shots; P["voice"]["audioDuration"] = AUDIO
 P["series"] = dict(CAST["series"], grade=NIGHT); P["characters"] = CAST["characters"]
 P["series"]["captionColors"] = {N: "#f3ead8", MU: "#ffd23f", AM: "#9fe3a8", PU: "#ffb36b"}
 def card(lines, a, b, size=84, y=330, accent="#ffd23f"): return dict(lines=lines, accent=accent, stroke="#1a0606", size=size, y=y, **{"from": round(a, 2)}, to=round(b, 2))
-P["hud"] = dict(follow=dict(handle="@mohframe", **{"from": round(at(24, 12) - 0.1, 2)}, to=round(end_t + 3, 2), tapAt=round(at(24, 13), 2), y=1480),
-                cards=[card(["पिशाच गाँव"], 0.1, at(1, 0) - 0.1, size=96, y=300), card(["भाग 2 में..."], at(24, 9), end_t + 3, size=88, y=300)])
+P["hud"] = dict(
+cards=[card(["पिशाच गाँव"], 0.1, at(1, 0) - 0.1, size=96, y=300), card(["भाग 2 में..."], at(24, 9), end_t + 3, size=88, y=300)])
 P["post"] = dict(title="पिशाच गाँव · भाग 1", caption="local use only", hashtags="", ask="", pinned="", coverTime=round(at(9, 0) + 0.5, 2))
 P["ideas"] = []; P["chosenIdea"] = 0; P["score"] = {}; P["checks"] = {}; P["approvals"] = dict(script=True, sheets=False); P["sounds"] = []
 json.dump(P, open(os.path.join(HERE, NAME + ".json"), "w"), indent=1, ensure_ascii=False)

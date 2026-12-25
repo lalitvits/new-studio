@@ -4775,13 +4775,6 @@
   }
  ],
  "hud": {
-  "follow": {
-   "handle": "@mohframe",
-   "from": 115.77,
-   "to": 122.67,
-   "tapAt": 116.07,
-   "y": 1480
-  },
   "cards": [
    {
     "lines": [
