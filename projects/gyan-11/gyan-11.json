@@ -1,0 +1,1909 @@
+{
+ "id": "p_gyan11",
+ "name": "Gyan #11 · 31st Night Highway Par Zero Visibility!",
+ "created": "2026-12-25T00:00:00Z",
+ "series": {
+  "name": "Gyan ChorDas",
+  "outline": 5,
+  "ink": "#1f1a2e",
+  "font": "Baloo 2, Arial Rounded MT Bold, Arial Black, sans-serif",
+  "palette": [
+   "#1b1f5e",
+   "#3d4250",
+   "#e63946",
+   "#ffd23f",
+   "#34608c",
+   "#8d99ae",
+   "#2e8b57",
+   "#e5679a",
+   "#7ee08a",
+   "#f8f4e8"
+  ],
+  "captionColors": {
+   "NARRATOR": "#ffffff",
+   "PAPA": "#7ec8ff",
+   "MUMMY": "#ffa6c9",
+   "DIDI": "#ffe08a",
+   "CHHOTU": "#7ee08a",
+   "ROHAN": "#ffb36b",
+   "PRIYA": "#7fe6dc",
+   "BUNTY": "#d9e86a"
+  },
+  "shake": 0.2,
+  "look": "real",
+  "world3d": "projects/gyan-11/scene.js",
+  "cues": {
+   "l1": 0,
+   "party": 3.51,
+   "highway": 4.65,
+   "kohra": 6.02,
+   "l2": 6.58,
+   "dikh": 7.62,
+   "peeche": 8.63,
+   "horn": 9.51,
+   "l3": 10.57,
+   "band": 11.88,
+   "low": 13.27,
+   "fog": 14.11,
+   "speed": 15.24,
+   "safed": 17.14,
+   "l4": 18.63,
+   "andhera": 19.74,
+   "high": 20.57,
+   "hazard4": 22.04,
+   "peeche4": 23.82,
+   "l5": 25.23,
+   "chalana": 25.5,
+   "left": 27.81,
+   "roko": 28.61,
+   "hazard5": 28.87,
+   "kohra5": 29.76,
+   "l6": 31.51,
+   "khatarnak": 33.07,
+   "tum": 35.27,
+   "l7": 36.32,
+   "follow": 37.66,
+   "aur": 38.36,
+   "card": 41.23,
+   "loop": 42.73
+  }
+ },
+ "ideas": [
+  {
+   "title": "Zero-visibility fog on the highway: low beam + white line, high beam + hazards, or stop on the side?",
+   "feeling": "suspense",
+   "pain": "everyone has driven home through winter fog",
+   "sendTo": "friends driving back on 31st night",
+   "hero": "Tum",
+   "twist": "answer in Part 2",
+   "structure": "situation → 3 advisers → viewer picks",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "script": {
+  "title": "Gyan #11 · 31st Night Highway Par Zero Visibility!",
+  "limit": 45,
+  "wps": 3.0,
+  "frame0": "Car on a night highway in 3D: Tum at the wheel, the headlights hit a white wall of fog, a truck horn blares",
+  "feeling": "suspense",
+  "hookText": "",
+  "ending": "Freeze on Tum, truck lights in the mirror, COMMENT KARO 1, 2 YA 3, end card, loop to frame 0.",
+  "drift": "Creator's script, trimmed to fit 45 s; Bunty (13) is the younger brother on the back seat.",
+  "lines": [
+   {
+    "speaker": "NARRATOR",
+    "text": "31st December, raat ke 1 baje. New Year party se lautte waqt highway par achanak ghana kohra!",
+    "voiceText": "इकतीस दिसंबर, रात के एक बजे. न्यू ईयर पार्टी से लौटते वक़्त हाईवे पर अचानक घना कोहरा!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Aage 2 kadam bhi nahi dikh raha, aur peeche se trucks ke horn aa rahe hain!",
+    "voiceText": "आगे दो कदम भी नहीं दिख रहा, और पीछे से ट्रक्स के हॉर्न आ रहे हैं!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "PRIYA",
+    "text": "High beam aur hazard band rakho! Sirf low beam aur fog lights ON, speed dheemi, aur sadak ki safed line follow karo!",
+    "voiceText": "हाई बीम और हैज़र्ड बंद रखो! सिर्फ़ लो बीम और फ़ॉग लाइट्स ऑन, स्पीड धीमी, और सड़क की सफ़ेद लाइन फ़ॉलो करो!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "ROHAN",
+    "text": "Paagal ho kya? Andhera hai! High beam full ON karo, aur hazard lights jala ke chalo, taaki peeche walon ko gaadi dikhe!",
+    "voiceText": "पागल हो क्या? अंधेरा है! हाई बीम फ़ुल ऑन करो, और हैज़र्ड लाइट्स जला के चलो, ताकि पीछे वालों को गाड़ी दिखे!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "BUNTY",
+    "text": "Nahi! Chalana khatarnak hai! Gaadi yahin highway ke left side mein roko, hazard jalao, aur kohra hatne ka intezaar karo!",
+    "voiceText": "नहीं! चलाना ख़तरनाक है! गाड़ी यहीं हाईवे के लेफ़्ट साइड में रोको, हैज़र्ड जलाओ, और कोहरा हटने का इंतज़ार करो!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "90% drivers yahan sabse khatarnak galti karte hain! Tum kiski sunoge?",
+    "voiceText": "नब्बे परसेंट ड्राइवर्स यहाँ सबसे ख़तरनाक गलती करते हैं! तुम किसकी सुनोगे?",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Kal ka jawaab chahiye? Follow karo! Aur jaldi comment karo, 1, 2 ya 3!",
+    "voiceText": "कल का जवाब चाहिए? फ़ॉलो करो! और जल्दी कमेंट करो, एक, दो या तीन!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ],
+  "versions": []
+ },
+ "score": {
+  "hook": {
+   "v": 0,
+   "r": ""
+  },
+  "open": {
+   "v": 0,
+   "r": ""
+  },
+  "escalation": {
+   "v": 0,
+   "r": ""
+  },
+  "specific": {
+   "v": 0,
+   "r": ""
+  },
+  "twist": {
+   "v": 0,
+   "r": ""
+  },
+  "reaction": {
+   "v": 0,
+   "r": ""
+  },
+  "ending": {
+   "v": 0,
+   "r": ""
+  },
+  "length": {
+   "v": 0,
+   "r": ""
+  }
+ },
+ "characters": [
+  {
+   "id": "c_tum",
+   "name": "Tum",
+   "brief": "you, at the stove with the jhara; hook: grey kurta",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d9a07a",
+   "hairColor": "#1c140f",
+   "shirt": "#8d99ae",
+   "pants": "#495057",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_rohan",
+   "name": "Rohan",
+   "brief": "22, your best friend, mid-joke when it happens; hook: thick curls, bright orange shirt",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "curly",
+   "eyes": "round",
+   "skin": "#cf946c",
+   "hairColor": "#2a1a12",
+   "shirt": "#e8793a",
+   "pants": "#4a5b7a",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_priya",
+   "name": "Priya",
+   "brief": "21, nursing student, stays calm; hook: long open hair, teal kurti",
+   "age": "adult",
+   "body": "slim",
+   "height": 0.97,
+   "head": "oval",
+   "hair": "long",
+   "eyes": "round",
+   "skin": "#dba47c",
+   "hairColor": "#1c140f",
+   "shirt": "#1f9a94",
+   "pants": "#f0e6d2",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#7fe6dc",
+   "direction": "firm, quick, clear",
+   "locked": true
+  },
+  {
+   "id": "c_bunty",
+   "name": "Bunty",
+   "brief": "13, strong opinions, no training; hook: blue cap, yellow-green tee",
+   "age": "child",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "cap",
+   "eyes": "round",
+   "skin": "#c98d68",
+   "hairColor": "#1c140f",
+   "shirt": "#a9b83a",
+   "pants": "#5a4a6a",
+   "accent": "#2f6fd0",
+   "accessory": "none",
+   "captionColor": "#d9e86a",
+   "direction": "fast, shouting",
+   "locked": true
+  }
+ ],
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.27,
+    "end": 0.648
+   },
+   {
+    "t": 0.667,
+    "end": 1.297
+   },
+   {
+    "t": 1.67,
+    "end": 1.955
+   },
+   {
+    "t": 1.97,
+    "end": 2.16
+   },
+   {
+    "t": 2.17,
+    "end": 2.312
+   },
+   {
+    "t": 2.32,
+    "end": 2.605
+   },
+   {
+    "t": 3.01,
+    "end": 3.227
+   },
+   {
+    "t": 3.238,
+    "end": 3.498
+   },
+   {
+    "t": 3.512,
+    "end": 3.815
+   },
+   {
+    "t": 3.831,
+    "end": 4.004
+   },
+   {
+    "t": 4.014,
+    "end": 4.36
+   },
+   {
+    "t": 4.378,
+    "end": 4.639
+   },
+   {
+    "t": 4.652,
+    "end": 5.042
+   },
+   {
+    "t": 5.063,
+    "end": 5.279
+   },
+   {
+    "t": 5.291,
+    "end": 5.681
+   },
+   {
+    "t": 5.701,
+    "end": 6.005
+   },
+   {
+    "t": 6.021,
+    "end": 6.324
+   },
+   {
+    "t": 6.583,
+    "end": 6.802
+   },
+   {
+    "t": 6.814,
+    "end": 6.923
+   },
+   {
+    "t": 6.929,
+    "end": 7.185
+   },
+   {
+    "t": 7.198,
+    "end": 7.381
+   },
+   {
+    "t": 7.391,
+    "end": 7.61
+   },
+   {
+    "t": 7.622,
+    "end": 7.841
+   },
+   {
+    "t": 7.852,
+    "end": 8.072
+   },
+   {
+    "t": 8.443,
+    "end": 8.618
+   },
+   {
+    "t": 8.627,
+    "end": 8.908
+   },
+   {
+    "t": 8.922,
+    "end": 9.062
+   },
+   {
+    "t": 9.07,
+    "end": 9.35
+   },
+   {
+    "t": 9.365,
+    "end": 9.505
+   },
+   {
+    "t": 9.512,
+    "end": 9.722
+   },
+   {
+    "t": 9.733,
+    "end": 9.873
+   },
+   {
+    "t": 9.881,
+    "end": 10.091
+   },
+   {
+    "t": 10.102,
+    "end": 10.312
+   },
+   {
+    "t": 10.57,
+    "end": 10.869
+   },
+   {
+    "t": 10.885,
+    "end": 11.183
+   },
+   {
+    "t": 11.199,
+    "end": 11.448
+   },
+   {
+    "t": 11.461,
+    "end": 11.859
+   },
+   {
+    "t": 11.88,
+    "end": 12.178
+   },
+   {
+    "t": 12.194,
+    "end": 12.542
+   },
+   {
+    "t": 12.96,
+    "end": 13.257
+   },
+   {
+    "t": 13.273,
+    "end": 13.52
+   },
+   {
+    "t": 13.533,
+    "end": 13.83
+   },
+   {
+    "t": 13.845,
+    "end": 14.093
+   },
+   {
+    "t": 14.106,
+    "end": 14.353
+   },
+   {
+    "t": 14.366,
+    "end": 14.761
+   },
+   {
+    "t": 14.782,
+    "end": 14.98
+   },
+   {
+    "t": 15.241,
+    "end": 15.662
+   },
+   {
+    "t": 15.684,
+    "end": 16.165
+   },
+   {
+    "t": 16.401,
+    "end": 16.619
+   },
+   {
+    "t": 16.631,
+    "end": 16.937
+   },
+   {
+    "t": 16.953,
+    "end": 17.128
+   },
+   {
+    "t": 17.137,
+    "end": 17.443
+   },
+   {
+    "t": 17.46,
+    "end": 17.722
+   },
+   {
+    "t": 17.736,
+    "end": 18.086
+   },
+   {
+    "t": 18.104,
+    "end": 18.367
+   },
+   {
+    "t": 18.628,
+    "end": 18.945
+   },
+   {
+    "t": 18.962,
+    "end": 19.121
+   },
+   {
+    "t": 19.129,
+    "end": 19.327
+   },
+   {
+    "t": 19.738,
+    "end": 20.086
+   },
+   {
+    "t": 20.104,
+    "end": 20.298
+   },
+   {
+    "t": 20.568,
+    "end": 20.798
+   },
+   {
+    "t": 20.81,
+    "end": 21.04
+   },
+   {
+    "t": 21.052,
+    "end": 21.282
+   },
+   {
+    "t": 21.294,
+    "end": 21.447
+   },
+   {
+    "t": 21.456,
+    "end": 21.686
+   },
+   {
+    "t": 21.838,
+    "end": 22.033
+   },
+   {
+    "t": 22.043,
+    "end": 22.355
+   },
+   {
+    "t": 22.371,
+    "end": 22.683
+   },
+   {
+    "t": 22.7,
+    "end": 22.934
+   },
+   {
+    "t": 22.946,
+    "end": 23.102
+   },
+   {
+    "t": 23.11,
+    "end": 23.383
+   },
+   {
+    "t": 23.568,
+    "end": 23.807
+   },
+   {
+    "t": 23.82,
+    "end": 24.093
+   },
+   {
+    "t": 24.108,
+    "end": 24.347
+   },
+   {
+    "t": 24.36,
+    "end": 24.497
+   },
+   {
+    "t": 24.504,
+    "end": 24.743
+   },
+   {
+    "t": 24.756,
+    "end": 24.995
+   },
+   {
+    "t": 25.235,
+    "end": 25.488
+   },
+   {
+    "t": 25.501,
+    "end": 25.88
+   },
+   {
+    "t": 25.9,
+    "end": 26.364
+   },
+   {
+    "t": 26.388,
+    "end": 26.599
+   },
+   {
+    "t": 26.61,
+    "end": 26.905
+   },
+   {
+    "t": 26.921,
+    "end": 27.216
+   },
+   {
+    "t": 27.232,
+    "end": 27.611
+   },
+   {
+    "t": 27.631,
+    "end": 27.799
+   },
+   {
+    "t": 27.808,
+    "end": 28.061
+   },
+   {
+    "t": 28.075,
+    "end": 28.328
+   },
+   {
+    "t": 28.341,
+    "end": 28.594
+   },
+   {
+    "t": 28.607,
+    "end": 28.86
+   },
+   {
+    "t": 28.873,
+    "end": 29.211
+   },
+   {
+    "t": 29.228,
+    "end": 29.523
+   },
+   {
+    "t": 29.539,
+    "end": 29.75
+   },
+   {
+    "t": 29.761,
+    "end": 30.056
+   },
+   {
+    "t": 30.071,
+    "end": 30.367
+   },
+   {
+    "t": 30.382,
+    "end": 30.551
+   },
+   {
+    "t": 30.56,
+    "end": 30.981
+   },
+   {
+    "t": 31.003,
+    "end": 31.256
+   },
+   {
+    "t": 31.51,
+    "end": 31.729
+   },
+   {
+    "t": 31.741,
+    "end": 32.234
+   },
+   {
+    "t": 32.26,
+    "end": 32.644
+   },
+   {
+    "t": 32.665,
+    "end": 33.049
+   },
+   {
+    "t": 33.069,
+    "end": 33.673
+   },
+   {
+    "t": 33.704,
+    "end": 34.088
+   },
+   {
+    "t": 34.109,
+    "end": 34.493
+   },
+   {
+    "t": 34.513,
+    "end": 34.842
+   },
+   {
+    "t": 35.27,
+    "end": 35.462
+   },
+   {
+    "t": 35.472,
+    "end": 35.741
+   },
+   {
+    "t": 35.756,
+    "end": 36.063
+   },
+   {
+    "t": 36.323,
+    "end": 36.492
+   },
+   {
+    "t": 36.501,
+    "end": 36.637
+   },
+   {
+    "t": 36.645,
+    "end": 36.916
+   },
+   {
+    "t": 36.931,
+    "end": 37.236
+   },
+   {
+    "t": 37.663,
+    "end": 37.923
+   },
+   {
+    "t": 37.937,
+    "end": 38.132
+   },
+   {
+    "t": 38.363,
+    "end": 38.551
+   },
+   {
+    "t": 38.561,
+    "end": 38.824
+   },
+   {
+    "t": 38.838,
+    "end": 39.177
+   },
+   {
+    "t": 39.195,
+    "end": 39.421
+   },
+   {
+    "t": 39.743,
+    "end": 39.98
+   },
+   {
+    "t": 40.143,
+    "end": 40.356
+   },
+   {
+    "t": 40.368,
+    "end": 40.653
+   },
+   {
+    "t": 40.668,
+    "end": 40.881
+   }
+  ],
+  "heard": [
+   {
+    "w": "31st",
+    "start": 0.27,
+    "end": 0.648
+   },
+   {
+    "w": "December",
+    "start": 0.667,
+    "end": 1.297
+   },
+   {
+    "w": "raat",
+    "start": 1.67,
+    "end": 1.955
+   },
+   {
+    "w": "ke",
+    "start": 1.97,
+    "end": 2.16
+   },
+   {
+    "w": "1",
+    "start": 2.17,
+    "end": 2.312
+   },
+   {
+    "w": "baje",
+    "start": 2.32,
+    "end": 2.605
+   },
+   {
+    "w": "New",
+    "start": 3.01,
+    "end": 3.227
+   },
+   {
+    "w": "Year",
+    "start": 3.238,
+    "end": 3.498
+   },
+   {
+    "w": "party",
+    "start": 3.512,
+    "end": 3.815
+   },
+   {
+    "w": "se",
+    "start": 3.831,
+    "end": 4.004
+   },
+   {
+    "w": "lautte",
+    "start": 4.014,
+    "end": 4.36
+   },
+   {
+    "w": "waqt",
+    "start": 4.378,
+    "end": 4.639
+   },
+   {
+    "w": "highway",
+    "start": 4.652,
+    "end": 5.042
+   },
+   {
+    "w": "par",
+    "start": 5.063,
+    "end": 5.279
+   },
+   {
+    "w": "achanak",
+    "start": 5.291,
+    "end": 5.681
+   },
+   {
+    "w": "ghana",
+    "start": 5.701,
+    "end": 6.005
+   },
+   {
+    "w": "kohra",
+    "start": 6.021,
+    "end": 6.324
+   },
+   {
+    "w": "Aage",
+    "start": 6.583,
+    "end": 6.802
+   },
+   {
+    "w": "2",
+    "start": 6.814,
+    "end": 6.923
+   },
+   {
+    "w": "kadam",
+    "start": 6.929,
+    "end": 7.185
+   },
+   {
+    "w": "bhi",
+    "start": 7.198,
+    "end": 7.381
+   },
+   {
+    "w": "nahi",
+    "start": 7.391,
+    "end": 7.61
+   },
+   {
+    "w": "dikh",
+    "start": 7.622,
+    "end": 7.841
+   },
+   {
+    "w": "raha",
+    "start": 7.852,
+    "end": 8.072
+   },
+   {
+    "w": "aur",
+    "start": 8.443,
+    "end": 8.618
+   },
+   {
+    "w": "peeche",
+    "start": 8.627,
+    "end": 8.908
+   },
+   {
+    "w": "se",
+    "start": 8.922,
+    "end": 9.062
+   },
+   {
+    "w": "trucks",
+    "start": 9.07,
+    "end": 9.35
+   },
+   {
+    "w": "ke",
+    "start": 9.365,
+    "end": 9.505
+   },
+   {
+    "w": "horn",
+    "start": 9.512,
+    "end": 9.722
+   },
+   {
+    "w": "aa",
+    "start": 9.733,
+    "end": 9.873
+   },
+   {
+    "w": "rahe",
+    "start": 9.881,
+    "end": 10.091
+   },
+   {
+    "w": "hain",
+    "start": 10.102,
+    "end": 10.312
+   },
+   {
+    "w": "High",
+    "start": 10.57,
+    "end": 10.869
+   },
+   {
+    "w": "beam",
+    "start": 10.885,
+    "end": 11.183
+   },
+   {
+    "w": "aur",
+    "start": 11.199,
+    "end": 11.448
+   },
+   {
+    "w": "hazard",
+    "start": 11.461,
+    "end": 11.859
+   },
+   {
+    "w": "band",
+    "start": 11.88,
+    "end": 12.178
+   },
+   {
+    "w": "rakho",
+    "start": 12.194,
+    "end": 12.542
+   },
+   {
+    "w": "Sirf",
+    "start": 12.96,
+    "end": 13.257
+   },
+   {
+    "w": "low",
+    "start": 13.273,
+    "end": 13.52
+   },
+   {
+    "w": "beam",
+    "start": 13.533,
+    "end": 13.83
+   },
+   {
+    "w": "aur",
+    "start": 13.845,
+    "end": 14.093
+   },
+   {
+    "w": "fog",
+    "start": 14.106,
+    "end": 14.353
+   },
+   {
+    "w": "lights",
+    "start": 14.366,
+    "end": 14.761
+   },
+   {
+    "w": "ON",
+    "start": 14.782,
+    "end": 14.98
+   },
+   {
+    "w": "speed",
+    "start": 15.241,
+    "end": 15.662
+   },
+   {
+    "w": "dheemi",
+    "start": 15.684,
+    "end": 16.165
+   },
+   {
+    "w": "aur",
+    "start": 16.401,
+    "end": 16.619
+   },
+   {
+    "w": "sadak",
+    "start": 16.631,
+    "end": 16.937
+   },
+   {
+    "w": "ki",
+    "start": 16.953,
+    "end": 17.128
+   },
+   {
+    "w": "safed",
+    "start": 17.137,
+    "end": 17.443
+   },
+   {
+    "w": "line",
+    "start": 17.46,
+    "end": 17.722
+   },
+   {
+    "w": "follow",
+    "start": 17.736,
+    "end": 18.086
+   },
+   {
+    "w": "karo",
+    "start": 18.104,
+    "end": 18.367
+   },
+   {
+    "w": "Paagal",
+    "start": 18.628,
+    "end": 18.945
+   },
+   {
+    "w": "ho",
+    "start": 18.962,
+    "end": 19.121
+   },
+   {
+    "w": "kya",
+    "start": 19.129,
+    "end": 19.327
+   },
+   {
+    "w": "Andhera",
+    "start": 19.738,
+    "end": 20.086
+   },
+   {
+    "w": "hai",
+    "start": 20.104,
+    "end": 20.298
+   },
+   {
+    "w": "High",
+    "start": 20.568,
+    "end": 20.798
+   },
+   {
+    "w": "beam",
+    "start": 20.81,
+    "end": 21.04
+   },
+   {
+    "w": "full",
+    "start": 21.052,
+    "end": 21.282
+   },
+   {
+    "w": "ON",
+    "start": 21.294,
+    "end": 21.447
+   },
+   {
+    "w": "karo",
+    "start": 21.456,
+    "end": 21.686
+   },
+   {
+    "w": "aur",
+    "start": 21.838,
+    "end": 22.033
+   },
+   {
+    "w": "hazard",
+    "start": 22.043,
+    "end": 22.355
+   },
+   {
+    "w": "lights",
+    "start": 22.371,
+    "end": 22.683
+   },
+   {
+    "w": "jala",
+    "start": 22.7,
+    "end": 22.934
+   },
+   {
+    "w": "ke",
+    "start": 22.946,
+    "end": 23.102
+   },
+   {
+    "w": "chalo",
+    "start": 23.11,
+    "end": 23.383
+   },
+   {
+    "w": "taaki",
+    "start": 23.568,
+    "end": 23.807
+   },
+   {
+    "w": "peeche",
+    "start": 23.82,
+    "end": 24.093
+   },
+   {
+    "w": "walon",
+    "start": 24.108,
+    "end": 24.347
+   },
+   {
+    "w": "ko",
+    "start": 24.36,
+    "end": 24.497
+   },
+   {
+    "w": "gaadi",
+    "start": 24.504,
+    "end": 24.743
+   },
+   {
+    "w": "dikhe",
+    "start": 24.756,
+    "end": 24.995
+   },
+   {
+    "w": "Nahi",
+    "start": 25.235,
+    "end": 25.488
+   },
+   {
+    "w": "Chalana",
+    "start": 25.501,
+    "end": 25.88
+   },
+   {
+    "w": "khatarnak",
+    "start": 25.9,
+    "end": 26.364
+   },
+   {
+    "w": "hai",
+    "start": 26.388,
+    "end": 26.599
+   },
+   {
+    "w": "Gaadi",
+    "start": 26.61,
+    "end": 26.905
+   },
+   {
+    "w": "yahin",
+    "start": 26.921,
+    "end": 27.216
+   },
+   {
+    "w": "highway",
+    "start": 27.232,
+    "end": 27.611
+   },
+   {
+    "w": "ke",
+    "start": 27.631,
+    "end": 27.799
+   },
+   {
+    "w": "left",
+    "start": 27.808,
+    "end": 28.061
+   },
+   {
+    "w": "side",
+    "start": 28.075,
+    "end": 28.328
+   },
+   {
+    "w": "mein",
+    "start": 28.341,
+    "end": 28.594
+   },
+   {
+    "w": "roko",
+    "start": 28.607,
+    "end": 28.86
+   },
+   {
+    "w": "hazard",
+    "start": 28.873,
+    "end": 29.211
+   },
+   {
+    "w": "jalao",
+    "start": 29.228,
+    "end": 29.523
+   },
+   {
+    "w": "aur",
+    "start": 29.539,
+    "end": 29.75
+   },
+   {
+    "w": "kohra",
+    "start": 29.761,
+    "end": 30.056
+   },
+   {
+    "w": "hatne",
+    "start": 30.071,
+    "end": 30.367
+   },
+   {
+    "w": "ka",
+    "start": 30.382,
+    "end": 30.551
+   },
+   {
+    "w": "intezaar",
+    "start": 30.56,
+    "end": 30.981
+   },
+   {
+    "w": "karo",
+    "start": 31.003,
+    "end": 31.256
+   },
+   {
+    "w": "90%",
+    "start": 31.51,
+    "end": 31.729
+   },
+   {
+    "w": "drivers",
+    "start": 31.741,
+    "end": 32.234
+   },
+   {
+    "w": "yahan",
+    "start": 32.26,
+    "end": 32.644
+   },
+   {
+    "w": "sabse",
+    "start": 32.665,
+    "end": 33.049
+   },
+   {
+    "w": "khatarnak",
+    "start": 33.069,
+    "end": 33.673
+   },
+   {
+    "w": "galti",
+    "start": 33.704,
+    "end": 34.088
+   },
+   {
+    "w": "karte",
+    "start": 34.109,
+    "end": 34.493
+   },
+   {
+    "w": "hain",
+    "start": 34.513,
+    "end": 34.842
+   },
+   {
+    "w": "Tum",
+    "start": 35.27,
+    "end": 35.462
+   },
+   {
+    "w": "kiski",
+    "start": 35.472,
+    "end": 35.741
+   },
+   {
+    "w": "sunoge",
+    "start": 35.756,
+    "end": 36.063
+   },
+   {
+    "w": "Kal",
+    "start": 36.323,
+    "end": 36.492
+   },
+   {
+    "w": "ka",
+    "start": 36.501,
+    "end": 36.637
+   },
+   {
+    "w": "jawaab",
+    "start": 36.645,
+    "end": 36.916
+   },
+   {
+    "w": "chahiye",
+    "start": 36.931,
+    "end": 37.236
+   },
+   {
+    "w": "Follow",
+    "start": 37.663,
+    "end": 37.923
+   },
+   {
+    "w": "karo",
+    "start": 37.937,
+    "end": 38.132
+   },
+   {
+    "w": "Aur",
+    "start": 38.363,
+    "end": 38.551
+   },
+   {
+    "w": "jaldi",
+    "start": 38.561,
+    "end": 38.824
+   },
+   {
+    "w": "comment",
+    "start": 38.838,
+    "end": 39.177
+   },
+   {
+    "w": "karo",
+    "start": 39.195,
+    "end": 39.421
+   },
+   {
+    "w": "1",
+    "start": 39.743,
+    "end": 39.98
+   },
+   {
+    "w": "2",
+    "start": 40.143,
+    "end": 40.356
+   },
+   {
+    "w": "ya",
+    "start": 40.368,
+    "end": 40.653
+   },
+   {
+    "w": "3",
+    "start": 40.668,
+    "end": 40.881
+   }
+  ],
+  "audioName": "gyan-11.wav",
+  "offset": 0,
+  "geminiVoices": {
+   "NARRATOR": [
+    "Puck",
+    ""
+   ],
+   "ROHAN": [
+    "Puck",
+    ""
+   ],
+   "PRIYA": [
+    "Kore",
+    ""
+   ],
+   "BUNTY": [
+    "Puck",
+    ""
+   ]
+  },
+  "placeholderVoices": {
+   "NARRATOR": [
+    "hi+m3",
+    178,
+    45
+   ],
+   "ROHAN": [
+    "hi+m1",
+    180,
+    40
+   ],
+   "PRIYA": [
+    "hi+f4",
+    185,
+    60
+   ],
+   "BUNTY": [
+    "hi+m3",
+    190,
+    80
+   ]
+  },
+  "batch": {
+   "speakers": {
+    "A": {
+     "name": "Aman",
+     "voice": "Puck"
+    },
+    "B": {
+     "name": "Riya",
+     "voice": "Kore"
+    }
+   },
+   "cast": {
+    "NARRATOR": {
+     "speaker": "A",
+     "pitch": 0,
+     "tempo": 0.86
+    },
+    "ROHAN": {
+     "speaker": "A",
+     "pitch": -1.5,
+     "tempo": 0.86,
+     "gain": 1
+    },
+    "PRIYA": {
+     "speaker": "B",
+     "pitch": 0.5,
+     "tempo": 0.86
+    },
+    "BUNTY": {
+     "speaker": "A",
+     "pitch": 4,
+     "tempo": 0.86
+    }
+   },
+   "style": "Aman narrates fast and urgent, like an emergency on a dark highway; his line that starts with Paagal is a loud, cocky young man who is sure he is right; his line that starts with Nahi is a scared, shouting young boy. Riya is a calm, firm, quick young woman."
+  },
+  "engine": "gemini-batch:1-request",
+  "audioDuration": 43.03
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "world3d",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "one continuous 3D scene, see scene.js",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "night"
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 6,
+    "word": 13
+   },
+   "offset": 0.56,
+   "place": "mascot",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "end card",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "night"
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 6,
+    "word": 13
+   },
+   "offset": 2.06,
+   "place": "world3d",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "loop back to frame 0",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "night"
+  }
+ ],
+ "sounds": [
+  {
+   "id": "a_road",
+   "name": "Car interior road rumble",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: The Deep Elevator.wav by Arcadium1",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Arcadium1/sounds/316873/",
+   "until": 41.53,
+   "file": "sfx/road.mp3",
+   "gain": -28.1
+  },
+  {
+   "id": "a_wipers",
+   "name": "Wipers on the misted windshield",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0.3,
+   "source": "Freesound: Windshield Wiper Outside 1.mp3 by RutgerMuller",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/RutgerMuller/sounds/50769/",
+   "until": 41.23,
+   "file": "sfx/wipers.mp3",
+   "gain": -20.3
+  },
+  {
+   "id": "a_horn1",
+   "name": "Truck air horn behind, frame 0",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 0.05,
+   "source": "PLACEHOLDER synthesized two-tone air horn (replace with a CC0 recording)",
+   "licence": "own",
+   "url": "",
+   "until": "",
+   "file": "sfx/horn.mp3",
+   "gain": -7.5
+  },
+  {
+   "id": "a_horn2",
+   "name": "Truck horn on 'horn'",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 9.51,
+   "source": "PLACEHOLDER synthesized two-tone air horn (replace with a CC0 recording)",
+   "licence": "own",
+   "url": "",
+   "until": "",
+   "file": "sfx/horn.mp3",
+   "gain": -6.5
+  },
+  {
+   "id": "a_drone",
+   "name": "Low tension drone",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0.2,
+   "source": "Freesound: Dark Tension Drone by HarmonicMess",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
+   "until": 41.58,
+   "file": "sfx/drone.mp3",
+   "gain": -30.1
+  },
+  {
+   "id": "a_click1",
+   "name": "Headlight stalk: low beam",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 13.27,
+   "source": "Freesound: Switch Flip #2 by IanStarGem",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+   "until": "",
+   "file": "sfx/click.mp3",
+   "gain": -13.4
+  },
+  {
+   "id": "a_click2",
+   "name": "Headlight stalk: high beam",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 20.57,
+   "source": "Freesound: Switch Flip #2 by IanStarGem",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+   "until": "",
+   "file": "sfx/click.mp3",
+   "gain": -13.4
+  },
+  {
+   "id": "a_ind1",
+   "name": "Hazard lights ticking (Rohan)",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 22.04,
+   "source": "Freesound: ClockTickSound_01.wav by abyeditsound",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/abyeditsound/sounds/450509/",
+   "until": 25.13,
+   "file": "sfx/indicator.mp3",
+   "gain": -10.9
+  },
+  {
+   "id": "a_whip1",
+   "name": "Camera whips to Rohan",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 18.38,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.7
+  },
+  {
+   "id": "a_whip2",
+   "name": "Camera whips to Bunty",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 24.98,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.7
+  },
+  {
+   "id": "a_ind2",
+   "name": "Hazard lights ticking (Bunty)",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 28.87,
+   "source": "Freesound: ClockTickSound_01.wav by abyeditsound",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/abyeditsound/sounds/450509/",
+   "until": 32.11,
+   "file": "sfx/indicator.mp3",
+   "gain": -10.9
+  },
+  {
+   "id": "a_horn3",
+   "name": "Truck horn closing in",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 33.07,
+   "source": "PLACEHOLDER synthesized two-tone air horn (replace with a CC0 recording)",
+   "licence": "own",
+   "url": "",
+   "until": "",
+   "file": "sfx/horn.mp3",
+   "gain": -5.5
+  },
+  {
+   "id": "a_tick",
+   "name": "Countdown while you choose",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 36.32,
+   "source": "Freesound: ClockTickSound_01.wav by abyeditsound",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/abyeditsound/sounds/450509/",
+   "until": 41.23,
+   "file": "sfx/tick.mp3",
+   "gain": -9.9
+  },
+  {
+   "id": "a_click",
+   "name": "Bulb clicks on",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 41.53,
+   "source": "Freesound: Switch Flip #2 by IanStarGem",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+   "until": "",
+   "file": "sfx/click.mp3",
+   "gain": -2
+  },
+  {
+   "id": "a_sting",
+   "name": "End-card ding",
+   "kind": "gag",
+   "shot": 0,
+   "offset": 41.59,
+   "source": "Freesound: bell ding 1.wav by 5ro4",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/5ro4/sounds/611113/",
+   "until": "",
+   "file": "sfx/sting.mp3",
+   "gain": -12.7
+  }
+ ],
+ "post": {
+  "title": "31st night highway par zero visibility, tum kiski sunoge?",
+  "caption": "Comment karo 1, 2 ya 3 👇 31st night highway par zero visibility, tum kya karoge?\n\n1️⃣ Low beam + fog lights, safed line follow\n2️⃣ High beam + hazard lights jala ke chalo\n3️⃣ Left side mein gaadi roko\n\n31st night ko drive karne wale doston ko yeh zaroor bhejo! Part 2 kal aayega, follow kar lo taaki miss na ho.",
+  "description": "1, 2 ya 3? Comment karo. #fogdriving #paheli #hindireels",
+  "hashtags": "#newyear2027 #fogdriving #survival #paheli #hindireels",
+  "ask": "",
+  "pinned": "Kal ka jawaab chahiye? Follow karo! 👇 Apna answer (1, 2 ya 3) yahan likho!",
+  "coverTime": 0
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ },
+ "hud": {
+  "series": "Gyan ChorDas",
+  "tag": "Gyan #11",
+  "tagIcon": "bulb",
+  "mascot": "bulb",
+  "handle": "@gyan.chordas",
+  "endcard": "v2",
+  "ask": "COMMENT KARO: 1, 2 YA 3!",
+  "loopAt": 42.73,
+  "objective": {
+   "text": "ACCIDENT SE BACHO",
+   "from": -1
+  },
+  "meter": {
+   "label": "VISIBILITY",
+   "good": true,
+   "keys": [
+    [
+     0,
+     50
+    ],
+    [
+     6.02,
+     50
+    ],
+    [
+     6.52,
+     30
+    ],
+    [
+     9.51,
+     30
+    ],
+    [
+     9.91,
+     20
+    ],
+    [
+     20.57,
+     20
+    ],
+    [
+     20.97,
+     10
+    ],
+    [
+     33.07,
+     10
+    ],
+    [
+     33.47,
+     5
+    ],
+    [
+     42.72,
+     5
+    ],
+    [
+     42.73,
+     50
+    ],
+    [
+     47.73,
+     50
+    ]
+   ]
+  },
+  "options": [
+   {
+    "n": 1,
+    "text": "LOW BEAM + SAFED LINE",
+    "at": 17.14,
+    "hi": [
+     [
+      35.27,
+      35.77
+     ],
+     [
+      39.26,
+      39.76
+     ]
+    ]
+   },
+   {
+    "n": 2,
+    "text": "HIGH BEAM + HAZARD",
+    "at": 22.04,
+    "hi": [
+     [
+      35.77,
+      36.27
+     ],
+     [
+      39.76,
+      40.26
+     ]
+    ]
+   },
+   {
+    "n": 3,
+    "text": "LEFT SIDE MEIN ROKO",
+    "at": 28.61,
+    "hi": [
+     [
+      36.27,
+      36.87
+     ],
+     [
+      40.26,
+      40.96
+     ]
+    ]
+   }
+  ],
+  "cards": [
+   {
+    "lines": [
+     "ZERO",
+     "VISIBILITY!"
+    ],
+    "accent": "#ff4d4d",
+    "from": -1,
+    "to": 6.58,
+    "y": 330,
+    "size": 96
+   },
+   {
+    "lines": [
+     "90% DRIVERS YAHAN",
+     "GALTI KARTE HAIN!"
+    ],
+    "accent": "#ff4d4d",
+    "from": 6.58,
+    "to": 10.57,
+    "y": 330,
+    "size": 76
+   },
+   {
+    "lines": [
+     "TUM"
+    ],
+    "accent": "#ffd23f",
+    "arrow": true,
+    "from": 35.27,
+    "to": 36.32,
+    "y": 310,
+    "size": 120
+   },
+   {
+    "lines": [
+     "1, 2 YA 3?"
+    ],
+    "accent": "#ffd23f",
+    "blink": true,
+    "from": 36.32,
+    "to": 38.36,
+    "y": 340,
+    "size": 130
+   },
+   {
+    "lines": [
+     "COMMENT KARO",
+     "1, 2 YA 3"
+    ],
+    "accent": "#7ee08a",
+    "arrow": true,
+    "from": 38.36,
+    "to": 41.23,
+    "y": 520,
+    "size": 118
+   }
+  ]
+ }
+}
