@@ -30,7 +30,7 @@ export function orbit(c, r, h, a0, a1, t0, t1) {
 }
 
 export class Rig {
-  constructor(w, keys, { drift = 0.012, shake = [], H = w.H, W = w.W } = {}) { this.w = w; this.K = keys; this.drift = drift; this.shake = shake; this.H = H; this.W = W; }
+  constructor(w, keys, { drift = 0.012, shake = [], jitter = null, H = w.H, W = w.W } = {}) { this.w = w; this.K = keys; this.drift = drift; this.shake = shake; this.jitter = jitter; this.H = H; this.W = W; } // jitter(t) -> [dx, dy, dz]: own shake (engine rumble ...)
   at(t) {
     const K = this.K; let i = 0; while (i < K.length - 2 && t >= K[i + 1].t) i++;
     const a = K[i], b = K[i + 1] || a, k = b === a ? 0 : (EASE[b.ease || 'smooth'] || EASE.smooth)(cl((t - a.t) / (b.t - a.t)));
@@ -41,7 +41,8 @@ export class Rig {
   place(t) {
     const q = this.at(t), C = this.w.cam, dr = this.drift; let s = 0;
     for (const h of this.shake) { const u = (t - h.t) / (h.dur ?? 0.45); if (u >= 0 && u < 1) s += (h.amp ?? 0.05) * (1 - u) ** 2; }
-    C.position.set(q.p[0] + Math.sin(t * 1.3) * dr + Math.sin(t * 53) * s, q.p[1] + Math.sin(t * 1.9) * dr + Math.sin(t * 61 + 1) * s, q.p[2] + Math.sin(t * 1.1) * dr);
+    const j = this.jitter ? this.jitter(t) : [0, 0, 0];
+    C.position.set(q.p[0] + Math.sin(t * 1.3) * dr + Math.sin(t * 53) * s + j[0], q.p[1] + Math.sin(t * 1.9) * dr + Math.sin(t * 61 + 1) * s + j[1], q.p[2] + Math.sin(t * 1.1) * dr + j[2]);
     C.up.set(0, 1, 0); C.lookAt(...q.l); C.rotateZ(q.roll); C.fov = q.fov;
     if (Math.abs(q.y - this.H / 2) > 0.5) C.setViewOffset(this.W, this.H, 0, this.H / 2 - q.y, this.W, this.H); else C.clearViewOffset();
     C.updateProjectionMatrix(); C.updateMatrixWorld(); if (this.w.post) this.w.post.focus = q.focus; return q;

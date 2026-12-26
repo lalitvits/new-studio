@@ -4,6 +4,8 @@
 import { World, THREE, TEX } from '../../js/world3d/set.js';
 import { hand } from '../../js/draw/real.js';
 import { suvBody } from '../../js/world3d/car.js';
+import { Rig } from '../../js/world3d/camera.js';
+import { Post } from '../../js/world3d/look.js';
 
 const W = 1080, H = 1920, cl = (x) => Math.min(1, Math.max(0, x)), sm = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, mix = (a, b, k) => a + (b - a) * k, mixv = (a, b, k) => a.map((v, i) => mix(v, b[i], k));
 const inn = (t, a, b) => t >= a && t < b, ramp = (t, a, d) => sm((t - a) / d);
@@ -120,49 +122,53 @@ export async function build(p) {
   const people = w.people.slice();
   const fists = [-1, 1].map((k) => w.card(256, 256, 0.15, (g) => { g.clearRect(0, 0, 256, 256); g.translate(128, 128); g.scale(4, 4); hand(g, { x: 0, y: 0 }, -Math.PI / 2 - k * 0.5, tum.skin, k, 'fist'); }));
 
-  // ---- camera: [time, position, target, screen y of the target, fov, roll]; positions relative to the car; a short gap between two keys is a whip ----
+  // ---- camera (js/world3d/camera.js Rig): every key rides with the car (R = relative to the car); a short gap between two keys is a whip.
+  //      The two outside shots circle slowly round the car (frontArc, backArc) so the 3D reads. Motion blur and the horn shake come from the Rig. ----
   const fT = [0.36, HEADY.t, 0.06], fP = [-0.36, HEADY.p, 0.06], fR = [-0.4, HEADY.r, 0.98], fB = [0.4, HEADY.b, 0.98], wp = 0.17;
-  const K = [
-    [0, [0.3, 1.18, -1.75], fT, 880, 54, 0.02],                                              // frame 0: Tum's scared face through the windscreen, fog racing past
-    [c.party - 0.1, [0.38, 1.15, -1.5], fT, 900, 50, -0.02],
-    [c.highway - 0.3, [0.4, 1.14, -1.42], fT, 900, 50, 0],
-    [c.highway + 0.35, [0.05, 1.42, 0.75], [0.15, 0.95, -6], 760, 60, 0],                     // round behind him: the white wall swallows the road
-    [c.kohra + 0.4, [0.1, 1.38, 0.5], [0.18, 0.95, -6], 780, 54, 0.02],                     // pushed in as the white swallows the road
-    [c.l2 - 0.1, [0.12, 1.37, 0.45], [0.2, 0.95, -6], 780, 54, 0],
-    [c.l2 + 0.45, [0.42, 1.12, -1.55], fT, 900, 50, 0.03],                                   // from the bonnet, looking in at Tum: scared, can't see
-    [c.peeche - 0.3, [0.38, 1.1, -1.42], fT, 900, 48, -0.02],
-    [c.peeche + 0.15, [0.12, 1.29, 0.2], [0.02, 1.35, -0.6], 760, 46, 0],                  // the rear-view mirror: truck lights
-    [c.horn, [0.1, 1.3, 0.1], [0.02, 1.35, -0.6], 760, 40, 0.02],
-    [c.l3 - 0.2, [0.08, 1.3, 0.05], [0.02, 1.35, -0.6], 760, 38, -0.02],
-    [c.l3 + wp, [0.02, 1.2, -0.78], fP, 790, 70, -0.04],                                     // whip: Priya, front seat
-    [c.band - 0.1, [-0.02, 1.19, -0.76], fP, 790, 68, -0.02],
-    [c.low - 0.2, [-0.06, 1.18, -0.74], fP, 790, 67, 0],
-    [c.low + 0.25, [-2.3, 0.8, -5.6], [0.0, 0.5, -0.8], 960, 50, 0],                          // outside, three-quarter front: beams dip, fog lamps come on
-    [c.safed - 0.35, [-1.7, 0.7, -5.0], [0.0, 0.5, -0.8], 960, 50, 0.01],
-    [c.safed + 0.1, [-2.2, 0.1, -5.4], [-0.6, 0.45, -1.0], 900, 48, 0.03],                    // low on the white edge line, the car follows it
-    [c.l4 - 0.2, [-2.0, 0.14, -4.8], [-0.6, 0.45, -1.0], 900, 48, 0.01],
-    [c.l4 + wp, [0.0, 1.1, -0.22], fR, 790, 56, 0.05],                                       // whip: Rohan on the back seat, low angle
-    [c.high - 0.2, [0.0, 1.08, -0.08], fR, 790, 54, 0.03],
-    [c.high + 0.15, [0.15, 1.3, 0.7], [0.0, 0.95, -6], 820, 60, 0],                            // over the shoulders: high beam = a white wall
-    [c.hazard4 - 0.1, [0.12, 1.32, 0.85], [0.0, 0.95, -6], 820, 62, 0.02],
-    [c.hazard4 + 0.5, [2.7, 1.25, 5.6], [0.0, 0.6, 0.6], 900, 48, 0],                          // outside, behind: hazards blinking in the fog
-    [c.l5 - 0.2, [2.3, 1.2, 5.1], [0.0, 0.6, 0.6], 900, 48, 0],
-    [c.l5 + wp, [0.18, 1.36, 0.42], fB, 830, 76, -0.06],                                       // whip: Bunty from above
-    [c.left - 0.3, [0.2, 1.37, 0.5], fB, 830, 74, -0.03],
-    [c.left + 0.4, [-3.0, 3.0, -4.9], [0.0, 0.4, 0.2], 860, 50, 0],                           // high wide: the car pulls onto the shoulder and stops
-    [c.kohra5, [-2.7, 2.7, -4.7], [0.0, 0.4, 0.2], 860, 50, 0.01],
-    [c.l6 - 0.1, [-2.6, 2.4, -4.5], [0.0, 0.4, 0.2], 860, 50, 0],
-    [c.l6 + 0.6, [1.6, 1.5, -6.0], [0.33, 0.8, 2.0], 900, 58, 0],                               // front: the truck's lights loom behind the stopped car
-    [c.khatarnak + 0.2, [1.55, 1.4, -5.4], [0.4, 0.8, 2.0], 900, 56, -0.02],
-    [c.tum - 0.5, [1.5, 1.3, -5.0], [0.45, 0.85, 2.0], 900, 54, -0.02],
-    [c.tum - 0.15, [0.5, 1.2, -1.5], fT, 900, 52, 0],                                          // in on Tum
-    [c.l7 + 0.2, [0.42, 1.2, -1.32], fT, 900, 50, 0.02],
-    [c.aur, [0.4, 1.2, -1.26], fT, 910, 50, -0.01],
-    [c.card + 0.5, [0.38, 1.2, -1.14], fT, 910, 50, 0],
-  ];
-  const camAt = (t) => { let i = 0; while (i < K.length - 2 && t >= K[i + 1][0]) i++; const a = K[i], b = K[i + 1], k = sm((t - a[0]) / (b[0] - a[0])); return { p: mixv(a[1], b[1], k), l: mixv(a[2], b[2], k), y: mix(a[3], b[3], k), f: mix(a[4], b[4], k), r: mix(a[5], b[5], k) }; };
-  const place = (t) => { t = loopT(t); const q = camAt(t), C = w.cam, x0 = carX(t), shake = hornFlash(t) * 0.02 + (inn(t, c.kohra - 0.2, c.kohra + 0.6) ? 0.006 : 0), rum = speed(t) / 15 * 0.004;
-    C.position.set(q.p[0] + x0 + Math.sin(t * 1.3) * 0.01 + Math.sin(t * 53) * shake, q.p[1] + Math.sin(t * 1.9) * 0.01 + Math.sin(t * 37) * rum + Math.sin(t * 61) * shake, q.p[2]); C.up.set(0, 1, 0); C.lookAt(q.l[0] + x0, q.l[1], q.l[2]); C.rotateZ(q.r); C.fov = q.f; C.setViewOffset(W, H, 0, 960 - q.y, W, H); C.updateMatrixWorld(); };
+  const R = (q) => (t) => [q[0] + carX(t), q[1], q[2]];
+  const arc = (c0, r0, r1, a0, a1, h0, h1, t0, t1) => (t) => { const k = sm((t - t0) / (t1 - t0)), a = mix(a0, a1, k), r = mix(r0, r1, k); return [c0[0] + carX(t) + Math.sin(a) * r, c0[1] + mix(h0, h1, k), c0[2] + Math.cos(a) * r]; };
+  const frontArc = arc([0, 0.5, -0.8], 5.4, 4.5, -2.55, -2.86, 0.3, 0.2, c.low + 0.25, c.safed - 0.35);   // three-quarter front, sliding round towards the bonnet
+  const backArc = arc([0, 0.6, 0.6], 5.7, 5.0, 0.64, 0.33, 0.65, 0.6, c.hazard4 + 0.5, c.l5 - 0.2);      // behind, sliding round as the hazards blink
+  const rig = new Rig(w, [
+    { t: 0, p: R([0.3, 1.18, -1.75]), l: R(fT), y: 880, fov: 54, roll: 0.02 },   // frame 0: Tum's scared face through the windscreen, fog racing past
+    { t: c.party - 0.1, p: R([0.38, 1.15, -1.5]), l: R(fT), y: 900, fov: 50, roll: -0.02 },
+    { t: c.highway - 0.3, p: R([0.4, 1.14, -1.42]), l: R(fT), y: 900, fov: 50, roll: 0 },
+    { t: c.highway + 0.35, p: R([0.05, 1.42, 0.75]), l: R([0.15, 0.95, -6]), y: 760, fov: 60, roll: 0 },   // round behind him: the white wall swallows the road
+    { t: c.kohra + 0.4, p: R([0.1, 1.38, 0.5]), l: R([0.18, 0.95, -6]), y: 780, fov: 54, roll: 0.02 },   // pushed in as the white swallows the road
+    { t: c.l2 - 0.1, p: R([0.12, 1.37, 0.45]), l: R([0.2, 0.95, -6]), y: 780, fov: 54, roll: 0 },
+    { t: c.l2 + 0.45, p: R([0.42, 1.12, -1.55]), l: R(fT), y: 900, fov: 50, roll: 0.03 },   // from the bonnet, looking in at Tum: scared, can't see
+    { t: c.peeche - 0.3, p: R([0.38, 1.1, -1.42]), l: R(fT), y: 900, fov: 48, roll: -0.02 },
+    { t: c.peeche + 0.15, p: R([0.12, 1.29, 0.2]), l: R([0.02, 1.35, -0.6]), y: 760, fov: 46, roll: 0 },   // the rear-view mirror: truck lights
+    { t: c.horn, p: R([0.1, 1.3, 0.1]), l: R([0.02, 1.35, -0.6]), y: 760, fov: 40, roll: 0.02 },
+    { t: c.l3 - 0.2, p: R([0.08, 1.3, 0.05]), l: R([0.02, 1.35, -0.6]), y: 760, fov: 38, roll: -0.02 },
+    { t: c.l3 + wp, p: R([0.02, 1.2, -0.78]), l: R(fP), y: 790, fov: 70, roll: -0.04 },   // whip: Priya, front seat
+    { t: c.band - 0.1, p: R([-0.02, 1.19, -0.76]), l: R(fP), y: 790, fov: 68, roll: -0.02 },
+    { t: c.low - 0.2, p: R([-0.06, 1.18, -0.74]), l: R(fP), y: 790, fov: 67, roll: 0 },
+    { t: c.low + 0.25, p: frontArc, l: R([0.0, 0.5, -0.8]), y: 960, fov: 50, roll: 0 },   // outside, three-quarter front: beams dip, fog lamps come on
+    { t: c.safed - 0.35, p: frontArc, l: R([0.0, 0.5, -0.8]), y: 960, fov: 50, roll: 0.01 },
+    { t: c.safed + 0.1, p: R([-2.2, 0.1, -5.4]), l: R([-0.6, 0.45, -1.0]), y: 900, fov: 48, roll: 0.03 },   // low on the white edge line, the car follows it
+    { t: c.l4 - 0.2, p: R([-2.0, 0.14, -4.8]), l: R([-0.6, 0.45, -1.0]), y: 900, fov: 48, roll: 0.01 },
+    { t: c.l4 + wp, p: R([0.0, 1.1, -0.22]), l: R(fR), y: 790, fov: 56, roll: 0.05 },   // whip: Rohan on the back seat, low angle
+    { t: c.high - 0.2, p: R([0.0, 1.08, -0.08]), l: R(fR), y: 790, fov: 54, roll: 0.03 },
+    { t: c.high + 0.15, p: R([0.15, 1.3, 0.7]), l: R([0.0, 0.95, -6]), y: 820, fov: 60, roll: 0 },   // over the shoulders: high beam = a white wall
+    { t: c.hazard4 - 0.1, p: R([0.12, 1.32, 0.85]), l: R([0.0, 0.95, -6]), y: 820, fov: 62, roll: 0.02 },
+    { t: c.hazard4 + 0.5, p: backArc, l: R([0.0, 0.6, 0.6]), y: 900, fov: 48, roll: 0 },   // outside, behind: hazards blinking in the fog
+    { t: c.l5 - 0.2, p: backArc, l: R([0.0, 0.6, 0.6]), y: 900, fov: 48, roll: 0 },
+    { t: c.l5 + wp, p: R([0.18, 1.36, 0.42]), l: R(fB), y: 830, fov: 76, roll: -0.06 },   // whip: Bunty from above
+    { t: c.left - 0.3, p: R([0.2, 1.37, 0.5]), l: R(fB), y: 830, fov: 74, roll: -0.03 },
+    { t: c.left + 0.4, p: R([-3.0, 3.0, -4.9]), l: R([0.0, 0.4, 0.2]), y: 860, fov: 50, roll: 0 },   // high wide: the car pulls onto the shoulder and stops
+    { t: c.kohra5, p: R([-2.7, 2.7, -4.7]), l: R([0.0, 0.4, 0.2]), y: 860, fov: 50, roll: 0.01 },
+    { t: c.l6 - 0.1, p: R([-2.6, 2.4, -4.5]), l: R([0.0, 0.4, 0.2]), y: 860, fov: 50, roll: 0 },
+    { t: c.l6 + 0.6, p: R([1.6, 1.5, -6.0]), l: R([0.33, 0.8, 2.0]), y: 900, fov: 58, roll: 0 },   // front: the truck's lights loom behind the stopped car
+    { t: c.khatarnak + 0.2, p: R([1.55, 1.4, -5.4]), l: R([0.4, 0.8, 2.0]), y: 900, fov: 56, roll: -0.02 },
+    { t: c.tum - 0.5, p: R([1.5, 1.3, -5.0]), l: R([0.45, 0.85, 2.0]), y: 900, fov: 54, roll: -0.02 },
+    { t: c.tum - 0.15, p: R([0.5, 1.2, -1.5]), l: R(fT), y: 900, fov: 52, roll: 0 },   // in on Tum
+    { t: c.l7 + 0.2, p: R([0.42, 1.2, -1.32]), l: R(fT), y: 900, fov: 50, roll: 0.02 },
+    { t: c.aur, p: R([0.4, 1.2, -1.26]), l: R(fT), y: 910, fov: 50, roll: -0.01 },
+    { t: c.card + 0.5, p: R([0.38, 1.2, -1.14]), l: R(fT), y: 910, fov: 50, roll: 0 },
+  ], { drift: 0.01, jitter: (t) => { const sh = hornFlash(t) * 0.02 + (inn(t, c.kohra - 0.2, c.kohra + 0.6) ? 0.006 : 0), rum = speed(t) / 15 * 0.004; return [Math.sin(t * 53) * sh, Math.sin(t * 37) * rum + Math.sin(t * 61) * sh, 0]; } });
+  const camAt = (t) => { const q = rig.at(t), x0 = carX(t); return { ...q, p: [q.p[0] - x0, q.p[1], q.p[2]], l: [q.l[0] - x0, q.l[1], q.l[2]] }; }; // relative to the car, for the checks below
+  const place = (t) => rig.place(loopT(t));
   const outside = (t) => { const q = camAt(t); return Math.abs(q.p[0]) > 0.85 || q.p[2] < -1.0 || q.p[2] > 2.3; };
 
   // ---- everything that moves ----
@@ -189,12 +195,11 @@ export async function build(p) {
   };
   const shotCanvas = document.createElement('canvas'); shotCanvas.width = W; shotCanvas.height = H; const g2 = shotCanvas.getContext('2d'); let last = null;
   w.r.shadowMap.enabled = false;
+  w.post = new Post(w, { blur: 8, aperture: 0.07, nearBlur: 0.8, grain: 0.035, vignette: 0, contrast: 1.04, saturation: 1.04, lift: 0.0, warm: -0.03 }); // focus follows the camera's target
   return (ctx, t, opts, timeline) => {
     env = opts.env || null; rate = opts.envRate || 60; tl = timeline;
-    if (last !== t) { last = t; place(t); stage(t); const T = loopT(t);
-      const a = camAt(T), b = camAt(T + 1 / 60), ang = Math.hypot(...a.l.map((x, i) => (x - a.p[i]) - (b.l[i] - b.p[i]))) * 0.12 + Math.hypot(...a.p.map((x, i) => x - b.p[i])) * 0.5, n = Math.min(10, Math.max(1, Math.round(ang * 55)));
-      w.draw(t); g2.globalAlpha = 1; g2.drawImage(w.r.domElement, 0, 0);
-      for (let i = 1; i < n; i++) { place(t + (i / n) * (0.6 / 30)); w.shoot(); g2.globalAlpha = 1 / (i + 1); g2.drawImage(w.r.domElement, 0, 0); } g2.globalAlpha = 1; place(t);
+    if (last !== t) { last = t; const T = loopT(t); let first = true;
+      rig.expose(T, () => { if (first) { first = false; stage(t); w.draw(t); } else w.shoot(); }, g2); // the story moves once per frame; the camera moves within it (motion blur)
       // high beam in fog: the light bounces back as a white wall in front of the eyes
       const fwd = new THREE.Vector3(); w.cam.getWorldDirection(fwd); const gl = glare(T) * cl(-fwd.z) * (outside(T) ? 0.4 : 1), hf = hornFlash(T) * 0.2;
       if (gl > 0.02) { const q = g2.createRadialGradient(W / 2, H * 0.42, 40, W / 2, H * 0.42, H * 0.55); q.addColorStop(0, `rgba(255,255,250,${0.95 * gl})`); q.addColorStop(0.5, `rgba(240,244,250,${0.6 * gl})`); q.addColorStop(1, `rgba(220,226,240,${0.15 * gl})`); g2.fillStyle = q; g2.fillRect(0, 0, W, H); }
