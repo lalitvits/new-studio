@@ -159,6 +159,11 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
   };
   const flute = () => { const h = arms[1].h; ctx.save(); ctx.translate(h.x + 2.6, h.y - 1.4); ctx.rotate(-0.95); const g = ctx.createLinearGradient(0, -1, 0, 1); g.addColorStop(0, '#f0cf86'); g.addColorStop(0.5, '#c48a3c'); g.addColorStop(1, '#7a4d1c'); ctx.fillStyle = g; ctx.strokeStyle = '#4e2c0c'; ctx.lineWidth = 0.26; ctx.beginPath(); ctx.roundRect(-15, -0.95, 32, 1.9, 0.9); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#3a1f08'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(4 + i * 2, -0.2, 0.36, 0, TAU); ctx.fill(); } ctx.fillStyle = '#c0182a'; for (const q of [-13.5, 15]) ctx.fillRect(q, -1.05, 1.1, 2.1); ctx.strokeStyle = '#c0182a'; ctx.lineWidth = 0.4; ctx.beginPath(); ctx.moveTo(-13, 0.9); ctx.quadraticCurveTo(-15 + sway, 4, -17.4 + sway, 5); ctx.stroke(); ctx.restore();
     ctx.fillStyle = tone(skin, -0.02); ctx.strokeStyle = tone(skin, -0.5); ctx.lineWidth = 0.24; for (let i = 0; i < 4; i++) { ctx.save(); ctx.translate(h.x + 2 + i * 0.86, h.y - 0.4 - i * 1.15); ctx.rotate(0.62); ctx.beginPath(); ctx.roundRect(-2.2, -0.62, 4.4, 1.25, 0.6); ctx.fill(); ctx.stroke(); ctx.restore(); } };
+  const gandiva = () => { if (po.held !== 'bow') return; const h = arms[0].h, R = 46, bx = h.x + 1.5, by = h.y; ctx.save(); ctx.lineCap = 'round'; // Gandiva, held low in the left hand
+    const lb = (w, col) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(bx - 3, by - R); ctx.bezierCurveTo(bx + 4, by - R + 8, bx + 7, by - 20, bx + 4, by); ctx.bezierCurveTo(bx + 7, by + 20, bx + 4, by + R - 8, bx - 3, by + R); ctx.stroke(); };
+    lb(2.8, '#3a1c0a'); lb(2.1, '#8f5620'); lb(0.7, '#f0c046'); ctx.strokeStyle = '#f4e8c8'; ctx.lineWidth = 0.3; ctx.beginPath(); ctx.moveTo(bx - 3, by - R); ctx.lineTo(bx - 3, by + R); ctx.stroke();
+    for (const q of [-30, -14, 14, 30]) { ctx.fillStyle = '#f0c046'; ctx.beginPath(); ctx.ellipse(bx + (Math.abs(q) > 20 ? 3.2 : 5.6), by + q, 1.7, 1, 0, 0, TAU); ctx.fill(); } ctx.restore(); };
+  gandiva();
   const front = !['down'].includes(T);
   const order = T === 'aim' || T === 'pranam' || (T === 'reach' && turn) ? [arms[1], arms[0]] : arms;
   if (!front) { order.forEach(drawArm); if (po.held === 'flute') flute(); }

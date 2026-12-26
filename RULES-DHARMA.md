@@ -26,6 +26,7 @@ Everything the page needs is in this repo; no old chat is needed.
 | 3 | `dk-03-main-peeche` | Neha compares herself at 2 a.m. (imagined) | Gita 6.5 | जय श्री कृष्ण |
 | 4 | `dk-04-ganesh-dant` | Why Ganesha broke his tusk | Mahabharata, Adi Parva (popular editions) | गणपति बप्पा मोरया |
 | 5 | `dk-05-hanuman-shakti` | Hanuman reminded of his strength | Ramcharitmanas, Kishkindha Kand | जय बजरंगबली |
+| 6 | `dk-06-rath-raakh` | Arjun's chariot burns when Krishna steps down | Mahabharata, Shalya Parva | जय श्री कृष्ण |
 
 Add a row for every new reel, in the same commit as its render.
 
