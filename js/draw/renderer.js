@@ -2,7 +2,9 @@
 // so the browser preview, the motion checks and the cloud render all see the same pictures.
 import { drawCharacter, pose, lifeFor, proportions } from './character.js';
 import { drawRealCharacter } from './real.js';
-import { REAL_MACROS } from './realmacro.js';
+import { REAL_MACROS as REAL_ONLY } from './realmacro.js';
+import { DK_MACROS } from './dkmacro.js';
+const REAL_MACROS = { ...REAL_ONLY, ...DK_MACROS };
 import { drawPlace, drawDog, waterY, hasFar } from './places.js';
 import { drawProp, setFont, roundRect, FONT } from './props.js';
 import { shotAt, wordAt } from '../analysis.js';
@@ -69,6 +71,10 @@ function camFor(p, entry, lt) {
   for (const pt of punches) { const d = lt - pt; if (d >= 0 && d < 0.7) c.z *= 1 + 0.13 * (d < 0.08 ? d / 0.08 : Math.exp(-(d - 0.08) * 7)); }
   // dutch tilt for panic (degrees), eased in
   c.rot = ((s.tilt || 0) * Math.PI / 180) * ease.out(clamp(lt / 0.8, 0, 1));
+  // roll: the camera turns while it moves (degrees, from → to over [at, at + dur] seconds of the shot)
+  if (s.roll) { const k = ease.inOut(clamp((lt - (s.roll.at || 0)) / Math.max(0.1, s.roll.dur ?? dur), 0, 1)); c.rot += ((s.roll.from ?? 0) + ((s.roll.to ?? 0) - (s.roll.from ?? 0)) * k) * Math.PI / 180; }
+  // dolly zoom (vertigo): the subject's layer keeps its size while the layers behind swell and the foreground falls away
+  if (s.vertigo) { const v = typeof s.vertigo === 'number' ? { k: s.vertigo } : s.vertigo; c.vz = v.k * sm(clamp((lt - (v.at || 0)) / Math.max(0.1, v.dur ?? dur - (v.at || 0)), 0, 1)); }
   return c;
 }
 
@@ -90,6 +96,7 @@ function charX(sc, lt, s) {
 function charY(sc, lt) {
   let y = sc.y || 0;
   if (sc.duckAt !== undefined && sc.duckAt !== null && sc.duckAt !== '') y += 190 * ease.antic(clamp((lt - sc.duckAt) / 0.45, 0, 1));
+  if (sc.hop) { const k = clamp((lt - (sc.hop.at || 0)) / (sc.hop.dur || 0.6), 0, 1); y += (sc.hop.drop || 0) * ease.inOut(k) - (sc.hop.h ?? 200) * Math.sin(Math.PI * k); } // a leap: arc up, land drop lower
   if (sc.riseAt !== undefined && sc.riseAt !== null && sc.riseAt !== '') y -= (sc.rise ?? 300) * ease.inOut(clamp((lt - sc.riseAt) / 0.9, 0, 1)); // climbs up and out
   return y;
 }
@@ -107,7 +114,7 @@ export function meterAt(p, t) {
 }
 
 function layerTransform(ctx, S, cam, d, shake) {
-  const zD = Math.pow(cam.z, d);
+  const zD = Math.pow(cam.z, d) * (cam.vz ? Math.pow(1 + cam.vz, 1 - d) : 1); // vertigo: layers behind (d < 1) grow, foreground (d > 1) shrinks
   const floorY = H / 2 + cam.z * (0 - cam.cy);
   ctx.setTransform(S, 0, 0, S, 0, 0);
   const rot = (cam.rot || 0) + (shake.r || 0);
@@ -176,9 +183,10 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
       tilt: life.sway * 0.4 + talk * 0.15, lean: moving ? 0.3 : 0,
       walk: moving ? 1 : 0, walkPhase: lt * (sc.runTo ? 14 : 9), squash, browPop, t, cool: !!sc.cool, ...(sc.reach && { reach: sc.reach }), ...(sc.reachL && { reachL: sc.reachL }), ...(sc.handMode && { handMode: sc.handMode }),
     });
+    if (sc.armTo) po.armT = lerp(po.armT, sc.armTo.to ?? 0, ease.inOut(clamp((lt - (sc.armTo.at || 0)) / (sc.armTo.dur || 0.8), 0, 1))); // a timed change of the gesture (dk-07: the wheel lowered)
     po.fx = sc.fx; po.lt = lt; // timed acts of a seated figure (ganesh.js)
     ctx.save();
-    if (sc.y && !inFg) { const cy = sc.clipY ?? -210; ctx.beginPath(); ctx.rect(x - 900, -4000, 1800, 4000 + cy); ctx.clip(); } // seated in the car: nothing below the sill
+    if (sc.y && !inFg && !(sc.hop && lt > (sc.hop.at || 0))) { const cy = sc.clipY ?? -210; ctx.beginPath(); ctx.rect(x - 900, -4000, 1800, 4000 + cy); ctx.clip(); } // seated in the car: nothing below the sill
     if (inFg) { ctx.translate((opts.cam?.cx || 0) * 1.45 + (sc.fgX ?? -330), sc.fgY ?? 560); const k = sc.fgS ?? 1.6; ctx.scale(k, k); }
     const dOpts = { x: inFg ? 0 : x, y: inFg ? 0 : charY(sc, lt), height: CHAR_H * (sc.scale || 1), ink: p0.ink, outline: p0.outline, shadow: !sc.y };
     const r = p.series.look === 'real' ? drawRealCharacter(ctx, sc.choke ? { ...ch, skin: flush(ch.skin, 0.5 * Math.min(1, sc.choke)) } : ch, po, dOpts) : p.series.look === 'rich' && !inFg ? richChar(ctx, (c2) => drawCharacter(c2, ch, po, dOpts), x, dOpts.y) : drawCharacter(ctx, ch, po, dOpts);

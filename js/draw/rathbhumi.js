@@ -5,9 +5,12 @@
 //   burn    0..1 flames on the chariot;  ash 0..1 the chariot falls into a heap of ash (embers stay)
 //   han     0..1 Hanuman ji on the flag (fades into golden light when it goes to 0);  hanGlow 0..1 his aura
 //   shield  0..1 the golden shield round the chariot;  astras 0..1 divine arrows streaking in and breaking on the shield
+//   foe     {x} Bhishma's chariot (dk-07), facing left, white flag with the golden palm, horses yoked;  volley 0..1 glowing arrows from it to Arjun's car
+//   tremble px: Arjun's car shakes (hit);  gwheel {x, a} a broken wheel lying on the ground (world x), a 0..1
 //   glow    0..1 golden light on the chariot;  horses 0/1 two white horses in the yoke (battle);  halo {x, y, r, a} a golden glow behind a person
 import { wheel, horse } from './kurukshetra.js';
 import { drawCharacter, pose } from './character.js';
+import { brokenWheel } from './epic.js';
 
 const c01 = (v) => Math.max(0, Math.min(1, v));
 const sm = (x) => x * x * (3 - 2 * x);
@@ -134,6 +137,44 @@ function ashHeap(ctx, t, ash) { // what is left: a low heap of grey ash with liv
   ctx.restore();
 }
 
+function palmFlag(ctx, t, wind) { // Bhishma's banner: a white pennant and, on top of the pole, a golden palm tree with five stars (tala-dhvaja)
+  const w = (q) => Math.sin(t * (2.2 + wind * 4) - q * 4.5) * (10 + wind * 26) * q, F = new Path2D(); F.moveTo(-322, -1800);
+  for (let i = 1; i <= 14; i++) { const q = i / 14; F.lineTo(-322 + q * 340, -1800 + q * 60 + w(q)); } for (let i = 14; i >= 0; i--) { const q = i / 14; F.lineTo(-322 + q * 340, -1600 - q * 80 + w(q)); } F.closePath();
+  ctx.fillStyle = '#f4efe2'; ctx.fill(F); ctx.strokeStyle = '#c9a24a'; ctx.lineWidth = 8; ctx.stroke(F);
+  ctx.save(); ctx.translate(-330, -1930); ctx.lineCap = 'round';
+  ctx.strokeStyle = goldG(ctx, -14, 14); ctx.lineWidth = 22; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(8, -90, 0, -180); ctx.stroke();
+  for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (i - 4) * 0.36, L = 150 - Math.abs(i - 4) * 10, sw = Math.sin(t * 1.6 + i) * 0.04; ctx.strokeStyle = goldG(ctx, -L, L); ctx.lineWidth = 16 - Math.abs(i - 4);
+    ctx.beginPath(); ctx.moveTo(0, -180); ctx.quadraticCurveTo(Math.cos(a + sw) * L * 0.6, -180 + Math.sin(a + sw) * L * 0.6 - 30, Math.cos(a + sw + 0.3 * Math.sign(i - 4)) * L, -180 + Math.sin(a + sw + 0.4 * Math.sign(i - 4)) * L + 40); ctx.stroke(); }
+  for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i - 2) * 0.62, x = Math.cos(a) * 200, y = -200 + Math.sin(a) * 160, f = 0.7 + 0.3 * Math.sin(t * 3 + i); ctx.fillStyle = `rgba(255,248,214,${f})`; ctx.beginPath();
+    for (let j = 0; j < 10; j++) { const r = j % 2 ? 7 : 18, b = (j * Math.PI) / 5 - Math.PI / 2; ctx.lineTo(x + Math.cos(b) * r, y + Math.sin(b) * r); } ctx.fill(); }
+  ctx.restore();
+}
+
+function foeCar(ctx, t, lt, F, wind) { // Bhishma's chariot, drawn as Arjun's mirrored: it faces left, toward Arjun
+  const X = ev(F.x, lt, 1400);
+  ctx.save(); ctx.translate(X, Math.sin(t * 9 + 1) * 5); ctx.scale(-1, 1);
+  ctx.fillStyle = 'rgba(20,10,8,0.35)'; ctx.beginPath(); ctx.ellipse(400, 6, 900, 46, 0, 0, 7); ctx.fill();
+  car(ctx, t, { dk: 0, wind, glowK: 0, yoke: true, wr: t * 5 }); palmFlag(ctx, t, wind);
+  horse(ctx, 980, -10, 1.25, 1, t, 0.6, 0.9); horse(ctx, 1150, 30, 1.32, 1, t, 2.2, 0.9);
+  ctx.restore();
+}
+
+function volley(ctx, t, k, x0, x1) { // glowing arrows from Bhishma's car (x0) arriving at Arjun's (x1), each breaking in sparks
+  if (k <= 0.01) return;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+  for (let i = 0; i < 9; i++) {
+    const period = 0.85 + hash(i) * 0.4, ph = ((t + hash(i + 9) * 3) % period) / period, y0 = -1000 - hash(i + 2) * 260, y1 = -560 - hash(i + 4) * 420, ax = x0 - 120, bx = x1 + 120 + hash(i + 6) * 260;
+    if (ph < 0.7) { const q = ph / 0.7, x = ax + (bx - ax) * q, y = y0 + (y1 - y0) * q - Math.sin(Math.PI * q) * 160, dx = bx - ax, dy = (y1 - y0) - Math.cos(Math.PI * q) * 160 * Math.PI, l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, L = 300;
+      const g = ctx.createLinearGradient(x - ux * L, y - uy * L, x, y); g.addColorStop(0, 'rgba(255,200,90,0)'); g.addColorStop(1, `rgba(255,248,214,${k})`);
+      ctx.strokeStyle = g; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(x - ux * L, y - uy * L); ctx.lineTo(x, y); ctx.stroke();
+      ctx.strokeStyle = `rgba(255,255,240,${k})`; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x - ux * 90, y - uy * 90); ctx.lineTo(x + ux * 26, y + uy * 26); ctx.stroke();
+      glow(ctx, x, y, 90, '255,214,130', 0.8 * k);
+    } else { const q = (ph - 0.7) / 0.3; glow(ctx, bx, y1, 120 + 160 * q, '255,200,120', 0.85 * k * (1 - q));
+      for (let j = 0; j < 10; j++) { const a2 = (j / 10) * 6.28 + i, r = 20 + 200 * q; ctx.fillStyle = `rgba(255,230,150,${k * (1 - q)})`; ctx.beginPath(); ctx.arc(bx + Math.cos(a2) * r, y1 + Math.sin(a2) * r * 0.8, 6 * (1 - q) + 2, 0, 7); ctx.fill(); } }
+  }
+  ctx.restore();
+}
+
 function shieldDome(ctx, t, k, cy) { // a dome of golden light over the chariot, centred at (0, cy)
   if (k <= 0.01) return;
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
@@ -193,7 +234,10 @@ export function rathbhumi(ctx, layer, t, o = {}) {
     if (R.none) { if (R.halo) haloAt(ctx, t, lt, R.halo); return; }
     const han = c01(ev(R.han, lt, 1)), hanGlow = c01(ev(R.hanGlow, lt, 0)), shield = c01(ev(R.shield, lt, 0)), astras = c01(ev(R.astras, lt, 0)), glowK = c01(ev(R.glow, lt, 0));
     const run = R.horses ? 1 : 0, bob = run ? Math.sin(t * 9) * 6 : 0, dk = c01(burn * 1.15 - 0.1) * 0.85 + ash * 0.15;
-    ctx.save(); ctx.translate(X, bob);
+    const trem = R.tremble ? ev(R.tremble, lt, 0) * (Math.sin(t * 47) * 0.7 + Math.sin(t * 31) * 0.3) : 0;
+    if (R.foe) foeCar(ctx, t, lt, R.foe, wind);
+    if (R.gwheel) { const a = c01(ev(R.gwheel.a, lt, 1)); if (a > 0.01) { ctx.save(); ctx.globalAlpha = a; ctx.translate(ev(R.gwheel.x, lt, 0), -60); ctx.scale(7.2, 7.2 * 0.5); brokenWheel(ctx, 0, 0, 31, 0.6); ctx.restore(); } }
+    ctx.save(); ctx.translate(X + trem, bob);
     ctx.fillStyle = 'rgba(20,10,8,0.35)'; ctx.beginPath(); ctx.ellipse(40, 6, 560, 46, 0, 0, 7); ctx.fill();
     if (glowK > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, 0, -900, 1300, '255,214,120', 0.35 * glowK, 1); ctx.restore(); }
     if (ash < 0.999) {
@@ -210,6 +254,7 @@ export function rathbhumi(ctx, layer, t, o = {}) {
     if (run) { horse(ctx, 980, -10, 1.25, 1, t, 0, 0.9); horse(ctx, 1150, 30, 1.32, 1, t, 1.7, 0.9); }
     shieldDome(ctx, t, shield, -560); astraVolley(ctx, t, astras, -560);
     ctx.restore();
+    if (R.foe && R.volley) volley(ctx, t, c01(ev(R.volley, lt, 0)), ev(R.foe.x, lt, 1400), X);
     if (R.halo) haloAt(ctx, t, lt, R.halo);
   } else if (layer === 'over') {
     // fire light on everyone in front, embers and smoke going up, golden motes in the calm light

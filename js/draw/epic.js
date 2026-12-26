@@ -24,6 +24,23 @@ function feather(ctx, x, y, ang, len) { // mor-pankh
   ctx.restore();
 }
 
+// a broken chariot wheel (dk-07), centre (x, y), radius r in character units, turned by rot; two spokes snapped, a crack in the rim
+function brokenWheel(ctx, x, y, r, rot) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.lineCap = 'round';
+  const ink = '#2b1a12', wood = '#8a5524', dark = '#4e2c12';
+  for (let i = 0; i < 10; i++) { const a = (i / 10) * TAU, br = i === 3 ? 0.45 : i === 7 ? 0.6 : 1; // spokes
+    for (const [w, col] of [[3.6, ink], [2.4, wood]]) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(Math.cos(a) * 4, Math.sin(a) * 4); ctx.lineTo(Math.cos(a) * r * 0.86 * br, Math.sin(a) * r * 0.86 * br); ctx.stroke(); }
+    if (br < 1) { ctx.strokeStyle = '#d9a35c'; ctx.lineWidth = 0.6; const e = r * 0.86 * br; ctx.beginPath(); ctx.moveTo(Math.cos(a) * e - 1, Math.sin(a) * e); ctx.lineTo(Math.cos(a) * e + 1.2, Math.sin(a) * e + 1.4); ctx.stroke(); } }
+  const gap0 = 1.05, gap1 = 1.27; // the crack in the rim
+  for (const [w, col] of [[8.4, ink], [6.6, wood], [2.2, '#f0c046']]) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(0, 0, r - 2.6, gap1, gap0 + TAU); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(255,230,170,0.45)'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.arc(0, 0, r - 0.2, gap1 + 0.3, gap0 + TAU - 2.6); ctx.stroke();
+  for (const a of [gap0, gap1]) { ctx.fillStyle = '#d9a35c'; ctx.beginPath(); ctx.arc(Math.cos(a) * (r - 2.6), Math.sin(a) * (r - 2.6), 2.4, 0, TAU); ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 0.5; ctx.stroke(); }
+  for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU + 0.2; if (a > gap0 - 0.1 && a < gap1 + 0.1) continue; ctx.fillStyle = '#f0c046'; ctx.beginPath(); ctx.arc(Math.cos(a) * (r - 2.6), Math.sin(a) * (r - 2.6), 0.9, 0, TAU); ctx.fill(); } // gold studs
+  ctx.fillStyle = gold(ctx, -6, 6); ctx.beginPath(); ctx.arc(0, 0, 6, 0, TAU); ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 0.6; ctx.stroke(); ctx.fillStyle = dark; ctx.beginPath(); ctx.arc(0, 0, 2.4, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+export { brokenWheel };
+
 function crown(ctx, turn, tall, t) { // sits on the hairline; head-local units
   const cx = turn * 1.5, w = 9.7;
   const y0 = -5.4, lift = 2.6;               // band: lower at the temples, higher over the brow
@@ -135,6 +152,7 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
   // ----- arms -----
   const grab = Math.sin(t * 3.1), target = (s, arm) => {
     if (arm === 'reach') return s > 0 ? { x: 29 + grab * 2, y: -97 + Math.sin(t * 2.3) * 3 } : { x: turn ? 17 - grab * 2 : -29, y: -90 + Math.cos(t * 2.3) * 2.6 };
+    if (arm === 'lift') return { x: s * 12.5 + turn * 2, y: -121 + Math.sin(t * 2.4) * 0.6 }; // both hands up, holding the wheel over the head
     if (arm === 'aim') return s > 0 ? { x: 35, y: -92 } : { x: 6.4, y: -94.4 };
     if (arm === 'head') return { x: s * 11.5 + turn * (s > 0 ? 1.4 : 0), y: -101 };
     if (arm === 'abhay' && s < 0) return { x: -20.5, y: -87 + Math.sin(t * 1.6) * 0.4 };
@@ -148,7 +166,7 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
   const drawArm = (a) => {
     const w = a.h, fa = Math.atan2(w.y - a.e.y, w.x - a.e.x), s = a.s, fluteHand = po.held === 'flute' && s > 0 && T !== 'pranam', bow = T === 'aim';
     const ha = T === 'pranam' ? -Math.PI / 2 - s * 0.06 : T === 'head' ? -Math.PI / 2 - s * 0.45 : T === 'abhay' && s < 0 ? -Math.PI / 2 : T === 'give' && s > 0 ? 0.05 : T === 'reach' ? fa * 0.7 - 0.15 : bow ? (s > 0 ? -0.1 : 0.15) : fluteHand ? -0.35 : Math.PI / 2 + (fa - Math.PI / 2) * 0.4;
-    const mode = T === 'pranam' || (T === 'give' && s > 0) || (T === 'abhay' && s < 0) ? 'flat' : bow || fluteHand || (T === 'reach' && grab * s > 0.1) ? 'hold' : 'soft';
+    const mode = T === 'lift' || po.held === 'wheel' ? 'hold' : T === 'pranam' || (T === 'give' && s > 0) || (T === 'abhay' && s < 0) ? 'flat' : bow || fluteHand || (T === 'reach' && grab * s > 0.1) ? 'hold' : 'soft';
     const sk = tone(skin, s > 0 ? -0.07 : 0.03);
     if (T === 'pranam') { if (s > 0 || !turn) joined(a); } else { ctx.save(); ctx.translate(w.x, w.y); ctx.scale(1.18, 1.18); ctx.translate(-w.x, -w.y); hand(ctx, w.x, w.y, ha, s, sk, mode); ctx.restore(); }
     const q3 = (k2) => { const q = 1 - k2, ax = a.e.x * 1.7 - (a.S0.x + w.x) * 0.35, ay = a.e.y * 1.7 - (a.S0.y + w.y) * 0.35; return { x: q * q * a.S0.x + 2 * q * k2 * ax + k2 * k2 * w.x, y: q * q * a.S0.y + 2 * q * k2 * ay + k2 * k2 * w.y }; };
@@ -163,7 +181,8 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
   };
   const flute = () => { const h = arms[1].h; ctx.save(); ctx.translate(h.x + 2.6, h.y - 1.4); ctx.rotate(-0.95); const g = ctx.createLinearGradient(0, -1, 0, 1); g.addColorStop(0, '#f0cf86'); g.addColorStop(0.5, '#c48a3c'); g.addColorStop(1, '#7a4d1c'); ctx.fillStyle = g; ctx.strokeStyle = '#4e2c0c'; ctx.lineWidth = 0.26; ctx.beginPath(); ctx.roundRect(-15, -0.95, 32, 1.9, 0.9); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#3a1f08'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(4 + i * 2, -0.2, 0.36, 0, TAU); ctx.fill(); } ctx.fillStyle = '#c0182a'; for (const q of [-13.5, 15]) ctx.fillRect(q, -1.05, 1.1, 2.1); ctx.strokeStyle = '#c0182a'; ctx.lineWidth = 0.4; ctx.beginPath(); ctx.moveTo(-13, 0.9); ctx.quadraticCurveTo(-15 + sway, 4, -17.4 + sway, 5); ctx.stroke(); ctx.restore();
     ctx.fillStyle = tone(skin, -0.02); ctx.strokeStyle = tone(skin, -0.5); ctx.lineWidth = 0.24; for (let i = 0; i < 4; i++) { ctx.save(); ctx.translate(h.x + 2 + i * 0.86, h.y - 0.4 - i * 1.15); ctx.rotate(0.62); ctx.beginPath(); ctx.roundRect(-2.2, -0.62, 4.4, 1.25, 0.6); ctx.fill(); ctx.stroke(); ctx.restore(); } };
-  const gandiva = () => { if (po.held !== 'bow') return; const h = arms[0].h, R = 46, bx = h.x + 1.5, by = h.y; ctx.save(); ctx.lineCap = 'round'; // Gandiva, held low in the left hand
+  const gandiva = () => { if (po.held !== 'bow' && po.held !== 'bowdrop') return; const drop = po.held === 'bowdrop' ? clamp((po.lt || 0) / 0.7, 0, 1) : 0, h = drop ? { x: -sh - 1.6 + turn, y: -50.6 } : arms[0].h, R = 46, bx = h.x + 1.5, by = h.y; ctx.save(); ctx.lineCap = 'round';
+    if (drop) { const e = drop * drop * (3 - 2 * drop); ctx.globalAlpha = 1 - e * 0.85; ctx.translate(bx - 6 * e, by + 34 * e); ctx.rotate(-1.25 * e); ctx.translate(-bx, -by); } // bowdrop (dk-07): Bhishma lays the bow down // Gandiva, held low in the left hand
     const lb = (w, col) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(bx - 3, by - R); ctx.bezierCurveTo(bx + 4, by - R + 8, bx + 7, by - 20, bx + 4, by); ctx.bezierCurveTo(bx + 7, by + 20, bx + 4, by + R - 8, bx - 3, by + R); ctx.stroke(); };
     lb(2.8, '#3a1c0a'); lb(2.1, '#8f5620'); lb(0.7, '#f0c046'); ctx.strokeStyle = '#f4e8c8'; ctx.lineWidth = 0.3; ctx.beginPath(); ctx.moveTo(bx - 3, by - R); ctx.lineTo(bx - 3, by + R); ctx.stroke();
     for (const q of [-30, -14, 14, 30]) { ctx.fillStyle = '#f0c046'; ctx.beginPath(); ctx.ellipse(bx + (Math.abs(q) > 20 ? 3.2 : 5.6), by + q, 1.7, 1, 0, 0, TAU); ctx.fill(); } ctx.restore(); };
@@ -173,6 +192,9 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
   if (!front) { order.forEach(drawArm); if (po.held === 'flute') flute(); }
 
   // ----- head -----
+  if (po.held === 'wheel') { const hL = arms[0].h, hR = arms[1].h, mx2 = (hL.x + hR.x) / 2, my = (hL.y + hR.y) / 2, sp = Math.abs(hR.x - hL.x) / 2; // gripped at the rim by both hands
+    const up = clamp(((po.armT ?? 1) - 0.25) / 0.5, 0, 1), side = 2 * up * up * (3 - 2 * up) - 1; // raised: over the hands; lowered: hanging below them, resting on the ground
+    brokenWheel(ctx, mx2, my - side * Math.sqrt(Math.max(0, 31 * 31 - sp * sp)) + 0.5 * side, 31, 0.15 + Math.sin(t * 1.1) * 0.03); }
   if (T === 'aim') drawArm(arms[1]);
   ctx.save(); headSpace(); drawFace(ctx, c, po, f, turn, 0);
   const fx = turn * 3.5;
