@@ -22,7 +22,7 @@
   const ctx = cv.getContext('2d');
   await document.fonts.load('900 100px "Baloo 2"').catch(() => {});
   await document.fonts.ready;
-  const project = await (await fetch('gyan-10.json')).json();
+  const project = await (await fetch('../gyan-10/gyan-10.json')).json();
   setFont(project.series.font);
   const ch = (id) => { const c = project.characters.find((c) => c.id === id); return c; };
   const ink = project.series.ink;
@@ -97,12 +97,12 @@
   room(['over']);
   if (tall) {
     title(['PHONE PAANI MEIN', 'GIR GAYA!'], W / 2, 255, 108, ['#fff', '#ff4d4d']);
-    pill('TUM KISKI SUNOGE? 1, 2 YA 3', W / 2, 478, 46, '#e63946');
+    pill('PART 2 · SAHI JAWAAB KYA HAI?', W / 2, 478, 50, '#1fa463');
     choices(70, 1470, 290, 330, 45, 900);
     tag(48, 110, 44);
   } else {
     title(['PHONE PAANI MEIN', 'GIR GAYA!'], 900, 150, 74, ['#fff', '#ff4d4d']);
-    pill('KISKI SUNOGE? 1, 2 YA 3', 840, 360, 34, '#e63946');
+    pill('PART 2 · SAHI JAWAAB', 840, 360, 36, '#1fa463');
     choices(560, 445, 205, 235, 30, 640);
     tag(30, 52, 30);
   }

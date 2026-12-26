@@ -122,6 +122,20 @@ def clock_fix(p):
         import align_words  # noqa: E402
         p["voice"]["clock"], p["voice"]["heard"] = align_words.align(p, json.load(open(path)))
         p["voice"]["source"] = "whisper"  # the timeline uses the clock as real only with this value
+        # Whisper puts each line ~0.3 s early; the batch track places every line clip exactly (0.25 s lead, 0.22 s gaps,
+        # clip lengths from the voice report), so each line is moved to start on its clip
+        durs, t, starts = [4.81, 6.26, 6.89, 5.94, 2.67, 2.00, 2.27, 3.69, 4.79], 0.25, []
+        for d in durs:
+            starts.append(t + 0.03); t += d + 0.22
+        c, i = p["voice"]["clock"], 0
+        for li, l in enumerate(p["script"]["lines"]):  # map the line's heard span onto its clip, linearly
+            n = len(l["text"].split()); a, b = c[i]["t"], max(c[i + n - 1]["end"], c[i + n - 1]["t"] + 0.15)
+            A, B = starts[li], starts[li] + durs[li] - 0.08
+            for w in c[i:i + n]:
+                w["t"], w["end"] = (round(A + (w[k] - a) * (B - A) / (b - a), 3) for k in ("t", "end"))
+            i += n
+        for k in range(len(c) - 1):
+            c[k]["end"] = min(c[k]["end"], c[k + 1]["t"] - 0.01)
 
 
 def build(p, tmp):
@@ -163,7 +177,7 @@ def build(p, tmp):
     L = len(words) - 1
 
     # 1 frame 0: Tum holds the dripping, blinking phone; Didi and Bunty lean in
-    shot(0, 0, "closeup", "drift", [DI("shocked", -0.42, 1, arm="point", armNow=True), TU("scared", 0.02, 1, armNow=True, **wet), BU("shocked", 0.44, -1, arm="head", armNow=True)],
+    shot(0, 0, "closeup", "drift", [DI("shocked", -0.42, 1, arm="point", armNow=True), TU("scared", 0.02, 1, armNow=True, **wet), BU("shocked", 0.52, -1, arm="head", armNow=True)],
          path=[dict(x=40, y=-560, z=1.55), dict(at=0.1, x=60, y=-545, z=1.72, dur=2.6)], action="Tum holds the wet, blinking phone", visual="phone paani gira screen blink")
     # 2 wide: the whole family, three answers
     shot(0, W(0, "Dekho"), "wide", "drift", [MU("smug", -0.68, 1, arm="point"), DI("angry", -0.27, 1), TU("scared", 0.2, 1, armNow=True, **wet), BU("smug", 0.72, -1, arm="point")],
@@ -191,8 +205,8 @@ def build(p, tmp):
     shot(7, 0, "wide", "drift", [MU("happy", -0.68, 1), DI("happy", -0.27, 1, arm="wave"), TU("happy", 0.2, 1, armNow=True, **dry), BU("happy", 0.72, -1, arm="wave")],
          path=F(14, -640, 1.08, 900, 1.16, 4), action="shoutout", visual="shoutout gungun aryan")
     # 17 follow + share, Tum close
-    shot(8, 0, "closeup", "drift", [TU("happy", 0, 1, armNow=True, **dry)], tilt=-3, path=F(10, -646, 1.9, 780, 2.15), action="follow, share", visual="agli paheli follow dost bhejo")
-    shot(8, W(8, "Aur"), "medium", "drift", [BU("shocked", -0.2, 1, armNow=True, **wet), TU("happy", 0.3, -1, arm="point")], path=F(0, -560, 1.7, 820, 1.85), action="the friend who always drops his phone", visual="dost phone hamesha girta")
+    shot(8, 0, "closeup", "drift", [TU("happy", 0, 1, armNow=True, **dry)], tilt=-3, path=F(10, -646, 1.8, 880, 2.0), action="follow, share", visual="agli paheli follow dost bhejo")
+    shot(8, W(8, "Aur"), "medium", "drift", [BU("shocked", -0.38, 1, armNow=True, **wet), TU("happy", 0.4, -1, arm="point")], path=F(0, -560, 1.7, 820, 1.85), action="the friend who always drops his phone", visual="dost phone hamesha girta")
     last = len(words[L]) - 1
     card_off = round(end_t - at(L, last) + 0.35, 2)
     shot(L, last, "medium", "drift", [], place="mascot", offset=card_off, action="end card", visual="")
@@ -215,14 +229,14 @@ def build(p, tmp):
                  dict(n=3, text="HAIR DRYER SE SUKHAO", at=R2(at(2, 0)), mark=dict(at=R2(g3), ok=False))],
         cards=[dict(lines=["PHONE PAANI MEIN", "GIRA!"], accent="#ff4d4d", **{"from": -1}, to=R2(at(1, 0)), y=330, size=88),
                dict(lines=["CHAWAL? GALAT!"], accent="#ff4d4d", **{"from": R2(g1)}, to=R2(at(2, 0)), y=340, size=96),
-               dict(lines=["HAIR DRYER?", "GALAT!"], accent="#ff4d4d", **{"from": R2(g3)}, to=R2(at(3, 0)), y=330, size=92),
+               dict(lines=["HAIR DRYER?", "GALAT!"], accent="#ff4d4d", **{"from": R2(g3)}, to=R2(at(2, W(2, "aur", 1))), y=330, size=92),
                dict(lines=["SAHI JAWAAB: 2"], accent="#7ee08a", **{"from": R2(two)}, to=R2(tu), y=340, size=100),
                dict(lines=["OFF + SIM TRAY BAHAR"], accent="#7ee08a", **{"from": R2(tu)}, to=R2(at(3, W(3, "aur"))), y=300, size=76),
                dict(lines=["PORT NEECHE, KHULI HAWA"], accent="#7ee08a", **{"from": R2(at(3, W(3, "aur")))}, to=R2(ch), y=300, size=72),
                dict(lines=["SOOKHNE TAK", "CHARGER MAT!"], accent="#ff4d4d", **{"from": R2(ch)}, to=R2(phew), y=330, size=84),
                dict(lines=["PHONE BACH GAYA!"], accent="#7ee08a", **{"from": R2(phew)}, to=R2(sv), y=340, size=96),
-               dict(lines=["PHIR BHI OFF?", "SERVICE CENTRE!"], accent="#ffd23f", **{"from": R2(sv)}, to=R2(so), y=330, size=84),
-               dict(lines=["SHOUTOUT!"] + WINNERS, accent="#ffd23f", **{"from": R2(so)}, to=R2(card_t), y=480, size=108)],
+               dict(lines=["SHOUTOUT!"] + WINNERS, accent="#ffd23f", **{"from": R2(so)}, to=R2(at(8, W(8, "Aur"))), y=480, size=108),
+               dict(lines=["FOLLOW KARO!"], accent="#7ee08a", arrow=True, **{"from": R2(at(8, W(8, "Aur")))}, to=R2(card_t), y=340, size=110)],
     )
     p["sounds"] = sounds(at, W, end_t, card_t)
     json.dump(p, open(tmp, "w"), indent=1, ensure_ascii=False)
