@@ -51,7 +51,11 @@ export class Rig {
     const turn = Math.acos(cl(da.reduce((s, v, i) => s + v * db[i], 0) / (na * nb || 1))), move = Math.hypot(...a.p.map((v, i) => v - b.p[i])) / Math.max(0.5, na);
     return Math.min(10, Math.max(1, Math.round((turn + move) * 60 * (30 / fps)))); }
   expose(t, draw, g2, fps = 30) {
-    const n = this.blur(t, fps), shutter = 0.6 / fps;
+    const n = this.blur(t, fps), shutter = 0.6 / fps, P = this.w.post;
+    if (P && n > 1) { // with the finishing pass: add the exposures up in float on the GPU, finish once (faster, and no 8-bit banding)
+      P.begin(n); for (let i = n - 1; i >= 0; i--) { const tt = t + (i / n) * shutter; this.place(tt); draw(tt); } // the frame's own time last
+      P.time = t; P.end(); g2.globalAlpha = 1; g2.drawImage(this.w.r.domElement, 0, 0, g2.canvas.width, g2.canvas.height); return n;
+    }
     for (let i = 0; i < n; i++) { const tt = t + (i / n) * shutter; this.place(tt); draw(tt); g2.globalAlpha = 1 / (i + 1); g2.drawImage(this.w.r.domElement, 0, 0, g2.canvas.width, g2.canvas.height); }
     g2.globalAlpha = 1; this.place(t); return n;
   }

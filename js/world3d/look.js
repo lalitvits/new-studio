@@ -43,22 +43,37 @@ export function dust(w, { n = 120, box = [[-10, 0.2, -10], [10, 4, 6]], size = 0
 
 // finishing pass: depth of field from the real depth buffer, warm grade, grain, vignette.
 // focus: metres to the sharp plane (the Rig sets it). blur: max blur in px at 1080 wide. aperture: how fast blur grows away from focus.
+// Speed (same picture): 1) the blur size of every pixel is worked out once in its own pass (stored with the colour), so the
+// 28 blur taps read one texture instead of colour + depth + maths each; 2) for motion blur the Rig adds the exposures up in
+// float (begin / render / end) and the finish runs once per frame, not once per exposure.
+const QUAD_V = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
 export class Post {
   constructor(w, o = {}) {
-    this.w = w; this.o = { blur: 9, aperture: 0.09, nearBlur: 1.6, grain: 0.045, vignette: 0.42, warm: null, contrast: 1.06, saturation: 1.08, lift: 0.015, ...o }; this.focus = 5; this.time = 0;
-    const W = w.W, H = w.H; this.rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 }); this.rt.depthTexture = new THREE.DepthTexture(W, H); this.rt.depthTexture.type = THREE.FloatType;
-    this.mat = new THREE.ShaderMaterial({
-      uniforms: { tC: { value: this.rt.texture }, tD: { value: this.rt.depthTexture }, res: { value: new THREE.Vector2(W, H) }, near: { value: 0.05 }, far: { value: 90 }, focus: { value: 5 }, ap: { value: 0 }, nb: { value: 0 }, maxB: { value: 9 }, grain: { value: 0 }, vig: { value: 0 }, warm: { value: 0 }, con: { value: 1 }, sat: { value: 1 }, lift: { value: 0 }, time: { value: 0 } },
-      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    this.w = w; this.o = { blur: 9, aperture: 0.09, nearBlur: 1.6, grain: 0.045, vignette: 0.42, warm: null, contrast: 1.06, saturation: 1.08, lift: 0.015, ...o }; this.focus = 5; this.time = 0; this.acc = null;
+    const W = w.W, H = w.H, F = { type: THREE.HalfFloatType, depthBuffer: false };
+    this.rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 }); this.rt.depthTexture = new THREE.DepthTexture(W, H); this.rt.depthTexture.type = THREE.FloatType;
+    this.sum = new THREE.WebGLRenderTarget(W, H, F); // motion blur: exposures added up here
+    this.cocRT = new THREE.WebGLRenderTarget(W, H, F); // rgb = colour, a = blur radius in px
+    const quad = (mat) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); m.frustumCulled = false; const sc = new THREE.Scene(); sc.add(m); return sc; };
+    this.addMat = new THREE.ShaderMaterial({ uniforms: { tC: { value: null }, a: { value: 1 } }, vertexShader: QUAD_V, fragmentShader: 'uniform sampler2D tC; uniform float a; varying vec2 vUv; void main(){ gl_FragColor = vec4(texture2D(tC, vUv).rgb, a); }',
+      transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.ZeroFactor, depthTest: false, depthWrite: false });
+    this.cocMat = new THREE.ShaderMaterial({
+      uniforms: { tC: { value: null }, tD: { value: this.rt.depthTexture }, near: { value: 0.05 }, far: { value: 90 }, focus: { value: 5 }, ap: { value: 0 }, nb: { value: 0 }, maxB: { value: 9 } }, vertexShader: QUAD_V,
       fragmentShader: `#include <packing>
-        uniform sampler2D tC, tD; uniform vec2 res; uniform float near, far, focus, ap, nb, maxB, grain, vig, warm, con, sat, lift, time; varying vec2 vUv;
-        float viewD(vec2 uv){ return -perspectiveDepthToViewZ(texture2D(tD, uv).x, near, far); }
-        float coc(float d){ float k = d > focus ? (d - focus) / max(d, 0.001) * ap * 12.0 : (focus - d) / max(d, 0.001) * ap * nb * 12.0; return clamp(k, 0.0, 1.0) * maxB; }
+        uniform sampler2D tC, tD; uniform float near, far, focus, ap, nb, maxB; varying vec2 vUv;
+        void main(){ float d = -perspectiveDepthToViewZ(texture2D(tD, vUv).x, near, far);
+          float k = d > focus ? (d - focus) / max(d, 0.001) * ap * 12.0 : (focus - d) / max(d, 0.001) * ap * nb * 12.0;
+          gl_FragColor = vec4(texture2D(tC, vUv).rgb, clamp(k, 0.0, 1.0) * maxB); }`, depthTest: false, depthWrite: false });
+    this.cocMat.uniforms.tD.value.minFilter = this.cocMat.uniforms.tD.value.magFilter = THREE.NearestFilter;
+    this.cocRT.texture.minFilter = this.cocRT.texture.magFilter = THREE.NearestFilter; // each tap reads its own pixel, as before
+    this.mat = new THREE.ShaderMaterial({
+      uniforms: { tC: { value: this.cocRT.texture }, res: { value: new THREE.Vector2(W, H) }, grain: { value: 0 }, vig: { value: 0 }, warm: { value: 0 }, con: { value: 1 }, sat: { value: 1 }, lift: { value: 0 }, time: { value: 0 } }, vertexShader: QUAD_V,
+      fragmentShader: `uniform sampler2D tC; uniform vec2 res; uniform float grain, vig, warm, con, sat, lift, time; varying vec2 vUv;
         float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
         void main(){
-          float d0 = viewD(vUv), c0 = coc(d0); vec3 col = texture2D(tC, vUv).rgb; float wsum = 1.0;
-          if (c0 > 0.6) { for (int i = 0; i < 28; i++) { float fi = float(i) + 0.5, r = sqrt(fi / 28.0) * c0, a = fi * 2.39996; vec2 uv = vUv + vec2(cos(a), sin(a)) * r / res * (res.x / 1080.0);
-              float cs = coc(viewD(uv)), wgt = smoothstep(r - 1.0, r + 1.0, max(cs, c0 * 0.35)); col += texture2D(tC, uv).rgb * wgt; wsum += wgt; } col /= wsum; }
+          vec4 s0 = texture2D(tC, vUv); float c0 = s0.a; vec3 col = s0.rgb; float wsum = 1.0;
+          if (c0 > 0.6) { for (int i = 0; i < 28; i++) { float fi = float(i) + 0.5, r = sqrt(fi / 28.0) * c0, a = fi * 2.39996; vec4 s = texture2D(tC, vUv + vec2(cos(a), sin(a)) * r / res * (res.x / 1080.0));
+              float wgt = smoothstep(r - 1.0, r + 1.0, max(s.a, c0 * 0.35)); col += s.rgb * wgt; wsum += wgt; } col /= wsum; }
           col = clamp(col, 0.0, 64.0); col = linearToOutputTexel(vec4(col, 1.0)).rgb;
           col = mix(col, col * vec3(1.0 + warm, 1.0 + warm * 0.35, 1.0 - warm * 0.6), 1.0);
           float l = dot(col, vec3(0.299, 0.587, 0.114)); col = mix(vec3(l), col, sat); col = (col - 0.5) * con + 0.5 + lift;
@@ -67,12 +82,23 @@ export class Post {
           gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0); }`,
       depthTest: false, depthWrite: false,
     });
-    this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.mat); this.quad.frustumCulled = false; this.qs = new THREE.Scene(); this.qs.add(this.quad); this.qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    this.qAdd = quad(this.addMat); this.qCoc = quad(this.cocMat); this.qs = quad(this.mat); this.qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   }
+  // motion blur: begin(n), then n renders (the last one at the frame's own time, its depth is used), then end() draws the frame
+  begin(n) { this.acc = { n, i: 0 }; }
+  end() { if (!this.acc) return; this.acc = null; this.finish(this.sum.texture); }
   render() {
-    const { r, scene, cam } = this.w, u = this.mat.uniforms, o = this.o, warm = o.warm ?? scene.userData.warm ?? 0;
-    r.setRenderTarget(this.rt); r.render(scene, cam); r.setRenderTarget(null);
-    u.near.value = cam.near; u.far.value = cam.far; u.focus.value = this.focus; u.ap.value = o.aperture; u.nb.value = o.nearBlur; u.maxB.value = o.blur; u.grain.value = o.grain; u.vig.value = o.vignette; u.warm.value = warm; u.con.value = o.contrast; u.sat.value = o.saturation; u.lift.value = o.lift; u.time.value = this.time;
+    const { r, scene, cam } = this.w;
+    r.setRenderTarget(this.rt); r.render(scene, cam);
+    if (!this.acc) { r.setRenderTarget(null); this.finish(this.rt.texture); return; }
+    const A = this.acc; this.addMat.uniforms.tC.value = this.rt.texture; this.addMat.uniforms.a.value = 1 / (A.i + 1); // running average, all exposures weigh the same
+    const ac = r.autoClear; r.autoClear = false; r.setRenderTarget(this.sum); r.render(this.qAdd, this.qc); r.autoClear = ac; r.setRenderTarget(null); A.i++; // no clear: the sum keeps the earlier exposures
+  }
+  finish(src) {
+    const { r, scene, cam } = this.w, u = this.mat.uniforms, c = this.cocMat.uniforms, o = this.o, warm = o.warm ?? scene.userData.warm ?? 0;
+    c.tC.value = src; c.near.value = cam.near; c.far.value = cam.far; c.focus.value = this.focus; c.ap.value = o.aperture; c.nb.value = o.nearBlur; c.maxB.value = o.blur;
+    r.setRenderTarget(this.cocRT); r.render(this.qCoc, this.qc); r.setRenderTarget(null);
+    u.grain.value = o.grain; u.vig.value = o.vignette; u.warm.value = warm; u.con.value = o.contrast; u.sat.value = o.saturation; u.lift.value = o.lift; u.time.value = this.time;
     r.render(this.qs, this.qc);
   }
 }

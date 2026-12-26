@@ -93,5 +93,5 @@ const rig = new Rig(w, [
 const stage = (t) => { hero.position.set(...mangoAt(t)); hero.rotation.set(t > T.drop ? (t - T.drop) * 5 : 0, 0, t > T.drop ? (t - T.drop) * 3 : Math.sin(t * 3) * 0.1); mtree.rotation.z = t > T.burst ? Math.sin((t - T.burst) * 18) * 0.012 * Math.exp(-(t - T.burst) * 1.5) : 0; tree2sky.update(t); sky.update(t); air(t); };
 
 window.renderAt = (t) => { const n = rig.expose(t, (tt) => { stage(tt); w.draw(tt); }, g2); return n; };
-window.DUR = DUR; window.ready = true;
+window.DUR = DUR; window.world = w; window.ready = true;
 </script></body></html>
