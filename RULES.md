@@ -296,6 +296,10 @@ have weight: they settle after stopping.
   (motion blur is automatic). This look allows several whips; use them only to move to a new speaker or place.
 - Aim every key at a face or the action and give its screen height; keep faces at y 350-1050, above captions and options.
 - Lying: `act` returns `lie` (turn on the floor) and `rise` (0.22 on the back, about 1.2 on the side). `crouch` 0-1 for kneeling down.
+- **Big-world tools** (test: `projects/3d-look-test`, `node projects/3d-look-test/render.mjs still 2.9`):
+  `js/world3d/flock.js` `Flock` = hundreds of birds/bats/leaves in one draw, positions a pure function of t, `path()` steers single birds (burst out of a tree, dive to a target).
+  `js/world3d/camera.js` `Rig` = camera keys with `follow(thing)` (ride with a falling/thrown object), `orbit()`, whips, hit shake, automatic motion blur.
+  `js/world3d/look.js` `atmosphere()` = sky, haze, low sun with long shadows (presets golden/morning/dusk/night); `dust()` = air specks; `Post` = depth of field from real depth (focus follows the camera's target), warm grade, grain, vignette.
 
 ### 8.1 Hands off the "AI look"
 Avoid: identical faces, floating limbs, mismatched line weights, one character a different art style from another, text
