@@ -7,6 +7,10 @@ function gold(ctx, x0, x1) {
   g.addColorStop(0, '#a86a14'); g.addColorStop(0.22, '#f0c046'); g.addColorStop(0.4, '#fff0a8'); g.addColorStop(0.62, '#e2a62e'); g.addColorStop(1, '#8a5210'); return g;
 }
 const EDGE = '#6b3f0c';
+function silver(ctx, x0, x1) { // Bhishma's kavach
+  const g = ctx.createLinearGradient(x0, 0, x1, 0);
+  g.addColorStop(0, '#6f7680'); g.addColorStop(0.22, '#c9d0d8'); g.addColorStop(0.4, '#f6f8fb'); g.addColorStop(0.62, '#aab2bc'); g.addColorStop(1, '#565c66'); return g;
+}
 function gem(ctx, x, y, r, col) { ctx.fillStyle = col; ctx.strokeStyle = EDGE; ctx.lineWidth = 0.22; ctx.beginPath(); ctx.ellipse(x, y, r * 0.8, r, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.beginPath(); ctx.arc(x - r * 0.25, y - r * 0.35, r * 0.25, 0, TAU); ctx.fill(); }
 function beads(ctx, pts, r, cols) { pts.forEach(([x, y], i) => { ctx.fillStyle = cols[i % cols.length]; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(70,30,10,0.55)'; ctx.lineWidth = 0.16; ctx.stroke(); }); }
 const hang = (x0, x1, y0, sag, n, cx = 0) => Array.from({ length: n }, (_, i) => { const k = i / (n - 1), a = 2 * k - 1; return [mix(x0, x1, k) + cx * (1 - a * a), y0 + sag * Math.pow(1 - a * a, 0.75)]; });
@@ -70,7 +74,7 @@ function dhoti(ctx, c, k, turn, t, wind) {
 
 export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true } = {}) {
   if (po.arm === 'pranam' && (po.armT ?? 1) > 0.6) po = { ...po, blink: 1 }; // eyes closed in the greeting
-  const u = (height * (c.height || 1)) / 100, t = po.t, kr = has(c, 'krishna'), skin = c.skin, facing = po.facing || 1;
+  const u = (height * (c.height || 1)) / 100, t = po.t, kr = has(c, 'krishna'), bh = has(c, 'bhishma'), skin = c.skin, facing = po.facing || 1;
   const turn = po.view === 'three' ? 0.62 : po.view === 'side' ? 0.8 : 0, f = FACE[po.expr] || FACE.neutral, k = 1 - turn * 0.12;
   const br = Math.sin(t * 1.8) * 0.4, sway = Math.sin(t * 0.8) * 0.4, wind = po.expr === 'weary' || po.expr === 'scared' ? 1 : 0.15, fl = sway + wind * Math.sin(t * 4.3) * 1.2;
   const sh = (kr ? 16 : 17.6) * k, ch = (kr ? 13.2 : 14.6) * k, wa = 10.6 * k, SY = -87.5, T = po.arm, aT = clamp(po.armT ?? 1, 0, 1.1);
@@ -86,7 +90,7 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
     ctx.fillStyle = '#6b2a1c'; ctx.beginPath(); ctx.roundRect(-3.9, -9, 7.8, 36, 2.4); ctx.fill(); ctx.strokeStyle = '#32110a'; ctx.lineWidth = 0.3; ctx.stroke(); ctx.fillStyle = gold(ctx, -4, 4); ctx.fillRect(-4.1, -9.4, 8.2, 3.2); ctx.fillRect(-4.1, 4, 8.2, 1.4); ctx.restore(); }
   const scarf = (s, len, col) => { const X = s * (sh - 1), S = new Path2D(); S.moveTo(X - s * 3, SY); S.bezierCurveTo(X + s * 5, -76, X + s * (4 + fl), -60, X + s * 6 + fl * 1.6 - wind * 4, SY + len); S.lineTo(X - s * 0.6 + fl * 1.6 - wind * 4, SY + len + 2); S.bezierCurveTo(X - s * 1 + fl, -60, X - s * 3, -74, X - s * 6, SY + 2); S.closePath();
     const g = ctx.createLinearGradient(X - 7, 0, X + 7, 0); g.addColorStop(0, tone(col, 0.15)); g.addColorStop(1, tone(col, -0.38)); ctx.fillStyle = g; ctx.fill(S); ctx.save(); ctx.clip(S); for (let i = 0; i < 6; i++) { ctx.strokeStyle = i % 2 ? tone(col, -0.45) : tone(col, 0.3); ctx.lineWidth = 0.45; ctx.beginPath(); ctx.moveTo(X - s * (5 - i), SY); ctx.bezierCurveTo(X + s * (i - 1), -72, X + s * i + fl, -58, X + s * (i * 1.3 - 1) + fl * 1.6 - wind * 4, SY + len + 3); ctx.stroke(); } ctx.fillStyle = '#f3cf63'; ctx.fillRect(X - 14, SY + len - 3, 28, 0.8); ctx.restore(); ctx.strokeStyle = tone(col, -0.6); ctx.lineWidth = 0.28; ctx.stroke(S); };
-  const cloth = kr ? '#e98a1e' : c.accent; scarf(-1, 52, cloth); if (!turn) scarf(1, 48, cloth);
+  const cloth = kr ? '#e98a1e' : (c.cloth || c.accent); scarf(-1, 52, cloth); if (!turn) scarf(1, 48, cloth);
   ctx.save(); headSpace(); // long wavy hair to the shoulders
   ctx.fillStyle = tone(c.hairColor, -0.25); ctx.beginPath(); ctx.ellipse(-0.5 - turn, 4, 10.4, 13, 0, 0, TAU); ctx.fill();
   const curl = kr ? 2.4 : 1.4;
@@ -110,7 +114,7 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
   } else { // maroon tunic under a gold kavach
     ctx.beginPath(); ctx.moveTo(-6.4, -92); ctx.quadraticCurveTo(cx, -80, 6.8, -92); ctx.lineTo(22, -92); ctx.lineTo(22, -60); ctx.lineTo(-22, -60); ctx.lineTo(-22, -92); ctx.closePath(); const g = ctx.createLinearGradient(-sh, 0, sh, 0); g.addColorStop(0, tone(c.shirt, 0.16)); g.addColorStop(0.5, c.shirt); g.addColorStop(1, tone(c.shirt, -0.4)); ctx.fillStyle = g; ctx.fill();
     const A = new Path2D(); A.moveTo(-8.6, -87.5); A.quadraticCurveTo(cx, -76.6, 9, -87.5); A.quadraticCurveTo(ch - 1.4, -82, ch + turn - 1.2, -75); A.bezierCurveTo(ch - 2, -70, wa - 0.4, -68, wa - 0.4, -62); A.lineTo(-wa + 0.4, -62); A.bezierCurveTo(-wa + 0.4, -68, -ch + 2, -70, -ch + 1.2, -75); A.quadraticCurveTo(-ch + 1.4, -82, -8.6, -87.5); A.closePath();
-    ctx.fillStyle = gold(ctx, -ch, ch); ctx.fill(A); ctx.save(); ctx.clip(A); ctx.strokeStyle = 'rgba(105,58,8,0.65)'; ctx.lineWidth = 0.34;
+    ctx.fillStyle = bh ? silver(ctx, -ch, ch) : gold(ctx, -ch, ch); ctx.fill(A); ctx.save(); ctx.clip(A); ctx.strokeStyle = 'rgba(105,58,8,0.65)'; ctx.lineWidth = 0.34;
     for (let r = 0; r < 5; r++) for (let i = -7; i <= 7; i++) { const sx = i * 2.2 + (r % 2) * 1.1 + cx, sy = -71.4 + r * 2.3; ctx.beginPath(); ctx.arc(sx, sy, 1.25, 0, Math.PI); ctx.stroke(); }
     ctx.lineWidth = 0.5; ctx.beginPath(); ctx.moveTo(-ch, -75.5); ctx.quadraticCurveTo(-6, -70.4, cx, -73.6); ctx.quadraticCurveTo(7, -70.4, ch + 1, -75.5); ctx.stroke(); ctx.strokeStyle = 'rgba(255,248,205,0.75)'; ctx.lineWidth = 0.35; ctx.beginPath(); ctx.moveTo(-ch, -76.1); ctx.quadraticCurveTo(-6, -71, cx, -74.2); ctx.quadraticCurveTo(7, -71, ch + 1, -76.1); ctx.stroke();
     for (let i = 0; i < 8; i++) { ctx.save(); ctx.translate(cx, -77.2); ctx.rotate((i * TAU) / 8); ctx.fillStyle = 'rgba(150,84,14,0.55)'; ctx.beginPath(); ctx.ellipse(0, -2.3, 0.65, 1.6, 0, 0, TAU); ctx.fill(); ctx.restore(); } gem(ctx, cx, -77.2, 1.3, '#c0182a'); ctx.restore(); ctx.strokeStyle = EDGE; ctx.lineWidth = 0.45; ctx.stroke(A);
@@ -172,6 +176,17 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
   if (T === 'aim') drawArm(arms[1]);
   ctx.save(); headSpace(); drawFace(ctx, c, po, f, turn, 0);
   const fx = turn * 3.5;
+  if (bh) { // old age: forehead lines, crow's feet, then the long white beard with a moustache that leaves the lips free
+    const white = c.hairColor, o = clamp(po.talk || 0, 0, 1) * 1.9, X = fx;
+    ctx.strokeStyle = tone(skin, -0.45); ctx.globalAlpha = 0.75; ctx.lineWidth = 0.3;
+    for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(X - 4.6 + i * 0.4, -6 - i * 1.15); ctx.quadraticCurveTo(X, -6.8 - i * 1.15, X + 4.4 - i * 0.4, -6 - i * 1.15); ctx.stroke(); }
+    for (const sd of [-1, 1]) for (let i = 0; i < 2; i++) { const ex = X + sd * 7.4; ctx.beginPath(); ctx.moveTo(ex, -1.2 + i * 1.2); ctx.lineTo(ex + sd * 1.6, -1.8 + i * 1.6); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+    const by = 9.2 + o; { const F = new Path2D(); F.moveTo(-8.8 + turn, 2); F.bezierCurveTo(-7.4 + turn, 6, X - 5, 7.6, X - 3.4, 9 + o * 0.4); F.quadraticCurveTo(X, by + 1.4, X + 3.2, 9 + o * 0.4); F.bezierCurveTo(X + 4.6, 7.6, 8 + turn, 6, 9 + turn * 0.6, 2); F.bezierCurveTo(10.6 + turn * 0.6, 13, X + 7.4, 23, X + 3 + sway, by + 24); F.lineTo(X - 3 + sway, by + 24); F.bezierCurveTo(X - 8.4, 23, -10.2 + turn, 13, -8.8 + turn, 2); F.closePath(); ctx.fillStyle = white; ctx.fill(F); ctx.strokeStyle = 'rgba(120,110,100,0.5)'; ctx.lineWidth = 0.25; ctx.stroke(F); }
+    for (let i = -4; i <= 4; i++) { const q = i / 4, xx = X * 1.05 + q * 6.8, ln = 31 - Math.abs(i) * 2.8; lock(ctx, [xx - 0.6, by + 1.6 - q * q * 3, xx - 2.6, by + 7, xx - 1.6 - q + sway, by + 15, X + q * 3 - 1 + sway * 1.6, by + ln * 0.86], [xx + 0.6, by + 1.6 - q * q * 3, xx + 2.6, by + 7, xx + 1.4 - q + sway, by + 15, X + q * 3 + 1 + sway * 1.6, by + ln * 0.84], white, 7, 400 + i * 7); }
+    lock(ctx, [-6.6 + turn * 1.4, 1, -7.4 + turn, 5, -6 + turn, 9, X - 5.4, 14], [-9.4 + turn, 0, -10 + turn, 6, -8.6 + turn, 11, X - 7.6, 15], white, 10, 460); lock(ctx, [8 + turn * 0.6, 1, 8.4 + turn * 0.6, 5, 7.4 + turn, 9, X + 4, 14], [9.6 + turn * 0.4, 0, 10 + turn * 0.4, 6, 9 + turn * 0.6, 11, X + 6, 15], white, 8, 470);
+    const up = (f.curve || 0) > 0.5 ? 0.9 : 0; for (const s of [-1, 1]) lock(ctx, [X * 1.1, 5.5, X + s * 1.8, 5.1 - up * 0.3, X + s * 3.8, 5.9 - up * 0.4, X + s * 5.4, 9.6 - up], [X * 1.1, 6.3, X + s * 1.6, 6.3, X + s * 3.2, 7.2, X + s * 4.4, 9.9 - up], white, 6, 480 + s); // short moustache: the lips and the smile stay visible
+  }
   if (has(c, 'mustache')) { const dr = f.curve < 0 ? 3.6 : 0.6; for (const s of [-1, 1]) lock(ctx, [fx * 1.1, 5.75, fx + s * 1.6, 5.4, fx + s * 3.4 * (s > 0 ? 1 - turn * 0.15 : 1), 6.5, fx + s * 4.9 * (s > 0 ? 1 - turn * 0.2 : 1), 5.1 + dr], [fx * 1.1, 6.75, fx + s * 1.5, 7, fx + s * 3.8 * (s > 0 ? 1 - turn * 0.15 : 1), 7.7, fx + s * 5.2 * (s > 0 ? 1 - turn * 0.2 : 1), 5 + dr], c.hairColor, 6, 300 + s); }
   if (kr) { ctx.strokeStyle = '#fff3d0'; ctx.lineWidth = 0.62; ctx.beginPath(); ctx.moveTo(fx * 1.02 - 0.9, -7); ctx.bezierCurveTo(fx * 1.02 - 0.8, -4, fx * 1.04 - 0.5, -2.2, fx * 1.05, -2); ctx.bezierCurveTo(fx * 1.04 + 0.5, -2.2, fx * 1.02 + 0.8, -4, fx * 1.02 + 0.9, -7); ctx.stroke(); ctx.strokeStyle = '#c8321e'; ctx.lineWidth = 0.5; ctx.beginPath(); ctx.moveTo(fx * 1.02, -6.8); ctx.lineTo(fx * 1.04, -3); ctx.stroke(); }
   else { ctx.fillStyle = '#c0232c'; ctx.beginPath(); ctx.moveTo(fx * 1.02 - 0.42, -2.6); ctx.quadraticCurveTo(fx * 1.02 - 0.7, -4.4, fx * 1.02, -6.6); ctx.quadraticCurveTo(fx * 1.02 + 0.7, -4.4, fx * 1.02 + 0.42, -2.6); ctx.closePath(); ctx.fill(); }
@@ -180,7 +195,7 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
   lock(ctx, [7.4 + turn * 0.6, -8, 8.4 + turn * 0.4, -4, 8 + turn * 0.5, 0, 8.6 + turn * 0.4, 3.6 + curl], [10, -8, 11, -3, 10.2, 1, 10.6 - turn * 0.3, 4.6 + curl], c.hairColor, 9, 350);
   for (const sd of turn > 0.2 ? [-1] : [-1, 1]) { const ex = sd * 8.7 + turn * 1.5, dg = Math.sin(t * 2.1) * 0.25; ctx.strokeStyle = gold(ctx, ex - 2, ex + 2); ctx.lineWidth = 0.9; ctx.beginPath(); ctx.arc(ex + dg, 5.9, 1.65, 0, TAU); ctx.stroke(); gem(ctx, ex + dg, 7.8, 0.65, '#c0182a'); }
   if (kr) feather(ctx, 2.6 + turn * 2.4, -11.5, 0.32 + Math.sin(t * 1.3) * 0.05 + wind * 0.02, 20);
-  crown(ctx, turn, kr ? 1.5 : 6, t);
+  crown(ctx, turn, kr ? 1.5 : bh ? 0.5 : 6, t);
   ctx.restore();
 
   if (T === 'aim') { // the bow, string and arrow, then the drawing arm

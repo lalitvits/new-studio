@@ -1,0 +1,242 @@
+{
+ "series": {
+  "name": "dharam.gita.gyan",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "SUTRADHAR": "#ffffff",
+   "BHISHMA": "#e8f0ff"
+  },
+  "shake": 0.16
+ },
+ "characters": [
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "id": "c_krishna",
+   "name": "Krishna",
+   "brief": "Grown Krishna: serene, shyam-blue skin, long wavy hair, gold mukut with mor-pankh, vaishnav tilak, vaijayanti garland, peetambar dhoti and uttariya, bansuri",
+   "body": "tall",
+   "height": 0.94,
+   "hair": "bun",
+   "skin": "#6f96c4",
+   "hairColor": "#15121a",
+   "shirt": "#86a8d1",
+   "pants": "#eeb52c",
+   "accent": "#d9531e",
+   "accessory": "krishna",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "lip": "#a8566e"
+  },
+  {
+   "id": "c_arjun",
+   "name": "Arjun",
+   "brief": "Grown warrior: broad-shouldered, moustache, long hair, tall gold kirita, gold kavach over maroon tunic, arm guards, cream dhoti with maroon sash, quiver",
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "body": "warrior",
+   "height": 0.93,
+   "hair": "bun",
+   "skin": "#b9794c",
+   "hairColor": "#1a110d",
+   "shirt": "#7d1f2a",
+   "pants": "#eadcb8",
+   "accent": "#9c2531",
+   "accessory": "arjun+mustache+quiver",
+   "captionColor": "#ffd9a0",
+   "style": "epic",
+   "lip": "#97503f"
+  },
+  {
+   "id": "c_bhishma",
+   "name": "Bhishma",
+   "brief": "Bhishma Pitamah: very old but strong, tallest of the three, long white hair and flowing white beard, small gold mukut, silver kavach over white tunic, white dhoti and uttariya, long bow, calm kind eyes",
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "body": "warrior",
+   "height": 0.98,
+   "hair": "bun",
+   "skin": "#c08a62",
+   "hairColor": "#eeeae2",
+   "shirt": "#e9e3d6",
+   "pants": "#f2ede2",
+   "accent": "#c9a24a",
+   "cloth": "#f6f2ea",
+   "accessory": "arjun+bhishma",
+   "captionColor": "#e8f0ff",
+   "style": "epic",
+   "lip": "#94584a"
+  }
+ ],
+ "sheet": [
+  {
+   "c": "c_bhishma",
+   "x": 170,
+   "y": 770,
+   "h": 560,
+   "label": "Bhishma · front",
+   "pose": {
+    "view": "front"
+   }
+  },
+  {
+   "c": "c_bhishma",
+   "x": 470,
+   "y": 770,
+   "h": 560,
+   "label": "3/4",
+   "pose": {
+    "view": "three"
+   }
+  },
+  {
+   "c": "c_bhishma",
+   "x": 770,
+   "y": 770,
+   "h": 560,
+   "label": "3/4 · bow held",
+   "pose": {
+    "view": "three",
+    "facing": -1,
+    "held": "bow"
+   }
+  },
+  {
+   "c": "c_bhishma",
+   "x": 1070,
+   "y": 770,
+   "h": 560,
+   "label": "aims the bow",
+   "pose": {
+    "arm": "aim",
+    "expr": "thinking",
+    "view": "three"
+   }
+  },
+  {
+   "c": "c_krishna",
+   "x": 1370,
+   "y": 770,
+   "h": 560,
+   "label": "Krishna · size",
+   "pose": {
+    "view": "three"
+   }
+  },
+  {
+   "c": "c_arjun",
+   "x": 1590,
+   "y": 770,
+   "h": 560,
+   "label": "Arjun · size",
+   "pose": {
+    "view": "three"
+   }
+  },
+  {
+   "c": "c_bhishma",
+   "x": 1810,
+   "y": 770,
+   "h": 560,
+   "label": "Bhishma · size",
+   "pose": {
+    "view": "three"
+   }
+  },
+  {
+   "c": "c_bhishma",
+   "x": 150,
+   "y": 1670,
+   "h": 560,
+   "label": "neutral",
+   "pose": {}
+  },
+  {
+   "c": "c_bhishma",
+   "x": 435,
+   "y": 1670,
+   "h": 560,
+   "label": "serene smile",
+   "pose": {
+    "expr": "serene"
+   }
+  },
+  {
+   "c": "c_bhishma",
+   "x": 720,
+   "y": 1670,
+   "h": 560,
+   "label": "pranam (bow down)",
+   "pose": {
+    "expr": "serene",
+    "arm": "pranam"
+   }
+  },
+  {
+   "c": "c_bhishma",
+   "x": 1005,
+   "y": 1670,
+   "h": 560,
+   "label": "speaks the vow",
+   "pose": {
+    "expr": "thinking",
+    "arm": "abhay",
+    "talk": 0.6
+   }
+  },
+  {
+   "c": "c_krishna",
+   "x": 1290,
+   "y": 1670,
+   "h": 560,
+   "label": "Krishna · resolute",
+   "pose": {
+    "expr": "resolute"
+   }
+  },
+  {
+   "c": "c_krishna",
+   "x": 1575,
+   "y": 1670,
+   "h": 560,
+   "label": "Krishna · serene",
+   "pose": {
+    "expr": "serene"
+   }
+  },
+  {
+   "c": "c_arjun",
+   "x": 1860,
+   "y": 1670,
+   "h": 560,
+   "label": "Arjun · pranam",
+   "pose": {
+    "expr": "serene",
+    "arm": "pranam"
+   }
+  }
+ ]
+}
