@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#111">
+<canvas id="c"></canvas>
+<script type="module">
+// Real-look cast audit (RULES 8.9): every locked character side by side.
+// ?mode=line (front + 3/4, all 11) | faces (head close-ups) | turn (front, 3/4, side, back) | sil (silhouettes) | poses
+import { drawRealCharacter } from '../js/draw/real.js';
+import { pose } from '../js/draw/character.js';
+const q = new URLSearchParams(location.search), mode = q.get('mode') || 'line';
+const cast = (await (await fetch(q.get('cast') || '../projects/real-style/cast-v2.json')).json()).characters.filter((c) => !q.get('only') || q.get('only').split(',').includes(c.name));
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const bg = (w, h) => { cv.width = w; cv.height = h; const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#f3dcb0'); g.addColorStop(1, '#d9a873'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); };
+const label = (t, x, y, s = 30) => { ctx.fillStyle = '#3a2030'; ctx.font = `700 ${s}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText(t, x, y); };
+const EXP = ['happy', 'shocked', 'angry', 'scared', 'laugh', 'thinking', 'sad', 'smug', 'neutral', 'happy', 'shocked'];
+if (mode === 'line') { const W = 300; bg(W * cast.length + 60, 1900);
+  cast.forEach((c, i) => { const x = 30 + W / 2 + i * W;
+    drawRealCharacter(ctx, c, pose({ expr: 'neutral', t: 0.4 }), { x, y: 880, height: 780 });
+    drawRealCharacter(ctx, c, pose({ view: 'three', expr: EXP[i], t: 0.4 }), { x, y: 1800, height: 780 });
+    label(c.name, x, 930); });
+} else if (mode === 'sil') { const W = 300; bg(W * cast.length + 60, 950);
+  cast.forEach((c, i) => { const x = 30 + W / 2 + i * W; const k = { ...c }; for (const f of ['skin', 'hairColor', 'shirt', 'pants', 'accent', 'blouse']) if (k[f]) k[f] = '#2a1a22';
+    drawRealCharacter(ctx, k, pose({ expr: 'neutral', t: 0.4 }), { x, y: 880, height: 780, shadow: false }); label(c.name, x, 930); });
+} else if (mode === 'faces') { const W = 420, cols = 6, rows = Math.ceil(cast.length / cols); bg(W * cols, 560 * rows);
+  cast.forEach((c, i) => { const x = W / 2 + (i % cols) * W, y0 = (Math.floor(i / cols)) * 560; ctx.save(); ctx.beginPath(); ctx.rect(x - W / 2, y0, W, 560); ctx.clip();
+    const kid = c.age === 'child', u = c.rig ? (kid ? 1.32 : 1.6) : kid ? 1.24 : 1.5; // same head size for everyone, to compare faces only
+    drawRealCharacter(ctx, c, pose({ view: q.get('view') || 'front', expr: q.get('expr') || 'neutral', t: 0.4 }), { x, y: y0 + 300 + 885 * u, height: u * 1000 / (c.height || 1) / (kid ? 0.74 : 1) });
+    ctx.restore(); label(c.name, x, y0 + 545, 28); });
+} else if (mode === 'turn') { const W = 260; bg(W * 4 * 3 + 40, 960 * Math.ceil(cast.length / 3));
+  cast.forEach((c, i) => { const ox = 20 + (i % 3) * W * 4, oy = Math.floor(i / 3) * 960;
+    ['front', 'three', 'side', 'back'].forEach((v, j) => drawRealCharacter(ctx, c, pose({ view: v, expr: 'neutral', t: 0.4 }), { x: ox + W / 2 + j * W, y: oy + 880, height: 760 }));
+    label(c.name, ox + W * 2, oy + 930); });
+}
+if (mode === 'poses') { const N = [['Papa', 'point', 'angry'], ['Mummy', 'head', 'shocked'], ['Chhotu', 'wave', 'laugh'], ['Didi', 'phone', 'thinking', 'phone'], ['Tum', 'carry', 'neutral', 'cup'], ['Chachi', 'burn', 'scared'], ['Rohan', 'shrug', 'happy'], ['Priya', 'throat', 'scared'], ['Bunty', 'down', 'happy', 'none', 1], ['Dadi', 'point', 'angry'], ['Chacha', 'stiff', 'scream']], W = 400; bg(W * 6, 1900);
+  N.forEach(([n, arm, expr, held, walk], i) => { const c = cast.find((k) => k.name === n); if (!c) return; const x = W * 0.45 + (i % 6) * W, y = 900 + Math.floor(i / 6) * 930; drawRealCharacter(ctx, c, pose({ view: q.get('view') || 'three', arm, expr, held: held || 'none', walk: walk || 0, walkPhase: 1, t: 0.4, talk: i % 2 ? 0.5 : 0 }), { x, y, height: 840 }); label(`${n}: ${arm}, ${expr}`, x, y + 28, 22); }); }
+window.T = performance.now(); window.done = true;
+</script>
