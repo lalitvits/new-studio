@@ -213,7 +213,8 @@ export async function build(p) {
     env = opts.env || null; rate = opts.envRate || 60; tl = timeline;
     if (lastT !== t) { lastT = t; place(t); stage(t);
       const shoot = (tt) => { place(tt); if (tun(tt) !== tun(t)) place(t); };
-      const a = tun(t) ? null : camAt(t), b = tun(t) ? null : camAt(t + 1 / 60), ang = a ? Math.hypot(...a.l.map((x, i) => (x - a.p[i]) - (b.l[i] - b.p[i]))) + Math.hypot(...a.p.map((x, i) => x - b.p[i])) * 0.5 : 0.04, n = Math.min(10, Math.max(1, Math.round(ang * 55))); // fast camera = several exposures in one frame
+      const a = tun(t) ? null : camAt(t), b = tun(t) ? null : camAt(t + 1 / 60), ang = a ? Math.hypot(...a.l.map((x, i) => (x - a.p[i]) - (b.l[i] - b.p[i]))) + Math.hypot(...a.p.map((x, i) => x - b.p[i])) * 0.5 : 0.04, n0 = Math.min(10, Math.max(1, Math.round(ang * 55))), // fast camera = several exposures in one frame
+        close = POVS.some(([pa, pb]) => t >= pa - 0.05 && t < pb + 0.05) || (a && Math.hypot(...a.l.map((x, i) => x - a.p[i])) < 1.3), n = close ? 1 : n0; // close-ups stay sharp: no motion blur (creator's note)
       w.r.shadowMap.needsUpdate = true; w.draw(t); g2.globalAlpha = 1; g2.drawImage(w.r.domElement, 0, 0);
       for (let i = 1; i < n; i++) { shoot(t + (i / n) * (0.6 / 30)); w.shoot(); g2.globalAlpha = 1 / (i + 1); g2.drawImage(w.r.domElement, 0, 0); } g2.globalAlpha = 1; place(t);
       overlay(g2, t);
