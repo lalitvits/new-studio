@@ -127,6 +127,26 @@ def clock_fix(p):
         import align_words  # noqa: E402
         p["voice"]["clock"], p["voice"]["heard"] = align_words.align(p, json.load(open(path)))
         p["voice"]["source"] = "whisper"  # the timeline uses the clock as real only with this value
+        # Whisper dropped "dhabe ya petrol pump par" (end of line 6); the speech is there (28.66-29.97 s between two pauses, checked
+        # with silencedetect), so those words take the Gemini clip's own times, which fit that stretch.
+        words = [l["text"].split() for l in p["script"]["lines"]]
+        first = sum(len(x) for x in words[:5]) + words[5].index("dhabe")
+        for k, (t0, t1) in enumerate([(28.66, 28.95), (28.97, 29.14), (29.15, 29.49), (29.5, 29.75), (29.77, 29.97)]):
+            p["voice"]["clock"][first + k].update(t=t0, end=t1)
+        # Whisper heard "lobeam" as one word and split it before the pause after "1!" (20.77-21.12 s): "Low" starts after the pause
+        lo = sum(len(x) for x in words[:4]) + words[4].index("Low")
+        p["voice"]["clock"][lo].update(t=21.12, end=21.4)
+        # Whisper's word starts run on from the word before, so a start can sit inside the pause before the word ("Galat", "Low"):
+        # a start inside a measured pause moves to the end of that pause, where the word is really heard.
+        out = subprocess.run(["ffmpeg", "-hide_banner", "-i", os.path.join(HERE, NAME + ".wav"), "-af", "silencedetect=n=-40dB:d=0.1", "-f", "null", "-"],
+                             capture_output=True, text=True).stderr
+        st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", out)]
+        en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", out)]
+        for x in p["voice"]["clock"]:
+            for s0, s1 in zip(st, en):
+                if s0 - 0.02 < x["t"] < s1 - 0.03:
+                    x["t"] = round(s1, 3)
+                    x["end"] = max(x["end"], x["t"] + 0.08)
 
 
 def build(p, tmp):
@@ -171,7 +191,7 @@ def build(p, tmp):
         options=[dict(n=1, text="LOW BEAM + SAFED LINE", at=R2(a["l5"]), hi=[[R2(a["one"]), R2(a["one"] + 1.2)]], mark=dict(at=R2(a["one"]), ok=True)),
                  dict(n=2, text="HIGH BEAM + HAZARD", at=R2(a["l2"]), mark=dict(at=R2(a["galat"]), ok=False)),
                  dict(n=3, text="LEFT SIDE MEIN ROKO", at=R2(a["l4"]), mark=dict(at=R2(a["khatarnak"]), ok=False))],
-        cards=[dict(lines=["KOHRA:", "SAHI JAWAAB?"], accent="#ff4d4d", **{"from": -1}, to=R2(a["l2"]), y=330, size=96),
+        cards=[  # the hook text "KOHRA: SAHI JAWAAB?" (script.hookText) is drawn by the HUD on frame 0
                dict(lines=["HIGH BEAM? GALAT!"], accent="#ff4d4d", **{"from": R2(a["galat"])}, to=R2(a["deewar"]), y=340, size=84),
                dict(lines=["SAFED DEEWAR!"], accent="#ff4d4d", **{"from": R2(a["deewar"])}, to=R2(a["l3"]), y=340, size=96),
                dict(lines=["CHALTE HUE HAZARD?"], accent="#ffd23f", **{"from": R2(a["hazard"])}, to=R2(a["ruki"]), y=330, size=80),
