@@ -2,6 +2,7 @@
 // World units: floor line y = 0, up is negative, x roughly -900..900.
 import { kurukshetra } from './kurukshetra.js';
 import { rathbhumi } from './rathbhumi.js';
+import { ayodhya } from './ayodhya.js';
 import { ashram } from './ashram.js';
 import { sagar, gagan } from './sagar.js';
 import { roundRect, drawProp } from './props.js';
@@ -1542,9 +1543,9 @@ function bedroom(ctx, layer, t, o) {
   }
 }
 
-const PLACES = { rathbhumi, ashram, sagar, gagan, kurukshetra: (ctx, layer, t, o) => kurukshetra(ctx, layer, t, o, storm), bedroom, banyan, storm, dining, room, door, street, shop, office, house, village, carside, underpass, carflood, kitchen, flat, lift, shaft, coolerroom, bathroom };
-const WITH_OVER = new Set(['rathbhumi', 'ashram', 'sagar', 'gagan', 'kurukshetra', 'bedroom', 'banyan', 'storm', 'village', 'carside', 'underpass', 'carflood', 'kitchen', 'flat', 'lift', 'coolerroom', 'dining', 'bathroom']);
-const WITH_FAR = new Set(['rathbhumi', 'ashram', 'sagar', 'gagan', 'kurukshetra', 'bedroom', 'banyan', 'storm', 'kitchen', 'flat', 'lift', 'coolerroom', 'dining', 'bathroom']);
+const PLACES = { ayodhya, rathbhumi, ashram, sagar, gagan, kurukshetra: (ctx, layer, t, o) => kurukshetra(ctx, layer, t, o, storm), bedroom, banyan, storm, dining, room, door, street, shop, office, house, village, carside, underpass, carflood, kitchen, flat, lift, shaft, coolerroom, bathroom };
+const WITH_OVER = new Set(['ayodhya', 'rathbhumi', 'ashram', 'sagar', 'gagan', 'kurukshetra', 'bedroom', 'banyan', 'storm', 'village', 'carside', 'underpass', 'carflood', 'kitchen', 'flat', 'lift', 'coolerroom', 'dining', 'bathroom']);
+const WITH_FAR = new Set(['ayodhya', 'rathbhumi', 'ashram', 'sagar', 'gagan', 'kurukshetra', 'bedroom', 'banyan', 'storm', 'kitchen', 'flat', 'lift', 'coolerroom', 'dining', 'bathroom']);
 export const hasFar = (place) => WITH_FAR.has(place);
 export function drawPlace(ctx, place, layer, t, o = {}) {
   if (layer === 'over' && !WITH_OVER.has(place)) return;
