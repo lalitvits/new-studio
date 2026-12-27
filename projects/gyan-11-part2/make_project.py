@@ -59,8 +59,7 @@ CAPTION = ("Kohre mein gaadi kaise chalayein? Part 1 ka sahi jawaab: 1 ✅\n\n"
            "❌ 2. High beam: kohre mein roshni wapas aankhon mein aati hai, safed deewar ban jaati hai. "
            "Chalte hue hazard se peeche wale samajh sakte hain ki gaadi ruki hui hai.\n"
            "❌ 3. Highway par ya uske kinare rukna: peeche se aate truck ko gaadi dikhti hi nahi.\n\n"
-           "⚠️ Rukna hi pade, toh highway se bilkul bahar: dhaba ya petrol pump.\n\n"
-           "31st ko drive karne wale doston ko yeh zaroor bhejo!")
+           "⚠️ Rukna hi pade, toh highway se bilkul bahar: dhaba ya petrol pump.")
 
 
 def main():
