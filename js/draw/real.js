@@ -3,7 +3,6 @@
 // Figure space: feet at (0,0), y negative = up, body about 1000 units tall.
 import { drawProp } from './props.js';
 import { clamp, lerp } from '../util.js';
-import { drawReal2d } from './real2d.js';
 
 const rgb = (hex) => { const n = parseInt(hex.replace('#', ''), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
 export const sh = (hex, f) => `rgb(${rgb(hex).map((v) => clamp(Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f), 0, 255)).join(',')})`;
@@ -14,7 +13,7 @@ export const rad = (ctx, x, y, r, a, b) => { const g = ctx.createRadialGradient(
 const vol = (ctx, x, w, col) => lin(ctx, x - w, 0, x + w, 0, [0, sh(col, -0.06)], [0.3, sh(col, 0.13)], [0.6, col], [1, sh(col, -0.32)]); // cylinder shading
 export const LINE = 'rgba(48,22,24,0.62)';
 
-export const EX = { // lid opening, smile, brow lift, inner-brow (+ = angry), mouth opening
+const EX = { // lid opening, smile, brow lift, inner-brow (+ = angry), mouth opening
   neutral: { open: 0.9, smile: 0.5, brow: 2 }, happy: { open: 0.8, smile: 1, brow: 3 }, angry: { open: 0.75, smile: -0.7, brow: -4, inner: 9 },
   shocked: { open: 1.4, smile: 0, brow: 13, mouth: 17, small: 1 }, sad: { open: 0.7, smile: -0.8, brow: 2, inner: -8 },
   smug: { open: 0.55, smile: 0.8, brow: 3, side: 1 }, scared: { open: 1.25, smile: -0.5, brow: 9, inner: -8, mouth: 7, sweat: 1, small: 1 },
@@ -36,7 +35,7 @@ export function limb(ctx, a, b, w0, w1, fill, joined = false) { // joined: no ou
 export const across = (ctx, a, b, w, col) => { const n = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2; let C = Math.cos(n), S = Math.sin(n); if (C < 0) { C = -C; S = -S; }
   return lin(ctx, a.x - C * w / 2, a.y - S * w / 2, a.x + C * w / 2, a.y + S * w / 2, [0, sh(col, 0.12)], [0.5, col], [1, sh(col, -0.28)]); };
 
-export function ik(s, t, l1, l2, side, up) {
+function ik(s, t, l1, l2, side, up) {
   let dx = t.x - s.x, dy = t.y - s.y, d = Math.hypot(dx, dy) || 1; const m = Math.min(d, l1 + l2 - 1); dx *= m / d; dy *= m / d; d = Math.max(m, Math.abs(l1 - l2) + 1);
   const a = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)), b = Math.atan2(dy, dx);
   const e = [b + a, b - a].map((k) => ({ x: s.x + Math.cos(k) * l1, y: s.y + Math.sin(k) * l1 }));
@@ -158,7 +157,6 @@ function head(ctx, c, e, po, turn) {
 }
 
 export function drawRealCharacter(ctx, ch, po, { x = 0, y = 0, height = 720, shadow = true } = {}) {
-  if (ch.rig === '2d') return drawReal2d(ctx, ch, po, { x, y, height, shadow }); // improved 2D cast (cast-v2.json); older videos keep this drawing
   const c = { ...ch, child: ch.age === 'child', fem: ['long', 'braid', 'bun'].includes(ch.hair) || has(ch, 'sash') || has(ch, 'bindi') };
   const saree = has(c, 'sash'), stocky = c.body === 'stocky' || c.body === 'round', t = po.t || 0, e = { ...(EX[po.expr] || EX.neutral) };
   const u = (height * (c.height || 1) * (c.child ? 0.74 : 1)) / 1000, turn = po.view === 'three' ? 0.6 : po.view === 'side' ? 1 : 0;
