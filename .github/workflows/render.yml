@@ -14,9 +14,9 @@ on:
         required: false
         default: ''
       parts:
-        description: 'Parallel parts'
+        description: 'Parallel parts (1-20; each part is its own machine)'
         required: true
-        default: '4'
+        default: '10'
 
 permissions:
   contents: read
@@ -26,16 +26,21 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       parts: ${{ steps.p.outputs.parts }}
+      count: ${{ steps.p.outputs.count }}
     steps:
       - id: p
         env:
           PARTS: ${{ inputs.parts }}
-        run: echo "parts=$(python3 -c "import json,os; print(json.dumps(list(range(max(1,min(12,int(os.environ['PARTS'])))))))")" >> "$GITHUB_OUTPUT"
+        run: |
+          N=$(python3 -c "import os; print(max(1, min(20, int(os.environ['PARTS']))))")
+          echo "count=$N" >> "$GITHUB_OUTPUT"
+          echo "parts=$(python3 -c "import json; print(json.dumps(list(range($N))))")" >> "$GITHUB_OUTPUT"
 
   part:
     needs: plan
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         part: ${{ fromJson(needs.plan.outputs.parts) }}
     steps:
@@ -44,11 +49,15 @@ jobs:
         with:
           node-version: 20
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package.json') }}
       - run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
       - name: Render part
         env:
           PROJECT: ${{ inputs.project }}
-          PARTS: ${{ inputs.parts }}
+          PARTS: ${{ needs.plan.outputs.count }}
           PART: ${{ matrix.part }}
         run: node render/render.mjs --project "$PROJECT" --parts "$PARTS" --part "$PART" --out "out/part$PART.mp4"
       - uses: actions/upload-artifact@v4
@@ -65,6 +74,10 @@ jobs:
         with:
           node-version: 20
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package.json') }}
       - run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
       - uses: actions/download-artifact@v4
         with:

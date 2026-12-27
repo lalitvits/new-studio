@@ -1,0 +1,72 @@
+{
+ "tick": {
+  "id": 450509,
+  "name": "ClockTickSound_01.wav",
+  "username": "abyeditsound",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/abyeditsound/sounds/450509/",
+  "duration": 7.97977
+ },
+ "whoosh": {
+  "id": 244926,
+  "name": "fire-whoosh.wav",
+  "username": "hnhnh",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+  "duration": 3.85712
+ },
+ "sting": {
+  "id": 611113,
+  "name": "bell ding 1.wav",
+  "username": "5ro4",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/5ro4/sounds/611113/",
+  "duration": 2.51937
+ },
+ "click": {
+  "id": 278204,
+  "name": "Switch Flip #2",
+  "username": "IanStarGem",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+  "duration": 0.477823
+ },
+ "drone": {
+  "id": 826597,
+  "name": "Dark Tension Drone",
+  "username": "HarmonicMess",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
+  "duration": 19.2
+ },
+ "road": {
+  "id": 316873,
+  "name": "The Deep Elevator.wav",
+  "username": "Arcadium1",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Arcadium1/sounds/316873/",
+  "duration": 6.99603
+ },
+ "wipers": {
+  "id": 50769,
+  "name": "Windshield Wiper Outside 1.mp3",
+  "username": "RutgerMuller",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/RutgerMuller/sounds/50769/",
+  "duration": 6.36188
+ },
+ "indicator": {
+  "id": 450509,
+  "name": "ClockTickSound_01.wav",
+  "username": "abyeditsound",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/abyeditsound/sounds/450509/",
+  "duration": 7.97977
+ },
+ "horn": {
+  "name": "PLACEHOLDER synthesized two-tone air horn (replace with a CC0 recording)",
+  "username": "studio (ffmpeg)",
+  "url": "",
+  "licence": "own"
+ }
+}

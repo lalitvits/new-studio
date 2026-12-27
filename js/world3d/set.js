@@ -50,8 +50,9 @@ export class World {
   }
   // a painted card (hand with a spoon, a glass ...) that faces the camera; move it with .position
   card(cw, ch, size, paint) { const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size * ch / cw), new THREE.MeshBasicMaterial({ map: canvasTex(cw, ch, paint), transparent: true, alphaTest: 0.3 })); m.userData.face = true; m.visible = false; this.scene.add(m); (this.cards ||= []).push(m); return m; }
-  shoot() { for (const m of this.cards || []) if (m.visible) { m.quaternion.copy(this.cam.quaternion); m.rotateZ(m.userData.roll || 0); } this.r.render(this.scene, this.cam); }
+  shoot() { for (const m of this.cards || []) if (m.visible) { m.quaternion.copy(this.cam.quaternion); m.rotateZ(m.userData.roll || 0); } if (this.post) this.post.render(); else this.r.render(this.scene, this.cam); } // w.post (look.js) adds depth of field, grade and grain
   draw(t) {
+    if (this.post) this.post.time = t;
     for (const p of this.people) { const a = p.act(t); p.m.visible = p.sh.visible = !a.hide; if (a.hide) continue; const g = p.c.getContext('2d'); g.clearRect(0, 0, 760, 1120); drawRealCharacter(g, p.ch, pose({ t, view: 'three', ...a }), { x: 380, y: 1090, height: 1000, shadow: false }); p.tex.needsUpdate = true;
       const x = p.x + (a.dx || 0), z = p.z + (a.dz || 0); if (a.lie) { // on the floor: the card lies nearly flat, (x, z) is the middle of the body, lie = turn on the floor (radians)
         p.m.rotation.set(-Math.PI / 2 + (a.rise ?? 0.22), 0, a.lie, 'XYZ'); p.m.position.set(x, p.y + 0.17 + (a.dy || 0), z); p.sh.position.set(x, p.y + 0.03, z); p.sh.rotation.set(-Math.PI / 2, 0, a.lie); p.sh.scale.set(0.62, 2.2, 1);

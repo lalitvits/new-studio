@@ -286,7 +286,7 @@ have weight: they settle after stopping.
   burn `realburn, realtap, realice, realpaste, realwatch, realcloth, realwrap` · choking `realdrink, realfinger, realback, realthrust, realpop`.
   A new topic gets its own macros in the same file.
 - **Topics done** (do not repeat): #2 car in flood water, #3 oil fire, #4 gas leak, #5 stuck lift, #6 cooler shock, #7 choking, #8 hot-oil burn,
-  #9 seizure (3D), #10 wet phone, #12 WhatsApp APK scam (3D: screen dive, OTP tunnel, dolly zoom, orbit, phone-camera views; `projects/gyan-12`). Part 2 not made yet: #10, #12 (#9 Part 2 is `projects/gyan-09-part2`, 3D). Update this line with every new video.
+  #9 seizure (3D), #10 wet phone, #11 highway fog (3D car: `js/world3d/car.js`; the truck horn is a placeholder), #12 WhatsApp APK scam (3D: screen dive, OTP tunnel, dolly zoom, orbit, phone-camera views; `projects/gyan-12`). Part 2 not made yet: #10, #11, #12 (#9 Part 2 is `projects/gyan-09-part2`, 3D). Update this line with every new video.
 - The gods and epic characters (`epic.js`, `ganesh.js`, `hanuman.js`, `human.js`) belong to @dharam.gita.gyan (`RULES-DHARMA.md`), never to a Gyan video.
 
 ### 8.0b 3D rooms (first used in Gyan #9)
@@ -296,6 +296,10 @@ have weight: they settle after stopping.
   (motion blur is automatic). This look allows several whips; use them only to move to a new speaker or place.
 - Aim every key at a face or the action and give its screen height; keep faces at y 350-1050, above captions and options.
 - Lying: `act` returns `lie` (turn on the floor) and `rise` (0.22 on the back, about 1.2 on the side). `crouch` 0-1 for kneeling down.
+- **Big-world tools** (test: `projects/3d-look-test`, `node projects/3d-look-test/render.mjs still 2.9`):
+  `js/world3d/flock.js` `Flock` = hundreds of birds/bats/leaves in one draw, positions a pure function of t, `path()` steers single birds (burst out of a tree, dive to a target).
+  `js/world3d/camera.js` `Rig` = camera keys with `follow(thing)` (ride with a falling/thrown object), `orbit()`, whips, hit shake, automatic motion blur.
+  `js/world3d/look.js` `atmosphere()` = sky, haze, low sun with long shadows (presets golden/morning/dusk/night); `dust()` = air specks; `Post` = depth of field from real depth (focus follows the camera's target), warm grade, grain, vignette.
 
 ### 8.1 Hands off the "AI look"
 Avoid: identical faces, floating limbs, mismatched line weights, one character a different art style from another, text
