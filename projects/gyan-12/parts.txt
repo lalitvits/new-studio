@@ -1,0 +1,4 @@
+file '/home/user/new-studio/out/g12part0.mp4'
+file '/home/user/new-studio/out/g12part1.mp4'
+file '/home/user/new-studio/out/g12part2.mp4'
+file '/home/user/new-studio/out/g12part3.mp4'

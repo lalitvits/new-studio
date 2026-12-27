@@ -186,7 +186,7 @@ def sounds(a):
     src = json.load(open(os.path.join(HERE, "sfx", "sources.json")))
 
     def lufs(path):
-        out = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+        out = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-stream_loop", "5", "-i", path, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr  # looped: short cues are too short to measure once
         return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", out)[-1])
 
     voice_lufs = lufs(os.path.join(HERE, NAME + ".wav"))

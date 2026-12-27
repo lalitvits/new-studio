@@ -1824,7 +1824,7 @@
    "url": "https://freesound.org/people/ImAFoley/sounds/537072/",
    "until": "",
    "file": "sfx/notif.mp3",
-   "gain": 43.7
+   "gain": 13.5
   },
   {
    "id": "a_tap",
@@ -1837,7 +1837,7 @@
    "url": "https://freesound.org/people/AO-SoundPawz/sounds/444683/",
    "until": 3.89,
    "file": "sfx/tap.mp3",
-   "gain": 43.7
+   "gain": 7.4
   },
   {
    "id": "a_glitch",
@@ -1850,7 +1850,7 @@
    "url": "https://freesound.org/people/humanhasbeenneutralized/sounds/534695/",
    "until": 7.82,
    "file": "sfx/glitch.mp3",
-   "gain": -18.7
+   "gain": -18.8
   },
   {
    "id": "a_dive",
@@ -1863,7 +1863,7 @@
    "url": "https://freesound.org/people/hnhnh/sounds/244926/",
    "until": "",
    "file": "sfx/whoosh.mp3",
-   "gain": -19.1
+   "gain": -19.0
   },
   {
    "id": "a_ping",
@@ -1876,7 +1876,7 @@
    "url": "https://freesound.org/people/PiesHelpfulOven/sounds/842513/",
    "until": "",
    "file": "sfx/ping.mp3",
-   "gain": -18.5
+   "gain": -18.3
   },
   {
    "id": "a_ping2",
@@ -1889,7 +1889,7 @@
    "url": "https://freesound.org/people/PiesHelpfulOven/sounds/842513/",
    "until": "",
    "file": "sfx/ping.mp3",
-   "gain": -18.5
+   "gain": -18.3
   },
   {
    "id": "a_out",
@@ -1902,7 +1902,7 @@
    "url": "https://freesound.org/people/hnhnh/sounds/244926/",
    "until": "",
    "file": "sfx/whoosh.mp3",
-   "gain": -20.1
+   "gain": -20.0
   },
   {
    "id": "a_buzz",
@@ -1915,7 +1915,7 @@
    "url": "https://freesound.org/people/mobaudio/sounds/384484/",
    "until": 34.1,
    "file": "sfx/buzz.mp3",
-   "gain": -24.9
+   "gain": -24.8
   },
   {
    "id": "a_drone",
@@ -1941,7 +1941,7 @@
    "url": "https://freesound.org/people/leoanderson67/sounds/710765/",
    "until": 14.18,
    "file": "sfx/run.mp3",
-   "gain": -4.6
+   "gain": -4.4
   },
   {
    "id": "a_ftap",
@@ -1954,7 +1954,7 @@
    "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
    "until": "",
    "file": "sfx/click.mp3",
-   "gain": -4.8
+   "gain": -4.6
   },
   {
    "id": "a_pov1",
@@ -1967,7 +1967,7 @@
    "url": "https://freesound.org/people/JacksonMiller0/sounds/237607/",
    "until": "",
    "file": "sfx/glitch2.mp3",
-   "gain": 39.7
+   "gain": -20.1
   },
   {
    "id": "a_n1",
@@ -1980,7 +1980,7 @@
    "url": "https://freesound.org/people/ImAFoley/sounds/537072/",
    "until": "",
    "file": "sfx/notif.mp3",
-   "gain": 39.7
+   "gain": 9.5
   },
   {
    "id": "a_pov2",
@@ -1993,7 +1993,7 @@
    "url": "https://freesound.org/people/JacksonMiller0/sounds/237607/",
    "until": "",
    "file": "sfx/glitch2.mp3",
-   "gain": 39.7
+   "gain": -20.1
   },
   {
    "id": "a_n2",
@@ -2006,7 +2006,7 @@
    "url": "https://freesound.org/people/ImAFoley/sounds/537072/",
    "until": "",
    "file": "sfx/notif.mp3",
-   "gain": 39.7
+   "gain": 9.5
   },
   {
    "id": "a_pov3",
@@ -2019,7 +2019,7 @@
    "url": "https://freesound.org/people/JacksonMiller0/sounds/237607/",
    "until": "",
    "file": "sfx/glitch2.mp3",
-   "gain": 39.7
+   "gain": -20.1
   },
   {
    "id": "a_n3",
@@ -2032,7 +2032,7 @@
    "url": "https://freesound.org/people/PiesHelpfulOven/sounds/842513/",
    "until": "",
    "file": "sfx/ping.mp3",
-   "gain": -20.5
+   "gain": -20.3
   },
   {
    "id": "a_crane",
@@ -2045,7 +2045,7 @@
    "url": "https://freesound.org/people/hnhnh/sounds/244926/",
    "until": "",
    "file": "sfx/whoosh.mp3",
-   "gain": -23.1
+   "gain": -23.0
   },
   {
    "id": "a_alarm",
@@ -2071,7 +2071,7 @@
    "url": "https://freesound.org/people/hnhnh/sounds/244926/",
    "until": "",
    "file": "sfx/whoosh.mp3",
-   "gain": -19.1
+   "gain": -19.0
   },
   {
    "id": "a_tick",
@@ -2084,7 +2084,7 @@
    "url": "https://freesound.org/people/abyeditsound/sounds/450509/",
    "until": 42.17,
    "file": "sfx/tick.mp3",
-   "gain": -4.3
+   "gain": -4.5
   },
   {
    "id": "a_click",
@@ -2110,7 +2110,7 @@
    "url": "https://freesound.org/people/5ro4/sounds/611113/",
    "until": "",
    "file": "sfx/sting.mp3",
-   "gain": -7.1
+   "gain": -8.0
   }
  ],
  "post": {
