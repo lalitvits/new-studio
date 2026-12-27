@@ -1,0 +1,2686 @@
+{
+ "id": "p_dk07",
+ "name": "dharam.gita.gyan #7 · श्रीकृष्ण ने अपनी ही कसम क्यों तोड़ी?",
+ "script": {
+  "title": "dharam.gita.gyan #7 · श्रीकृष्ण ने अपनी ही कसम क्यों तोड़ी?",
+  "limit": 32,
+  "wps": 2.7,
+  "lines": [
+   {
+    "speaker": "SUTRADHAR",
+    "text": "श्रीकृष्ण ने शस्त्र न उठाने की कसम खाई थी… फिर खुद क्यों तोड़ दी?",
+    "voiceText": "श्रीकृष्ण ने शस्त्र न उठाने की कसम खाई थी… फिर खुद क्यों तोड़ दी?",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "कथा है कि भीष्म पितामह ने भी प्रतिज्ञा ली थी—",
+    "voiceText": "कथा है कि भीष्म पितामह ने भी प्रतिज्ञा ली थी—",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "BHISHMA",
+    "text": "या तो मैं अर्जुन को हराऊँगा, या कृष्ण से शस्त्र उठवाऊँगा!",
+    "voiceText": "या तो मैं अर्जुन को हराऊँगा, या कृष्ण से शस्त्र उठवाऊँगा!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "अर्जुन घायल हुए, तो श्रीकृष्ण रथ से कूदे…",
+    "voiceText": "अर्जुन घायल हुए, तो श्रीकृष्ण रथ से कूदे…",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "टूटा पहिया उठाया, और भीष्म की ओर दौड़ पड़े!",
+    "voiceText": "टूटा पहिया उठाया, और भीष्म की ओर दौड़ पड़े!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "पर भीष्म डरे नहीं… धनुष रखकर, हाथ जोड़ मुस्कुराए।",
+    "voiceText": "पर भीष्म डरे नहीं… धनुष रखकर, हाथ जोड़ मुस्कुराए।",
+    "punch": false,
+    "beatAfter": 0.6,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "प्रभु ने अपनी नहीं, अपने भक्त की प्रतिज्ञा सच्ची की।",
+    "voiceText": "प्रभु ने अपनी नहीं, अपने भक्त की प्रतिज्ञा सच्ची की।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "सच्चे भक्त की लाज, भगवान हमेशा रखते हैं।",
+    "voiceText": "किसी अपने को शेयर करो… और ऐसी कथाओं के लिए फ़ॉलो करो!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "किसी अपने को Share करो… और ऐसी कथाओं के लिए Follow करो!",
+    "voiceText": "किसी अपने को Share करो… और ऐसी कथाओं के लिए Follow करो!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ],
+  "frame0": "Krishna on the battlefield at dusk, a broken chariot wheel raised over his head (resolute). Problem: he had vowed not to take up a weapon (hook text).",
+  "feeling": "shock, goosebumps, warmth",
+  "hookText": "",
+  "ending": "Krishna smiles, the wheel lowered; follow pill to the last frame.",
+  "drift": "See script.md."
+ },
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.27,
+    "end": 0.785
+   },
+   {
+    "t": 0.842,
+    "end": 0.997
+   },
+   {
+    "t": 1.014,
+    "end": 1.374
+   },
+   {
+    "t": 1.414,
+    "end": 1.517
+   },
+   {
+    "t": 1.529,
+    "end": 1.838
+   },
+   {
+    "t": 1.872,
+    "end": 2.026
+   },
+   {
+    "t": 2.043,
+    "end": 2.249
+   },
+   {
+    "t": 2.272,
+    "end": 2.478
+   },
+   {
+    "t": 2.501,
+    "end": 2.707
+   },
+   {
+    "t": 3.0,
+    "end": 3.15
+   },
+   {
+    "t": 3.167,
+    "end": 3.317
+   },
+   {
+    "t": 3.334,
+    "end": 3.559
+   },
+   {
+    "t": 3.584,
+    "end": 3.772
+   },
+   {
+    "t": 3.793,
+    "end": 3.943
+   },
+   {
+    "t": 4.21,
+    "end": 4.382
+   },
+   {
+    "t": 4.401,
+    "end": 4.53
+   },
+   {
+    "t": 4.545,
+    "end": 4.674
+   },
+   {
+    "t": 4.688,
+    "end": 4.947
+   },
+   {
+    "t": 4.975,
+    "end": 5.277
+   },
+   {
+    "t": 5.31,
+    "end": 5.439
+   },
+   {
+    "t": 5.453,
+    "end": 5.583
+   },
+   {
+    "t": 5.597,
+    "end": 6.027
+   },
+   {
+    "t": 6.075,
+    "end": 6.204
+   },
+   {
+    "t": 6.219,
+    "end": 6.391
+   },
+   {
+    "t": 6.66,
+    "end": 6.941
+   },
+   {
+    "t": 6.972,
+    "end": 7.253
+   },
+   {
+    "t": 7.284,
+    "end": 7.658
+   },
+   {
+    "t": 8.05,
+    "end": 8.561
+   },
+   {
+    "t": 8.617,
+    "end": 8.836
+   },
+   {
+    "t": 8.861,
+    "end": 9.517
+   },
+   {
+    "t": 9.89,
+    "end": 10.232
+   },
+   {
+    "t": 10.46,
+    "end": 10.842
+   },
+   {
+    "t": 10.885,
+    "end": 11.076
+   },
+   {
+    "t": 11.097,
+    "end": 11.543
+   },
+   {
+    "t": 11.592,
+    "end": 12.229
+   },
+   {
+    "t": 12.57,
+    "end": 12.859
+   },
+   {
+    "t": 12.891,
+    "end": 13.098
+   },
+   {
+    "t": 13.121,
+    "end": 13.327
+   },
+   {
+    "t": 13.48,
+    "end": 13.621
+   },
+   {
+    "t": 13.637,
+    "end": 14.109
+   },
+   {
+    "t": 14.161,
+    "end": 14.303
+   },
+   {
+    "t": 14.318,
+    "end": 14.46
+   },
+   {
+    "t": 14.476,
+    "end": 14.759
+   },
+   {
+    "t": 15.06,
+    "end": 15.302
+   },
+   {
+    "t": 15.329,
+    "end": 15.62
+   },
+   {
+    "t": 15.652,
+    "end": 15.992
+   },
+   {
+    "t": 16.03,
+    "end": 16.175
+   },
+   {
+    "t": 16.191,
+    "end": 16.482
+   },
+   {
+    "t": 16.514,
+    "end": 16.66
+   },
+   {
+    "t": 16.676,
+    "end": 16.821
+   },
+   {
+    "t": 16.837,
+    "end": 17.08
+   },
+   {
+    "t": 17.107,
+    "end": 17.398
+   },
+   {
+    "t": 17.7,
+    "end": 17.862
+   },
+   {
+    "t": 17.88,
+    "end": 18.204
+   },
+   {
+    "t": 18.24,
+    "end": 18.456
+   },
+   {
+    "t": 18.48,
+    "end": 18.804
+   },
+   {
+    "t": 19.35,
+    "end": 19.628
+   },
+   {
+    "t": 19.659,
+    "end": 19.993
+   },
+   {
+    "t": 20.31,
+    "end": 20.486
+   },
+   {
+    "t": 20.506,
+    "end": 20.727
+   },
+   {
+    "t": 20.751,
+    "end": 21.236
+   },
+   {
+    "t": 21.88,
+    "end": 22.18
+   },
+   {
+    "t": 22.213,
+    "end": 22.363
+   },
+   {
+    "t": 22.379,
+    "end": 22.629
+   },
+   {
+    "t": 22.657,
+    "end": 22.957
+   },
+   {
+    "t": 23.32,
+    "end": 23.546
+   },
+   {
+    "t": 23.572,
+    "end": 23.798
+   },
+   {
+    "t": 23.823,
+    "end": 23.959
+   },
+   {
+    "t": 23.974,
+    "end": 24.427
+   },
+   {
+    "t": 24.477,
+    "end": 24.749
+   },
+   {
+    "t": 24.779,
+    "end": 24.96
+   },
+   {
+    "t": 25.33,
+    "end": 25.643
+   },
+   {
+    "t": 25.677,
+    "end": 25.938
+   },
+   {
+    "t": 25.967,
+    "end": 26.123
+   },
+   {
+    "t": 26.141,
+    "end": 26.401
+   },
+   {
+    "t": 26.78,
+    "end": 26.974
+   },
+   {
+    "t": 26.995,
+    "end": 27.189
+   },
+   {
+    "t": 27.211,
+    "end": 27.372
+   },
+   {
+    "t": 27.39,
+    "end": 27.552
+   },
+   {
+    "t": 28.14,
+    "end": 28.322
+   },
+   {
+    "t": 28.342,
+    "end": 28.524
+   },
+   {
+    "t": 28.544,
+    "end": 28.653
+   },
+   {
+    "t": 28.665,
+    "end": 28.884
+   },
+   {
+    "t": 28.908,
+    "end": 29.09
+   },
+   {
+    "t": 29.33,
+    "end": 29.453
+   },
+   {
+    "t": 29.467,
+    "end": 29.631
+   },
+   {
+    "t": 29.649,
+    "end": 29.896
+   },
+   {
+    "t": 29.923,
+    "end": 30.046
+   },
+   {
+    "t": 30.06,
+    "end": 30.224
+   },
+   {
+    "t": 30.242,
+    "end": 30.53
+   },
+   {
+    "t": 30.562,
+    "end": 30.767
+   }
+  ],
+  "heard": [
+   {
+    "w": "श्रीकृष्ण",
+    "start": 0.27,
+    "end": 0.785
+   },
+   {
+    "w": "ने",
+    "start": 0.842,
+    "end": 0.997
+   },
+   {
+    "w": "शस्त्र",
+    "start": 1.014,
+    "end": 1.374
+   },
+   {
+    "w": "न",
+    "start": 1.414,
+    "end": 1.517
+   },
+   {
+    "w": "उठाने",
+    "start": 1.529,
+    "end": 1.838
+   },
+   {
+    "w": "की",
+    "start": 1.872,
+    "end": 2.026
+   },
+   {
+    "w": "कसम",
+    "start": 2.043,
+    "end": 2.249
+   },
+   {
+    "w": "खाई",
+    "start": 2.272,
+    "end": 2.478
+   },
+   {
+    "w": "थी",
+    "start": 2.501,
+    "end": 2.707
+   },
+   {
+    "w": "फिर",
+    "start": 3.0,
+    "end": 3.15
+   },
+   {
+    "w": "खुद",
+    "start": 3.167,
+    "end": 3.317
+   },
+   {
+    "w": "क्यों",
+    "start": 3.334,
+    "end": 3.559
+   },
+   {
+    "w": "तोड़",
+    "start": 3.584,
+    "end": 3.772
+   },
+   {
+    "w": "दी",
+    "start": 3.793,
+    "end": 3.943
+   },
+   {
+    "w": "कथा",
+    "start": 4.21,
+    "end": 4.382
+   },
+   {
+    "w": "है",
+    "start": 4.401,
+    "end": 4.53
+   },
+   {
+    "w": "कि",
+    "start": 4.545,
+    "end": 4.674
+   },
+   {
+    "w": "भीष्म",
+    "start": 4.688,
+    "end": 4.947
+   },
+   {
+    "w": "पितामह",
+    "start": 4.975,
+    "end": 5.277
+   },
+   {
+    "w": "ने",
+    "start": 5.31,
+    "end": 5.439
+   },
+   {
+    "w": "भी",
+    "start": 5.453,
+    "end": 5.583
+   },
+   {
+    "w": "प्रतिज्ञा",
+    "start": 5.597,
+    "end": 6.027
+   },
+   {
+    "w": "ली",
+    "start": 6.075,
+    "end": 6.204
+   },
+   {
+    "w": "थी",
+    "start": 6.219,
+    "end": 6.391
+   },
+   {
+    "w": "या",
+    "start": 6.66,
+    "end": 6.941
+   },
+   {
+    "w": "तो",
+    "start": 6.972,
+    "end": 7.253
+   },
+   {
+    "w": "मैं",
+    "start": 7.284,
+    "end": 7.658
+   },
+   {
+    "w": "अर्जुन",
+    "start": 8.05,
+    "end": 8.561
+   },
+   {
+    "w": "को",
+    "start": 8.617,
+    "end": 8.836
+   },
+   {
+    "w": "हराऊँगा",
+    "start": 8.861,
+    "end": 9.517
+   },
+   {
+    "w": "या",
+    "start": 9.89,
+    "end": 10.232
+   },
+   {
+    "w": "कृष्ण",
+    "start": 10.46,
+    "end": 10.842
+   },
+   {
+    "w": "से",
+    "start": 10.885,
+    "end": 11.076
+   },
+   {
+    "w": "शस्त्र",
+    "start": 11.097,
+    "end": 11.543
+   },
+   {
+    "w": "उठवाऊँगा",
+    "start": 11.592,
+    "end": 12.229
+   },
+   {
+    "w": "अर्जुन",
+    "start": 12.57,
+    "end": 12.859
+   },
+   {
+    "w": "घायल",
+    "start": 12.891,
+    "end": 13.098
+   },
+   {
+    "w": "हुए",
+    "start": 13.121,
+    "end": 13.327
+   },
+   {
+    "w": "तो",
+    "start": 13.48,
+    "end": 13.621
+   },
+   {
+    "w": "श्रीकृष्ण",
+    "start": 13.637,
+    "end": 14.109
+   },
+   {
+    "w": "रथ",
+    "start": 14.161,
+    "end": 14.303
+   },
+   {
+    "w": "से",
+    "start": 14.318,
+    "end": 14.46
+   },
+   {
+    "w": "कूदे",
+    "start": 14.476,
+    "end": 14.759
+   },
+   {
+    "w": "टूटा",
+    "start": 15.06,
+    "end": 15.302
+   },
+   {
+    "w": "पहिया",
+    "start": 15.329,
+    "end": 15.62
+   },
+   {
+    "w": "उठाया",
+    "start": 15.652,
+    "end": 15.992
+   },
+   {
+    "w": "और",
+    "start": 16.03,
+    "end": 16.175
+   },
+   {
+    "w": "भीष्म",
+    "start": 16.191,
+    "end": 16.482
+   },
+   {
+    "w": "की",
+    "start": 16.514,
+    "end": 16.66
+   },
+   {
+    "w": "ओर",
+    "start": 16.676,
+    "end": 16.821
+   },
+   {
+    "w": "दौड़",
+    "start": 16.837,
+    "end": 17.08
+   },
+   {
+    "w": "पड़े",
+    "start": 17.107,
+    "end": 17.398
+   },
+   {
+    "w": "पर",
+    "start": 17.7,
+    "end": 17.862
+   },
+   {
+    "w": "भीष्म",
+    "start": 17.88,
+    "end": 18.204
+   },
+   {
+    "w": "डरे",
+    "start": 18.24,
+    "end": 18.456
+   },
+   {
+    "w": "नहीं",
+    "start": 18.48,
+    "end": 18.804
+   },
+   {
+    "w": "धनुष",
+    "start": 19.35,
+    "end": 19.628
+   },
+   {
+    "w": "रखकर",
+    "start": 19.659,
+    "end": 19.993
+   },
+   {
+    "w": "हाथ",
+    "start": 20.31,
+    "end": 20.486
+   },
+   {
+    "w": "जोड़",
+    "start": 20.506,
+    "end": 20.727
+   },
+   {
+    "w": "मुस्कुराए",
+    "start": 20.751,
+    "end": 21.236
+   },
+   {
+    "w": "प्रभु",
+    "start": 21.88,
+    "end": 22.18
+   },
+   {
+    "w": "ने",
+    "start": 22.213,
+    "end": 22.363
+   },
+   {
+    "w": "अपनी",
+    "start": 22.379,
+    "end": 22.629
+   },
+   {
+    "w": "नहीं",
+    "start": 22.657,
+    "end": 22.957
+   },
+   {
+    "w": "अपने",
+    "start": 23.32,
+    "end": 23.546
+   },
+   {
+    "w": "भक्त",
+    "start": 23.572,
+    "end": 23.798
+   },
+   {
+    "w": "की",
+    "start": 23.823,
+    "end": 23.959
+   },
+   {
+    "w": "प्रतिज्ञा",
+    "start": 23.974,
+    "end": 24.427
+   },
+   {
+    "w": "सच्ची",
+    "start": 24.477,
+    "end": 24.749
+   },
+   {
+    "w": "की",
+    "start": 24.779,
+    "end": 24.96
+   },
+   {
+    "w": "सच्चे",
+    "start": 25.33,
+    "end": 25.643
+   },
+   {
+    "w": "भक्त",
+    "start": 25.677,
+    "end": 25.938
+   },
+   {
+    "w": "की",
+    "start": 25.967,
+    "end": 26.123
+   },
+   {
+    "w": "लाज",
+    "start": 26.141,
+    "end": 26.401
+   },
+   {
+    "w": "भगवान",
+    "start": 26.78,
+    "end": 26.974
+   },
+   {
+    "w": "हमेशा",
+    "start": 26.995,
+    "end": 27.189
+   },
+   {
+    "w": "रखते",
+    "start": 27.211,
+    "end": 27.372
+   },
+   {
+    "w": "हैं",
+    "start": 27.39,
+    "end": 27.552
+   },
+   {
+    "w": "किसी",
+    "start": 28.14,
+    "end": 28.322
+   },
+   {
+    "w": "अपने",
+    "start": 28.342,
+    "end": 28.524
+   },
+   {
+    "w": "को",
+    "start": 28.544,
+    "end": 28.653
+   },
+   {
+    "w": "Share",
+    "start": 28.665,
+    "end": 28.884
+   },
+   {
+    "w": "करो",
+    "start": 28.908,
+    "end": 29.09
+   },
+   {
+    "w": "और",
+    "start": 29.33,
+    "end": 29.453
+   },
+   {
+    "w": "ऐसी",
+    "start": 29.467,
+    "end": 29.631
+   },
+   {
+    "w": "कथाओं",
+    "start": 29.649,
+    "end": 29.896
+   },
+   {
+    "w": "के",
+    "start": 29.923,
+    "end": 30.046
+   },
+   {
+    "w": "लिए",
+    "start": 30.06,
+    "end": 30.224
+   },
+   {
+    "w": "Follow",
+    "start": 30.242,
+    "end": 30.53
+   },
+   {
+    "w": "करो",
+    "start": 30.562,
+    "end": 30.767
+   }
+  ],
+  "audioName": "dk-07-bhishma-pratigya.wav",
+  "offset": 0,
+  "geminiVoices": {
+   "SUTRADHAR": [
+    "Charon",
+    ""
+   ],
+   "BHISHMA": [
+    "Algenib",
+    ""
+   ]
+  },
+  "batch": {
+   "speakers": {
+    "A": {
+     "name": "Sutradhar",
+     "voice": "Charon"
+    },
+    "B": {
+     "name": "Pitamah",
+     "voice": "Algenib"
+    }
+   },
+   "cast": {
+    "SUTRADHAR": {
+     "speaker": "A",
+     "pitch": 0,
+     "tempo": 1.12
+    },
+    "BHISHMA": {
+     "speaker": "B",
+     "pitch": -1,
+     "tempo": 1.05
+    }
+   },
+   "style": "Direction: Sutradhar is a deep, warm, grown-up storyteller, crisp and urgent, never slow. He opens with a sharp, gripping question; tense and fast on 'घायल हुए' and 'दौड़ पड़े'; a sudden hush of wonder on 'पर भीष्म डरे नहीं', soft and moved on 'हाथ जोड़ मुस्कुराए'; then slow, warm and full of devotion on 'भक्त की प्रतिज्ञा सच्ची की' and 'लाज, भगवान हमेशा रखते हैं'; friendly and bright on the Share and Follow line. Bhishma is a very old, mighty warrior with a deep, grave, ringing voice: a solemn vow, firm and proud, not shouting. Natural everyday Hindi, short natural pauses between lines. Say each line only once."
+  },
+  "engine": "gemini-batch:1-request",
+  "audioDuration": 31.97
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "rathbhumi",
+   "angle": "low",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_krishna",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "resolute",
+     "arm": "lift",
+     "held": "wheel",
+     "look": 0,
+     "facing": 1,
+     "armNow": true
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Krishna lifts the broken wheel like a chakra",
+   "visual": "shastra / kasam",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ff9a50",
+    "cool": "#3a1c30",
+    "coolAmt": 0.16,
+    "warmAmt": 0.28,
+    "bloom": 0.2,
+    "shafts": 0.0,
+    "dust": 34,
+    "vignette": 0.5
+   },
+   "fx": {
+    "punch": 0.06
+   },
+   "rath": {
+    "x": -1500,
+    "horses": 1,
+    "han": 1,
+    "foe": {
+     "x": 2300
+    },
+    "volley": 0.4
+   },
+   "roll": {
+    "from": -6,
+    "to": 0,
+    "at": 0,
+    "dur": 1.4
+   },
+   "path": [
+    {
+     "x": 30,
+     "y": -800,
+     "z": 0.96
+    },
+    {
+     "x": 0,
+     "y": -815,
+     "z": 1.06,
+     "at": 0.1,
+     "dur": 2.9
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 0,
+    "word": 9
+   },
+   "offset": 0,
+   "place": "rathbhumi",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_krishna",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "resolute",
+     "arm": "lift",
+     "held": "wheel",
+     "look": 0,
+     "facing": 1,
+     "armNow": true
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "why did he break it?",
+   "visual": "khud kyon todi",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ff9a50",
+    "cool": "#3a1c30",
+    "coolAmt": 0.16,
+    "warmAmt": 0.28,
+    "bloom": 0.2,
+    "shafts": 0.0,
+    "dust": 34,
+    "vignette": 0.5
+   },
+   "rath": {
+    "x": -1500,
+    "horses": 1,
+    "han": 1,
+    "foe": {
+     "x": 2300
+    },
+    "volley": 0.3
+   },
+   "path": [
+    {
+     "x": 10,
+     "y": -880,
+     "z": 1.12
+    },
+    {
+     "x": 0,
+     "y": -875,
+     "z": 1.22,
+     "at": 0.1,
+     "dur": 1.21
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 1,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "rathbhumi",
+   "angle": "wide",
+   "move": "crane",
+   "chars": [
+    {
+     "id": "c_bhishma",
+     "x": 4.72,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "thinking",
+     "arm": "aim",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "y": -330,
+     "clipY": -598
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Bhishma, the old warrior, also took a vow",
+   "visual": "bhishm pitamah",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb070",
+    "cool": "#3a1c30",
+    "coolAmt": 0.16,
+    "warmAmt": 0.22,
+    "bloom": 0.14,
+    "shafts": 0.0,
+    "dust": 22,
+    "vignette": 0.42
+   },
+   "rath": {
+    "x": -1500,
+    "horses": 1,
+    "han": 1,
+    "foe": {
+     "x": 2300
+    },
+    "volley": 1
+   },
+   "path": [
+    {
+     "x": 2150,
+     "y": -1250,
+     "z": 0.5
+    },
+    {
+     "x": 2250,
+     "y": -1050,
+     "z": 0.62,
+     "at": 0.1,
+     "dur": 2.45
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "trigger": {
+    "line": 2,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "rathbhumi",
+   "angle": "closeup",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_bhishma",
+     "x": 4.72,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "thinking",
+     "arm": "abhay",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "y": -330,
+     "clipY": -598
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "'I will defeat Arjun...'",
+   "visual": "arjun ko haraunga",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb070",
+    "cool": "#3a1c30",
+    "coolAmt": 0.16,
+    "warmAmt": 0.22,
+    "bloom": 0.14,
+    "shafts": 0.0,
+    "dust": 22,
+    "vignette": 0.42
+   },
+   "rath": {
+    "x": -1500,
+    "horses": 1,
+    "han": 1,
+    "foe": {
+     "x": 2300
+    },
+    "volley": 0.6
+   },
+   "path": [
+    {
+     "x": 2440,
+     "y": -1000,
+     "z": 1.7
+    },
+    {
+     "x": 2445,
+     "y": -1010,
+     "z": 1.85,
+     "at": 0.1,
+     "dur": 2.1
+    },
+    {
+     "x": 2448,
+     "y": -1060,
+     "z": 2.45,
+     "at": 2.2,
+     "dur": 0.16
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "trigger": {
+    "line": 2,
+    "word": 6
+   },
+   "offset": 0,
+   "place": "rathbhumi",
+   "angle": "medium",
+   "move": "pan-left",
+   "chars": [
+    {
+     "id": "c_bhishma",
+     "x": 4.72,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "thinking",
+     "arm": "aim",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "y": -330,
+     "clipY": -598
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "'...or make Krishna take up a weapon!'",
+   "visual": "shastra uthwaunga",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ff9a50",
+    "cool": "#3a1c30",
+    "coolAmt": 0.16,
+    "warmAmt": 0.28,
+    "bloom": 0.2,
+    "shafts": 0.0,
+    "dust": 34,
+    "vignette": 0.5
+   },
+   "rath": {
+    "x": -1500,
+    "horses": 1,
+    "han": 1,
+    "foe": {
+     "x": 2300
+    },
+    "volley": 1
+   },
+   "fx": {
+    "shake": 0.4
+   },
+   "roll": {
+    "from": 0,
+    "to": -3,
+    "at": 0.6
+   },
+   "path": [
+    {
+     "x": 2400,
+     "y": -1050,
+     "z": 1.25
+    },
+    {
+     "x": 2050,
+     "y": -980,
+     "z": 1.0,
+     "at": 0.6,
+     "dur": 2.08
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "trigger": {
+    "line": 3,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "rathbhumi",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_arjun",
+     "x": -3.18,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "weary",
+     "arm": "down",
+     "held": "bow",
+     "look": 0,
+     "facing": 1,
+     "y": -330,
+     "clipY": -598
+    },
+    {
+     "id": "c_krishna",
+     "x": -2.525,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "resolute",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "y": -330,
+     "clipY": -598
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Arjun is wounded, the chariot shakes",
+   "visual": "arjun ghayal",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ff9a50",
+    "cool": "#3a1c30",
+    "coolAmt": 0.16,
+    "warmAmt": 0.28,
+    "bloom": 0.2,
+    "shafts": 0.0,
+    "dust": 34,
+    "vignette": 0.5
+   },
+   "fx": {
+    "shake": 0.05,
+    "punch": 0.05
+   },
+   "rath": {
+    "x": -1500,
+    "horses": 1,
+    "han": 1,
+    "foe": {
+     "x": 2300
+    },
+    "volley": 1,
+    "tremble": {
+     "from": 28,
+     "to": 6,
+     "at": 0,
+     "dur": 1.0
+    }
+   },
+   "path": [
+    {
+     "x": -1540,
+     "y": -960,
+     "z": 1.3
+    },
+    {
+     "x": -1500,
+     "y": -940,
+     "z": 1.42,
+     "at": 0.1,
+     "dur": 0.91
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "trigger": {
+    "line": 3,
+    "word": 3
+   },
+   "offset": 0,
+   "place": "rathbhumi",
+   "angle": "wide",
+   "move": "follow",
+   "chars": [
+    {
+     "id": "c_krishna",
+     "x": 0,
+     "enterFrom": -1.8757142857142857,
+     "view": "three",
+     "expr": "resolute",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "y": -330,
+     "clipY": -598,
+     "hop": {
+      "at": 0.0,
+      "dur": 0.9,
+      "h": 230,
+      "drop": 330
+     }
+    },
+    {
+     "id": "c_arjun",
+     "x": -3.18,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "weary",
+     "arm": "down",
+     "held": "bow",
+     "look": 0,
+     "facing": 1,
+     "y": -330,
+     "clipY": -598
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Krishna leaps down from the chariot",
+   "visual": "rath se kude",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ff9a50",
+    "cool": "#3a1c30",
+    "coolAmt": 0.16,
+    "warmAmt": 0.28,
+    "bloom": 0.2,
+    "shafts": 0.0,
+    "dust": 34,
+    "vignette": 0.5
+   },
+   "wipe": "whip",
+   "fx": {
+    "shake": 0.9,
+    "punch": 0.9
+   },
+   "roll": {
+    "from": -8,
+    "to": 2,
+    "at": 0,
+    "dur": 1.0
+   },
+   "rath": {
+    "x": -1500,
+    "horses": 1,
+    "han": 1,
+    "foe": {
+     "x": 2300
+    },
+    "volley": 0.7
+   },
+   "path": [
+    {
+     "x": -1050,
+     "y": -900,
+     "z": 0.82
+    },
+    {
+     "x": -80,
+     "y": -800,
+     "z": 0.9,
+     "at": 0.0,
+     "dur": 0.95
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "trigger": {
+    "line": 4,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "rathbhumi",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_krishna",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "dkgrab",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "he lifts a broken wheel",
+   "visual": "toota pahiya",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ff9a50",
+    "cool": "#3a1c30",
+    "coolAmt": 0.16,
+    "warmAmt": 0.28,
+    "bloom": 0.2,
+    "shafts": 0.0,
+    "dust": 34,
+    "vignette": 0.5
+   },
+   "rath": {
+    "x": -1500,
+    "horses": 1,
+    "han": 1,
+    "foe": {
+     "x": 2300
+    },
+    "volley": 0.3
+   }
+  },
+  {
+   "id": "s9",
+   "trigger": {
+    "line": 4,
+    "word": 3
+   },
+   "offset": 0,
+   "place": "rathbhumi",
+   "angle": "low",
+   "move": "follow",
+   "chars": [
+    {
+     "id": "c_krishna",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "resolute",
+     "arm": "lift",
+     "held": "wheel",
+     "look": 0,
+     "facing": 1,
+     "runTo": 0.7692307692307693,
+     "runAt": 0.05,
+     "armNow": true
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "he runs at Bhishma",
+   "visual": "daud pade",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ff9a50",
+    "cool": "#3a1c30",
+    "coolAmt": 0.16,
+    "warmAmt": 0.28,
+    "bloom": 0.2,
+    "shafts": 0.0,
+    "dust": 34,
+    "vignette": 0.5
+   },
+   "fx": {
+    "shake": 0.3
+   },
+   "rath": {
+    "x": -1500,
+    "horses": 1,
+    "han": 1,
+    "foe": {
+     "x": 2300
+    },
+    "volley": 0.5
+   },
+   "path": [
+    {
+     "x": 60,
+     "y": -650,
+     "z": 0.92
+    },
+    {
+     "x": 1050,
+     "y": -700,
+     "z": 0.88,
+     "at": 0.1,
+     "dur": 1.5699999999999998
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "trigger": {
+    "line": 5,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "rathbhumi",
+   "angle": "medium",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_krishna",
+     "x": 1.92,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "resolute",
+     "arm": "lift",
+     "held": "wheel",
+     "look": 0,
+     "facing": 1,
+     "armNow": true
+    },
+    {
+     "id": "c_bhishma",
+     "x": 4.72,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "down",
+     "held": "bow",
+     "look": 0,
+     "facing": -1,
+     "y": -330,
+     "clipY": -598
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Bhishma is not afraid",
+   "visual": "dare nahin",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb070",
+    "cool": "#3a1c30",
+    "coolAmt": 0.16,
+    "warmAmt": 0.22,
+    "bloom": 0.14,
+    "shafts": 0.0,
+    "dust": 22,
+    "vignette": 0.42
+   },
+   "focus": "c_bhishma",
+   "vertigo": {
+    "k": 0.9,
+    "at": 0.2
+   },
+   "rath": {
+    "x": -1500,
+    "horses": 1,
+    "han": 1,
+    "foe": {
+     "x": 2300
+    },
+    "volley": 0
+   },
+   "path": [
+    {
+     "x": 1720,
+     "y": -950,
+     "z": 0.62
+    },
+    {
+     "x": 1760,
+     "y": -960,
+     "z": 0.64,
+     "at": 0.1,
+     "dur": 1.65
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "trigger": {
+    "line": 5,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "rathbhumi",
+   "angle": "reaction",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_bhishma",
+     "x": 4.72,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "pranam",
+     "held": "bowdrop",
+     "look": 0,
+     "facing": -1,
+     "y": -330,
+     "clipY": -598
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "he puts the bow down and smiles with folded hands",
+   "visual": "dhanush rakhkar, haath jod",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.06,
+    "warmAmt": 0.26,
+    "bloom": 0.2,
+    "shafts": 0.12,
+    "dust": 30,
+    "vignette": 0.32
+   },
+   "calm": 0.35,
+   "calmAnim": {
+    "from": 0.4,
+    "dur": 1.8,
+    "to": 0.7,
+    "base": 0.2
+   },
+   "rath": {
+    "x": -1500,
+    "horses": 1,
+    "han": 1,
+    "foe": {
+     "x": 2300
+    },
+    "volley": 0,
+    "halo": {
+     "x": 2456,
+     "y": -1080,
+     "r": 520,
+     "a": {
+      "from": 0,
+      "to": 1,
+      "at": 0.8,
+      "dur": 1.4
+     }
+    }
+   },
+   "path": [
+    {
+     "x": 2450,
+     "y": -930,
+     "z": 1.45
+    },
+    {
+     "x": 2456,
+     "y": -1010,
+     "z": 1.9,
+     "at": 0.2,
+     "dur": 2.23
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "trigger": {
+    "line": 6,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "rathbhumi",
+   "angle": "wide",
+   "move": "crane",
+   "chars": [
+    {
+     "id": "c_krishna",
+     "x": 1.92,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "lift",
+     "held": "wheel",
+     "look": 0,
+     "facing": 1,
+     "armNow": true
+    },
+    {
+     "id": "c_bhishma",
+     "x": 4.72,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "armNow": true,
+     "y": -330,
+     "clipY": -598
+    },
+    {
+     "id": "c_arjun",
+     "x": 1.17,
+     "enterFrom": -1.2,
+     "view": "three",
+     "expr": "sad",
+     "arm": "down",
+     "held": "bow",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Krishna and Bhishma in golden light; Arjun runs in",
+   "visual": "prabhu ne apni nahin",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.06,
+    "warmAmt": 0.26,
+    "bloom": 0.2,
+    "shafts": 0.12,
+    "dust": 30,
+    "vignette": 0.32
+   },
+   "calm": 0.8,
+   "petals": 0.3,
+   "rath": {
+    "x": -1500,
+    "horses": 1,
+    "han": 1,
+    "foe": {
+     "x": 2300
+    },
+    "volley": 0,
+    "halo": {
+     "x": 1700,
+     "y": -900,
+     "r": 900,
+     "a": 0.8
+    }
+   },
+   "path": [
+    {
+     "x": 1650,
+     "y": -1000,
+     "z": 0.56
+    },
+    {
+     "x": 1700,
+     "y": -880,
+     "z": 0.62,
+     "at": 0.1,
+     "dur": 1.44
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "trigger": {
+    "line": 6,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "rathbhumi",
+   "angle": "macro",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_arjun",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "bow",
+     "look": 0
+    }
+   ],
+   "prop": {
+    "kind": "dkfeet",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Arjun holds Krishna's feet",
+   "visual": "bhakt ki pratigya",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.06,
+    "warmAmt": 0.26,
+    "bloom": 0.2,
+    "shafts": 0.12,
+    "dust": 30,
+    "vignette": 0.32
+   },
+   "calm": 0.8,
+   "rath": {
+    "x": -1500,
+    "horses": 1,
+    "han": 1,
+    "foe": {
+     "x": 2300
+    },
+    "volley": 0
+   }
+  },
+  {
+   "id": "s14",
+   "trigger": {
+    "line": 7,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "rathbhumi",
+   "angle": "closeup",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_krishna",
+     "x": 1.92,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "lift",
+     "held": "wheel",
+     "look": 0,
+     "facing": 1,
+     "armNow": true,
+     "armTo": {
+      "at": 0.5,
+      "dur": 1.6,
+      "to": 0.0
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "God keeps his devotee's honour",
+   "visual": "laaj",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.06,
+    "warmAmt": 0.26,
+    "bloom": 0.2,
+    "shafts": 0.12,
+    "dust": 30,
+    "vignette": 0.32
+   },
+   "calm": 0.9,
+   "petals": 0.4,
+   "rath": {
+    "x": -1500,
+    "horses": 1,
+    "han": 1,
+    "foe": {
+     "x": 2300
+    },
+    "volley": 0,
+    "halo": {
+     "x": 1000,
+     "y": -760,
+     "r": 560,
+     "a": 0.9
+    }
+   },
+   "vertigo": {
+    "k": -0.3,
+    "at": 0.3
+   },
+   "path": [
+    {
+     "x": 1000,
+     "y": -820,
+     "z": 1.35
+    },
+    {
+     "x": 1000,
+     "y": -580,
+     "z": 1.3,
+     "at": 0.4,
+     "dur": 2.31
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "trigger": {
+    "line": 8,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "rathbhumi",
+   "angle": "medium",
+   "move": "orbit",
+   "chars": [
+    {
+     "id": "c_krishna",
+     "x": 1.92,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "lift",
+     "held": "wheel",
+     "look": 0,
+     "facing": 1,
+     "armNow": true,
+     "armTo": {
+      "at": 0,
+      "dur": 0.1,
+      "to": 0.0
+     }
+    },
+    {
+     "id": "c_arjun",
+     "x": 1.22,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "share it",
+   "visual": "share karo",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.06,
+    "warmAmt": 0.26,
+    "bloom": 0.2,
+    "shafts": 0.12,
+    "dust": 30,
+    "vignette": 0.32
+   },
+   "calm": 1,
+   "petals": 0.8,
+   "rath": {
+    "x": -1500,
+    "horses": 1,
+    "han": 1,
+    "foe": {
+     "x": 2300
+    },
+    "volley": 0,
+    "halo": {
+     "x": 870,
+     "y": -760,
+     "r": 760,
+     "a": 0.85
+    }
+   },
+   "path": [
+    {
+     "x": 750,
+     "y": -560,
+     "z": 1.12
+    },
+    {
+     "x": 800,
+     "y": -570,
+     "z": 1.22,
+     "at": 0.1,
+     "dur": 1.19
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "trigger": {
+    "line": 8,
+    "word": 5
+   },
+   "offset": 0,
+   "place": "rathbhumi",
+   "angle": "closeup",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_krishna",
+     "x": 1.92,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "lift",
+     "held": "wheel",
+     "look": 0,
+     "facing": 1,
+     "armNow": true,
+     "armTo": {
+      "at": 0,
+      "dur": 0.1,
+      "to": 0.0
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "follow",
+   "visual": "follow karo",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.06,
+    "warmAmt": 0.26,
+    "bloom": 0.2,
+    "shafts": 0.12,
+    "dust": 30,
+    "vignette": 0.32
+   },
+   "calm": 1,
+   "petals": 1.0,
+   "rath": {
+    "x": -1500,
+    "horses": 1,
+    "han": 1,
+    "foe": {
+     "x": 2300
+    },
+    "volley": 0,
+    "halo": {
+     "x": 1000,
+     "y": -760,
+     "r": 560,
+     "a": 0.9
+    }
+   },
+   "roll": {
+    "from": 0,
+    "to": 2
+   },
+   "path": [
+    {
+     "x": 920,
+     "y": -600,
+     "z": 1.45
+    },
+    {
+     "x": 1080,
+     "y": -560,
+     "z": 1.2,
+     "at": 0.1,
+     "dur": 2.6400000000000006
+    }
+   ]
+  }
+ ],
+ "series": {
+  "name": "dharam.gita.gyan",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "SUTRADHAR": "#ffffff",
+   "BHISHMA": "#e8f0ff"
+  },
+  "shake": 0.16,
+  "grade": {
+   "warm": "#ffb070",
+   "cool": "#3a1c30",
+   "coolAmt": 0.16,
+   "warmAmt": 0.22,
+   "bloom": 0.14,
+   "shafts": 0.0,
+   "dust": 22,
+   "vignette": 0.42
+  }
+ },
+ "characters": [
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "id": "c_krishna",
+   "name": "Krishna",
+   "brief": "Grown Krishna: serene, shyam-blue skin, long wavy hair, gold mukut with mor-pankh, vaishnav tilak, vaijayanti garland, peetambar dhoti and uttariya, bansuri",
+   "body": "tall",
+   "height": 0.94,
+   "hair": "bun",
+   "skin": "#6f96c4",
+   "hairColor": "#15121a",
+   "shirt": "#86a8d1",
+   "pants": "#eeb52c",
+   "accent": "#d9531e",
+   "accessory": "krishna",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "lip": "#a8566e"
+  },
+  {
+   "id": "c_arjun",
+   "name": "Arjun",
+   "brief": "Grown warrior: broad-shouldered, moustache, long hair, tall gold kirita, gold kavach over maroon tunic, arm guards, cream dhoti with maroon sash, quiver",
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "body": "warrior",
+   "height": 0.93,
+   "hair": "bun",
+   "skin": "#b9794c",
+   "hairColor": "#1a110d",
+   "shirt": "#7d1f2a",
+   "pants": "#eadcb8",
+   "accent": "#9c2531",
+   "accessory": "arjun+mustache+quiver",
+   "captionColor": "#ffd9a0",
+   "style": "epic",
+   "lip": "#97503f"
+  },
+  {
+   "id": "c_bhishma",
+   "name": "Bhishma",
+   "brief": "Bhishma Pitamah: very old but strong, tallest of the three, long white hair and flowing white beard, small gold mukut, silver kavach over white tunic, white dhoti and uttariya, long bow, calm kind eyes",
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "body": "warrior",
+   "height": 0.98,
+   "hair": "bun",
+   "skin": "#c08a62",
+   "hairColor": "#eeeae2",
+   "shirt": "#e9e3d6",
+   "pants": "#f2ede2",
+   "accent": "#c9a24a",
+   "cloth": "#f6f2ea",
+   "accessory": "arjun+bhishma",
+   "captionColor": "#e8f0ff",
+   "style": "epic",
+   "lip": "#94584a"
+  }
+ ],
+ "ideas": [
+  {
+   "title": "कृष्ण ने अपनी कसम क्यों तोड़ी",
+   "feeling": "shock → warmth",
+   "structure": "question → two vows → the charge → the smile → lesson",
+   "pain": "keeping one's word; being protected",
+   "sendTo": "parents, a friend who keeps faith",
+   "hero": "Bhishma",
+   "twist": "Krishna broke his own vow to keep his devotee's",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "score": {
+  "hook": {
+   "v": 2,
+   "r": ""
+  },
+  "open": {
+   "v": 1,
+   "r": ""
+  },
+  "escalation": {
+   "v": 1,
+   "r": ""
+  },
+  "specific": {
+   "v": 2,
+   "r": ""
+  },
+  "twist": {
+   "v": 2,
+   "r": ""
+  },
+  "reaction": {
+   "v": 1,
+   "r": ""
+  },
+  "ending": {
+   "v": 1,
+   "r": ""
+  },
+  "length": {
+   "v": 2,
+   "r": ""
+  }
+ },
+ "hud": {
+  "follow": {
+   "handle": "@dharam.gita.gyan",
+   "from": 25.97,
+   "to": 31.97,
+   "tapAt": 30.24,
+   "y": 1480
+  },
+  "loopAt": 36.97,
+  "cards": [
+   {
+    "lines": [
+     "कृष्ण ने अपनी",
+     "कसम क्यों तोड़ी?"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 88,
+    "y": 420,
+    "from": -0.5,
+    "to": 4.11
+   },
+   {
+    "lines": [
+     "भीष्म की",
+     "भीषण प्रतिज्ञा!"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 80,
+    "y": 420,
+    "from": 4.69,
+    "to": 12.47
+   },
+   {
+    "lines": [
+     "रथ का पहिया",
+     "बना शस्त्र!"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 80,
+    "y": 420,
+    "from": 15.06,
+    "to": 17.6
+   },
+   {
+    "lines": [
+     "भीष्म डरने के बजाय",
+     "मुस्कुराए!"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 74,
+    "y": 420,
+    "from": 20.31,
+    "to": 21.78
+   },
+   {
+    "lines": [
+     "भक्त के लिए",
+     "खुद हार गए प्रभु"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 80,
+    "y": 420,
+    "from": 23.32,
+    "to": 28.04
+   },
+   {
+    "lines": [
+     "Share करो"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 84,
+    "y": 420,
+    "from": 28.14,
+    "to": 31.97
+   }
+  ]
+ },
+ "post": {
+  "title": "श्रीकृष्ण ने अपनी ही कसम क्यों तोड़ी? भीष्म प्रतिज्ञा | महाभारत",
+  "caption": "श्रीकृष्ण ने अपनी ही कसम क्यों तोड़ी? भीष्म पितामह की प्रतिज्ञा | महाभारत की कथा\n\nComment में जय श्री कृष्ण 🙏 लिखें!\n\nकथा के अनुसार, जब बात भक्त के मान की हो, तो भगवान अपनी ही प्रतिज्ञा भूल जाते हैं। अगर ये कथा दिल को छू गई, तो इसे अपने परिवार या दोस्तों के साथ Share ज़रूर करें।\n\n📖 स्रोत: महाभारत, भीष्म पर्व (भीष्म की प्रतिज्ञा और रथ का पहिया: लोक-परंपरा)\n\n#Mahabharat #ShriKrishna #BhishmaPitamah #BhagavadGita #SanatanDharma #DharamGitaGyan",
+  "description": "श्रीकृष्ण ने अपनी कसम क्यों तोड़ी | महाभारत, भीष्म पर्व",
+  "hashtags": "#Mahabharat #ShriKrishna #BhishmaPitamah #BhagavadGita #SanatanDharma #DharamGitaGyan",
+  "ask": "Comment में जय श्री कृष्ण लिखें",
+  "pinned": "क्या आपको पता था कि भीष्म पितामह ने श्रीकृष्ण से शस्त्र उठवाने की प्रतिज्ञा ली थी? हाँ या ना Comment करें 👇 (कल की कथा के लिए Follow करना न भूलें!)",
+  "coverTime": 1.0
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ },
+ "sounds": [
+  {
+   "id": "a_thunder",
+   "name": "Thunder as the wheel goes up",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Thunder Clap And Rumble #5 by Kinoton",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Kinoton/sounds/760212/",
+   "until": 3.4,
+   "file": "sfx/thunder.mp3",
+   "gain": -11.0
+  },
+  {
+   "id": "a_whoosh0",
+   "name": "Whoosh: the wheel",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 6
+  },
+  {
+   "id": "a_wind",
+   "name": "Wind over the field",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Strong Winds inside house 01 by khenshom",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/khenshom/sounds/623604/",
+   "until": 19.35,
+   "file": "sfx/wind.mp3",
+   "gain": -10.6
+  },
+  {
+   "id": "a_gallop",
+   "name": "Chariot horses",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: S01-03_Foley horse gallops in with bridle jingle; dirt.wav by craigsmith",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/craigsmith/sounds/675421/",
+   "until": 17.7,
+   "file": "sfx/gallop.mp3",
+   "gain": -18.5
+  },
+  {
+   "id": "a_tabla",
+   "name": "Tabla under the battle",
+   "kind": "music",
+   "shot": 0,
+   "offset": 4.01,
+   "source": "Freesound: duggi-8 by Sycopation",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sycopation/sounds/738147/",
+   "until": 17.5,
+   "file": "sfx/tabla.mp3",
+   "gain": -23.7
+  },
+  {
+   "id": "a_conch",
+   "name": "Conch: Bhishma",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 4.59,
+   "source": "Freesound: Conch.wav by RoofDog",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/RoofDog/sounds/78974/",
+   "until": 7.06,
+   "file": "sfx/conch.mp3",
+   "gain": -15.0
+  },
+  {
+   "id": "a_arrows",
+   "name": "Arrows flying",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 4.31,
+   "source": "Freesound: Arrows Fly By.mp3 by DigPro120",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/DigPro120/sounds/394004/",
+   "until": 13.48,
+   "file": "sfx/arrows.mp3",
+   "gain": -24
+  },
+  {
+   "id": "a_arrows2",
+   "name": "Arrows: Arjun hit",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 10.09,
+   "source": "Freesound: Arrows Fly By.mp3 by DigPro120",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/DigPro120/sounds/394004/",
+   "until": 15.06,
+   "file": "sfx/arrows.mp3",
+   "gain": -24
+  },
+  {
+   "id": "w1",
+   "name": "Whip: Krishna leaps",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 13.23,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 6
+  },
+  {
+   "id": "a_land",
+   "name": "Krishna lands on the field",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 14.33,
+   "source": "Freesound: BODY FALL - V HVY - DIRT by leonelmail",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/leonelmail/sounds/504626/",
+   "until": "",
+   "file": "sfx/thud.mp3",
+   "gain": -11.3
+  },
+  {
+   "id": "a_steps",
+   "name": "Running",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 16.03,
+   "source": "Freesound: footsteps shoes dirt walk.flac by kyles",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/kyles/sounds/637550/",
+   "until": 17.7,
+   "file": "sfx/steps.mp3",
+   "gain": 6
+  },
+  {
+   "id": "a_flute",
+   "name": "Bansuri: Bhishma smiles",
+   "kind": "music",
+   "shot": 0,
+   "offset": 19.15,
+   "source": "Freesound: Flute Sargams by roguentropy",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/roguentropy/sounds/844538/",
+   "until": 31.97,
+   "file": "sfx/flute.mp3",
+   "gain": -19.6
+  },
+  {
+   "id": "a_chime",
+   "name": "Chime: the palms join",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 20.41,
+   "source": "Freesound: Shine Chime by Qvantor",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Qvantor/sounds/879797/",
+   "until": "",
+   "file": "sfx/chime.mp3",
+   "gain": -17.2
+  },
+  {
+   "id": "a_birds",
+   "name": "Evening birds",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 21.88,
+   "source": "Freesound: Australian Bush Morning Bird Atmos by theauteurist",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/theauteurist/sounds/669105/",
+   "until": 31.97,
+   "file": "sfx/birds.mp3",
+   "gain": -8.5
+  },
+  {
+   "id": "a_bell",
+   "name": "Temple bell: the lesson",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 25.33,
+   "source": "Freesound: BELLS 05 by ganapataye",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/ganapataye/sounds/390203/",
+   "until": 28.14,
+   "file": "sfx/bell.mp3",
+   "gain": -9.6
+  }
+ ]
+}

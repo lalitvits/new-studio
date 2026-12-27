@@ -26,6 +26,7 @@ const FACE = { // brow lift, inner brow, eye opening, mouth curve, mouth width, 
   sad: { lift: 0.1, inner: 1, eye: 0.76, curve: -1.05, w: 0.92, down: 0.5, wet: 1 },
   weary: { lift: 0, inner: 0.8, eye: 0.52, curve: -0.5, w: 0.92, down: 0.7, wet: 1 },
   serene: { lift: 0.3, inner: 0.1, eye: 0.62, curve: 0.75, w: 1.1, cheek: 0.6 },
+  resolute: { lift: -0.25, inner: -0.7, eye: 1.02, curve: -0.25, w: 0.88 }, // fierce but calm: brows drawn down, lips closed (Krishna in dk-07)
   thinking: { lift: 0.4, inner: 0.35, eye: 0.92, curve: -0.05, w: 0.9, side: 0.5, down: -0.5 },
 };
 
