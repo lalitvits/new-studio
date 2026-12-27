@@ -133,7 +133,6 @@ export async function build(p) {
   w.person(tum, ...POS.tum, (t) => { const v = povAt(t); return { ...life(t, 1), hide: !!v || t < hand, expr: t > c.tum - 0.2 ? 'scared' : inn(t, c.l4, c.l5) ? 'scared' : 'shocked', arm: 'type', view: inn(t, c.l4 - 0.1, c.l5 - 0.2) || t > c.tum - 0.3 ? 'front' : 'three', facing: 1,
     lookX: t > c.tum - 0.3 ? Math.sin((t - c.tum) * 4) * 1.4 : inn(t, c.l5, c.l8) ? Math.sin(t * 0.9) * 0.9 : 0, lookY: inn(t, c.l3, c.l4 - 0.1) ? 1 : 0 }; }, 0xf6d6cc);
   const roIn = runIn(-2.3, c.l4 + 0.05), prIn = runIn(1.6, c.l4 + 0.25), buIn = runIn(2.3, c.l4 + 0.45);
-  const blue = (m, k) => m.material.color.setRGB(mix(1, 0.72, k), mix(1, 0.86, k), 1);
   const mR = w.person(rohan, ...POS.rohan, (t) => { const L = lean('rohan', t), me = inn(t, c.l5 - 0.2, c.l6 - 0.1); return { ...life(t, 2), ...roIn(t), dx: roIn(t).dx + L * 0.18, dz: L * 0.2, expr: me ? 'smug' : t > c.l8 ? 'scared' : 'shocked', talk: talk('ROHAN', t), arm: me ? (inn(t, c.restart, c.jaise) ? 'point' : 'shrug') : t > c.tum ? 'head' : 'down', facing: 1, lookX: 0.7, lean: L * 0.6 }; }, 0xffe2cc);
   const mP = w.person(priya, ...POS.priya, (t) => { const L = lean('priya', t), me = inn(t, c.l6 - 0.2, c.l7 - 0.1); return { ...life(t, 3), ...prIn(t), dz: L * 0.25, expr: me ? 'angry' : t > c.l8 ? 'scared' : 'neutral', talk: talk('PRIYA', t), arm: me ? (inn(t, c.airplane - 0.1, c.kaato + 0.4) || inn(t, c.n1930 - 0.1, c.l7) ? 'point' : 'down') : t > c.tum ? 'head' : 'down', facing: 1, lookY: 0.4, lean: L * 0.5 }; }, 0xf3d6d0);
   const mB = w.person(bunty, ...POS.bunty, (t) => { const L = lean('bunty', t), me = inn(t, c.l7 - 0.2, c.l8 - 0.1), b = buIn(t); return { ...life(t, 4), ...b, dx: b.dx - L * 0.2, dz: L * 0.2, expr: me ? 'angry' : t > c.l8 ? 'scared' : 'shocked', talk: talk('BUNTY', t), arm: me ? (inn(t, c.upi - 0.1, c.pin + 0.6) ? 'point' : 'shrug') : t > c.tum ? 'head' : 'down', facing: -1, lookX: -0.7, lean: L * 0.6 }; }, 0xffe0c8);
@@ -193,15 +192,14 @@ export async function build(p) {
     phone.visible = !tun(t) && !povAt(t) && closeCam > 0.06; const press = ramp(t, c.click - 0.25, 0.22) * (1 - ramp(t, c.click + 0.08, 0.25));
     thumb.visible = t < c.click + 0.5; thumb.position.set(sx(440) + (1 - ramp(t, 0.2, 1.6)) * 0.022, sy(610) - 0.0075 - (1 - press) * 0.016 - (1 - ramp(t, 0.2, 1.6)) * 0.02 - ramp(t, c.click + 0.15, 0.3) * 0.05, 0.004 + (1 - press) * 0.008); thumb.rotation.z = 0.35;
     const hacked = t > c.click + 0.85; phoneLight.position.set(P[0], P[1] + 0.05, P[2] + 0.12); phoneLight.intensity = t < c.click ? 0.8 : hacked ? 2.2 + Math.sin(t * 10) * 0.8 : 1.5; phoneLight.color.set(hacked && Math.sin(t * 5) > 0.3 ? '#ff4d6d' : '#7fb8ff');
-    // advisers lit blue by the phone in its camera view
-    blue(mR, lean('rohan', t)); blue(mP, lean('priya', t)); blue(mB, lean('bunty', t));
+    // no blue tint on the advisers in the phone-camera close-ups (creator's note): faces keep their own colours
     room.key.intensity = 24 + (t > c.l8 && t < c.card ? Math.sin(t * 9) * 3 : 0);
     for (const s of tglow) s.material.opacity = 0.5 + 0.5 * Math.sin(t * 6 + s.position.z * 3);
   };
 
   // ---- 2D on top: the hacker's view through the phone camera, a glitch at the click ----
   const overlay = (g, t) => {
-    const v = povAt(t); if (v) { const k = sm((t - v[0] - 0.14) / 0.15); g.save(); g.globalAlpha = k; g.fillStyle = 'rgba(30,80,160,0.16)'; g.fillRect(0, 0, W, H); g.fillStyle = 'rgba(255,255,255,0.05)'; for (let y = (t * 120) % 8; y < H; y += 8) g.fillRect(0, y, W, 2);
+    const v = povAt(t); if (v) { const k = sm((t - v[0] - 0.14) / 0.15); g.save(); g.globalAlpha = k; g.fillStyle = 'rgba(255,255,255,0.05)'; for (let y = (t * 120) % 8; y < H; y += 8) g.fillRect(0, y, W, 2);
       g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 8; const m = 70, L = 90; for (const [x, y, sx2, sy2] of [[m, 290, 1, 1], [W - m, 290, -1, 1], [m, 1180, 1, -1], [W - m, 1180, -1, -1]]) { g.beginPath(); g.moveTo(x, y + sy2 * L); g.lineTo(x, y); g.lineTo(x + sx2 * L, y); g.stroke(); }
       g.fillStyle = Math.sin(t * 9) > 0 ? '#ff2b4a' : 'rgba(255,43,74,0.4)'; g.beginPath(); g.arc(120, 338, 16, 0, 7); g.fill(); g.font = `900 40px ${FONT}`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineWidth = 8; g.strokeStyle = '#000'; g.strokeText('LIVE \u2022 HACKER DEKH RAHA HAI', 150, 340); g.fillStyle = '#fff'; g.fillText('LIVE \u2022 HACKER DEKH RAHA HAI', 150, 340); g.restore(); }
     const gl = inn(t, c.click + 0.8, c.click + 1.05) || inn(t, T_OUT - 0.05, T_OUT + 0.12) ? 1 : 0; if (gl) { for (let i = 0; i < 7; i++) { const y = rnd(Math.floor(t * 30) * 7 + i) * H, h = 30 + rnd(i * 3 + Math.floor(t * 30)) * 120; g.drawImage(g.canvas, 0, y, W, h, (rnd(i + Math.floor(t * 30)) - 0.5) * 90, y, W, h); } }
