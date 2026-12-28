@@ -27,7 +27,7 @@
    "age": "adult",
    "eyes": "normal",
    "head": "round",
-   "locked": false,
+   "locked": true,
    "direction": "",
    "style": "epic",
    "id": "c_valmiki",

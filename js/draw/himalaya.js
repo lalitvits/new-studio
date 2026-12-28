@@ -43,9 +43,9 @@ function mx1(a, b, k) { const A = rgb(a), B = rgb(b); return '#' + A.map((v, i) 
 
 // The verses on the stones: only the holy name and the well-known Ram-naam mantra, so nothing false is shown as scripture.
 const V = ['श्रीराम जय राम जय जय राम', 'सीताराम सीताराम', 'जय सियाराम'];
-function verses(ctx, x, y, w, h, rows, size, carve, gl, t, seed) { // cut into the stone: dark groove, light lower edge, gold when it glows
+function verses(ctx, x, y, w, h, rows, size, carve, gl, t, seed, text) { // cut into the stone: dark groove, light lower edge, gold when it glows
   ctx.save(); ctx.font = `900 ${size}px "DK Deva", "Noto Sans Devanagari", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const n = rows * carve;
-  for (let r = 0; r < rows; r++) { const q = c01(n - r); if (q <= 0) break; const yy = y + (r + 0.5) * (h / rows), s = V[(r + seed) % (w / size > 9 ? 2 : 3)]; let W = ctx.measureText(s).width; const f = Math.min(1, w / W); W *= f;
+  for (let r = 0; r < rows; r++) { const q = c01(n - r); if (q <= 0) break; const yy = y + (r + 0.5) * (h / rows), s = text ? text[r % text.length] : V[(r + seed) % (w / size > 9 ? 2 : 3)]; let W = ctx.measureText(s).width; const f = Math.min(1, w / W); W *= f;
     ctx.save(); ctx.beginPath(); ctx.rect(x - w / 2 - 10, yy - size, 10 + (w - W) / 2 + W * q + (q >= 1 ? 40 : 0), size * 2.1); ctx.clip(); ctx.translate(x, yy); ctx.scale(f, 1);
     ctx.fillStyle = 'rgba(255,244,220,0.5)'; ctx.fillText(s, size * 0.035, size * 0.05); ctx.fillStyle = 'rgba(38,24,26,0.86)'; ctx.fillText(s, 0, 0);
     if (gl > 0) { ctx.globalAlpha = gl * (0.9 + 0.1 * Math.sin(t * 2.2 + r)); ctx.lineJoin = 'round'; ctx.shadowColor = 'rgba(255,170,40,0.9)'; ctx.shadowBlur = size * 0.4; ctx.strokeStyle = 'rgba(84,34,8,0.95)'; ctx.lineWidth = size * 0.16; ctx.strokeText(s, 0, 0); ctx.shadowBlur = 0; ctx.fillStyle = '#ffe9a0'; ctx.fillText(s, 0, 0); }
@@ -67,7 +67,7 @@ export function slab(ctx, x, y, w, h, seed, k, t, o = {}) { // a standing rock w
   for (let i = 0; i < 9; i++) { ctx.fillStyle = mx('#5f7a5a', '#8a8f4a', k, 0.4); ctx.beginPath(); ctx.ellipse((hash(seed + i * 7) - 0.5) * w, -hash(i + seed) * h * 0.1, 16 + hash(i) * 26, 9 + hash(i + 2) * 10, 0, 0, 7); ctx.fill(); }
   ctx.restore(); poly(ctx, face); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.stroke();
   if (ground) for (let i = 0; i < 7; i++) { const x0 = -w * 0.52 + i * w * 0.19, rr = w * (0.09 + 0.05 * hash(seed + i)); ctx.fillStyle = i % 3 === 1 ? mx('#6d8478', '#a59a55', k) : mx('#e6eff8', '#fff3e2', k); ctx.beginPath(); ctx.ellipse(x0, 16, rr, rr * 0.3, 0, Math.PI, 0); ctx.fill(); }
-  verses(ctx, 0, -h * 0.8, w * 0.78, h * 0.68, rows, size, carve, gl, t, seed);
+  verses(ctx, 0, -h * 0.8, w * 0.78, h * 0.68, rows, size, carve, gl, t, seed, o.text);
   if (snow) { const T = [...rough(b, c, 4, w * 0.02, seed + 9), ...rough(c, e, 4, w * 0.018, seed + 19).slice(1)], S = new Path2D(); T.forEach(([px, py], i) => (i ? S.lineTo(px, py - 14 - 10 * Math.sin((i / (T.length - 1)) * Math.PI)) : S.moveTo(px - 8, py + 6))); S.lineTo(e[0] + d * 0.8, e[1] + h * 0.05); for (let i = T.length - 1; i >= 0; i--) S.lineTo(T[i][0], T[i][1] + 12 + (i % 2) * 16 * hash(seed + i)); S.closePath(); g = ctx.createLinearGradient(0, -h - 20, 0, -h + 60); g.addColorStop(0, '#ffffff'); g.addColorStop(1, mx('#c5d8ec', '#f3d9c6', k)); ctx.fillStyle = g; ctx.fill(S); ctx.strokeStyle = mx('#6d86a4', '#a5806e', k, 0.55); ctx.lineWidth = 3; ctx.stroke(S); }
   ctx.restore();
 }
@@ -99,6 +99,7 @@ export function himalaya(ctx, layer, t, o = {}) {
     river(ctx, t, k); for (let i = 0; i < 4; i++) mist(ctx, 275 + Math.sin(t * 0.5 + i * 2) * 50, -560 + i * 8, 170, 52, 0.75); // the river comes out of the mist
   } else if (layer === 'mid') {
     if (H.big) slab(ctx, H.bigX || 0, -60, 2300, 1900, 71, k, t, { carve, glow: gl, rows: 12, size: 104 });
+    else if (H.wall) { const w = H.wall; slab(ctx, w.x, -50, w.w || 620, w.h || 980, w.seed || 23, k, t, { carve, glow: gl, rows: w.rows || 8, size: w.size || 64 }); }
     else if (H.slabs !== false) { slab(ctx, -800, -50, 520, 760, 5, k, t, { carve: c01(carve * 2), glow: gl, rows: 7, size: 56 }); slab(ctx, 820, -40, 600, 900, 23, k, t, { carve: c01(carve * 2 - 0.5), glow: gl, rows: 8, size: 62 }); slab(ctx, 1450, -60, 480, 640, 37, k, t, { carve: c01(carve * 2 - 1), glow: gl, rows: 6, size: 52 }); slab(ctx, -1420, -70, 560, 940, 51, k, t, { carve: c01(carve * 2 - 1), glow: gl, rows: 8, size: 58 }); }
     // the ledge: stone and short grass under old snow
     const Y = (x) => -52 + Math.sin(x * 0.004) * 14 + Math.sin(x * 0.013 + 2) * 6, g = ctx.createLinearGradient(0, -70, 0, 800); g.addColorStop(0, mx('#93a59a', '#c9b878', k)); g.addColorStop(0.25, mx('#7a8b88', '#b3965f', k)); g.addColorStop(1, mx('#5d6a76', '#96704f', k)); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-2700, 1700); for (let x = -2700; x <= 2700; x += 40) ctx.lineTo(x, Y(x)); ctx.lineTo(2700, 1700); ctx.fill();
@@ -116,4 +117,33 @@ export function himalaya(ctx, layer, t, o = {}) {
     ctx.fillStyle = 'rgba(250,253,255,0.95)'; for (let i = 0; i < 9; i++) { const [x, y] = B(0.06 + i * 0.09); ctx.beginPath(); ctx.ellipse(x, y - 16 + i, 62 - i * 5, 17 - i, 0.12, 0, 7); ctx.fill(); } ctx.restore();
     for (const [x, y, w, h, s] of [[-800, 900, 700, 300, 91], [860, 940, 620, 260, 97]]) { const T = rough([x - w / 2, y], [x + w / 2, y], 8, 0, s).map(([a], i) => [a, y - h * Math.sin(Math.PI * (0.06 + (i / 8) * 0.88)) * (0.75 + 0.3 * hash(s + i))]); poly(ctx, [[x - w * 0.56, y + 900], ...T, [x + w * 0.56, y + 900]]); ctx.fillStyle = mx('#3a4350', '#5b4038', k); ctx.fill(); ctx.strokeStyle = 'rgba(248,252,255,0.95)'; ctx.lineWidth = 34; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath(); T.slice(1, -1).forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.stroke(); }
   }
+}
+
+// Close-up (prop.kind 'dkcarve'): Hanuman ji's fingernail cuts "राम" into the rock. Origin = picture centre (540, 0.43 H), px; t = shot time.
+export function dkcarve(ctx, t, { cast, prop } = {}) {
+  ctx.translate(-70, 0); const q0 = c01((t - 0.05) / ((prop && prop.dur) || 1.5)), k = 0.45, skin = (cast && cast('c_hanuman')?.skin) || '#d8964a', S = 470;
+  let g = ctx.createLinearGradient(-540, -830, 540, 1100); g.addColorStop(0, '#dcc3a4'); g.addColorStop(0.5, '#b3957c'); g.addColorStop(1, '#6f5850'); ctx.fillStyle = g; ctx.fillRect(-800, -1000, 1800, 2300);
+  for (let i = 0; i < 150; i++) { ctx.fillStyle = i % 2 ? 'rgba(255,246,228,0.13)' : 'rgba(48,30,36,0.12)'; ctx.beginPath(); ctx.ellipse((hash(i) - 0.5) * 1500, -950 + hash(i + 3) * 2200, 12 + hash(i + 5) * 80, 5 + hash(i + 7) * 22, hash(i) * 3, 0, 7); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(50,32,36,0.4)'; ctx.lineWidth = 7; for (const [x, y, s] of [[-540, 260, 1], [470, -760, -1], [-430, 700, 1]]) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 70 * s, y + 60); ctx.lineTo(x + 90 * s, y + 170); ctx.lineTo(x + 150 * s, y + 230); ctx.stroke(); }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  const cut = (s, x, y, size, a) => { ctx.font = `900 ${size}px "DK Deva", sans-serif`; ctx.fillStyle = 'rgba(255,244,222,0.75)'; ctx.fillText(s, x + size * 0.02, y + size * 0.028); ctx.fillStyle = '#3a2226'; ctx.fillText(s, x, y); if (a) { ctx.save(); ctx.shadowColor = 'rgba(255,170,40,0.95)'; ctx.shadowBlur = size * 0.14; ctx.strokeStyle = `rgba(255,205,100,${a})`; ctx.lineWidth = size * 0.018; ctx.strokeText(s, x, y); ctx.restore(); } };
+  cut('श्रीराम जय राम', 70, -620, 136, 0.35);
+  ctx.font = `900 ${S}px "DK Deva", sans-serif`; const W = ctx.measureText('राम').width, x0 = -W / 2, tx = x0 + W * q0, ty = -190 + Math.sin(t * 15) * 105 * (q0 < 1 ? 1 : 0.15);
+  ctx.save(); ctx.beginPath(); ctx.rect(x0 - 60, -700, 60 + W * q0 + (q0 >= 1 ? 80 : 0), 1000); ctx.clip(); cut('राम', 0, -190, S, 0.9); ctx.restore();
+  glow(ctx, tx, ty, 210, '255,214,120', 0.85);
+  for (let i = 0; i < 40; i++) { const q = (t * 1.6 + hash(i)) % 1, a = -2.9 + hash(i + 4) * 2.6, v = 120 + hash(i + 6) * 330; ctx.fillStyle = i % 3 ? `rgba(105,78,70,${(1 - q) * 0.9})` : `rgba(255,226,140,${1 - q})`; ctx.beginPath(); ctx.arc(tx + Math.cos(a) * v * q, ty + Math.sin(a) * v * q + 520 * q * q, 4 + hash(i + 9) * 9, 0, 7); ctx.fill(); }
+  // the hand: fingertip at (0, 0), forearm from the lower right, furred, gold bracelet
+  const sh = (c, a) => { const A = rgb(c); return `rgb(${A.map((v) => Math.round(Math.max(0, Math.min(255, a > 0 ? v + (255 - v) * a : v * (1 + a))))).join(',')})`; }, E = sh(skin, -0.55);
+  ctx.save(); ctx.translate(tx, ty); ctx.rotate(Math.sin(t * 15) * 0.035); ctx.lineCap = 'round';
+  ctx.fillStyle = 'rgba(40,22,26,0.25)'; ctx.beginPath(); ctx.ellipse(250, 330, 230, 150, 0.8, 0, 7); ctx.fill();
+  const tube = (pts, w, c) => { for (const [lw, col] of [[w + 9, E], [w, c]]) { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(...pts[0]); if (pts.length > 2) ctx.quadraticCurveTo(...pts[1], ...pts[2]); else ctx.lineTo(...pts[1]); ctx.stroke(); } };
+  tube([[330, 420], [640, 1000], [1080, 1900]], 210, sh(skin, -0.06)); ctx.strokeStyle = sh(skin, 0.16); ctx.lineWidth = 66; ctx.globalAlpha = 0.45; ctx.beginPath(); ctx.moveTo(296, 470); ctx.quadraticCurveTo(600, 1020, 1030, 1890); ctx.stroke(); ctx.globalAlpha = 1;
+  ctx.strokeStyle = sh(skin, -0.3); ctx.lineWidth = 5; for (let i = 0; i < 30; i++) { const q = 0.18 + hash(i) * 0.75, x = 330 + q * 390 + (hash(i + 3) - 0.5) * 130, y = 420 + q * 760; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 6, y + 16, x + 20, y + 32); ctx.stroke(); }
+  tube([[96, 300], [96, 356], [190, 420]], 66, sh(skin, -0.12)); // thumb
+  ctx.fillStyle = skin; ctx.strokeStyle = E; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(120, 190); ctx.bezierCurveTo(210, 110, 330, 170, 372, 270); ctx.bezierCurveTo(430, 390, 420, 470, 350, 500); ctx.bezierCurveTo(250, 500, 170, 440, 130, 350); ctx.closePath(); ctx.fill(); ctx.stroke();
+  for (let i = 2; i >= 0; i--) tube([[238 + i * 52, 196 + i * 44], [130 + i * 62, 214 + i * 52], [186 + i * 58, 322 + i * 36]], 60 - i * 3, sh(skin, 0.05 - i * 0.05)); // three folded fingers
+  tube([[14, 20], [72, 120], [182, 218]], 60, sh(skin, 0.07)); ctx.strokeStyle = sh(skin, -0.32); ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(80, 118, 26, 2.2, 4.2); ctx.stroke(); // the pointing finger
+  ctx.save(); ctx.rotate(0.98); ctx.fillStyle = '#ffe9d2'; ctx.strokeStyle = '#8a5a3a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-22, 0); ctx.quadraticCurveTo(4, -24, 48, -19); ctx.quadraticCurveTo(60, 0, 48, 17); ctx.quadraticCurveTo(4, 20, -22, 0); ctx.fill(); ctx.stroke(); ctx.restore(); // the nail
+  ctx.save(); ctx.translate(378, 540); ctx.rotate(1.08 + Math.PI / 2); g = ctx.createLinearGradient(-125, 0, 125, 0); g.addColorStop(0, '#fff0a8'); g.addColorStop(0.4, '#e2a62e'); g.addColorStop(1, '#8a5210'); ctx.fillStyle = g; ctx.strokeStyle = '#6b3f0c'; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-122, -34, 244, 68, 30); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#c0182a'; ctx.beginPath(); ctx.arc(0, 0, 21, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore();
+  ctx.restore();
 }

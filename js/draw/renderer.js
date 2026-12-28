@@ -2,9 +2,10 @@
 // so the browser preview, the motion checks and the cloud render all see the same pictures.
 import { drawCharacter, pose, lifeFor, proportions } from './character.js';
 import { drawRealCharacter } from './real.js';
+import { dkcarve } from './himalaya.js';
 import { REAL_MACROS as REAL_ONLY } from './realmacro.js';
 import { DK_MACROS } from './dkmacro.js';
-const REAL_MACROS = { ...REAL_ONLY, ...DK_MACROS };
+const REAL_MACROS = { ...REAL_ONLY, ...DK_MACROS, dkcarve };
 import { drawPlace, drawDog, waterY, hasFar } from './places.js';
 import { drawProp, setFont, roundRect, FONT } from './props.js';
 import { shotAt, wordAt } from '../analysis.js';
@@ -131,7 +132,7 @@ function speakingAmount(p, tl, sc, t, opts) {
   if (!ch) return 0;
   const wi = wordAt(tl, t);
   const w = tl.words[wi];
-  if (!w || w.speaker.trim().toUpperCase() !== ch.name.trim().toUpperCase()) return 0;
+  if (!w || w.speaker.trim().toUpperCase() !== (sc.speakAs || ch.name).trim().toUpperCase()) return 0;
   if (t > w.end + 0.05) return 0;
   if (opts.env) {
     const i = Math.floor((t - (p.voice.offset || 0)) * opts.envRate);

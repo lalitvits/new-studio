@@ -6,6 +6,7 @@ import { ayodhya } from './ayodhya.js';
 import { ashram } from './ashram.js';
 import { sagar, gagan } from './sagar.js';
 import { himalaya } from './himalaya.js';
+import { sindhu } from './sindhu.js';
 import { roundRect, drawProp } from './props.js';
 import { hash, noise1 } from '../util.js';
 import { bathroomPlace as bathroom } from './bathroom.js';
@@ -1544,9 +1545,9 @@ function bedroom(ctx, layer, t, o) {
   }
 }
 
-const PLACES = { himalaya, ayodhya, rathbhumi, ashram, sagar, gagan, kurukshetra: (ctx, layer, t, o) => kurukshetra(ctx, layer, t, o, storm), bedroom, banyan, storm, dining, room, door, street, shop, office, house, village, carside, underpass, carflood, kitchen, flat, lift, shaft, coolerroom, bathroom };
-const WITH_OVER = new Set(['himalaya', 'ayodhya', 'rathbhumi', 'ashram', 'sagar', 'gagan', 'kurukshetra', 'bedroom', 'banyan', 'storm', 'village', 'carside', 'underpass', 'carflood', 'kitchen', 'flat', 'lift', 'coolerroom', 'dining', 'bathroom']);
-const WITH_FAR = new Set(['himalaya', 'ayodhya', 'rathbhumi', 'ashram', 'sagar', 'gagan', 'kurukshetra', 'bedroom', 'banyan', 'storm', 'kitchen', 'flat', 'lift', 'coolerroom', 'dining', 'bathroom']);
+const PLACES = { himalaya, sindhu, ayodhya, rathbhumi, ashram, sagar, gagan, kurukshetra: (ctx, layer, t, o) => kurukshetra(ctx, layer, t, o, storm), bedroom, banyan, storm, dining, room, door, street, shop, office, house, village, carside, underpass, carflood, kitchen, flat, lift, shaft, coolerroom, bathroom };
+const WITH_OVER = new Set(['himalaya', 'sindhu', 'ayodhya', 'rathbhumi', 'ashram', 'sagar', 'gagan', 'kurukshetra', 'bedroom', 'banyan', 'storm', 'village', 'carside', 'underpass', 'carflood', 'kitchen', 'flat', 'lift', 'coolerroom', 'dining', 'bathroom']);
+const WITH_FAR = new Set(['himalaya', 'sindhu', 'ayodhya', 'rathbhumi', 'ashram', 'sagar', 'gagan', 'kurukshetra', 'bedroom', 'banyan', 'storm', 'kitchen', 'flat', 'lift', 'coolerroom', 'dining', 'bathroom']);
 export const hasFar = (place) => WITH_FAR.has(place);
 export function drawPlace(ctx, place, layer, t, o = {}) {
   if (layer === 'over' && !WITH_OVER.has(place)) return;

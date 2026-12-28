@@ -1,5 +1,5 @@
 **हनुमान जी ने अपनी रामायण समुद्र में क्यों फेंकी?** (dharam.gita.gyan #9) · 109 words · voice 41.1 s, ~46 s with the source card (limit 56, creator asked ~52)
-Status: script OK'd; voice made and checked; Valmiki turnaround and place 'himalaya' built, waiting for the creator's OK (Valmiki not locked yet)
+Status: look of Valmiki locked; 27 shots and 25 sounds built and checked; waiting for the creator's OK to render
 *Frame 0: Hanuman ji on a sea cliff at sunset, lifting a huge stone carved with "राम", about to throw it into the waves; hook text: हनुमान जी ने अपनी रामायण क्यों फेंकी?* · share test 3/3 · feeling: wonder → tenderness → humility
 Source: folk tale "हनुमद् रामायण" (popular telling); not in the Valmiki Ramayana or the Ramcharitmanas. The voice says "कथा है कि", the caption says लोककथा.
 Imagined: no (folk tale; lines 6-7 are the gist of the tale, not quoted from a text)
@@ -19,5 +19,5 @@ Imagined: no (folk tale; lines 6-7 are the gist of the tale, not quoted from a t
 Card (5 s, flute only): हनुमद् रामायण · लोककथा / "असली बड़प्पन = दूसरों का मान रखना"
 Plant and return: Valmiki's palm-leaf pothi, looked at sadly in lines 4-6, opened with a smile at the end while Hanuman ji bows.
 Voices: Sutradhar = Charon (tempo 1.12) · Hanuman = Orus (pitch -1, tempo 1.06). Valmiki is quoted by the Sutradhar.
-Voice check: one batch request; the automatic line split was shifted (lines 3-7), fixed with hand-checked cuts. Heard transcript matches the script word for word (3 passes on doubtful lines 1, 3, 9).
+Voice check: one batch request; the automatic line split was shifted (lines 3-7), fixed with hand-checked cuts. Heard transcripts match the script; on repeat passes "नाखूनों" and "बड़प्पन" were heard right 2 times of 3.
 Drift: hook no longer says "more beautiful than Valmiki's" (dignity); "रोने लगे" → "आँखें भर आईं"; follow line and "do today" line added; mid on-screen texts and emojis dropped.
