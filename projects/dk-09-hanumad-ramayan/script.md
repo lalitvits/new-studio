@@ -1,5 +1,5 @@
 **हनुमान जी ने अपनी रामायण समुद्र में क्यों फेंकी?** (dharam.gita.gyan #9) · 109 words · voice 41.1 s, ~46 s with the source card (limit 56, creator asked ~52)
-Status: script OK'd by the creator; voice made and checked; next: Valmiki turnaround
+Status: script OK'd; voice made and checked; Valmiki turnaround and place 'himalaya' built, waiting for the creator's OK (Valmiki not locked yet)
 *Frame 0: Hanuman ji on a sea cliff at sunset, lifting a huge stone carved with "राम", about to throw it into the waves; hook text: हनुमान जी ने अपनी रामायण क्यों फेंकी?* · share test 3/3 · feeling: wonder → tenderness → humility
 Source: folk tale "हनुमद् रामायण" (popular telling); not in the Valmiki Ramayana or the Ramcharitmanas. The voice says "कथा है कि", the caption says लोककथा.
 Imagined: no (folk tale; lines 6-7 are the gist of the tale, not quoted from a text)
