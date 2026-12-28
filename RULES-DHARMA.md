@@ -26,6 +26,9 @@ Everything the page needs is in this repo; no old chat is needed.
 | 3 | `dk-03-main-peeche` | Neha compares herself at 2 a.m. (imagined) | Gita 6.5 | जय श्री कृष्ण |
 | 4 | `dk-04-ganesh-dant` | Why Ganesha broke his tusk | Mahabharata, Adi Parva (popular editions) | गणपति बप्पा मोरया |
 | 5 | `dk-05-hanuman-shakti` | Hanuman reminded of his strength | Ramcharitmanas, Kishkindha Kand | जय बजरंगबली |
+| 6 | `dk-06-rath-raakh` | Arjun's chariot burns when Krishna steps down | Mahabharata, Shalya Parva | जय श्री कृष्ण |
+| 7 | `dk-07-bhishma-pratigya` | Krishna breaks his own vow (the wheel) to keep Bhishma's | Mahabharata, Bhishma Parva; vow: Udyoga Parva | जय श्री कृष्ण |
+| 8 | `dk-08-ram-naam` | Hanuman ji stands before Shri Ram's arrows with only the name of Ram | Folk tale (लोककथा), not in the Valmiki Ramayana or Ramcharitmanas | जय श्री राम |
 
 Add a row for every new reel, in the same commit as its render.
 
