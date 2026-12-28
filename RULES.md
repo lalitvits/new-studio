@@ -286,7 +286,7 @@ have weight: they settle after stopping.
   burn `realburn, realtap, realice, realpaste, realwatch, realcloth, realwrap` · choking `realdrink, realfinger, realback, realthrust, realpop`.
   A new topic gets its own macros in the same file.
 - **Topics done** (do not repeat): #2 car in flood water, #3 oil fire, #4 gas leak, #5 stuck lift, #6 cooler shock, #7 choking, #8 hot-oil burn,
-  #9 seizure (3D), #10 wet phone, #11 highway fog (3D car: `js/world3d/car.js`; the truck horn is a placeholder), #12 WhatsApp APK scam (3D: screen dive, OTP tunnel, dolly zoom, orbit, phone-camera views; `projects/gyan-12`). Part 2 not made yet: #10, #11, #12 (#9 Part 2 is `projects/gyan-09-part2`, 3D). Update this line with every new video.
+  #9 seizure (3D), #10 wet phone, #11 highway fog (3D car: `js/world3d/car.js`; the truck horn is a placeholder), #12 WhatsApp APK scam (3D: screen dive, OTP tunnel, dolly zoom, orbit, phone-camera views; `projects/gyan-12`), #13 street dogs chase the scooty (3D night gali: `js/world3d/dog.js` five dogs, `scooty.js` scooty + seated rider, `toon.js` inked round shapes; `projects/gyan-13`). Part 2 not made yet: #12, #13 (#9 Part 2 is `projects/gyan-09-part2`, 3D). Update this line with every new video.
 - The gods and epic characters (`epic.js`, `ganesh.js`, `hanuman.js`, `human.js`) belong to @dharam.gita.gyan (`RULES-DHARMA.md`), never to a Gyan video.
 
 ### 8.0b 3D rooms (first used in Gyan #9)

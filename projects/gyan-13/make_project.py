@@ -117,7 +117,56 @@ def clock_fix(p):
         p["voice"]["source"] = "whisper"
 
 
-#BUILD#
+def build(p, tmp):
+    clock = p["voice"]["clock"]
+    words = [l["text"].split() for l in p["script"]["lines"]]
+    tokens = [(li, wi) for li, ws in enumerate(words) for wi, _ in enumerate(ws)]
+    at = lambda line, word: clock[tokens.index((line, word))]["t"]  # noqa: E731
+
+    def W(line, w, nth=0):
+        return at(line, [i for i, x in enumerate(words[line]) if re.sub(r"\W", "", x).lower().startswith(w.lower())][nth])
+
+    end_t = clock[-1]["end"]
+    R2 = lambda x: round(x, 2)  # noqa: E731
+    last = len(words[7]) - 1
+    card_at = R2(end_t + 0.35)
+    loop_at = R2(card_at + 1.5)
+    a = dict(l1=0, sunsaan=W(0, "sunsaan"), achanak=W(0, "achanak"), kutte=W(0, "kutte"),
+             l2=at(1, 0), pair=W(1, "pair"), aage=W(1, "aage"), mod=W(1, "mod"),
+             l3=at(2, 0), giroge=W(2, "giroge"), kaat=W(2, "kaat"),
+             l4=at(3, 0), speed=W(3, "speed"), gaadi=W(3, "gaadi"), aankhon=W(3, "aankhon"), shaant=W(3, "shaant"),
+             l5=at(4, 0), ruke=W(4, "Ruke"), full=W(4, "Full"), n60=W(4, "60"),
+             l6=at(5, 0), mod6=W(5, "Mod"), horn=W(5, "horn"), pair6=W(5, "pair"), bhaag=W(5, "bhaag"),
+             l7=at(6, 0), galat=W(6, "galat"), tum=W(6, "Tum"), l8=at(7, 0), follow=W(7, "Follow"), aur=W(7, "Aur"), comment=W(7, "comment"),
+             card=card_at, loop=loop_at)
+    a = {k: R2(v) for k, v in a.items()}
+    p["series"]["cues"] = a
+
+    def shot(offset, place, action):
+        p["shots"].append(dict(id=f"s{len(p['shots']) + 1}", trigger=dict(line=7 if offset else 0, word=last if offset else 0), offset=R2(offset - at(7, last)) if offset else 0,
+                               place=place, angle="medium", move="drift", chars=[], prop=dict(kind="none", text=""), sign="", signX=-0.48, action=action, visual="",
+                               fg="", bg="", light="day"))
+    shot(0, "world3d", "one continuous 3D scene, see scene.js"); shot(card_at, "mascot", "end card"); shot(loop_at, "world3d", "loop back to frame 0")
+    p["voice"]["audioDuration"] = R2(loop_at + 0.3)
+    hi = lambda i: [[R2(a["tum"] + i * 0.28), R2(a["tum"] + (i + 1) * 0.28)], [R2(a["comment"] + 0.5 + i * 0.33), R2(a["comment"] + 0.83 + i * 0.33)]]  # noqa: E731
+    p["hud"] = dict(
+        series="Gyan ChorDas", tag="Gyan #13", tagIcon="bulb", mascot="bulb", handle="@gyan.chordas", endcard="v2", ask="COMMENT KARO: 1, 2 YA 3!", loopAt=loop_at,
+        objective=dict(text="BINA GIRE, BINA KATE BACHO", **{"from": -1}),
+        meter=dict(label="KHATRA", keys=[[0, 25], [a["l2"], 40], [a["l4"], 50], [a["l5"], 60], [a["l6"], 70], [a["l7"], 80], [a["tum"], 85], [a["l8"], 88], [a["l8"] + 0.75, 95],
+                                         [loop_at - 0.01, 95], [loop_at, 25], [loop_at + 5, 25]]),
+        options=[dict(n=1, text="SPEED DHEEMI KARKE RUK JAO", at=a["speed"], hi=hi(0)), dict(n=2, text="FULL RACE DEKAR BHAAGO", at=a["full"], hi=hi(1)),
+                 dict(n=3, text="TEZ HORN + PAIR SE DARAO", at=a["horn"], hi=hi(2))],
+        cards=[dict(lines=["RAAT KO KUTTON", "NE GHERA!"], accent="#ff4d4d", **{"from": -1}, to=a["l2"], y=330, size=88),
+               dict(lines=["90% LOG YAHAN", "GALTI KARTE HAIN!"], accent="#ff4d4d", **{"from": a["l7"] + 0.1}, to=a["tum"], y=360, size=84),
+               dict(lines=["TUM"], accent="#ffd23f", arrow=True, **{"from": a["tum"]}, to=a["l8"], y=330, size=120),
+               dict(lines=["1, 2 YA 3?"], accent="#ffd23f", blink=True, **{"from": R2(a["l8"] + 0.75)}, to=a["aur"], y=360, size=130),
+               dict(lines=["COMMENT KARO", "1, 2 YA 3"], accent="#7ee08a", arrow=True, **{"from": a["aur"]}, to=card_at, y=360, size=118)],
+    )
+    p["sounds"] = sounds(a)
+    json.dump(p, open(tmp, "w"), indent=1, ensure_ascii=False)
+    print(f"{len(clock)} words, voice {end_t:.1f}s, total {loop_at + 0.3:.1f}s, {len(p['sounds'])} sounds")
+
+
 def sounds(a):
     src = json.load(open(os.path.join(HERE, "sfx", "sources.json")))
 
@@ -135,33 +184,34 @@ def sounds(a):
         d.update(kw)
         return d
 
+    fz = a["l8"] + 0.75  # the freeze
     out = [
-        snd("a_fw", "Fireworks outside", "ambience", 0.0, "fireworks", until=a["click"], under=20),
-        snd("a_msg", "WhatsApp message arrives", "cue", 0.15, "notif", under=10),
-        snd("a_tap", "Papa taps the file", "cue", a["click"] - 0.02, "tap", until=a["click"] + 0.25, under=10),
-        snd("a_glitch", "Screen glitches", "cue", a["click"] + 0.3, "glitch", until=a["otp"] + 0.4, under=15),
-        snd("a_dive", "Camera dives into the screen", "cue", a["screen"] - 0.3, "whoosh", under=14),
-        snd("a_ping", "OTP messages", "cue", a["lagataar"], "ping", under=11),
-        snd("a_ping2", "More OTP messages", "cue", a["otp"], "ping", under=11),
-        snd("a_out", "Camera pulls out of the screen", "cue", a["rahe"] - 0.15, "whoosh", under=15),
-        snd("a_buzz", "Phone keeps vibrating", "ambience", a["rahe"], "buzz", until=a["l8"], under=22),
-        snd("a_drone", "Low tension drone", "ambience", a["l3"], "drone", until=a["card"] + 0.35, under=19),
-        snd("a_run", "Everyone rushes in", "cue", a["l4"], "run", until=a["l5"] + 0.4, under=17),
-        snd("a_ftap", "Follow button tapped", "cue", a["follow"] + 0.15, "click", under=9),
-        snd("a_pov1", "Phone camera view", "cue", a["restart"] - 0.2, "glitch2", under=14),
-        snd("a_n1", "OTP", "cue", a["settings"], "notif", under=14),
-        snd("a_pov2", "Phone camera view", "cue", a["airplane"] - 0.2, "glitch2", under=14),
-        snd("a_n2", "OTP", "cue", a["doosre"], "notif", under=14),
-        snd("a_pov3", "Phone camera view", "cue", a["pin"] - 0.2, "glitch2", under=14),
-        snd("a_n3", "OTP", "cue", a["paise"], "ping", under=13),
-        snd("a_crane", "Camera rises", "cue", a["l8"] - 0.1, "whoosh", under=18),
-        snd("a_alarm", "Alarm: 95%", "ambience", a["hacker"], "alarm", until=a["l9"], under=21),
-        snd("a_drop", "Camera drops onto Tum", "cue", a["tum"] - 0.25, "whoosh", under=14),
-        snd("a_tick", "Countdown while you choose", "cue", a["l9"] - 0.3, "tick", until=a["card"], under=14),
+        snd("a_pack", "Pack of dogs barking, chasing", "cue", 0.0, "pack", until=a["l3"], under=13),
+        snd("a_scooty", "Scooty engine", "ambience", 0.0, "scooty", until=6.8, under=20),
+        snd("a_crickets", "Night crickets", "ambience", 0.0, "crickets", until=a["card"], under=26),
+        snd("a_bark0", "Lead dog barks", "cue", a["pair"] - 0.1, "bark", under=11),
+        snd("a_skid1", "Tyre slips, scooty wobbles", "cue", a["giroge"] - 0.1, "skid", under=15),
+        snd("a_snarl", "Snarl at the camera", "cue", a["kaat"] - 0.2, "angry", until=a["l4"] + 0.1, under=10),
+        snd("a_drone", "Low tension drone", "ambience", a["l4"], "drone", until=a["card"] + 0.35, under=19),
+        snd("a_w1", "Whip to Priya", "cue", a["l4"] - 0.15, "whoosh", under=17),
+        snd("a_brake", "Brakes, the scooty stops", "cue", a["speed"] + 0.3, "skid", under=17),
+        snd("a_growl", "Growl, eye to eye", "cue", a["aankhon"], "angry", until=a["shaant"], under=16),
+        snd("a_w2", "Whip to Rohan", "cue", a["l5"] - 0.15, "whoosh", under=17),
+        snd("a_race", "Full throttle", "cue", a["full"], "scooty", until=a["l6"], under=12),
+        snd("a_pack2", "Dogs left behind", "cue", a["n60"] + 0.6, "pack", until=a["l6"], under=18),
+        snd("a_w3", "Whip up to Bunty", "cue", a["l6"] - 0.1, "whoosh", under=18),
+        snd("a_horn", "Scooty horn", "cue", a["horn"] - 0.02, "horn", under=9),
+        snd("a_bark1", "Dog snaps at the foot", "cue", a["pair6"] + 0.1, "bark", under=12),
+        snd("a_crane", "Camera rises", "cue", a["l7"], "whoosh", under=19),
+        snd("a_pack3", "Dogs all around", "ambience", a["l7"] + 0.2, "pack", until=a["l8"], under=19),
+        snd("a_drop", "Camera drops onto Tum", "cue", a["tum"] - 0.25, "whoosh", under=16),
+        snd("a_lunge", "The lead dog leaps", "cue", a["l8"], "bark", until=fz + 0.05, under=9),
+        snd("a_freeze", "Freeze hit", "cue", fz, "thud", under=7),
+        snd("a_tick", "Countdown while you choose", "cue", fz + 0.3, "tick", until=a["card"], under=14),
         snd("a_click", "Bulb clicks on", "cue", a["card"] + 0.3, "click", gain=-2),
         snd("a_sting", "End-card ding", "gag", a["card"] + 0.36, "sting", under=5),
     ]
-    credits = ["# CREDITS \u00b7 Gyan #12 \u00b7 WhatsApp Par \"Happy New Year.apk\"!", "", "Sound effects (all CC0 1.0, public domain), from Freesound:", ""]
+    credits = ["# CREDITS \u00b7 Gyan #13 \u00b7 Raat Ko Kutton Ne Gher Liya!", "", "Sound effects (all CC0 1.0, public domain), from Freesound:", ""]
     credits += [f"- {m['name']} by {m['username']}: {m['url']}" for m in src.values()]
     credits += ["", "Voice: Gemini text-to-speech, one request for the whole track (render/gemini_voice_batch.py)."]
     open(os.path.join(HERE, "CREDITS.md"), "w").write("\n".join(credits) + "\n")

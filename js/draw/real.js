@@ -17,6 +17,7 @@ const EX = { // lid opening, smile, brow lift, inner-brow (+ = angry), mouth ope
   neutral: { open: 0.9, smile: 0.5, brow: 2 }, happy: { open: 0.8, smile: 1, brow: 3 }, angry: { open: 0.75, smile: -0.7, brow: -4, inner: 9 },
   shocked: { open: 1.4, smile: 0, brow: 13, mouth: 17, small: 1 }, sad: { open: 0.7, smile: -0.8, brow: 2, inner: -8 },
   smug: { open: 0.55, smile: 0.8, brow: 3, side: 1 }, scared: { open: 1.25, smile: -0.5, brow: 9, inner: -8, mouth: 7, sweat: 1, small: 1 },
+  terror: { open: 1.4, smile: -1.5, brow: 1, inner: -13, mouth: 29, small: 1, sweat: 1 }, // scream with the mouth corners pulled down (reads as fear, not joy)
   scream: { open: 1.15, smile: -0.4, brow: 8, inner: -11, mouth: 30, small: 1, sweat: 1 },
   fit: { open: 0.62, smile: -0.5, brow: 7, inner: -7, mouth: 7, up: 8, small: 1 }, // seizure: eyes rolled up, teeth clenched
   thinking: { open: 0.8, smile: -0.1, brow: 5, side: 1, lx: 0.5, ly: -0.7 }, laugh: { open: 0.08, smile: 1.1, brow: 6, mouth: 15 },
@@ -154,6 +155,13 @@ function head(ctx, c, e, po, turn) {
     ctx.fillStyle = lin(ctx, -68, -140, 70, -70, [0, sh(k, 0.22)], [0.5, k], [1, sh(k, -0.35)]); ctx.fill(C); ctx.strokeStyle = LINE; ctx.lineWidth = 2.6; ctx.stroke(C);
     ctx.strokeStyle = 'rgba(0,0,0,0.2)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(2, -158); ctx.quadraticCurveTo(-26, -120, -24, -83); ctx.moveTo(2, -158); ctx.quadraticCurveTo(34, -120, 30, -83); ctx.stroke();
     if (!back) { ctx.fillStyle = lin(ctx, 0, -92, 0, -60, [0, sh(k, 0.05)], [1, sh(k, -0.4)]); ctx.beginPath(); ctx.moveTo(-46 + fx * 2, -80); ctx.quadraticCurveTo(fx * 2, -100, 60 + fx * 1.4, -78); ctx.quadraticCurveTo(70 + fx * 2.6, -64, 54 + fx * 2.4, -62); ctx.quadraticCurveTo(fx * 2, -80, -46 + fx * 2, -66); ctx.closePath(); ctx.fill(); ctx.strokeStyle = LINE; ctx.stroke(); } }
+  if (has(c, 'helmet')) { const k = c.helmet || '#2f6fd0', C = new Path2D(); // open-face helmet: the face stays free
+    if (back) { C.moveTo(-74, -20); C.bezierCurveTo(-88, -120, -50, -166, 0, -166); C.bezierCurveTo(50, -166, 88, -120, 74, -20); C.quadraticCurveTo(60, 22, 0, 22); C.quadraticCurveTo(-60, 22, -74, -20); }
+    else { ctx.strokeStyle = '#1b1b22'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-62, 0); ctx.quadraticCurveTo(-48, 60, fx * 0.7, 66); ctx.quadraticCurveTo(50, 60, 62, 0); ctx.stroke();
+      C.moveTo(-70, 14); C.bezierCurveTo(-88, -20, -90, -120, -44, -154); C.bezierCurveTo(-18, -170, 18, -170, 44, -154); C.bezierCurveTo(90, -120, 88, -20, 70, 14); C.quadraticCurveTo(58, 12, 55 + fx * 0.2, -4); C.bezierCurveTo(62, -40, 60, -72, 46 + fx * 0.4, -80); C.quadraticCurveTo(fx, -94, -46 + fx * 0.4, -80); C.bezierCurveTo(-60, -72, -62, -40, -55 + fx * 0.2, -4); C.quadraticCurveTo(-58, 12, -70, 14); }
+    C.closePath(); ctx.fillStyle = lin(ctx, -80, -150, 84, -10, [0, sh(k, 0.3)], [0.45, k], [1, sh(k, -0.42)]); ctx.fill(C); ctx.strokeStyle = LINE; ctx.lineWidth = 3; ctx.stroke(C);
+    ctx.save(); ctx.clip(C); ctx.strokeStyle = 'rgba(255,255,255,0.92)'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(-84, back ? -60 : -84); ctx.quadraticCurveTo(fx, back ? -84 : -140, 84, back ? -60 : -84); ctx.stroke(); ctx.fillStyle = rad(ctx, -30, -136, 34, 'rgba(255,255,255,0.6)', 'rgba(255,255,255,0)'); ctx.fillRect(-90, -175, 120, 90); ctx.restore();
+    if (!back) { ctx.fillStyle = '#1b1b22'; ctx.beginPath(); ctx.moveTo(-50 + fx, -92); ctx.quadraticCurveTo(fx * 1.6, -114, 52 + fx, -92); ctx.quadraticCurveTo(58 + fx * 1.6, -78, 44 + fx * 1.4, -78); ctx.quadraticCurveTo(fx * 1.6, -94, -44 + fx, -78); ctx.quadraticCurveTo(-58 + fx, -80, -50 + fx, -92); ctx.fill(); } }
 }
 
 export function drawRealCharacter(ctx, ch, po, { x = 0, y = 0, height = 720, shadow = true } = {}) {
@@ -226,7 +234,7 @@ export function drawRealCharacter(ctx, ch, po, { x = 0, y = 0, height = 720, sha
     case 'type': return { x: s * 40 + 30, y: shY + 150 };
     case 'burn': return s > 0 ? { x: tw + 130 + Math.sin(t * 21) * 7, y: shY + 110 } : { x: tw + 40, y: shY + 130 };
     default: return down; } };
-  if (po.view !== 'back' || A !== 'down') for (const s of [-1, 1]) {
+  if (A !== 'none' && (po.view !== 'back' || A !== 'down')) for (const s of [-1, 1]) { // 'none': the scene draws its own 3D arms
     const S = { x: s * (tw - 16) + turn * 5, y: shY + 30 + breath * 0.4 + (A === 'shrug' ? -18 : 0) }, dn = { x: s * (tw + 26) + (wk ? Math.sin(wp + (s > 0 ? Math.PI : 0)) * 60 * wk : 0), y: hip + 16 }, tg = A === 'down' ? dn : target(s);
     const up = A === 'head' || A === 'down' || (s < 0 && ['point', 'phone', 'wave', 'knock', 'carry'].includes(A)), j = ik(S, { x: lerp(dn.x, tg.x, k), y: lerp(dn.y, tg.y, k) }, L1, L2, s, up), aw = c.fem || c.child ? 46 : 56;
     if (A === 'throat' || A === 'type' || A === 'stiff' || (A === 'phone' && s > 0)) j.e = { x: lerp(j.e.x, S.x + s * 48, k), y: lerp(j.e.y, S.y + 128, k) }; // forearm comes toward the camera: elbow stays low and out

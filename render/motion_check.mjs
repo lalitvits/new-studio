@@ -10,14 +10,14 @@ await new Promise((r) => srv.on('listening', r));
 const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 await pg.goto(`http://127.0.0.1:${srv.address().port}/render/frame.html`); await pg.waitForFunction(() => window.ready === true, null, { timeout: 30000 });
 const info = await pg.evaluate(([p]) => window.setup(p, null, 60), [project]);
-const res = await pg.evaluate(async (dur) => {
+const res = await pg.evaluate(async ([dur, from]) => {
   const c = document.getElementById('c'), s = document.createElement('canvas'); s.width = 108; s.height = 192; const sx = s.getContext('2d', { willReadFrequently: true });
   const grab = async (t) => { const r = await window.renderAt(t); sx.drawImage(c, 0, 0, 108, 192); return { d: sx.getImageData(0, 0, 108, 192).data, r }; };
   const out = [];
-  for (let t = 0; t < dur - 0.1; t += 0.25) { const a = await grab(t), b2 = await grab(t + 1 / 3); let n = 0; for (let i = 0; i < a.d.length; i += 4) { const d = Math.abs(a.d[i] - b2.d[i]) + Math.abs(a.d[i + 1] - b2.d[i + 1]) + Math.abs(a.d[i + 2] - b2.d[i + 2]); if (d > 12) n++; }
+  for (let t = from; t < dur - 0.1; t += 0.25) { const a = await grab(t), b2 = await grab(t + 1 / 3); let n = 0; for (let i = 0; i < a.d.length; i += 4) { const d = Math.abs(a.d[i] - b2.d[i]) + Math.abs(a.d[i + 1] - b2.d[i + 1]) + Math.abs(a.d[i + 2] - b2.d[i + 2]); if (d > 12) n++; }
     out.push({ t, moving: n / (a.d.length / 4), person: a.r.personVisible, shot: a.r.shot }); }
   return out;
-}, info.duration);
+}, [Math.min(info.duration, +(process.argv[4] || 1e9)), +(process.argv[3] || 0)]); // optional: from and to seconds, to run ranges in parallel
 const still = res.filter((x) => x.moving < 0.004);
 const first3 = res.filter((x) => x.t < 3);
 console.log(`windows ${res.length}; moving >= 0.4% of pixels in ${(100 * (1 - still.length / res.length)).toFixed(0)}% ; still windows: ${still.map((x) => x.t.toFixed(2)).join(', ') || 'none'}`);

@@ -1,1 +1,1961 @@
-{"id": "p_gyan13", "name": "Gyan #13 · Raat Ko Kutton Ne Gher Liya!", "created": "2026-12-28T00:00:00Z", "series": {"name": "Gyan ChorDas", "outline": 5, "ink": "#1f1a2e", "font": "Baloo 2, Arial Rounded MT Bold, Arial Black, sans-serif", "palette": ["#1b1f5e", "#3d4250", "#e63946", "#ffd23f", "#34608c", "#8d99ae", "#2e8b57", "#e5679a", "#7ee08a", "#f8f4e8"], "captionColors": {"NARRATOR": "#ffffff", "PAPA": "#7ec8ff", "MUMMY": "#ffa6c9", "DIDI": "#ffe08a", "CHHOTU": "#7ee08a", "ROHAN": "#ffb37a", "PRIYA": "#7fe6dc", "BUNTY": "#d9e86a"}, "shake": 0.2, "look": "real", "world3d": "projects/gyan-13/scene.js"}, "ideas": [{"title": "Street dogs chase your scooty: stop, race, or horn and kick?", "feeling": "panic", "structure": "situation → 3 advisers → viewer picks", "pain": "everyone has been chased by street dogs at night", "sendTo": "the friend who rides home late", "hero": "Tum", "twist": "answer in Part 2", "experiment": false}], "chosenIdea": 0, "script": {"title": "Gyan #13 · Raat Ko Kutton Ne Gher Liya!", "limit": 45, "wps": 3.2, "frame0": "Tum on a scooty in a dark gali, looking back in terror, five barking dogs at the feet", "feeling": "panic", "hookText": "", "ending": "The lead dog lunges, freeze on Tum, COMMENT KARO 1, 2 YA 3, end card, loop to frame 0.", "drift": "Creator's script, 144 to 113 words. Dropped: Yeh haadsa har kisi ke saath hota hai.", "lines": [{"speaker": "NARRATOR", "text": "Raat ke 11:30, sunsaan gali, aur achanak 5 kutte tumhari scooty ke peeche!", "voiceText": "रात के साढ़े ग्यारह, सुनसान गली, और अचानक पाँच कुत्ते तुम्हारी स्कूटी के पीछे!", "punch": false, "beatAfter": 0, "gap": ""}, {"speaker": "NARRATOR", "text": "Woh tumhare pair tak aa chuke hain, aur aage mod hai!", "voiceText": "वो तुम्हारे पैर तक आ चुके हैं, और आगे मोड़ है!", "punch": false, "beatAfter": 0, "gap": ""}, {"speaker": "NARRATOR", "text": "Ek galat kadam, toh ya giroge, ya kutte kaat lenge!", "voiceText": "एक गलत कदम, तो या गिरोगे, या कुत्ते काट लेंगे!", "punch": false, "beatAfter": 0, "gap": ""}, {"speaker": "PRIYA", "text": "Bhaago mat! Aaram se speed dheemi karo, gaadi rok do, aankhon mein mat dekho, shaant raho, woh khud hat jayenge!", "voiceText": "भागो मत! आराम से स्पीड धीमी करो, गाड़ी रोक दो, आँखों में मत देखो, शांत रहो, वो खुद हट जाएँगे!", "punch": false, "beatAfter": 0, "gap": ""}, {"speaker": "ROHAN", "text": "Paagal ho kya? Ruke toh kaat lenge! Full race do, 60 par nikal jao, kutte peeche chhoot jayenge!", "voiceText": "पागल हो क्या? रुके तो काट लेंगे! फ़ुल रेस दो, साठ पर निकल जाओ, कुत्ते पीछे छूट जाएँगे!", "punch": false, "beatAfter": 0, "gap": ""}, {"speaker": "BUNTY", "text": "Nahi! Mod par tez chalaoge toh giroge! Lagataar horn bajao aur pair chala kar darao, woh bhaag jayenge!", "voiceText": "नहीं! मोड़ पर तेज़ चलाओगे तो गिरोगे! लगातार हॉर्न बजाओ और पैर चला कर डराओ, वो भाग जाएँगे!", "punch": false, "beatAfter": 0, "gap": ""}, {"speaker": "NARRATOR", "text": "90% log yahan galat option chunte hain! Tum kiski sunoge?", "voiceText": "नब्बे परसेंट लोग यहाँ गलत ऑप्शन चुनते हैं! तुम किसकी सुनोगे?", "punch": false, "beatAfter": 0, "gap": ""}, {"speaker": "NARRATOR", "text": "Kal ka jawaab chahiye? Follow karo! Aur jaldi comment karo, 1, 2 ya 3!", "voiceText": "कल का जवाब चाहिए? फ़ॉलो करो! और जल्दी कमेंट करो, एक, दो या तीन!", "punch": false, "beatAfter": 0, "gap": ""}], "versions": []}, "score": {"hook": {"v": 0, "r": ""}, "open": {"v": 0, "r": ""}, "escalation": {"v": 0, "r": ""}, "specific": {"v": 0, "r": ""}, "twist": {"v": 0, "r": ""}, "reaction": {"v": 0, "r": ""}, "ending": {"v": 0, "r": ""}, "length": {"v": 0, "r": ""}}, "characters": [{"id": "c_tum", "name": "Tum", "brief": "you, at the stove with the jhara; hook: grey kurta", "age": "adult", "body": "slim", "height": 1, "head": "round", "hair": "short", "eyes": "round", "skin": "#d9a07a", "hairColor": "#1c140f", "shirt": "#8d99ae", "pants": "#495057", "accent": "#ffd23f", "accessory": "none", "captionColor": "#ffffff", "direction": "", "locked": true}, {"id": "c_priya", "name": "Priya", "brief": "21, nursing student, stays calm; hook: long open hair, teal kurti", "age": "adult", "body": "slim", "height": 0.97, "head": "oval", "hair": "long", "eyes": "round", "skin": "#dba47c", "hairColor": "#1c140f", "shirt": "#1f9a94", "pants": "#f0e6d2", "accent": "#ffd23f", "accessory": "none", "captionColor": "#7fe6dc", "direction": "firm, quick, clear", "locked": true}, {"id": "c_rohan", "name": "Rohan", "brief": "22, your best friend, mid-joke when it happens; hook: thick curls, bright orange shirt", "age": "adult", "body": "slim", "height": 1, "head": "round", "hair": "curly", "eyes": "round", "skin": "#cf946c", "hairColor": "#2a1a12", "shirt": "#e8793a", "pants": "#4a5b7a", "accent": "#ffd23f", "accessory": "none", "captionColor": "#ffffff", "direction": "", "locked": true}, {"id": "c_bunty", "name": "Bunty", "brief": "13, strong opinions, no training; hook: blue cap, yellow-green tee", "age": "child", "body": "slim", "height": 1, "head": "round", "hair": "cap", "eyes": "round", "skin": "#c98d68", "hairColor": "#1c140f", "shirt": "#a9b83a", "pants": "#5a4a6a", "accent": "#2f6fd0", "accessory": "none", "captionColor": "#d9e86a", "direction": "fast, shouting", "locked": true}], "voice": {"source": "whisper", "clock": [{"t": 0.27, "end": 0.612}, {"t": 0.63, "end": 0.858}, {"t": 0.87, "end": 1.212}, {"t": 1.4, "end": 1.845}, {"t": 1.868, "end": 2.164}, {"t": 2.34, "end": 2.534}, {"t": 2.544, "end": 2.892}, {"t": 2.911, "end": 3.027}, {"t": 3.033, "end": 3.304}, {"t": 3.318, "end": 3.667}, {"t": 3.685, "end": 3.995}, {"t": 4.011, "end": 4.166}, {"t": 4.174, "end": 4.484}, {"t": 4.72, "end": 4.894}, {"t": 4.903, "end": 5.216}, {"t": 5.233, "end": 5.441}, {"t": 5.452, "end": 5.626}, {"t": 5.635, "end": 5.775}, {"t": 5.782, "end": 6.025}, {"t": 6.038, "end": 6.247}, {"t": 6.258, "end": 6.432}, {"t": 6.441, "end": 6.65}, {"t": 6.661, "end": 6.835}, {"t": 6.844, "end": 7.018}, {"t": 7.247, "end": 7.417}, {"t": 7.426, "end": 7.725}, {"t": 7.74, "end": 8.039}, {"t": 8.055, "end": 8.268}, {"t": 8.279, "end": 8.45}, {"t": 8.458, "end": 8.8}, {"t": 8.818, "end": 8.988}, {"t": 8.997, "end": 9.295}, {"t": 9.311, "end": 9.567}, {"t": 9.58, "end": 9.879}, {"t": 10.135, "end": 10.608}, {"t": 10.633, "end": 10.929}, {"t": 11.235, "end": 11.55}, {"t": 11.567, "end": 11.748}, {"t": 11.757, "end": 12.073}, {"t": 12.09, "end": 12.451}, {"t": 12.47, "end": 12.74}, {"t": 12.965, "end": 13.214}, {"t": 13.227, "end": 13.405}, {"t": 13.415, "end": 13.557}, {"t": 13.945, "end": 14.283}, {"t": 14.301, "end": 14.527}, {"t": 14.539, "end": 14.727}, {"t": 14.737, "end": 15.001}, {"t": 15.245, "end": 15.733}, {"t": 15.759, "end": 16.125}, {"t": 16.345, "end": 16.546}, {"t": 16.557, "end": 16.798}, {"t": 16.811, "end": 17.012}, {"t": 17.023, "end": 17.385}, {"t": 17.63, "end": 17.968}, {"t": 17.986, "end": 18.155}, {"t": 18.164, "end": 18.376}, {"t": 18.387, "end": 18.641}, {"t": 18.654, "end": 18.866}, {"t": 18.877, "end": 19.13}, {"t": 19.144, "end": 19.44}, {"t": 19.456, "end": 19.709}, {"t": 19.723, "end": 19.976}, {"t": 19.99, "end": 20.159}, {"t": 20.168, "end": 20.337}, {"t": 20.346, "end": 20.557}, {"t": 20.569, "end": 20.865}, {"t": 20.88, "end": 21.092}, {"t": 21.103, "end": 21.399}, {"t": 21.415, "end": 21.753}, {"t": 21.771, "end": 22.109}, {"t": 22.127, "end": 22.508}, {"t": 22.748, "end": 23.008}, {"t": 23.022, "end": 23.238}, {"t": 23.25, "end": 23.467}, {"t": 23.478, "end": 23.695}, {"t": 23.706, "end": 24.14}, {"t": 24.163, "end": 24.38}, {"t": 24.391, "end": 24.738}, {"t": 24.756, "end": 25.19}, {"t": 25.213, "end": 25.473}, {"t": 25.487, "end": 25.79}, {"t": 25.806, "end": 26.023}, {"t": 26.034, "end": 26.294}, {"t": 26.308, "end": 26.612}, {"t": 26.628, "end": 26.845}, {"t": 26.856, "end": 27.16}, {"t": 27.175, "end": 27.392}, {"t": 27.404, "end": 27.707}, {"t": 27.723, "end": 28.114}, {"t": 28.354, "end": 28.534}, {"t": 28.544, "end": 28.769}, {"t": 28.78, "end": 29.096}, {"t": 29.112, "end": 29.427}, {"t": 29.444, "end": 29.804}, {"t": 29.823, "end": 30.183}, {"t": 30.202, "end": 30.472}, {"t": 30.486, "end": 30.711}, {"t": 30.723, "end": 31.038}, {"t": 31.055, "end": 31.415}, {"t": 31.654, "end": 31.864}, {"t": 31.875, "end": 32.044}, {"t": 32.052, "end": 32.389}, {"t": 32.407, "end": 32.786}, {"t": 32.806, "end": 33.143}, {"t": 33.16, "end": 33.413}, {"t": 33.426, "end": 33.637}, {"t": 33.648, "end": 33.943}, {"t": 33.958, "end": 34.337}, {"t": 34.357, "end": 34.61}, {"t": 34.623, "end": 34.749}, {"t": 34.756, "end": 34.882}, {"t": 34.889, "end": 35.057}, {"t": 35.066, "end": 35.192}], "heard": [{"w": "Raat", "start": 0.27, "end": 0.612}, {"w": "ke", "start": 0.63, "end": 0.858}, {"w": "11:30", "start": 0.87, "end": 1.212}, {"w": "sunsaan", "start": 1.4, "end": 1.845}, {"w": "gali", "start": 1.868, "end": 2.164}, {"w": "aur", "start": 2.34, "end": 2.534}, {"w": "achanak", "start": 2.544, "end": 2.892}, {"w": "5", "start": 2.911, "end": 3.027}, {"w": "kutte", "start": 3.033, "end": 3.304}, {"w": "tumhari", "start": 3.318, "end": 3.667}, {"w": "scooty", "start": 3.685, "end": 3.995}, {"w": "ke", "start": 4.011, "end": 4.166}, {"w": "peeche", "start": 4.174, "end": 4.484}, {"w": "Woh", "start": 4.72, "end": 4.894}, {"w": "tumhare", "start": 4.903, "end": 5.216}, {"w": "pair", "start": 5.233, "end": 5.441}, {"w": "tak", "start": 5.452, "end": 5.626}, {"w": "aa", "start": 5.635, "end": 5.775}, {"w": "chuke", "start": 5.782, "end": 6.025}, {"w": "hain", "start": 6.038, "end": 6.247}, {"w": "aur", "start": 6.258, "end": 6.432}, {"w": "aage", "start": 6.441, "end": 6.65}, {"w": "mod", "start": 6.661, "end": 6.835}, {"w": "hai", "start": 6.844, "end": 7.018}, {"w": "Ek", "start": 7.247, "end": 7.417}, {"w": "galat", "start": 7.426, "end": 7.725}, {"w": "kadam", "start": 7.74, "end": 8.039}, {"w": "toh", "start": 8.055, "end": 8.268}, {"w": "ya", "start": 8.279, "end": 8.45}, {"w": "giroge", "start": 8.458, "end": 8.8}, {"w": "ya", "start": 8.818, "end": 8.988}, {"w": "kutte", "start": 8.997, "end": 9.295}, {"w": "kaat", "start": 9.311, "end": 9.567}, {"w": "lenge", "start": 9.58, "end": 9.879}, {"w": "Bhaago", "start": 10.135, "end": 10.608}, {"w": "mat", "start": 10.633, "end": 10.929}, {"w": "Aaram", "start": 11.235, "end": 11.55}, {"w": "se", "start": 11.567, "end": 11.748}, {"w": "speed", "start": 11.757, "end": 12.073}, {"w": "dheemi", "start": 12.09, "end": 12.451}, {"w": "karo", "start": 12.47, "end": 12.74}, {"w": "gaadi", "start": 12.965, "end": 13.214}, {"w": "rok", "start": 13.227, "end": 13.405}, {"w": "do", "start": 13.415, "end": 13.557}, {"w": "aankhon", "start": 13.945, "end": 14.283}, {"w": "mein", "start": 14.301, "end": 14.527}, {"w": "mat", "start": 14.539, "end": 14.727}, {"w": "dekho", "start": 14.737, "end": 15.001}, {"w": "shaant", "start": 15.245, "end": 15.733}, {"w": "raho", "start": 15.759, "end": 16.125}, {"w": "woh", "start": 16.345, "end": 16.546}, {"w": "khud", "start": 16.557, "end": 16.798}, {"w": "hat", "start": 16.811, "end": 17.012}, {"w": "jayenge", "start": 17.023, "end": 17.385}, {"w": "Paagal", "start": 17.63, "end": 17.968}, {"w": "ho", "start": 17.986, "end": 18.155}, {"w": "kya", "start": 18.164, "end": 18.376}, {"w": "Ruke", "start": 18.387, "end": 18.641}, {"w": "toh", "start": 18.654, "end": 18.866}, {"w": "kaat", "start": 18.877, "end": 19.13}, {"w": "lenge", "start": 19.144, "end": 19.44}, {"w": "Full", "start": 19.456, "end": 19.709}, {"w": "race", "start": 19.723, "end": 19.976}, {"w": "do", "start": 19.99, "end": 20.159}, {"w": "60", "start": 20.168, "end": 20.337}, {"w": "par", "start": 20.346, "end": 20.557}, {"w": "nikal", "start": 20.569, "end": 20.865}, {"w": "jao", "start": 20.88, "end": 21.092}, {"w": "kutte", "start": 21.103, "end": 21.399}, {"w": "peeche", "start": 21.415, "end": 21.753}, {"w": "chhoot", "start": 21.771, "end": 22.109}, {"w": "jayenge", "start": 22.127, "end": 22.508}, {"w": "Nahi", "start": 22.748, "end": 23.008}, {"w": "Mod", "start": 23.022, "end": 23.238}, {"w": "par", "start": 23.25, "end": 23.467}, {"w": "tez", "start": 23.478, "end": 23.695}, {"w": "chalaoge", "start": 23.706, "end": 24.14}, {"w": "toh", "start": 24.163, "end": 24.38}, {"w": "giroge", "start": 24.391, "end": 24.738}, {"w": "Lagataar", "start": 24.756, "end": 25.19}, {"w": "horn", "start": 25.213, "end": 25.473}, {"w": "bajao", "start": 25.487, "end": 25.79}, {"w": "aur", "start": 25.806, "end": 26.023}, {"w": "pair", "start": 26.034, "end": 26.294}, {"w": "chala", "start": 26.308, "end": 26.612}, {"w": "kar", "start": 26.628, "end": 26.845}, {"w": "darao", "start": 26.856, "end": 27.16}, {"w": "woh", "start": 27.175, "end": 27.392}, {"w": "bhaag", "start": 27.404, "end": 27.707}, {"w": "jayenge", "start": 27.723, "end": 28.114}, {"w": "90%", "start": 28.354, "end": 28.534}, {"w": "log", "start": 28.544, "end": 28.769}, {"w": "yahan", "start": 28.78, "end": 29.096}, {"w": "galat", "start": 29.112, "end": 29.427}, {"w": "option", "start": 29.444, "end": 29.804}, {"w": "chunte", "start": 29.823, "end": 30.183}, {"w": "hain", "start": 30.202, "end": 30.472}, {"w": "Tum", "start": 30.486, "end": 30.711}, {"w": "kiski", "start": 30.723, "end": 31.038}, {"w": "sunoge", "start": 31.055, "end": 31.415}, {"w": "Kal", "start": 31.654, "end": 31.864}, {"w": "ka", "start": 31.875, "end": 32.044}, {"w": "jawaab", "start": 32.052, "end": 32.389}, {"w": "chahiye", "start": 32.407, "end": 32.786}, {"w": "Follow", "start": 32.806, "end": 33.143}, {"w": "karo", "start": 33.16, "end": 33.413}, {"w": "Aur", "start": 33.426, "end": 33.637}, {"w": "jaldi", "start": 33.648, "end": 33.943}, {"w": "comment", "start": 33.958, "end": 34.337}, {"w": "karo", "start": 34.357, "end": 34.61}, {"w": "1", "start": 34.623, "end": 34.749}, {"w": "2", "start": 34.756, "end": 34.882}, {"w": "ya", "start": 34.889, "end": 35.057}, {"w": "3", "start": 35.066, "end": 35.192}], "audioName": "gyan-13.wav", "offset": 0, "geminiVoices": {"NARRATOR": ["Puck", ""], "ROHAN": ["Puck", ""], "PRIYA": ["Kore", ""], "BUNTY": ["Puck", ""]}, "placeholderVoices": {"NARRATOR": ["hi+m3", 178, 45], "ROHAN": ["hi+m1", 170, 40], "PRIYA": ["hi+f4", 185, 60], "BUNTY": ["hi+m3", 190, 80]}, "batch": {"speakers": {"A": {"name": "Aman", "voice": "Puck"}, "B": {"name": "Riya", "voice": "Kore"}}, "cast": {"NARRATOR": {"speaker": "A", "pitch": 0, "tempo": 0.88}, "ROHAN": {"speaker": "A", "pitch": 1.5, "tempo": 0.88}, "PRIYA": {"speaker": "B", "pitch": 0.5, "tempo": 0.88}, "BUNTY": {"speaker": "A", "pitch": 4, "tempo": 0.88}}, "style": "Aman narrates fast and urgent, like a live emergency at night; his line that starts with Paagal is a hurried young man, sure of himself; his line that starts with Nahi is a shouting, over-confident boy. Riya is a calm, firm, quick young woman giving orders."}, "engine": "gemini-batch:1-request"}, "shots": [], "sounds": [], "post": {"title": "Raat ko kutton ne gher liya! Tum kiski sunoge?", "caption": "Comment karo 1, 2 ya 3 👇 Raat ko kutton ne gaadi gher li, tum kya karoge?\n\n1️⃣ Speed dheemi karke ruk jao\n2️⃣ Full race dekar bhaago\n3️⃣ Tez horn + pair se darao\n\nSahi jawaab Part 2 mein. Follow kar lo taaki miss na ho.\n⚠️ Kutta kaat le toh zakhm ko 15 minute sabun aur paani se dhoyein, aur turant doctor se rabies ka teeka lagwayein.", "description": "1, 2 ya 3? Comment karo. #streetdogs #paheli #hindireels", "hashtags": "#streetdogs #scooty #survival #paheli #hindireels", "ask": "", "pinned": "Kal ka jawaab chahiye? Follow karo! 👇 Apna answer (1, 2 ya 3) yahan likho!", "coverTime": 0}, "checks": {}, "approvals": {"script": true, "sheets": false}}
+{
+ "id": "p_gyan13",
+ "name": "Gyan #13 · Raat Ko Kutton Ne Gher Liya!",
+ "created": "2026-12-28T00:00:00Z",
+ "series": {
+  "name": "Gyan ChorDas",
+  "outline": 5,
+  "ink": "#1f1a2e",
+  "font": "Baloo 2, Arial Rounded MT Bold, Arial Black, sans-serif",
+  "palette": [
+   "#1b1f5e",
+   "#3d4250",
+   "#e63946",
+   "#ffd23f",
+   "#34608c",
+   "#8d99ae",
+   "#2e8b57",
+   "#e5679a",
+   "#7ee08a",
+   "#f8f4e8"
+  ],
+  "captionColors": {
+   "NARRATOR": "#ffffff",
+   "PAPA": "#7ec8ff",
+   "MUMMY": "#ffa6c9",
+   "DIDI": "#ffe08a",
+   "CHHOTU": "#7ee08a",
+   "ROHAN": "#ffb37a",
+   "PRIYA": "#7fe6dc",
+   "BUNTY": "#d9e86a"
+  },
+  "shake": 0.2,
+  "look": "real",
+  "world3d": "projects/gyan-13/scene.js",
+  "cues": {
+   "l1": 0,
+   "sunsaan": 1.28,
+   "achanak": 2.44,
+   "kutte": 3.16,
+   "l2": 4.52,
+   "pair": 5.22,
+   "aage": 6.34,
+   "mod": 6.58,
+   "l3": 6.98,
+   "giroge": 8.3,
+   "kaat": 9.21,
+   "l4": 9.88,
+   "speed": 11.88,
+   "gaadi": 12.82,
+   "aankhon": 13.8,
+   "shaant": 15.24,
+   "l5": 17.56,
+   "ruke": 18.5,
+   "full": 19.38,
+   "n60": 20.26,
+   "l6": 22.5,
+   "mod6": 23.44,
+   "horn": 25.58,
+   "pair6": 26.2,
+   "bhaag": 27.46,
+   "l7": 28.08,
+   "galat": 29.46,
+   "tum": 30.56,
+   "l8": 31.4,
+   "follow": 32.52,
+   "aur": 33.24,
+   "comment": 33.68,
+   "card": 35.51,
+   "loop": 37.01
+  }
+ },
+ "ideas": [
+  {
+   "title": "Street dogs chase your scooty: stop, race, or horn and kick?",
+   "feeling": "panic",
+   "structure": "situation → 3 advisers → viewer picks",
+   "pain": "everyone has been chased by street dogs at night",
+   "sendTo": "the friend who rides home late",
+   "hero": "Tum",
+   "twist": "answer in Part 2",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "script": {
+  "title": "Gyan #13 · Raat Ko Kutton Ne Gher Liya!",
+  "limit": 45,
+  "wps": 3.2,
+  "frame0": "Tum on a scooty in a dark gali, looking back in terror, five barking dogs at the feet",
+  "feeling": "panic",
+  "hookText": "",
+  "ending": "The lead dog lunges, freeze on Tum, COMMENT KARO 1, 2 YA 3, end card, loop to frame 0.",
+  "drift": "Creator's script, 144 to 113 words. Dropped: Yeh haadsa har kisi ke saath hota hai.",
+  "lines": [
+   {
+    "speaker": "NARRATOR",
+    "text": "Raat ke 11:30, sunsaan gali, aur achanak 5 kutte tumhari scooty ke peeche!",
+    "voiceText": "रात के साढ़े ग्यारह, सुनसान गली, और अचानक पाँच कुत्ते तुम्हारी स्कूटी के पीछे!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Woh tumhare pair tak aa chuke hain, aur aage mod hai!",
+    "voiceText": "वो तुम्हारे पैर तक आ चुके हैं, और आगे मोड़ है!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Ek galat kadam, toh ya giroge, ya kutte kaat lenge!",
+    "voiceText": "एक गलत कदम, तो या गिरोगे, या कुत्ते काट लेंगे!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "PRIYA",
+    "text": "Bhaago mat! Aaram se speed dheemi karo, gaadi rok do, aankhon mein mat dekho, shaant raho, woh khud hat jayenge!",
+    "voiceText": "भागो मत! आराम से स्पीड धीमी करो, गाड़ी रोक दो, आँखों में मत देखो, शांत रहो, वो खुद हट जाएँगे!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "ROHAN",
+    "text": "Paagal ho kya? Ruke toh kaat lenge! Full race do, 60 par nikal jao, kutte peeche chhoot jayenge!",
+    "voiceText": "पागल हो क्या? रुके तो काट लेंगे! फ़ुल रेस दो, साठ पर निकल जाओ, कुत्ते पीछे छूट जाएँगे!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "BUNTY",
+    "text": "Nahi! Mod par tez chalaoge toh giroge! Lagataar horn bajao aur pair chala kar darao, woh bhaag jayenge!",
+    "voiceText": "नहीं! मोड़ पर तेज़ चलाओगे तो गिरोगे! लगातार हॉर्न बजाओ और पैर चला कर डराओ, वो भाग जाएँगे!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "90% log yahan galat option chunte hain! Tum kiski sunoge?",
+    "voiceText": "नब्बे परसेंट लोग यहाँ गलत ऑप्शन चुनते हैं! तुम किसकी सुनोगे?",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Kal ka jawaab chahiye? Follow karo! Aur jaldi comment karo, 1, 2 ya 3!",
+    "voiceText": "कल का जवाब चाहिए? फ़ॉलो करो! और जल्दी कमेंट करो, एक, दो या तीन!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ],
+  "versions": []
+ },
+ "score": {
+  "hook": {
+   "v": 0,
+   "r": ""
+  },
+  "open": {
+   "v": 0,
+   "r": ""
+  },
+  "escalation": {
+   "v": 0,
+   "r": ""
+  },
+  "specific": {
+   "v": 0,
+   "r": ""
+  },
+  "twist": {
+   "v": 0,
+   "r": ""
+  },
+  "reaction": {
+   "v": 0,
+   "r": ""
+  },
+  "ending": {
+   "v": 0,
+   "r": ""
+  },
+  "length": {
+   "v": 0,
+   "r": ""
+  }
+ },
+ "characters": [
+  {
+   "id": "c_tum",
+   "name": "Tum",
+   "brief": "you, at the stove with the jhara; hook: grey kurta",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d9a07a",
+   "hairColor": "#1c140f",
+   "shirt": "#8d99ae",
+   "pants": "#495057",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_priya",
+   "name": "Priya",
+   "brief": "21, nursing student, stays calm; hook: long open hair, teal kurti",
+   "age": "adult",
+   "body": "slim",
+   "height": 0.97,
+   "head": "oval",
+   "hair": "long",
+   "eyes": "round",
+   "skin": "#dba47c",
+   "hairColor": "#1c140f",
+   "shirt": "#1f9a94",
+   "pants": "#f0e6d2",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#7fe6dc",
+   "direction": "firm, quick, clear",
+   "locked": true
+  },
+  {
+   "id": "c_rohan",
+   "name": "Rohan",
+   "brief": "22, your best friend, mid-joke when it happens; hook: thick curls, bright orange shirt",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "curly",
+   "eyes": "round",
+   "skin": "#cf946c",
+   "hairColor": "#2a1a12",
+   "shirt": "#e8793a",
+   "pants": "#4a5b7a",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_bunty",
+   "name": "Bunty",
+   "brief": "13, strong opinions, no training; hook: blue cap, yellow-green tee",
+   "age": "child",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "cap",
+   "eyes": "round",
+   "skin": "#c98d68",
+   "hairColor": "#1c140f",
+   "shirt": "#a9b83a",
+   "pants": "#5a4a6a",
+   "accent": "#2f6fd0",
+   "accessory": "none",
+   "captionColor": "#d9e86a",
+   "direction": "fast, shouting",
+   "locked": true
+  }
+ ],
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.12,
+    "end": 0.52
+   },
+   {
+    "t": 0.52,
+    "end": 0.68
+   },
+   {
+    "t": 0.68,
+    "end": 1.28
+   },
+   {
+    "t": 1.28,
+    "end": 1.9
+   },
+   {
+    "t": 1.9,
+    "end": 2.16
+   },
+   {
+    "t": 2.16,
+    "end": 2.44
+   },
+   {
+    "t": 2.44,
+    "end": 2.84
+   },
+   {
+    "t": 2.84,
+    "end": 3.16
+   },
+   {
+    "t": 3.16,
+    "end": 3.44
+   },
+   {
+    "t": 3.44,
+    "end": 3.72
+   },
+   {
+    "t": 3.72,
+    "end": 4.04
+   },
+   {
+    "t": 4.04,
+    "end": 4.16
+   },
+   {
+    "t": 4.16,
+    "end": 4.42
+   },
+   {
+    "t": 4.52,
+    "end": 4.88
+   },
+   {
+    "t": 4.88,
+    "end": 5.22
+   },
+   {
+    "t": 5.22,
+    "end": 5.46
+   },
+   {
+    "t": 5.46,
+    "end": 5.62
+   },
+   {
+    "t": 5.54,
+    "end": 5.62
+   },
+   {
+    "t": 5.62,
+    "end": 5.94
+   },
+   {
+    "t": 5.94,
+    "end": 6.16
+   },
+   {
+    "t": 6.16,
+    "end": 6.34
+   },
+   {
+    "t": 6.34,
+    "end": 6.58
+   },
+   {
+    "t": 6.58,
+    "end": 6.8
+   },
+   {
+    "t": 6.8,
+    "end": 6.98
+   },
+   {
+    "t": 6.98,
+    "end": 7.46
+   },
+   {
+    "t": 7.46,
+    "end": 7.74
+   },
+   {
+    "t": 7.74,
+    "end": 8.02
+   },
+   {
+    "t": 8.02,
+    "end": 8.14
+   },
+   {
+    "t": 8.14,
+    "end": 8.3
+   },
+   {
+    "t": 8.3,
+    "end": 8.74
+   },
+   {
+    "t": 8.74,
+    "end": 9.06
+   },
+   {
+    "t": 9.06,
+    "end": 9.36
+   },
+   {
+    "t": 9.21,
+    "end": 9.33
+   },
+   {
+    "t": 9.36,
+    "end": 9.88
+   },
+   {
+    "t": 9.88,
+    "end": 10.56
+   },
+   {
+    "t": 10.56,
+    "end": 10.86
+   },
+   {
+    "t": 10.86,
+    "end": 11.68
+   },
+   {
+    "t": 11.68,
+    "end": 11.88
+   },
+   {
+    "t": 11.88,
+    "end": 12.18
+   },
+   {
+    "t": 12.18,
+    "end": 12.5
+   },
+   {
+    "t": 12.5,
+    "end": 12.76
+   },
+   {
+    "t": 12.825,
+    "end": 13.12
+   },
+   {
+    "t": 13.15,
+    "end": 13.445
+   },
+   {
+    "t": 13.475,
+    "end": 13.77
+   },
+   {
+    "t": 13.8,
+    "end": 14.28
+   },
+   {
+    "t": 14.28,
+    "end": 14.5
+   },
+   {
+    "t": 14.5,
+    "end": 14.72
+   },
+   {
+    "t": 14.72,
+    "end": 15.04
+   },
+   {
+    "t": 15.24,
+    "end": 15.84
+   },
+   {
+    "t": 15.84,
+    "end": 16.14
+   },
+   {
+    "t": 16.32,
+    "end": 16.52
+   },
+   {
+    "t": 16.42,
+    "end": 16.5
+   },
+   {
+    "t": 16.52,
+    "end": 16.74
+   },
+   {
+    "t": 16.74,
+    "end": 16.98
+   },
+   {
+    "t": 17.56,
+    "end": 18.04
+   },
+   {
+    "t": 17.8,
+    "end": 18.01
+   },
+   {
+    "t": 18.04,
+    "end": 18.32
+   },
+   {
+    "t": 18.5,
+    "end": 18.72
+   },
+   {
+    "t": 18.72,
+    "end": 18.82
+   },
+   {
+    "t": 18.77,
+    "end": 18.85
+   },
+   {
+    "t": 18.82,
+    "end": 19.38
+   },
+   {
+    "t": 19.38,
+    "end": 19.82
+   },
+   {
+    "t": 19.82,
+    "end": 20.08
+   },
+   {
+    "t": 20.08,
+    "end": 20.26
+   },
+   {
+    "t": 20.26,
+    "end": 20.72
+   },
+   {
+    "t": 20.72,
+    "end": 20.86
+   },
+   {
+    "t": 20.86,
+    "end": 21.1
+   },
+   {
+    "t": 21.1,
+    "end": 21.28
+   },
+   {
+    "t": 21.4,
+    "end": 21.7
+   },
+   {
+    "t": 21.7,
+    "end": 21.96
+   },
+   {
+    "t": 21.96,
+    "end": 22.18
+   },
+   {
+    "t": 22.18,
+    "end": 22.5
+   },
+   {
+    "t": 22.5,
+    "end": 23.38
+   },
+   {
+    "t": 23.44,
+    "end": 23.72
+   },
+   {
+    "t": 23.72,
+    "end": 23.94
+   },
+   {
+    "t": 23.94,
+    "end": 24.12
+   },
+   {
+    "t": 24.12,
+    "end": 24.48
+   },
+   {
+    "t": 24.48,
+    "end": 24.6
+   },
+   {
+    "t": 24.6,
+    "end": 24.96
+   },
+   {
+    "t": 25.38,
+    "end": 25.58
+   },
+   {
+    "t": 25.58,
+    "end": 25.84
+   },
+   {
+    "t": 25.84,
+    "end": 26.06
+   },
+   {
+    "t": 26.06,
+    "end": 26.2
+   },
+   {
+    "t": 26.2,
+    "end": 26.46
+   },
+   {
+    "t": 26.46,
+    "end": 26.82
+   },
+   {
+    "t": 26.64,
+    "end": 26.79
+   },
+   {
+    "t": 26.82,
+    "end": 27.2
+   },
+   {
+    "t": 27.34,
+    "end": 27.46
+   },
+   {
+    "t": 27.46,
+    "end": 27.74
+   },
+   {
+    "t": 27.74,
+    "end": 28.08
+   },
+   {
+    "t": 28.08,
+    "end": 29.04
+   },
+   {
+    "t": 29.04,
+    "end": 29.24
+   },
+   {
+    "t": 29.24,
+    "end": 29.46
+   },
+   {
+    "t": 29.46,
+    "end": 29.68
+   },
+   {
+    "t": 29.68,
+    "end": 29.96
+   },
+   {
+    "t": 29.96,
+    "end": 30.3
+   },
+   {
+    "t": 30.3,
+    "end": 30.38
+   },
+   {
+    "t": 30.56,
+    "end": 30.76
+   },
+   {
+    "t": 30.94,
+    "end": 31.04
+   },
+   {
+    "t": 31.04,
+    "end": 31.4
+   },
+   {
+    "t": 31.4,
+    "end": 31.78
+   },
+   {
+    "t": 31.78,
+    "end": 31.92
+   },
+   {
+    "t": 31.92,
+    "end": 32.16
+   },
+   {
+    "t": 32.16,
+    "end": 32.38
+   },
+   {
+    "t": 32.52,
+    "end": 32.88
+   },
+   {
+    "t": 32.88,
+    "end": 33.08
+   },
+   {
+    "t": 33.24,
+    "end": 33.38
+   },
+   {
+    "t": 33.38,
+    "end": 33.68
+   },
+   {
+    "t": 33.68,
+    "end": 34.0
+   },
+   {
+    "t": 34.0,
+    "end": 34.16
+   },
+   {
+    "t": 34.16,
+    "end": 34.54
+   },
+   {
+    "t": 34.54,
+    "end": 34.68
+   },
+   {
+    "t": 34.68,
+    "end": 34.84
+   },
+   {
+    "t": 34.84,
+    "end": 35.16
+   }
+  ],
+  "heard": [
+   {
+    "w": "Raat",
+    "start": 0.12,
+    "end": 0.52
+   },
+   {
+    "w": "ke",
+    "start": 0.52,
+    "end": 0.68
+   },
+   {
+    "w": "11:30",
+    "start": 0.68,
+    "end": 1.28
+   },
+   {
+    "w": "sunsaan",
+    "start": 1.28,
+    "end": 1.9
+   },
+   {
+    "w": "gali",
+    "start": 1.9,
+    "end": 2.16
+   },
+   {
+    "w": "aur",
+    "start": 2.16,
+    "end": 2.44
+   },
+   {
+    "w": "achanak",
+    "start": 2.44,
+    "end": 2.84
+   },
+   {
+    "w": "5",
+    "start": 2.84,
+    "end": 3.16
+   },
+   {
+    "w": "kutte",
+    "start": 3.16,
+    "end": 3.44
+   },
+   {
+    "w": "tumhari",
+    "start": 3.44,
+    "end": 3.72
+   },
+   {
+    "w": "scooty",
+    "start": 3.72,
+    "end": 4.04
+   },
+   {
+    "w": "ke",
+    "start": 4.04,
+    "end": 4.16
+   },
+   {
+    "w": "peeche",
+    "start": 4.16,
+    "end": 4.42
+   },
+   {
+    "w": "Woh",
+    "start": 4.52,
+    "end": 4.88
+   },
+   {
+    "w": "tumhare",
+    "start": 4.88,
+    "end": 5.22
+   },
+   {
+    "w": "pair",
+    "start": 5.22,
+    "end": 5.46
+   },
+   {
+    "w": "tak",
+    "start": 5.46,
+    "end": 5.62
+   },
+   {
+    "w": "aa",
+    "start": 5.54,
+    "end": 5.62
+   },
+   {
+    "w": "chuke",
+    "start": 5.62,
+    "end": 5.94
+   },
+   {
+    "w": "hain",
+    "start": 5.94,
+    "end": 6.16
+   },
+   {
+    "w": "aur",
+    "start": 6.16,
+    "end": 6.34
+   },
+   {
+    "w": "aage",
+    "start": 6.34,
+    "end": 6.58
+   },
+   {
+    "w": "mod",
+    "start": 6.58,
+    "end": 6.8
+   },
+   {
+    "w": "hai",
+    "start": 6.8,
+    "end": 6.98
+   },
+   {
+    "w": "Ek",
+    "start": 6.98,
+    "end": 7.46
+   },
+   {
+    "w": "galat",
+    "start": 7.46,
+    "end": 7.74
+   },
+   {
+    "w": "kadam",
+    "start": 7.74,
+    "end": 8.02
+   },
+   {
+    "w": "toh",
+    "start": 8.02,
+    "end": 8.14
+   },
+   {
+    "w": "ya",
+    "start": 8.14,
+    "end": 8.3
+   },
+   {
+    "w": "giroge",
+    "start": 8.3,
+    "end": 8.74
+   },
+   {
+    "w": "ya",
+    "start": 8.74,
+    "end": 9.06
+   },
+   {
+    "w": "kutte",
+    "start": 9.06,
+    "end": 9.36
+   },
+   {
+    "w": "kaat",
+    "start": 9.21,
+    "end": 9.33
+   },
+   {
+    "w": "lenge",
+    "start": 9.36,
+    "end": 9.88
+   },
+   {
+    "w": "Bhaago",
+    "start": 9.88,
+    "end": 10.56
+   },
+   {
+    "w": "mat",
+    "start": 10.56,
+    "end": 10.86
+   },
+   {
+    "w": "Aaram",
+    "start": 10.86,
+    "end": 11.68
+   },
+   {
+    "w": "se",
+    "start": 11.68,
+    "end": 11.88
+   },
+   {
+    "w": "speed",
+    "start": 11.88,
+    "end": 12.18
+   },
+   {
+    "w": "dheemi",
+    "start": 12.18,
+    "end": 12.5
+   },
+   {
+    "w": "karo",
+    "start": 12.5,
+    "end": 12.76
+   },
+   {
+    "w": "gaadi",
+    "start": 12.825,
+    "end": 13.12
+   },
+   {
+    "w": "rok",
+    "start": 13.15,
+    "end": 13.445
+   },
+   {
+    "w": "do",
+    "start": 13.475,
+    "end": 13.77
+   },
+   {
+    "w": "aankhon",
+    "start": 13.8,
+    "end": 14.28
+   },
+   {
+    "w": "mein",
+    "start": 14.28,
+    "end": 14.5
+   },
+   {
+    "w": "mat",
+    "start": 14.5,
+    "end": 14.72
+   },
+   {
+    "w": "dekho",
+    "start": 14.72,
+    "end": 15.04
+   },
+   {
+    "w": "shaant",
+    "start": 15.24,
+    "end": 15.84
+   },
+   {
+    "w": "raho",
+    "start": 15.84,
+    "end": 16.14
+   },
+   {
+    "w": "woh",
+    "start": 16.32,
+    "end": 16.52
+   },
+   {
+    "w": "khud",
+    "start": 16.42,
+    "end": 16.5
+   },
+   {
+    "w": "hat",
+    "start": 16.52,
+    "end": 16.74
+   },
+   {
+    "w": "jayenge",
+    "start": 16.74,
+    "end": 16.98
+   },
+   {
+    "w": "Paagal",
+    "start": 17.56,
+    "end": 18.04
+   },
+   {
+    "w": "ho",
+    "start": 17.8,
+    "end": 18.01
+   },
+   {
+    "w": "kya",
+    "start": 18.04,
+    "end": 18.32
+   },
+   {
+    "w": "Ruke",
+    "start": 18.5,
+    "end": 18.72
+   },
+   {
+    "w": "toh",
+    "start": 18.72,
+    "end": 18.82
+   },
+   {
+    "w": "kaat",
+    "start": 18.77,
+    "end": 18.85
+   },
+   {
+    "w": "lenge",
+    "start": 18.82,
+    "end": 19.38
+   },
+   {
+    "w": "Full",
+    "start": 19.38,
+    "end": 19.82
+   },
+   {
+    "w": "race",
+    "start": 19.82,
+    "end": 20.08
+   },
+   {
+    "w": "do",
+    "start": 20.08,
+    "end": 20.26
+   },
+   {
+    "w": "60",
+    "start": 20.26,
+    "end": 20.72
+   },
+   {
+    "w": "par",
+    "start": 20.72,
+    "end": 20.86
+   },
+   {
+    "w": "nikal",
+    "start": 20.86,
+    "end": 21.1
+   },
+   {
+    "w": "jao",
+    "start": 21.1,
+    "end": 21.28
+   },
+   {
+    "w": "kutte",
+    "start": 21.4,
+    "end": 21.7
+   },
+   {
+    "w": "peeche",
+    "start": 21.7,
+    "end": 21.96
+   },
+   {
+    "w": "chhoot",
+    "start": 21.96,
+    "end": 22.18
+   },
+   {
+    "w": "jayenge",
+    "start": 22.18,
+    "end": 22.5
+   },
+   {
+    "w": "Nahi",
+    "start": 22.5,
+    "end": 23.38
+   },
+   {
+    "w": "Mod",
+    "start": 23.44,
+    "end": 23.72
+   },
+   {
+    "w": "par",
+    "start": 23.72,
+    "end": 23.94
+   },
+   {
+    "w": "tez",
+    "start": 23.94,
+    "end": 24.12
+   },
+   {
+    "w": "chalaoge",
+    "start": 24.12,
+    "end": 24.48
+   },
+   {
+    "w": "toh",
+    "start": 24.48,
+    "end": 24.6
+   },
+   {
+    "w": "giroge",
+    "start": 24.6,
+    "end": 24.96
+   },
+   {
+    "w": "Lagataar",
+    "start": 25.38,
+    "end": 25.58
+   },
+   {
+    "w": "horn",
+    "start": 25.58,
+    "end": 25.84
+   },
+   {
+    "w": "bajao",
+    "start": 25.84,
+    "end": 26.06
+   },
+   {
+    "w": "aur",
+    "start": 26.06,
+    "end": 26.2
+   },
+   {
+    "w": "pair",
+    "start": 26.2,
+    "end": 26.46
+   },
+   {
+    "w": "chala",
+    "start": 26.46,
+    "end": 26.82
+   },
+   {
+    "w": "kar",
+    "start": 26.64,
+    "end": 26.79
+   },
+   {
+    "w": "darao",
+    "start": 26.82,
+    "end": 27.2
+   },
+   {
+    "w": "woh",
+    "start": 27.34,
+    "end": 27.46
+   },
+   {
+    "w": "bhaag",
+    "start": 27.46,
+    "end": 27.74
+   },
+   {
+    "w": "jayenge",
+    "start": 27.74,
+    "end": 28.08
+   },
+   {
+    "w": "90%",
+    "start": 28.08,
+    "end": 29.04
+   },
+   {
+    "w": "log",
+    "start": 29.04,
+    "end": 29.24
+   },
+   {
+    "w": "yahan",
+    "start": 29.24,
+    "end": 29.46
+   },
+   {
+    "w": "galat",
+    "start": 29.46,
+    "end": 29.68
+   },
+   {
+    "w": "option",
+    "start": 29.68,
+    "end": 29.96
+   },
+   {
+    "w": "chunte",
+    "start": 29.96,
+    "end": 30.3
+   },
+   {
+    "w": "hain",
+    "start": 30.3,
+    "end": 30.38
+   },
+   {
+    "w": "Tum",
+    "start": 30.56,
+    "end": 30.76
+   },
+   {
+    "w": "kiski",
+    "start": 30.94,
+    "end": 31.04
+   },
+   {
+    "w": "sunoge",
+    "start": 31.04,
+    "end": 31.4
+   },
+   {
+    "w": "Kal",
+    "start": 31.4,
+    "end": 31.78
+   },
+   {
+    "w": "ka",
+    "start": 31.78,
+    "end": 31.92
+   },
+   {
+    "w": "jawaab",
+    "start": 31.92,
+    "end": 32.16
+   },
+   {
+    "w": "chahiye",
+    "start": 32.16,
+    "end": 32.38
+   },
+   {
+    "w": "Follow",
+    "start": 32.52,
+    "end": 32.88
+   },
+   {
+    "w": "karo",
+    "start": 32.88,
+    "end": 33.08
+   },
+   {
+    "w": "Aur",
+    "start": 33.24,
+    "end": 33.38
+   },
+   {
+    "w": "jaldi",
+    "start": 33.38,
+    "end": 33.68
+   },
+   {
+    "w": "comment",
+    "start": 33.68,
+    "end": 34.0
+   },
+   {
+    "w": "karo",
+    "start": 34.0,
+    "end": 34.16
+   },
+   {
+    "w": "1",
+    "start": 34.16,
+    "end": 34.54
+   },
+   {
+    "w": "2",
+    "start": 34.54,
+    "end": 34.68
+   },
+   {
+    "w": "ya",
+    "start": 34.68,
+    "end": 34.84
+   },
+   {
+    "w": "3",
+    "start": 34.84,
+    "end": 35.16
+   }
+  ],
+  "audioName": "gyan-13.wav",
+  "offset": 0,
+  "geminiVoices": {
+   "NARRATOR": [
+    "Puck",
+    ""
+   ],
+   "ROHAN": [
+    "Puck",
+    ""
+   ],
+   "PRIYA": [
+    "Kore",
+    ""
+   ],
+   "BUNTY": [
+    "Puck",
+    ""
+   ]
+  },
+  "placeholderVoices": {
+   "NARRATOR": [
+    "hi+m3",
+    178,
+    45
+   ],
+   "ROHAN": [
+    "hi+m1",
+    170,
+    40
+   ],
+   "PRIYA": [
+    "hi+f4",
+    185,
+    60
+   ],
+   "BUNTY": [
+    "hi+m3",
+    190,
+    80
+   ]
+  },
+  "batch": {
+   "speakers": {
+    "A": {
+     "name": "Aman",
+     "voice": "Puck"
+    },
+    "B": {
+     "name": "Riya",
+     "voice": "Kore"
+    }
+   },
+   "cast": {
+    "NARRATOR": {
+     "speaker": "A",
+     "pitch": 0,
+     "tempo": 0.88
+    },
+    "ROHAN": {
+     "speaker": "A",
+     "pitch": 1.5,
+     "tempo": 0.88
+    },
+    "PRIYA": {
+     "speaker": "B",
+     "pitch": 0.5,
+     "tempo": 0.88
+    },
+    "BUNTY": {
+     "speaker": "A",
+     "pitch": 4,
+     "tempo": 0.88
+    }
+   },
+   "style": "Aman narrates fast and urgent, like a live emergency at night; his line that starts with Paagal is a hurried young man, sure of himself; his line that starts with Nahi is a shouting, over-confident boy. Riya is a calm, firm, quick young woman giving orders."
+  },
+  "engine": "gemini-batch:1-request",
+  "audioDuration": 37.31
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "world3d",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "one continuous 3D scene, see scene.js",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 7,
+    "word": 13
+   },
+   "offset": 0.67,
+   "place": "mascot",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "end card",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 7,
+    "word": 13
+   },
+   "offset": 2.17,
+   "place": "world3d",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "loop back to frame 0",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  }
+ ],
+ "sounds": [
+  {
+   "id": "a_pack",
+   "name": "Pack of dogs barking, chasing",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Dogs Barking.wav by Mrthenoronha",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Mrthenoronha/sounds/420451/",
+   "until": 6.98,
+   "file": "sfx/pack.mp3",
+   "gain": -16.2
+  },
+  {
+   "id": "a_scooty",
+   "name": "Scooty engine",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Vespa Driving by derjuli",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/derjuli/sounds/448130/",
+   "until": 6.8,
+   "file": "sfx/scooty.mp3",
+   "gain": -30.9
+  },
+  {
+   "id": "a_crickets",
+   "name": "Night crickets",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: crickets by FreethinkerAnon",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/FreethinkerAnon/sounds/129678/",
+   "until": 35.51,
+   "file": "sfx/crickets.mp3",
+   "gain": -19.6
+  },
+  {
+   "id": "a_bark0",
+   "name": "Lead dog barks",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 5.12,
+   "source": "Freesound: Dog_Bark_Agressive.wav by ivolipa",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/ivolipa/sounds/332176/",
+   "until": "",
+   "file": "sfx/bark.mp3",
+   "gain": -19.1
+  },
+  {
+   "id": "a_skid1",
+   "name": "Tyre slips, scooty wobbles",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 8.2,
+   "source": "Freesound: tire_skid_02 by loganzsound",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/loganzsound/sounds/774265/",
+   "until": "",
+   "file": "sfx/skid.mp3",
+   "gain": -1.9
+  },
+  {
+   "id": "a_snarl",
+   "name": "Snarl at the camera",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 9.01,
+   "source": "Freesound: Angry Dog by CmdRobot",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/CmdRobot/sounds/439535/",
+   "until": 9.98,
+   "file": "sfx/angry.mp3",
+   "gain": -7.5
+  },
+  {
+   "id": "a_drone",
+   "name": "Low tension drone",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 9.88,
+   "source": "Freesound: Dark Tension Drone by HarmonicMess",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
+   "until": 35.86,
+   "file": "sfx/drone.mp3",
+   "gain": -26.3
+  },
+  {
+   "id": "a_w1",
+   "name": "Whip to Priya",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 9.73,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -24.8
+  },
+  {
+   "id": "a_brake",
+   "name": "Brakes, the scooty stops",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 12.18,
+   "source": "Freesound: tire_skid_02 by loganzsound",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/loganzsound/sounds/774265/",
+   "until": "",
+   "file": "sfx/skid.mp3",
+   "gain": -3.9
+  },
+  {
+   "id": "a_growl",
+   "name": "Growl, eye to eye",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 13.8,
+   "source": "Freesound: Angry Dog by CmdRobot",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/CmdRobot/sounds/439535/",
+   "until": 15.24,
+   "file": "sfx/angry.mp3",
+   "gain": -13.5
+  },
+  {
+   "id": "a_w2",
+   "name": "Whip to Rohan",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 17.41,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -24.8
+  },
+  {
+   "id": "a_race",
+   "name": "Full throttle",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 19.38,
+   "source": "Freesound: Vespa Driving by derjuli",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/derjuli/sounds/448130/",
+   "until": 22.5,
+   "file": "sfx/scooty.mp3",
+   "gain": -22.9
+  },
+  {
+   "id": "a_pack2",
+   "name": "Dogs left behind",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 20.86,
+   "source": "Freesound: Dogs Barking.wav by Mrthenoronha",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Mrthenoronha/sounds/420451/",
+   "until": 22.5,
+   "file": "sfx/pack.mp3",
+   "gain": -21.2
+  },
+  {
+   "id": "a_w3",
+   "name": "Whip up to Bunty",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 22.4,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.8
+  },
+  {
+   "id": "a_horn",
+   "name": "Scooty horn",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 25.56,
+   "source": "Freesound: Car horn beep beep two beeps honk honk by AmishRob",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/AmishRob/sounds/423990/",
+   "until": "",
+   "file": "sfx/horn.mp3",
+   "gain": -17.6
+  },
+  {
+   "id": "a_bark1",
+   "name": "Dog snaps at the foot",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 26.3,
+   "source": "Freesound: Dog_Bark_Agressive.wav by ivolipa",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/ivolipa/sounds/332176/",
+   "until": "",
+   "file": "sfx/bark.mp3",
+   "gain": -20.1
+  },
+  {
+   "id": "a_crane",
+   "name": "Camera rises",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 28.08,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -26.8
+  },
+  {
+   "id": "a_pack3",
+   "name": "Dogs all around",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 28.28,
+   "source": "Freesound: Dogs Barking.wav by Mrthenoronha",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Mrthenoronha/sounds/420451/",
+   "until": 31.4,
+   "file": "sfx/pack.mp3",
+   "gain": -22.2
+  },
+  {
+   "id": "a_drop",
+   "name": "Camera drops onto Tum",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 30.31,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -23.8
+  },
+  {
+   "id": "a_lunge",
+   "name": "The lead dog leaps",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 31.4,
+   "source": "Freesound: Dog_Bark_Agressive.wav by ivolipa",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/ivolipa/sounds/332176/",
+   "until": 32.2,
+   "file": "sfx/bark.mp3",
+   "gain": -17.1
+  },
+  {
+   "id": "a_freeze",
+   "name": "Freeze hit",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 32.15,
+   "source": "Freesound: Heavy Metal Thud on Ground by 7of9Designs",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/7of9Designs/sounds/640204/",
+   "until": "",
+   "file": "sfx/thud.mp3",
+   "gain": -17.0
+  },
+  {
+   "id": "a_tick",
+   "name": "Countdown while you choose",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 32.45,
+   "source": "Freesound: ClockTickSound_01.wav by abyeditsound",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/abyeditsound/sounds/450509/",
+   "until": 35.51,
+   "file": "sfx/tick.mp3",
+   "gain": -7.3
+  },
+  {
+   "id": "a_click",
+   "name": "Bulb clicks on",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 35.81,
+   "source": "Freesound: Switch Flip #2 by IanStarGem",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+   "until": "",
+   "file": "sfx/click.mp3",
+   "gain": -2
+  },
+  {
+   "id": "a_sting",
+   "name": "End-card ding",
+   "kind": "gag",
+   "shot": 0,
+   "offset": 35.87,
+   "source": "Freesound: bell ding 1.wav by 5ro4",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/5ro4/sounds/611113/",
+   "until": "",
+   "file": "sfx/sting.mp3",
+   "gain": -10.8
+  }
+ ],
+ "post": {
+  "title": "Raat ko kutton ne gher liya! Tum kiski sunoge?",
+  "caption": "Comment karo 1, 2 ya 3 👇 Raat ko kutton ne gaadi gher li, tum kya karoge?\n\n1️⃣ Speed dheemi karke ruk jao\n2️⃣ Full race dekar bhaago\n3️⃣ Tez horn + pair se darao\n\nSahi jawaab Part 2 mein. Follow kar lo taaki miss na ho.\n⚠️ Kutta kaat le toh zakhm ko 15 minute sabun aur paani se dhoyein, aur turant doctor se rabies ka teeka lagwayein.",
+  "description": "1, 2 ya 3? Comment karo. #streetdogs #paheli #hindireels",
+  "hashtags": "#streetdogs #scooty #survival #paheli #hindireels",
+  "ask": "",
+  "pinned": "Kal ka jawaab chahiye? Follow karo! 👇 Apna answer (1, 2 ya 3) yahan likho!",
+  "coverTime": 0
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ },
+ "hud": {
+  "series": "Gyan ChorDas",
+  "tag": "Gyan #13",
+  "tagIcon": "bulb",
+  "mascot": "bulb",
+  "handle": "@gyan.chordas",
+  "endcard": "v2",
+  "ask": "COMMENT KARO: 1, 2 YA 3!",
+  "loopAt": 37.01,
+  "objective": {
+   "text": "BINA GIRE, BINA KATE BACHO",
+   "from": -1
+  },
+  "meter": {
+   "label": "KHATRA",
+   "keys": [
+    [
+     0,
+     25
+    ],
+    [
+     4.52,
+     40
+    ],
+    [
+     9.88,
+     50
+    ],
+    [
+     17.56,
+     60
+    ],
+    [
+     22.5,
+     70
+    ],
+    [
+     28.08,
+     80
+    ],
+    [
+     30.56,
+     85
+    ],
+    [
+     31.4,
+     88
+    ],
+    [
+     32.15,
+     95
+    ],
+    [
+     37.0,
+     95
+    ],
+    [
+     37.01,
+     25
+    ],
+    [
+     42.01,
+     25
+    ]
+   ]
+  },
+  "options": [
+   {
+    "n": 1,
+    "text": "SPEED DHEEMI KARKE RUK JAO",
+    "at": 11.88,
+    "hi": [
+     [
+      30.56,
+      30.84
+     ],
+     [
+      34.18,
+      34.51
+     ]
+    ]
+   },
+   {
+    "n": 2,
+    "text": "FULL RACE DEKAR BHAAGO",
+    "at": 19.38,
+    "hi": [
+     [
+      30.84,
+      31.12
+     ],
+     [
+      34.51,
+      34.84
+     ]
+    ]
+   },
+   {
+    "n": 3,
+    "text": "TEZ HORN + PAIR SE DARAO",
+    "at": 25.58,
+    "hi": [
+     [
+      31.12,
+      31.4
+     ],
+     [
+      34.84,
+      35.17
+     ]
+    ]
+   }
+  ],
+  "cards": [
+   {
+    "lines": [
+     "RAAT KO KUTTON",
+     "NE GHERA!"
+    ],
+    "accent": "#ff4d4d",
+    "from": -1,
+    "to": 4.52,
+    "y": 330,
+    "size": 88
+   },
+   {
+    "lines": [
+     "90% LOG YAHAN",
+     "GALTI KARTE HAIN!"
+    ],
+    "accent": "#ff4d4d",
+    "from": 28.18,
+    "to": 30.56,
+    "y": 360,
+    "size": 84
+   },
+   {
+    "lines": [
+     "TUM"
+    ],
+    "accent": "#ffd23f",
+    "arrow": true,
+    "from": 30.56,
+    "to": 31.4,
+    "y": 330,
+    "size": 120
+   },
+   {
+    "lines": [
+     "1, 2 YA 3?"
+    ],
+    "accent": "#ffd23f",
+    "blink": true,
+    "from": 32.15,
+    "to": 33.24,
+    "y": 360,
+    "size": 130
+   },
+   {
+    "lines": [
+     "COMMENT KARO",
+     "1, 2 YA 3"
+    ],
+    "accent": "#7ee08a",
+    "arrow": true,
+    "from": 33.24,
+    "to": 35.51,
+    "y": 360,
+    "size": 118
+   }
+  ]
+ }
+}
