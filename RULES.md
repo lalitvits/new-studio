@@ -275,7 +275,7 @@ have weight: they settle after stopping.
 - Set `series.look = "real"`. Characters come from `projects/real-style/cast.json` (Tum, Chhotu, Papa, Chachi, Mummy, Didi, Dadi, Rohan, Chacha, Priya, Bunty), all locked;
   copy the entries unchanged. Code: `js/draw/real.js`. Sheets: `projects/real-style/preview.png` and `poses.png`.
 - New person: add an entry in the same format, check it on both sheets next to the others, get the creator's OK, then lock.
-- Never mix looks in one video. Finished videos keep their old look (no `look` field = the old drawing). Only water is the same everywhere (9.1).
+- Never mix looks in one video. Finished videos keep their old look (no `look` field = the old drawing). Only water (9.1) and the light and grade (9.2) are the same everywhere; `series.cinema = false` switches the light and grade off for an old project (places and props redrawn since then, such as the bathroom and lamps, keep their new drawing).
 - Real-look heads are smaller: frame closer (zoom about 1.2x the old value), faces above the caption band.
 - Rooms: `coolerroom`, `dining`, `kitchen` and `bathroom` were used in this look (Gyan #7-#10). Before using another place, add the same kind of detail behind `if (SOFT)` in `places.js`
   (wallpaper, pictures, shelf, skirting) and look at it at full size.
@@ -353,6 +353,32 @@ WaterDrip(ctx, { x: 0, y: 160, impactY: 700, size: 12, seed: 3, t }); // makes i
 - Not water, keep as they are: oil, chai, lava, painted sea and river landscapes (`sagar.js`, `ashram.js`).
 
 ---
+
+### 9.2 Light, materials and grade: `CinematicFX` (hard rule, every page and every video)
+
+**All scenes (2D and 3D) MUST use the shared `CinematicFX` pipeline (`materials`, `lighting`, `PracticalLight`, `Reflection`, `Steam`, and `CinematicPost`). Never ship flat unlit shapes, raw ungraded renders, or non-deterministic frame animations.**
+
+**What a scene gets by itself** (nothing to write): people and props are shaded and get a rim light (`litSubject`), walls get a fine texture, the place decides the mood, every shot ends in `CinematicPost` (bloom, S-curve, cool shadows / warm highlights, vignette) and film grain. Captions, meter and cards are drawn after it and stay clean.
+
+**What you do when you draw a new place, prop or macro shot (2D):** `import { fillMaterial, softRect, smoothPath, PracticalLight, Reflection, Steam, contactShadow } from '../fx/index.js'`
+
+| Need | Use |
+|---|---|
+| A surface | `fillMaterial(ctx, path, 'ceramic', [x, y, w, h], { color, size })`; also `plastic`, `brushedMetal`, `warmWood`, `fabric`, `frostedGlass`, `wetAsphalt`, `plaster` |
+| A shape | `softRect` (never sharp corners), `smoothPath(points)`, `bevel`, `innerShadow`, `contactShadow` under everything that stands |
+| Anything that shines | `PracticalLight(ctx, { x, y, r, k: 3000, radius, cone, pool, flicker, seed, t })`; a light you draw yourself (flame, spark, moon): `emitSpot`, or it will not bloom |
+| Wet floor, mirror, glass table | `Reflection(ctx, { axisY, depth, alpha, blur, wave, clip, t })`, after everything above the line is drawn |
+| Hot food, chai, shower, drain, dryer | `Steam(ctx, { x, y, w, h, alpha, rim, seed, t })`, `Mist`; one torn cloud: `puff`. Never round smoke circles |
+
+**3D (three.js):** build the scene with `new World(W, H, project.series.cinema)`; give boxes a material: `w.box(x, y, z, w, h, d, colour, { mat: 'warmWood', bevel: 0.02 })`. From `js/fx/three/index.js`: `material(name, { color, wet })`, `bevelBox`, `turned`, `cable`, `seam`, `Environment` / `NightHDRI`, `PracticalLight` (physical, decay 2), `PlanarReflection`, `Steam`. Lamps and screens are brighter than 1 (`glow`, `emissive`), so only they bloom. 2D people in 3D go through `w.person` / `w.flat` and keep their exact colours. Example room: `js/world3d/rooms.js`.
+
+- **Mood:** `day`, `indoorWarm`, `night`, chosen from the place. Change it in the project JSON: `series.cinema = { "mood": "night" }` or for one shot `shot.mood`. Every value can be set: `rim`, `shade`, `ambient`, `grade`, `vignette`, `grain`, `texture`; in 3D also `exposure`, `env`, `envIntensity`, `bloom`, `fog`, `quality` (0.5 = faster mirrors for a preview).
+- **Night:** never lift the blacks to make it readable. Cool wash behind, warm lamp in front, rim light on the person.
+- **Pages with their own grade** (`dk-`): the pipeline only adds light shading and grain; the page's `series.grade` stays the grade.
+- Everything takes `t` (or `frame`, `fps`) and `seed`; no clock and no random numbers.
+- Reference scenes: 2D `js/draw/bathroom.js` (Gyan #10 Part 2), 3D `js/world3d/rooms.js` (Gyan #9 Part 2). Check after a change: `node render/cinema_sheet.mjs --out <dir>`, then look at the sheets at full size.
+- It costs render time: 2D frames take about 0.1-0.25 s (before 0.04-0.06 s), 3D frames 0.9-1.5 s (before 0.4-0.55 s).
+- These files have long lines: put a `//` comment only at the very end of a line. In the middle it silently switches off the code after it.
 
 ## 10. Sound
 
@@ -452,6 +478,7 @@ Show the sheets and a 5-line summary of findings (what you fixed, what is still 
 ## 16. Final checklist (tick every line before showing)
 
 - [ ] All water, sweat and rain drawn with `WaterFX` (9.1), nothing as flat dots; streams and drops land somewhere
+- [ ] Every scene goes through `CinematicFX` (9.2): materials, lamps as `PracticalLight`, steam not circles, graded; only lights bloom, faces and captions readable
 - [ ] Frame 0 = person + problem; first sentence = the problem
 - [ ] One idea, 15-35 s, punchline on last word, reaction beat held, loop ending
 - [ ] Share test written; 3 ideas differed; script scored ≥ 12/16; gap check done

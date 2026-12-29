@@ -2,7 +2,7 @@
 // Same call and same return value as drawCharacter (character.js), so the renderer can swap it in (series.look === 'real').
 // Figure space: feet at (0,0), y negative = up, body about 1000 units tall.
 import { drawProp } from './props.js';
-import { WaterDrop } from '../fx/index.js';
+import { Steam, WaterDrop } from '../fx/index.js';
 import { clamp, lerp } from '../util.js';
 
 const rgb = (hex) => { const n = parseInt(hex.replace('#', ''), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
@@ -238,8 +238,7 @@ export function drawRealCharacter(ctx, ch, po, { x = 0, y = 0, height = 720, sha
     if (red) { // scalded forearm: a red patch with small blisters and steam
       ctx.save(); ctx.globalAlpha = 0.85; limb(ctx, { x: lerp(j.e.x, j.h.x, 0.3), y: lerp(j.e.y, j.h.y, 0.3) }, { x: lerp(j.e.x, j.h.x, 0.98), y: lerp(j.e.y, j.h.y, 0.98) }, aw * 0.62, aw * 0.48, '#ee4b38', true);
       ctx.fillStyle = 'rgba(255,190,170,0.85)'; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(lerp(j.e.x, j.h.x, 0.42 + i * 0.14), lerp(j.e.y, j.h.y, 0.42 + i * 0.14) + (i % 2 ? 5 : -4), 3.6, 0, 7); ctx.fill(); }
-      ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 5; for (let i = 0; i < (po.cool ? 0 : 3); i++) { const ph = (t * 0.9 + i / 3) % 1, X = lerp(j.e.x, j.h.x, 0.4 + i * 0.25), Y = lerp(j.e.y, j.h.y, 0.4) - 26 - ph * 50; ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.8; ctx.beginPath(); ctx.moveTo(X, Y); ctx.bezierCurveTo(X + 13, Y - 14, X - 13, Y - 28, X, Y - 42); ctx.stroke(); }
-      ctx.restore(); }
+      ctx.restore(); if (!po.cool) Steam(ctx, { x: lerp(j.e.x, j.h.x, 0.62), y: lerp(j.e.y, j.h.y, 0.62) - 14, w: 96, h: 170, alpha: 0.62, speed: 1.2, seed: 4, t: po.t ?? 0 }); }
     const slv = { x: lerp(j.e.x, j.h.x, 0.1), y: lerp(j.e.y, j.h.y, 0.1) }, col = saree ? (s < 0 ? c.shirt : c.shirt) : cloth, sc2 = c.blouse ? c.blouse : saree ? '#' + rgb(col).map((v) => Math.round(v * 0.58).toString(16).padStart(2, '0')).join('') : col;
     limb(ctx, j.e, slv, aw * 0.88, aw * 0.84, across(ctx, j.e, slv, aw, sc2)); limb(ctx, S, j.e, aw * 1.12, aw * 0.9, across(ctx, S, j.e, aw * 1.1, sc2), true);
     if (c.fem && !c.child && (saree || has(c, 'bangles'))) for (let b = 0; b < 4; b++) { const q = 0.7 + b * 0.055; ctx.strokeStyle = b % 2 ? '#c8202a' : '#f0c24a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(lerp(j.e.x, j.h.x, q), lerp(j.e.y, j.h.y, q), 6, aw * 0.33, ang, 0, 7); ctx.stroke(); }

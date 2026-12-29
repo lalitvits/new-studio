@@ -4,10 +4,10 @@ import { drawCharacter, pose, lifeFor, proportions } from './character.js';
 import { drawRealCharacter } from './real.js';
 import { REAL_MACROS } from './realmacro.js';
 import { drawPlace, drawDog, waterY, hasFar } from './places.js';
-import { drawProp, setFont, roundRect, pill, FONT } from './props.js';
+import { drawProp, setPropLight, setFont, roundRect, pill, FONT } from './props.js';
 import { isV2, transitionAt, cameraWrap, idleRig, mouthState, mouthClock, meterValue } from './motion.js';
 import { drawHudV2, drawCaptionsV2, endBackdrop, endButton } from './hud2.js';
-import { WaterDrop, WaterDropletCluster, WaterRain, setWaterTheme } from '../fx/index.js';
+import { CinematicPost, Reflection, puff, surfaceGrain, WaterDrop, WaterDropletCluster, WaterRain, ambientWash, cinemaFor, coverEmissive, filmGrain, litSubject, resetEmissive, setWaterTheme } from '../fx/index.js';
 import { shotAt, wordAt } from '../analysis.js';
 import { clamp, ease, noise1, lerp, hash } from '../util.js';
 
@@ -144,6 +144,7 @@ function speakingAmount(p, tl, sc, t, opts) {
   return 0.25 + 0.75 * Math.abs(Math.sin(ph * Math.PI));
 }
 
+const WET_FLOOR = { bathroom: { depth: 330, alpha: 0.34, blur: 3, wave: 5 }, lift: { depth: 200, alpha: 0.2, blur: 4 } }; // polished or wet floors show people upside down
 const ink0 = (p0) => p0.ink || '#1f1a2e';
 function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
   const s = entry.shot;
@@ -191,13 +192,14 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     if (sc.y && !inFg) { const cy = sc.clipY ?? -210; ctx.beginPath(); ctx.rect(x - 900, -4000, 1800, 4000 + cy); ctx.clip(); } // seated in the car: nothing below the sill
     if (inFg) { ctx.translate((opts.cam?.cx || 0) * 1.45 + (sc.fgX ?? -330), sc.fgY ?? 560); const k = sc.fgS ?? 1.6; ctx.scale(k, k); }
     const dOpts = { x: inFg ? 0 : x, y: inFg ? 0 : charY(sc, lt), height: CHAR_H * (sc.scale || 1), ink: p0.ink, outline: p0.outline, shadow: !sc.y };
-    const r = p.series.look === 'real' ? drawRealCharacter(ctx, sc.choke ? { ...ch, skin: flush(ch.skin, 0.5 * Math.min(1, sc.choke)) } : ch, po, dOpts) : p.series.look === 'rich' && !inFg ? richChar(ctx, (c2) => drawCharacter(c2, ch, po, dOpts), x, dOpts.y) : drawCharacter(ctx, ch, po, dOpts);
+    const body = (ctx) => p.series.look === 'real' ? drawRealCharacter(ctx, sc.choke ? { ...ch, skin: flush(ch.skin, 0.5 * Math.min(1, sc.choke)) } : ch, po, dOpts) : p.series.look === 'rich' && !inFg ? richChar(ctx, (c2) => drawCharacter(c2, ch, po, dOpts), x, dOpts.y) : drawCharacter(ctx, ch, po, dOpts);
+    const cine = opts.cine, hh = dOpts.height, wet = cine && !inFg && !sc.y && WET_FLOOR[s.place];
+    const r = cine ? litSubject(ctx, body, { box: [dOpts.x - hh * 1.1, dOpts.y - hh * 1.5, hh * 2.2, hh * 1.8], size: hh, mood: cine.mood, rim: cine.rim, shade: cine.shade, before: wet ? (src) => Reflection(ctx, { source: src, axisY: dOpts.y + 4, t, ...wet }) : undefined }) : body(ctx);
     if (sc.soot && !inFg) { // after a blast: soot smudges on the face, frizzled smoking hair
       const hx2 = x, hy2 = r.headY, hr = r.headR;
       ctx.save(); ctx.fillStyle = 'rgba(40,35,35,0.55)';
       for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.ellipse(hx2 + (hash(k + 3) - 0.5) * hr * 1.4, hy2 + (hash(k + 7) - 0.3) * hr * 1.0, hr * (0.12 + hash(k) * 0.12), hr * 0.08, hash(k + 1) * 3, 0, 7); ctx.fill(); }
-      for (let k = 0; k < 4; k++) { const ph = (t * 0.7 + k / 4) % 1; ctx.globalAlpha = (1 - ph) * 0.55; ctx.fillStyle = '#6c6c70';
-        ctx.beginPath(); ctx.arc(hx2 + (k - 1.5) * hr * 0.4 + Math.sin(t * 2 + k) * 8, hy2 - hr * 1.1 - ph * hr * 1.6, hr * (0.15 + ph * 0.3), 0, 7); ctx.fill(); }
+      for (let k = 0; k < 4; k++) { const ph = (t * 0.7 + k / 4) % 1; puff(ctx, { x: hx2 + (k - 1.5) * hr * 0.4 + Math.sin(t * 2 + k) * 8, y: hy2 - hr * 1.1 - ph * hr * 1.6, r: hr * (0.2 + ph * 0.42), alpha: (1 - ph) * 0.8 * Math.min(1, ph * 5), color: '#6c6c70', seed: k, angle: ph }); }
       ctx.restore();
     }
     if (sc.choke && !inFg) { // choking: face goes red, sweat flies off, a silent cough puffs out
@@ -265,7 +267,8 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
   if (entry.shot.place === 'world3d') { // the picture comes from the 3D set (js/world3d); captions and HUD are drawn on top as usual
     ctx.setTransform(1, 0, 0, 1, 0, 0); if (opts.world) info.heads = opts.world(ctx, p.hud?.loopAt !== undefined && t >= p.hud.loopAt - 0.4 && entry.i > 0 ? Math.max(0, t - p.hud.loopAt) : t, opts, tl) || []; return; }
   const S = opts.S || 1;
-  const s = entry.shot;
+  const s = entry.shot, cine = cinemaFor(p.series, s);
+  opts = { ...opts, cine }; resetEmissive(ctx); setPropLight(!!cine);
   const lt = t - entry.start;
   const cam = camFor(p, entry, lt);
   const fx = s.fx || {};
@@ -281,7 +284,7 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
   if (isV2(p)) { const w = cameraWrap(p, entry, t); shake.x += w.x; shake.y += w.y; }
   info.cam = cam;
   const fireD = since('fire');
-  const po = { light: s.light, sign: s.sign, signX: s.signX, noSofa: false, doorBreak: since('doorbreak'),
+  const po = { cine: !!cine, light: s.light, sign: s.sign, signX: s.signX, noSofa: false, doorBreak: since('doorbreak'),
     fire: fireD === null ? 0 : clamp(fireD / 1.2, 0, 1) + (s.fireLevel || 0), dog: s.dog, dogX: s.dogX, hay: s.hay, hayX: s.hayX, car: s.car, carX: s.carX,
     smoke: s.smoke ? meterAt(p, t) / 100 : 0, water: s.water ? Math.min(meterAt(p, t), s.waterMax ?? 100) : 0, fire: s.firemeter ? meterAt(p, t) / 100 : (s.fireLevel || 0), knobOff: since('knob'), covered: s.covered, lights: s.lights,
     splash: s.carMove && lt < (s.carMove.dur || 2) * 0.8 ? 1 : 0, wheelRot: s.carMove ? (carOffset(s, lt) - s.carMove.from) / 125 : 0, bonnet: s.bonnet ? clamp((lt - (s.bonnet || 0)) / 0.5, 0, 1) : 0, tumX: s.tumX, cracked: s.cracked, shatter: since('shatter'),
@@ -316,9 +319,10 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
       layerTransform(b, s2, { z: zz * (isV2(p) ? cameraWrap(p, entry, t).zoom : 1), cx: Math.sin(t * 0.4) * 60, cy: -900 }, 0.6, shake);
       drawPlace(b, s.place, 'far', t, po); drawPlace(b, s.place, 'bg', t, po); drawPlace(b, s.place, 'mid', t, po);
     };
-    blurLayer(ctx, 10, (b, s2) => bgDraw(b, s2, 1.6));
+    blurLayer(ctx, 10, (b, s2) => { bgDraw(b, s2, 1.6); });
     if (k < 0.999) { ctx.save(); ctx.globalAlpha = 1 - k; bgDraw(ctx, S, 1.6); ctx.restore(); }
     ctx.setTransform(S, 0, 0, S, 0, 0);
+    if (cine) ambientWash(ctx, cine.mood, { w: W, h: H, k: cine.ambient });
     ctx.fillStyle = 'rgba(20,10,40,0.18)'; ctx.fillRect(0, 0, W, H);
     if (k < 0.999 && s.rack) { // prop soft while the background is in focus
       ctx.save(); ctx.globalAlpha = 1 - k; blurLayer(ctx, 9, (b, s2) => drawMacro(b, p, entry, lt, t, s2)); ctx.restore();
@@ -329,6 +333,9 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
     if (hasFar(s.place)) { layerTransform(ctx, S, cam, 0.32, shake); drawPlace(ctx, s.place, 'far', t, po); }
     layerTransform(ctx, S, cam, hasFar(s.place) ? 0.68 : 0.55, shake); drawPlace(ctx, s.place, 'bg', t, po);
     layerTransform(ctx, S, cam, 1, shake); drawPlace(ctx, s.place, 'mid', t, po);
+    if (cine) { // the set gets its surface grain (glued to the wall) and the ambient light; people come after it and stay clear
+      layerTransform(ctx, S, cam, hasFar(s.place) ? 0.68 : 0.55, shake); surfaceGrain(ctx, -3200, -3400, 6400, 5400, { amt: cine.texture, scale: 2.4 });
+      ctx.setTransform(S, 0, 0, S, 0, 0); ambientWash(ctx, cine.mood, { w: W, h: H, k: cine.ambient }); layerTransform(ctx, S, cam, 1, shake); }
     drawChars(ctx, p, tl, entry, lt, t, 'mid', { ...opts, S, cam }, info);
     drawPlace(ctx, s.place, 'over', t, po);
     drawChars(ctx, p, tl, entry, lt, t, 'front', { ...opts, S, cam }, info);
@@ -352,14 +359,14 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
   if (s.wipe === 'dust' && lt > -0.35 && lt < 0.7) { // a dust / smoke cloud sweeps across instead of a plain dissolve
     const k = (lt + 0.35) / 1.05;
     ctx.setTransform(S, 0, 0, S, 0, 0);
-    for (let i = 0; i < 16; i++) {
-      const px = -500 + k * 2100 + (i % 4) * 160 - i * 40, py = 150 + i * 115 + Math.sin(i * 2.1) * 60, r = 260 + (i % 5) * 60;
-      ctx.globalAlpha = Math.sin(Math.PI * clamp(k, 0, 1)) * 0.95;
-      ctx.fillStyle = i % 2 ? '#d8cbb4' : '#c4b59c'; ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.fill();
+    for (let i = 0; i < 34; i++) {
+      const px = -600 + k * 2300 + (i % 4) * 160 - (i % 16) * 40, py = 60 + (i % 17) * 112 + Math.sin(i * 2.1) * 60;
+      puff(ctx, { x: px, y: py, r: 380 + (i % 5) * 70, alpha: Math.sin(Math.PI * clamp(k, 0, 1)), color: i % 2 ? '#d8cbb4' : '#c4b59c', seed: i, angle: t * 0.5 * (i % 2 ? 1 : -1) });
     }
     ctx.globalAlpha = 1;
   }
-  if (p.series.look === 'rich' || p.series.look === 'real') richLight(ctx, S, t, s.place);
+  if (p.series.look === 'rich' || p.series.look === 'real') richLight(ctx, S, t, s.place, !!cine);
+  if (cine) { CinematicPost(ctx, { mood: cine.mood, k: cine.grade, bloom: cine.bloom, curve: cine.curve, vignette: cine.vignette }); if (cine.vignette !== 0) return; }
   // vignette
   ctx.save(); ctx.setTransform(S, 0, 0, S, 0, 0);
   const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.75);
@@ -396,11 +403,11 @@ function richChar(ctx, draw, x, y) {
     L.fillStyle = g; L.fillRect(x - r.headR * 2, r.headY, r.headR * 4, r.headR * 2);
   }
   L.globalCompositeOperation = 'source-over';
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(charLayer, 0, 0); ctx.restore();
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(charLayer, 0, 0); ctx.restore(); coverEmissive(ctx, charLayer);
   return r;
 }
 
-function richLight(ctx, S, t, place) {
+function richLight(ctx, S, t, place, cine) {
   if (['product', 'mascot'].includes(place)) return;
   ctx.save(); ctx.setTransform(S, 0, 0, S, 0, 0);
   ctx.globalCompositeOperation = 'soft-light';                                    // warm top, cool bottom colour grade
@@ -422,6 +429,7 @@ function richLight(ctx, S, t, place) {
     ctx.fillStyle = '#fff4d8'; ctx.beginPath(); ctx.arc(px, py, 1.6 + hash(i + 4) * 3, 0, 7); ctx.fill();
   }
   ctx.globalAlpha = 1;
+  if (cine) { ctx.restore(); return; }
   g = ctx.createRadialGradient(W / 2, H * 0.48, H * 0.3, W / 2, H * 0.5, H * 0.78);  // deeper vignette
   g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(25,8,45,0.36)');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -454,7 +462,7 @@ function drawDash(ctx, p, entry, lt, t, S, shake, fx) {
   const sm = s.smoke ? meterAt(p, t) / 100 : 0;
   if (sm > 0) {
     ctx.fillStyle = `rgba(200,200,205,${sm * 0.45})`; ctx.fillRect(0, 0, W, 920);
-    for (let i = 0; i < 10; i++) { ctx.globalAlpha = 0.3 * sm; ctx.fillStyle = '#f1f1f1'; ctx.beginPath(); ctx.arc((i * 137 + t * 40) % 1200 - 60, 200 + (i * 71) % 600 + Math.sin(t + i) * 30, 120, 0, 7); ctx.fill(); }
+    for (let i = 0; i < 10; i++) { puff(ctx, { x: (i * 137 + t * 40) % 1500 - 210, y: 200 + (i * 71) % 600 + Math.sin(t + i) * 30, r: 210, alpha: 0.6 * sm, color: '#f1f1f1', seed: i, angle: t * 0.2 * (i % 2 ? 1 : -1) }); }
     ctx.globalAlpha = 1;
   }
   // the kick: chappal comes up, hits the glass on fx.kick, glass cracks and stays cracked
@@ -820,12 +828,12 @@ function blurLayer(ctx, factor, draw) {
   let c = blurCanvases.get(key);
   if (!c) { c = makeCanvas(w, hh); blurCanvases.set(key, c); }
   const b = c.getContext('2d');
-  b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, w, hh);
+  b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, w, hh); resetEmissive(b);
   draw(b, (ctx.canvas.width / W) / factor);
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(c, 0, 0, ctx.canvas.width, ctx.canvas.height);
-  ctx.restore();
+  ctx.restore(); coverEmissive(ctx, c); // lamps in the soft layer still glow
 }
 
 // ---------- whip-pan: directional smear of a rendered frame (src) onto ctx; amt 0..1 ----------
@@ -878,7 +886,7 @@ function colorGrade(ctx, g, t) {
     const bw = Math.ceil(cw / 8), bh = Math.ceil(chh / 8);
     if (!bloomC || bloomC.width !== bw) bloomC = makeCanvas(bw, bh);
     const b = bloomC.getContext('2d'); b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, bw, bh);
-    b.filter = 'brightness(1.15) contrast(1.7) saturate(1.2) blur(2px)'; b.drawImage(ctx.canvas, 0, 0, bw, bh); b.filter = 'none';
+    b.filter = g.selective ? 'brightness(0.52) contrast(4.6) brightness(2) blur(2px)' : 'brightness(1.15) contrast(1.7) saturate(1.2) blur(2px)'; b.drawImage(ctx.canvas, 0, 0, bw, bh); b.filter = 'none'; // selective: only what is brighter than ~75 % glows
     ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = g.bloom; ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(bloomC, 0, 0, cw, chh);
   }
@@ -1004,8 +1012,9 @@ export function renderFrame(ctx, p, tl, t, opts = {}) {
   const curPlace = tl.shots.length ? tl.shots[shotAt(tl, t)].shot.place : '';
   if (p.series.grade && !['product', 'mascot', 'verse', 'dash'].includes(curPlace)) {
     const csh = tl.shots[shotAt(tl, t)], sh = csh.shot;
-    colorGrade(ctx, sh.grade || sh.gradeTo ? gradeFor(p.series.grade, sh, t - csh.start) : p.series.grade, t);
+    colorGrade(ctx, sh.grade || sh.gradeTo ? { ...gradeFor(p.series.grade, sh, t - csh.start), selective: p.series.cinema !== false } : { ...p.series.grade, selective: p.series.cinema !== false }, t);
   }
+  const cineNow = cinemaFor(p.series, tl.shots[shotAt(tl, t)].shot); if (cineNow) filmGrain(ctx, { t, amt: cineNow.grain, seed: 3 }); // last thing before titles, HUD and captions, which stay clean
   ctx.setTransform(S, 0, 0, S, 0, 0);
   // loop: from hud.loopAt the top bar replays from 0, so the last frame matches frame 0 (seamless replay)
   const hudT = p.hud?.loopAt !== undefined && t >= p.hud.loopAt ? t - p.hud.loopAt : t;

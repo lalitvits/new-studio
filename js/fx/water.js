@@ -13,11 +13,8 @@ const easeOut = (k) => 1 - Math.pow(1 - clamp(k), 3);
 const mod = (a, n) => ((a % n) + n) % n;
 const time = (o) => o.t ?? (o.frame ?? 0) / (o.fps || 30);
 
-export function rnd(seed, i = 0) { // 0..1, always the same for the same seed and index
-  let h = Math.imul(Math.round(seed * 1000) ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(i + 1, 0xc2b2ae35);
-  h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 12; h = Math.imul(h, 0x297a2d39); h ^= h >>> 15;
-  return (h >>> 0) / 4294967296;
-}
+import { rnd } from './core.js';
+export { rnd };
 
 // ---------- shared style ----------
 export const WATER_STYLE = Object.freeze({ tintColor: '#6ec3ff', lightAngle: -0.75 * PI, outlineOpacity: 0.42, opacity: 1 }); // light from the top left

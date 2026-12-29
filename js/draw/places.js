@@ -5,11 +5,12 @@ import { ashram } from './ashram.js';
 import { sagar, gagan } from './sagar.js';
 import { roundRect, drawProp } from './props.js';
 import { hash, noise1 } from '../util.js';
-import { WaterDrip, WaterPuddle, WaterRipple, WaterSplash, WaterStream, WaterSurface } from '../fx/index.js';
+import { PracticalLight, emit, emitSpot, puff, WaterDrip, WaterPuddle, WaterRipple, WaterSplash, WaterStream, WaterSurface } from '../fx/index.js';
 import { bathroomPlace as bathroom } from './bathroom.js';
 
 const INK = '#1f1a2e';
 let SOFT = false; // set per drawPlace call: series.look === 'real'
+let CINE = false; // set per drawPlace call: the CinematicFX pipeline is on, so no flat boxes
 
 function box(ctx, x, y, w, hgt, fill, lw = 4, r = 6) {
   roundRect(ctx, x, y, w, hgt, r);
@@ -17,7 +18,11 @@ function box(ctx, x, y, w, hgt, fill, lw = 4, r = 6) {
   if (SOFT) { // "real" look: every solid gets light from the upper left and a brown, softer outline
     const g = ctx.createLinearGradient(x, y, x + w, y + hgt); g.addColorStop(0, 'rgba(255,240,205,0.22)'); g.addColorStop(0.45, 'rgba(255,240,205,0)'); g.addColorStop(1, 'rgba(45,16,40,0.30)');
     ctx.fillStyle = g; ctx.fill();
+  } else if (CINE && w > 0 && hgt > 0) { // cartoon look: the same light, gentler, so the drawing style stays
+    const g = ctx.createLinearGradient(x, y, x + w * 0.6, y + hgt); g.addColorStop(0, 'rgba(255,250,232,0.20)'); g.addColorStop(0.5, 'rgba(255,250,232,0)'); g.addColorStop(1, 'rgba(30,14,52,0.20)');
+    ctx.fillStyle = g; ctx.fill();
   }
+  if (CINE && w > 60 && hgt > 40) { ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fillRect(x + r + lw * 0.5, y + lw * 0.5, w - 2 * r - lw, Math.min(6, hgt * 0.06)); } // light on the upper edge
   ctx.lineWidth = SOFT ? lw * 0.75 : lw; ctx.strokeStyle = SOFT ? 'rgba(62,34,32,0.85)' : INK; ctx.stroke();
 }
 
@@ -33,7 +38,7 @@ function sky(ctx, x, y, w, hgt, t, night) {
       ctx.fillStyle = '#fff'; ctx.fillRect(x + hash(i) * w, y + hash(i + 9) * hgt * 0.7, 3, 3);
     }
     ctx.globalAlpha = 1;
-    ctx.fillStyle = '#fff6c9'; ctx.beginPath(); ctx.arc(x + w * 0.75, y + hgt * 0.25, 26, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff6c9'; ctx.beginPath(); ctx.arc(x + w * 0.75, y + hgt * 0.25, 26, 0, 7); ctx.fill(); emitSpot(ctx, x + w * 0.75, y + hgt * 0.25, 30, 30, 0.8);
   }
   ctx.fillStyle = night ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.9)';
   for (let i = 0; i < 3; i++) {
@@ -101,13 +106,10 @@ function room(ctx, layer, t, o) {
     box(ctx, 130, -1140, 50, 90, '#4ea8de', 4, 4); box(ctx, 185, -1125, 40, 75, '#e63946', 4, 4); box(ctx, 230, -1135, 45, 85, '#ffd23f', 4, 4);
     ctx.save(); ctx.translate(430, -1080); drawProp(ctx, 'router', { size: 110, t, ink: INK }); ctx.restore();
     // floor lamp with warm flicker
-    const fl = 0.85 + 0.15 * Math.sin(t * 7) * Math.sin(t * 2.3);
-    const g = ctx.createRadialGradient(720, -1180, 10, 720, -1180, 420);
-    g.addColorStop(0, `rgba(255,214,140,${0.55 * fl})`); g.addColorStop(1, 'rgba(255,214,140,0)');
-    ctx.fillStyle = g; ctx.fillRect(300, -1600, 840, 900);
     ctx.fillStyle = '#3d405b'; ctx.fillRect(712, -1180, 14, 1180);
-    ctx.beginPath(); ctx.moveTo(640, -1180); ctx.lineTo(800, -1180); ctx.lineTo(760, -1320); ctx.lineTo(680, -1320); ctx.closePath();
-    ctx.fillStyle = '#ffe7b0'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+    const shade = new Path2D('M640 -1180 L800 -1180 L760 -1320 L680 -1320 Z');
+    PracticalLight(ctx, { x: 720, y: -1230, r: 40, core: shade, k: 2900, radius: 620, halo: 0.6, flicker: 0.12, seed: 4, cone: { spread: 1.5, length: 900, alpha: 0.24 }, pool: { x: 720, y: 10, rx: 480, ry: 90, alpha: 0.3 }, t });
+    ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(shade);
     // floor
     ctx.fillStyle = '#b5835a'; ctx.fillRect(-1400, -60, 2800, 1200);
     ctx.strokeStyle = 'rgba(80,40,20,0.25)'; ctx.lineWidth = 3;
@@ -288,10 +290,7 @@ function house(ctx, layer, t, o) {
     for (let x = -1600; x < 1600; x += 120) box(ctx, x, -2400, 100, 260, '#b07d56', 4, 4);
     // hanging bulb, flickers
     ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(200, -2140); ctx.lineTo(200, -1820); ctx.stroke();
-    const fl = 0.75 + 0.25 * Math.sin(t * 11) * Math.sin(t * 3.3);
-    const g = ctx.createRadialGradient(200, -1790, 5, 200, -1790, 650); g.addColorStop(0, `rgba(255,230,150,${0.55 * fl})`); g.addColorStop(1, 'rgba(255,230,150,0)');
-    ctx.fillStyle = g; ctx.fillRect(-500, -2400, 1400, 1400);
-    ctx.beginPath(); ctx.arc(200, -1790, 30, 0, 7); ctx.fillStyle = '#fff3b0'; ctx.fill(); ctx.stroke();
+    PracticalLight(ctx, { x: 200, y: -1790, r: 32, k: 2800, radius: 820, halo: 0.7, flicker: 0.35, seed: 7, cone: { spread: 1.7, length: 1700, alpha: 0.2 }, t }); ctx.beginPath(); ctx.arc(200, -1790, 32, 0, 7); ctx.stroke();
     // wall plates
     ['#f4a261', '#4ea8de', '#e76f51', '#90be6d'].forEach((c, i) => { ctx.beginPath(); ctx.arc(-200 + i * 190, -1500, 70, 0, 7); ctx.fillStyle = '#fdf0d5'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); ctx.beginPath(); ctx.arc(-200 + i * 190, -1500, 42, 0, 7); ctx.fillStyle = c; ctx.fill(); });
     // shelf with brass pots
@@ -431,7 +430,7 @@ export function drawCar(ctx, layer, x, t, o = {}) {
       ctx.fillStyle = `rgba(190,190,195,${0.08 + sm * 0.3})`; ctx.fillRect(-700, -820, 1400, 360);
       for (let i = 0; i < 12; i++) {
         const px = -480 + ((hash(i) * 900 + t * 30 * (1 + hash(i + 1))) % 900), py = -740 + hash(i + 4) * 260;
-        ctx.globalAlpha = 0.22 * sm; ctx.fillStyle = '#eee'; ctx.beginPath(); ctx.arc(px, py + Math.sin(t + i) * 15, 60 + hash(i + 9) * 50, 0, 7); ctx.fill();
+        puff(ctx, { x: px, y: py + Math.sin(t + i) * 15, r: 110 + hash(i + 9) * 80, alpha: 0.5 * sm, color: '#eeeeee', seed: i, angle: t * 0.25 * (i % 2 ? 1 : -1) });
       }
       ctx.globalAlpha = 1;
     }
@@ -453,8 +452,7 @@ export function drawCar(ctx, layer, x, t, o = {}) {
     box(ctx, 440, -470, 200, 120, '#2b2d42', 5, 10);
   }
   if (o.lights) { // headlight beams through the rain
-    const g = ctx.createLinearGradient(640, -400, 1500, -300); g.addColorStop(0, 'rgba(255,250,200,0.55)'); g.addColorStop(1, 'rgba(255,250,200,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(640, -430); ctx.lineTo(1600, -620); ctx.lineTo(1600, -80); ctx.lineTo(640, -370); ctx.fill();
+    PracticalLight(ctx, { x: 640, y: -400, r: 26, core: 'none', k: 4300, radius: 300, halo: 0.6, cone: { angle: 0.03, spread: 0.42, length: 1350, alpha: 0.6 }, t }); emitSpot(ctx, 628, -400, 34, 44);
   }
   if (o.splash) for (const wx of [-420, 430]) WaterSplash(ctx, { x: wx - 100, y: -50, loop: true, every: 0.55, dur: 0.6, count: 16, angle: -2.45, arc: 1.1, power: 640, gravity: 1900, size: 19, spread: 90, alpha: o.splash, seed: wx, t }); // spray from the wheels while driving through water
   ctx.globalAlpha = 1;
@@ -505,8 +503,7 @@ function village(ctx, layer, t, o) {
     box(ctx, 220, -1320, 230, 330 + sway, '#fff', 5, 6); ctx.fillStyle = '#e63946'; for (let k = 0; k < 4; k++) ctx.fillRect(220, -1290 + k * 80 + sway, 230, 24);
     // street lamp
     box(ctx, 1500, -1500, 30, 1450, '#495057', 4, 4); box(ctx, 1420, -1530, 140, 40, '#495057', 4, 8);
-    const g = ctx.createRadialGradient(1480, -1480, 5, 1480, -1480, 500); g.addColorStop(0, 'rgba(255,240,180,0.55)'); g.addColorStop(1, 'rgba(255,240,180,0)');
-    ctx.fillStyle = g; ctx.fillRect(980, -1980, 1000, 1000);
+    PracticalLight(ctx, { x: 1490, y: -1484, r: 26, k: 2700, radius: 700, halo: 0.6, cone: { spread: 1.1, length: 1600, alpha: 0.3 }, pool: { x: 1490, y: -20, rx: 620, ry: 130, alpha: 0.32 }, flicker: 0.06, seed: 9, t });
     // brick ground
     ctx.fillStyle = '#c4553f'; ctx.fillRect(-2000, -600, 4000, 1900);
     ctx.strokeStyle = 'rgba(80,20,10,0.45)'; ctx.lineWidth = 4;
@@ -615,6 +612,7 @@ export function flames(ctx, x, y, w, hgt, t, k = 1) {
     ctx.bezierCurveTo(cx - tw * 1.1, base - th * 0.35, cx - tw * 0.35 + sway * 0.6, base - th * 0.7, cx + sway, base - th);
     ctx.bezierCurveTo(cx + tw * 0.35 + sway * 0.6, base - th * 0.7, cx + tw * 1.1, base - th * 0.35, cx + tw, base);
     ctx.closePath(); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fill();
+    emit(ctx, (m) => { m.globalAlpha = a * 0.3; m.fillStyle = '#fff'; m.beginPath(); m.moveTo(cx - tw, base); m.bezierCurveTo(cx - tw, base - th * 0.35, cx - tw * 0.35 + sway * 0.6, base - th * 0.6, cx + sway, base - th * 0.85); m.bezierCurveTo(cx + tw * 0.35 + sway * 0.6, base - th * 0.6, cx + tw, base - th * 0.35, cx + tw, base); m.fill(); }); // only the flame glows, not the wall behind it
   };
   for (let pass = 0; pass < 2; pass++) for (let i = 0; i < n; i++) {
     const u = (i + 0.5) / n, cx = x - w / 2 + u * w + noise1(t * 2 + i * 3.1, i) * w * 0.04;
@@ -658,9 +656,8 @@ function kitchen(ctx, layer, t, o) {
     for (let x = -2600; x < 2600; x += 60) for (let r = 0; r < 3; r++) { ctx.fillStyle = ['#5fb3a8', '#e9f5f2', '#3d8c80'][(Math.floor(x / 60) + r * 2) % 3]; ctx.fillRect(x + 2, -560 + r * 60 + 2, 56, 56); }
     // ceiling band + tube light
     ctx.fillStyle = '#e8dcc6'; ctx.fillRect(-2600, -3000, 5200, 600);
-    box(ctx, -350, -2420, 700, 40, '#fffdf0', 4, 20);
-    const tl = ctx.createLinearGradient(0, -2380, 0, -1700); tl.addColorStop(0, 'rgba(255,255,230,0.35)'); tl.addColorStop(1, 'rgba(255,255,230,0)');
-    ctx.fillStyle = tl; ctx.beginPath(); ctx.moveTo(-350, -2380); ctx.lineTo(350, -2380); ctx.lineTo(700, -1700); ctx.lineTo(-700, -1700); ctx.fill();
+    box(ctx, -366, -2428, 732, 56, '#d9d4c4', 4, 12); const tube = new Path2D(); tube.roundRect(-350, -2414, 700, 30, 15);
+    PracticalLight(ctx, { x: 0, y: -2400, r: 60, core: tube, k: 4800, radius: 900, halo: 0.3, cone: { spread: 2.2, length: 1000, alpha: 0.24 }, t });
     // window with an evening sky, city silhouette and swaying curtains
     box(ctx, -1500, -1650, 640, 560, '#ffffff', 10, 10);
     const sg = ctx.createLinearGradient(0, -1636, 0, -1104); sg.addColorStop(0, '#ff8a5b'); sg.addColorStop(0.6, '#ffc58a'); sg.addColorStop(1, '#ffe3b3');
@@ -764,7 +761,7 @@ function kitchen(ctx, layer, t, o) {
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
       const bg2 = ctx.createRadialGradient(0, -420 - R * 0.6, 20, 0, -420 - R * 0.6, R);
       bg2.addColorStop(0, `rgba(255,250,210,${0.95 * fade})`); bg2.addColorStop(0.35, `rgba(255,190,60,${0.85 * fade})`); bg2.addColorStop(0.7, `rgba(240,90,30,${0.6 * fade})`); bg2.addColorStop(1, 'rgba(200,40,20,0)');
-      ctx.fillStyle = bg2; ctx.beginPath(); ctx.arc(0, -420 - R * 0.6, R, 0, 7); ctx.fill(); ctx.restore();
+      ctx.fillStyle = bg2; ctx.beginPath(); ctx.arc(0, -420 - R * 0.6, R, 0, 7); ctx.fill(); ctx.restore(); emitSpot(ctx, 0, -420 - R * 0.6, R * 0.7, R * 0.7, 0.8 * fade);
       flames(ctx, 0, -420, 500 + 700 * up, 1700 * up * fade + 100, t, fade);
       for (let i = 0; i < 30; i++) { const a = -Math.PI / 2 + (hash(i) - 0.5) * 2.6, d = (300 + hash(i + 3) * 900) * up; // burning drops thrown out
         ctx.globalAlpha = fade; ctx.fillStyle = i % 2 ? '#ffb703' : '#fb8500'; ctx.beginPath(); ctx.arc(Math.cos(a) * d, -420 + Math.sin(a) * d * 0.8 + fb * fb * 300, 16, 0, 7); ctx.fill(); }
@@ -818,9 +815,7 @@ function gasCloud(ctx, t, k, x0, x1, y0, y1, n = 22) {
     const px = x0 + ((hash(i) * (x1 - x0) + t * (18 + hash(i + 1) * 30) * (i % 2 ? 1 : -1)) % (x1 - x0) + (x1 - x0)) % (x1 - x0);
     const py = y1 - hash(i + 4) * (y1 - y0) * (0.35 + 0.65 * k) + noise1(t * 0.4 + i, i) * 60;
     const r = 180 + hash(i + 9) * 220;
-    const g = ctx.createRadialGradient(px, py, 10, px, py, r);
-    g.addColorStop(0, `rgba(140,220,120,${0.32 * k})`); g.addColorStop(1, 'rgba(140,220,120,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.fill();
+    puff(ctx, { x: px, y: py, r: r * 1.15, alpha: 0.5 * k, color: '#8cdc78', seed: i, angle: t * 0.12 * (i % 2 ? 1 : -1) });
   }
 }
 
@@ -953,7 +948,7 @@ function lift(ctx, layer, t, o) {
     // camera can tilt up to them exactly
     ctx.fillStyle = '#5a6168'; ctx.fillRect(-1300, -2600, 2600, 260);
     box(ctx, -700, -2420, 600, 90, L > 0.5 ? '#fffbe6' : '#55524a', 6, 10);
-    if (L > 0.5) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const lg = ctx.createLinearGradient(0, -2330, 0, -1700); lg.addColorStop(0, `rgba(255,250,220,${0.35 * L})`); lg.addColorStop(1, 'rgba(255,250,220,0)'); ctx.fillStyle = lg; ctx.beginPath(); ctx.moveTo(-700, -2330); ctx.lineTo(-100, -2330); ctx.lineTo(150, -1700); ctx.lineTo(-950, -1700); ctx.fill(); ctx.restore(); }
+    if (L > 0.5) { const panel = new Path2D(); panel.roundRect(-690, -2410, 580, 70, 8); PracticalLight(ctx, { x: -400, y: -2375, r: 90, core: panel, k: 4600, intensity: L, radius: 1000, halo: 0.32, cone: { spread: 1.9, length: 1500, alpha: 0.3 }, t }); }
     ctx.save(); ctx.translate(500, -2380); box(ctx, -130, -60, 260, 120, '#495057', 5, 10);
     const fanStop = o.fanOff || (o.flicker !== null && o.flicker !== undefined && o.flicker > 0.8); // the fan dies with the lights
     ctx.rotate(fanStop ? 0.4 : t * 14); ctx.fillStyle = '#adb5bd'; for (let k = 0; k < 3; k++) { ctx.rotate(Math.PI * 2 / 3); ctx.beginPath(); ctx.ellipse(0, -32, 16, 32, 0, 0, 7); ctx.fill(); } ctx.restore();
@@ -1150,8 +1145,7 @@ function dining(ctx, layer, t, o) {
     const sw = Math.sin(t * 1.1) * 14;
     ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(100, -2570); ctx.lineTo(100 + sw, -2150); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(100 + sw - 150, -2020); ctx.quadraticCurveTo(100 + sw, -2260, 100 + sw + 150, -2020); ctx.closePath(); ctx.fillStyle = '#f4a261'; ctx.fill(); ctx.lineWidth = 6; ctx.stroke();
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; const lg = ctx.createRadialGradient(100 + sw, -2020, 20, 100 + sw, -1500, 1100); lg.addColorStop(0, 'rgba(255,214,140,0.4)'); lg.addColorStop(1, 'rgba(255,214,140,0)');
-    ctx.fillStyle = lg; ctx.fillRect(-1200, -2100, 2600, 2200); ctx.restore();
+    PracticalLight(ctx, { x: 100 + sw, y: -2010, r: 44, k: 2900, radius: 900, halo: 0.55, cone: { spread: 1.5, length: 2100, alpha: 0.42 }, flicker: 0.05, seed: 3, t });
     // window with a dusk sky + curtain (left), family photos + clock (right)
     box(ctx, -1700, -2000, 620, 760, '#ffffff', 10, 10);
     const sg = ctx.createLinearGradient(0, -1990, 0, -1250); sg.addColorStop(0, '#6a5acd'); sg.addColorStop(0.6, '#f08a5d'); sg.addColorStop(1, '#ffc27a');
@@ -1534,7 +1528,7 @@ export const hasFar = (place) => WITH_FAR.has(place);
 export function drawPlace(ctx, place, layer, t, o = {}) {
   if (layer === 'over' && !WITH_OVER.has(place)) return;
   if (layer === 'far' && !WITH_FAR.has(place)) return;
-  SOFT = o.look === 'real';
+  SOFT = o.look === 'real'; CINE = !!o.cine;
   (PLACES[place] || room)(ctx, layer, t, o);
-  SOFT = false;
+  SOFT = CINE = false;
 }

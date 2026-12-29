@@ -105,6 +105,7 @@ Hook (person + problem, 0-3 s) → Story / question → Teaching (the verse or l
 - Text: one bold Devanagari font family (needs a Devanagari font on the render machine), big, outline/shadow, never thin.
 - Backgrounds: rich, alive (river, banyan roots, fireflies, diya flicker, petals); every shot 3 depth layers.
 - Fresh place per video; recurring main characters are fine.
+- Light, materials and grade: `CinematicFX` for every scene, see `RULES.md` 9.2. This page keeps its own warm grade (`series.grade`); diyas, lamps and halos are lights (`PracticalLight` / `emitSpot`), soft and calm, never harsh.
 - Water (pouring, rain, tears, puddles): only `WaterFX`, see `RULES.md` 9.1. Painted sea and river landscapes stay as they are.
 
 ## 6. Sound

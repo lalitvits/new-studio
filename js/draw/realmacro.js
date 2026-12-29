@@ -4,7 +4,7 @@ import { limb, hand, across, sh, lin, rad, rnd, drawRealCharacter } from './real
 import { pose } from './character.js';
 import { phone } from './bathroom.js';
 import { holdFromBelow, holdFromSide, pressFinger, pinch } from './grip.js';
-import { WaterDrip, WaterDropletCluster, WaterPuddle, WaterSplash, WaterStream, WaterSurface } from '../fx/index.js';
+import { PracticalLight, Steam, emitSpot, WaterDrip, WaterDropletCluster, WaterPuddle, WaterSplash, WaterStream, WaterSurface } from '../fx/index.js';
 
 const SKIN = '#c98d68', A = { x: -680, y: 330 }, B = { x: 40, y: 120 }, ANG = Math.atan2(B.y - A.y, B.x - A.x);
 const on = (k, off = 0) => ({ x: A.x + (B.x - A.x) * k - Math.sin(ANG) * off, y: A.y + (B.y - A.y) * k + Math.cos(ANG) * off });
@@ -14,10 +14,7 @@ function top(ctx, col, y = 250) { // counter top under the arm
   ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fillRect(-900, y, 1800, 7);
   for (let i = 0; i < 90; i++) { ctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.12)' : 'rgba(20,10,20,0.14)'; ctx.beginPath(); ctx.ellipse(-850 + rnd(i) * 1700, y + 30 + rnd(i + 50) * 900, 4 + rnd(i + 9) * 9, 3 + rnd(i + 5) * 4, rnd(i) * 3, 0, 7); ctx.fill(); }
 }
-function smoke(ctx, x, y, t, n, a) {
-  for (let i = 0; i < n; i++) { const ph = (t * 0.55 + i / n) % 1, X = x + (i - n / 2) * 90 + Math.sin(t * 1.7 + i * 2) * 26, Y = y - ph * 330, r = 46 + ph * 80; ctx.globalAlpha = Math.sin(ph * Math.PI) * a; ctx.fillStyle = rad(ctx, X, Y, r, 'rgba(255,255,255,0.75)', 'rgba(255,255,255,0)'); ctx.beginPath(); ctx.arc(X, Y, r, 0, 7); ctx.fill(); }
-  ctx.globalAlpha = 1;
-}
+const smoke = (ctx, x, y, t, n, a) => Steam(ctx, { x, y, w: 90 * n, h: 460, alpha: a * 0.75, density: n / 4, seed: n, t });
 function arm(ctx, red, t) { // Chhotu's arm lying across the frame, palm side down, the burn on the forearm
   ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = '#1a0a18'; ctx.beginPath(); ctx.ellipse(-200, 380, 620, 60, ANG * 0.6, 0, 7); ctx.fill(); ctx.restore();
   ctx.save(); ctx.translate(B.x - 12, B.y + 4); ctx.scale(7.4, 7.4); hand(ctx, { x: 0, y: 0 }, ANG, SKIN, 1, 'open'); ctx.restore();
@@ -38,7 +35,7 @@ function helper(ctx, p, col, skin, bangles, mode = 'fist') { // somebody else's 
 const ink = (ctx, w = 7) => { ctx.strokeStyle = 'rgba(48,26,32,0.9)'; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.stroke(); };
 
 const drips = (ctx, x, w, y, t, n = 6, h = 420, o = {}) => WaterDrip(ctx, { x, y, width: w, count: Math.max(2, Math.round(n * 0.7)), impactY: y + h, impact: 'none', size: 15, period: 1.15, gravity: 2100, seed: 11, t, ...o }); // water falling off an edge; h = how far
-const spark = (ctx, x, y, s, t) => { ctx.save(); ctx.translate(x, y); ctx.lineJoin = 'round'; for (let k = 0; k < 3; k++) { const n = Math.floor(t * 14) + k * 9; if (rnd(n) < 0.4) continue; ctx.rotate(rnd(n) * 6.3); ctx.beginPath(); ctx.moveTo(0, 0); for (let i = 1; i < 5; i++) ctx.lineTo(i * s * 0.3, (rnd(n + i) - 0.5) * s * 0.5); ctx.strokeStyle = '#5ac8ff'; ctx.lineWidth = 15; ctx.stroke(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 6; ctx.stroke(); } ctx.restore(); };
+const spark = (ctx, x, y, s, t) => { ctx.save(); ctx.translate(x, y); ctx.lineJoin = 'round'; for (let k = 0; k < 3; k++) { const n = Math.floor(t * 14) + k * 9; if (rnd(n) < 0.4) continue; ctx.rotate(rnd(n) * 6.3); ctx.beginPath(); ctx.moveTo(0, 0); for (let i = 1; i < 5; i++) ctx.lineTo(i * s * 0.3, (rnd(n + i) - 0.5) * s * 0.5); ctx.strokeStyle = '#5ac8ff'; ctx.lineWidth = 15; ctx.stroke(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 6; ctx.stroke(); emitSpot(ctx, s * 0.5, 0, s * 0.8, s * 0.3); } ctx.restore(); };
 function holdPhone(ctx, t, col, skin, s, a, o = {}, y = -40) { // forearm from below, phone in the hand, fingers over its left edge, thumb on the right
   if (o.v2) { ctx.save(); ctx.translate(0, y + Math.sin(t * 2.4) * 8); ctx.rotate(a); holdFromBelow(ctx, { s, skin, cloth: col, thumb: !o.noThumb }, () => phone(ctx, 0, 0, s, 0, t, o.wet ?? 1, o)); ctx.restore(); return; }
   const w = 78 * s, e = { x: 330, y: 1150 }, q = { x: 60, y: y + 150 * s }, m = { x: 60 + (e.x - 60) * 0.33, y: q.y + (e.y - q.y) * 0.33 };
@@ -81,13 +78,14 @@ export const REAL_MACROS = {
     if (v2) { ctx.save(); ctx.translate(0, y); ctx.rotate(a); holdFromSide(ctx, { s: S, skin: k, cloth: '#f2b134', side: 1, y: -70, from: { x: 960, y: -470 } }, () => phone(ctx, 0, 0, S, 0, t, Math.max(0.5, 1 - t * 0.16), { screen: offScreen(1) })); ctx.restore(); } else {
     limb(ctx, { x: 900, y: -560 }, { x: 250, y: y - 150 }, 260, 180, across(ctx, { x: 900, y: -560 }, { x: 250, y: y - 150 }, 230, k)); limb(ctx, { x: 980, y: -590 }, { x: 520, y: y - 250 }, 330, 290, across(ctx, { x: 980, y: -590 }, { x: 520, y: y - 250 }, 300, '#f2b134'));
     ctx.beginPath(); ctx.ellipse(175, y - 90, 120, 105, 0.2, 0, 7); ctx.fillStyle = sh(k, -0.08); ctx.fill(); ink(ctx, 5); phone(ctx, 0, y, S, a, t, 1, { screen: offScreen(1) }); for (let i = 0; i < 4; i++) limb(ctx, { x: 178, y: y - 170 + i * 60 }, { x: 92 + Math.abs(i - 1.5) * 9, y: y - 158 + i * 60 }, 58, 48, sh(k, 0.03 - i * 0.03)); }
-    drips(ctx, 0, 46, y + 160 * S + 14, t, 7, 560); const b = Math.sin(t * 6) * 14; ctx.save(); ctx.translate(-300, -10 + b); ctx.beginPath(); ctx.moveTo(-34, -120); ctx.lineTo(34, -120); ctx.lineTo(34, 10); ctx.lineTo(84, 10); ctx.lineTo(0, 110); ctx.lineTo(-84, 10); ctx.lineTo(-34, 10); ctx.closePath(); ctx.fillStyle = '#7ee08a'; ctx.fill(); ink(ctx, 9); ctx.restore(); },
+    drips(ctx, 0, 40, y + 160 * S + 14, t, 2, 560, { size: 14 }); const b = Math.sin(t * 6) * 14; ctx.save(); ctx.translate(-300, -10 + b); ctx.beginPath(); ctx.moveTo(-34, -120); ctx.lineTo(34, -120); ctx.lineTo(34, 10); ctx.lineTo(84, 10); ctx.lineTo(0, 110); ctx.lineTo(-84, 10); ctx.lineTo(-34, 10); ctx.closePath(); ctx.fillStyle = '#7ee08a'; ctx.fill(); ink(ctx, 9); ctx.restore(); },
   // option 3: hot air from a hair dryer straight into the port
   realdryer(ctx, t, { v2 } = {}) { const j = Math.sin(t * 38) * 4; ctx.scale(0.8, 0.8); ctx.translate(-20, -40); ctx.save(); ctx.translate(-235, -60); ctx.rotate(-1.35 + Math.sin(t * 2.4) * 0.03); const ph = () => phone(ctx, 0, 0, 1.6, 0, t, 1, { blink: true });
     if (v2) holdFromSide(ctx, { s: 1.6, skin: '#d9a07a', cloth: '#8d99ae', side: -1, y: 6, from: { x: -1082, y: -439 } }, ph); else ph(); ctx.restore();
     if (!v2) { const e = { x: -900, y: 900 }, f = { x: -330, y: 150 }; limb(ctx, e, f, 250, 180, across(ctx, e, f, 230, '#d9a07a')); limb(ctx, { x: -1040, y: 1060 }, { x: -520, y: 420 }, 330, 280, across(ctx, { x: -860, y: 900 }, f, 300, '#8d99ae')); for (let i = 0; i < 4; i++) limb(ctx, { x: -360 + i * 62, y: 130 - i * 14 }, { x: -340 + i * 62, y: 34 - i * 14 }, 58, 48, sh('#d9a07a', 0.04 - i * 0.03)); }
     ctx.save(); ctx.beginPath(); ctx.moveTo(300 + j, -250); ctx.lineTo(300 + j, -90); ctx.lineTo(0, -40); ctx.lineTo(0, -180); ctx.closePath(); ctx.fillStyle = lin(ctx, 300, 0, 0, 0, [0, 'rgba(255,120,40,0.75)'], [1, 'rgba(255,190,90,0.05)']); ctx.fill(); ctx.lineCap = 'round'; for (let i = 0; i < 9; i++) { const q = (t * 2.6 + rnd(i)) % 1, x = 290 - q * 300, y = -230 + i * 17 + q * 22; ctx.globalAlpha = Math.sin(q * Math.PI); ctx.strokeStyle = i % 2 ? '#ff8a3c' : '#ffe08a'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x - 35, y - 18, x - 75, y); ctx.stroke(); } ctx.restore();
-    ctx.fillStyle = rad(ctx, 10, -112, 170, `rgba(255,90,30,${0.55 + 0.15 * Math.sin(t * 9)})`, 'rgba(255,90,30,0)'); ctx.beginPath(); ctx.arc(10, -112, 170, 0, 7); ctx.fill();
+    PracticalLight(ctx, { x: 300 + j, y: -170, r: 70, core: 'none', color: '#ff5a1a', radius: 280, halo: 0.5, cone: { angle: Math.PI - 0.1, spread: 0.6, length: 560, alpha: 0.45 }, flicker: 0.12, seed: 3, t }); emitSpot(ctx, 288 + j, -170, 22, 70, 0.5);
+    Steam(ctx, { x: -30, y: -150, w: 170, h: 620, drift: -260, density: 1.3, alpha: 0.6, speed: 1.5, curl: 1.2, rim: ['#ffb26b', 0.8], seed: 8, t }); // the water in the port boils off
     ctx.save(); ctx.translate(j, 0); const g = { x: 470, y: 130 }, h = { x: 720, y: 1300 }; ctx.beginPath(); ctx.moveTo(410, -80); ctx.lineTo(530, -80); ctx.lineTo(560, 330); ctx.lineTo(430, 340); ctx.closePath(); ctx.fillStyle = lin(ctx, 410, 0, 560, 0, [0, '#ff6fa3'], [0.4, '#d63a78'], [1, '#8a1c49']); ctx.fill(); ink(ctx); // handle, barrel, nozzle
     ctx.beginPath(); ctx.moveTo(360, -260); ctx.lineTo(600, -300); ctx.arc(600, -170, 130, -Math.PI / 2, Math.PI / 2); ctx.lineTo(360, -80); ctx.closePath(); ctx.fillStyle = lin(ctx, 0, -300, 0, -40, [0, '#ff9cc0'], [0.3, '#ff6fa3'], [1, '#9c2356']); ctx.fill(); ink(ctx); ctx.beginPath(); ctx.moveTo(296, -262); ctx.lineTo(372, -250); ctx.lineTo(372, -90); ctx.lineTo(296, -78); ctx.closePath(); ctx.fillStyle = lin(ctx, 0, -262, 0, -78, [0, '#5b6170'], [0.4, '#2a2d38'], [1, '#101219']); ctx.fill(); ink(ctx);
     limb(ctx, h, { x: 520, y: 300 }, 240, 170, across(ctx, h, g, 210, '#c98d68')); limb(ctx, { x: 800, y: 1500 }, { x: 585, y: 620 }, 320, 270, across(ctx, h, g, 290, '#a9b83a')); for (let i = 0; i < 4; i++) limb(ctx, { x: 560, y: 60 + i * 56 }, { x: 428, y: 54 + i * 56 }, 60, 50, sh('#c98d68', 0.04 - i * 0.03)); ctx.restore(); },
@@ -115,7 +113,7 @@ export const REAL_MACROS = {
       for (const [i, x, y, a] of [[0, -22, 118, 30], [1, 26, 78, 24], [2, -30, 34, 22]]) WaterPuddle(c, { x: x + Math.sin(t * 2.2 + i * 2) * 2, y: y - up * (72 + i * 30), rx: a, ry: a * 0.72, seed: 12 + i, spread: 0.5 + 0.5 * up, flow: { angle: -Math.PI / 2, k: 0.15 + 0.6 * up }, t });
       WaterDropletCluster(c, { y: -8 - up * 26, w: 128, h: 270, seed: 31, size: 6.5, density: 0.75, wetness: 0.95, slideSpeed: 60, worldGravityAngle: -Math.PI / 2, t }); };
     phone(ctx, 0, Y, S, 0, t, 0, { screen: inside });
-    ctx.save(); ctx.translate(0, Y); ctx.beginPath(); ctx.roundRect(-71 * S, -153 * S, 142 * S, 306 * S, 20 * S); ctx.lineWidth = 13; ctx.strokeStyle = `rgba(255,${Math.round(150 - 110 * k)},40,${0.45 + 0.4 * hot + 0.15 * Math.sin(t * 11)})`; ctx.setLineDash([60 - 30 * k, 10 + 26 * k]); ctx.stroke(); ctx.setLineDash([]); ctx.restore(); // the seal
+    emitSpot(ctx, 0, Y + 158 * S, 62 * S, 34 * S, 0.7 * hot); ctx.save(); ctx.translate(0, Y); ctx.beginPath(); ctx.roundRect(-71 * S, -153 * S, 142 * S, 306 * S, 20 * S); ctx.lineWidth = 13; ctx.strokeStyle = `rgba(255,${Math.round(150 - 110 * k)},40,${0.45 + 0.4 * hot + 0.15 * Math.sin(t * 11)})`; ctx.setLineDash([60 - 30 * k, 10 + 26 * k]); ctx.stroke(); ctx.setLineDash([]); ctx.restore(); // the seal
     const ny = Y + 160 * S + 110, j = Math.sin(t * 38) * 3; ctx.save(); ctx.translate(j, 0); // dryer nozzle from below, pointing up into the port
     ctx.beginPath(); ctx.moveTo(-70, ny); ctx.lineTo(70, ny); ctx.lineTo(95, ny + 120); ctx.lineTo(-95, ny + 120); ctx.closePath(); ctx.fillStyle = lin(ctx, -95, 0, 95, 0, [0, '#101219'], [0.5, '#4b5060'], [1, '#101219']); ctx.fill(); ink(ctx);
     ctx.beginPath(); ctx.roundRect(-150, ny + 116, 300, 400, 60); ctx.fillStyle = lin(ctx, -150, 0, 150, 0, [0, '#9c2356'], [0.35, '#ff6fa3'], [1, '#8a1c49']); ctx.fill(); ink(ctx); ctx.restore();
@@ -124,7 +122,7 @@ export const REAL_MACROS = {
   // Part 2: no charger until the phone is fully dry (prop.stopAt: seconds into the shot when the red sign stops it)
   realcharger(ctx, t, { prop }) { top(ctx, '#7f8b97', 140); const st = prop.stopAt ?? 1.4, k = Math.min(1, t / Math.max(0.5, st)), e = k * k * (3 - 2 * k), stop = Math.max(0, Math.min(1, (t - st) / 0.25)), back = stop * 90;
     ctx.fillStyle = 'rgba(20,8,10,0.35)'; ctx.beginPath(); ctx.ellipse(-110, 170, 430, 50, 0, 0, 7); ctx.fill();
-    phone(ctx, -170, -40, 1.85, -Math.PI / 2, t, Math.max(0.55, 0.9 - t * 0.1), { screen: offScreen(1) }); WaterPuddle(ctx, { x: -190, y: 232, rx: 330, ry: 36, seed: 6, spread: 0.55 + 0.45 * Math.min(1, t / 2), t }); drips(ctx, -190, 400, 118, t, 4, 112, { size: 11, impact: 'both', gravity: 1500 });
+    phone(ctx, -170, -40, 1.85, -Math.PI / 2, t, Math.max(0.55, 0.9 - t * 0.1), { screen: offScreen(1) }); WaterPuddle(ctx, { x: -190, y: 232, rx: 320, ry: 44, seed: 13, spread: 0.55 + 0.45 * Math.min(1, t / 2), t }); drips(ctx, -190, 400, 118, t, 4, 112, { size: 11, impact: 'both', gravity: 1500 });
     const px = 820 - e * 670 + back, py = -40; // plug end, moving left toward the port at x about 120
     ctx.strokeStyle = '#f2f2f2'; ctx.lineWidth = 26; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(px + 150, py); ctx.bezierCurveTo(px + 400, py + 20, px + 420, py + 400, px + 700, py + 520); ctx.stroke(); ctx.strokeStyle = 'rgba(48,26,32,0.5)'; ctx.lineWidth = 4; ctx.stroke();
     ctx.beginPath(); ctx.roundRect(px, py - 38, 150, 76, 14); ctx.fillStyle = lin(ctx, 0, py - 38, 0, py + 38, [0, '#ffffff'], [1, '#c9ced8']); ctx.fill(); ink(ctx, 6); ctx.beginPath(); ctx.roundRect(px - 40, py - 14, 44, 28, 6); ctx.fillStyle = '#b7bfcc'; ctx.fill(); ink(ctx, 4);

@@ -4,6 +4,8 @@ import * as THREE from 'three';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { CinematicPost, Environment, bevelBox, cutout, guess, material } from '../fx/three/index.js';
+import { litSubject } from '../fx/materials.js';
 import { drawRealCharacter } from '../draw/real.js';
 import { pose } from '../draw/character.js';
 
@@ -23,17 +25,22 @@ export const TEX = {
 };
 
 export class World {
-  constructor(W, H) {
-    this.r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); this.r.setPixelRatio(1); this.r.setSize(W, H, false);
+  // cinema: false = the old plain look; { mood, exposure, bloom, fog, env, quality } changes the CinematicFX pipeline (series.cinema). quality 0.5 = fast preview of mirrors
+  constructor(W, H, cinema = {}) {
+    const cine = cinema === false ? null : { mood: 'indoorWarm', env: 'night', exposure: 0.92, quality: 1, ...(cinema || {}) }; this.cine = cine; this.quality = cine?.quality ?? 1; this.fx = []; this.t = 0;
+    this.r = new THREE.WebGLRenderer({ antialias: !cine, preserveDrawingBuffer: true }); this.r.setPixelRatio(1); this.r.setSize(W, H, false);
     this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFSoftShadowMap; this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(60, W / H, 0.05, 90);
     this.lines = []; this.res = new THREE.Vector2(W, H); this.people = []; this.W = W; this.H = H;
+    if (cine) { this.post = new CinematicPost(this.r, W, H, cine); this.env = Environment(this.r, this.scene, cine.env, { intensity: cine.envIntensity }); }
   }
   ink(geo, parent, w = 2.6, col = 0x1d1024) { const m = new LineMaterial({ color: col, linewidth: w, resolution: this.res, transparent: true, fog: true }), l = new LineSegments2(new LineSegmentsGeometry().fromEdgesGeometry(new THREE.EdgesGeometry(geo, 25)), m); parent.add(l); return l; }
   // box with its base centre at (x, y, z)
-  box(x, y, z, w, h, d, look, { parent = this.scene, ink = 2.6, cast = true, basic = false, rot = 0 } = {}) {
-    const geo = new THREE.BoxGeometry(w, h, d), o = look && look.isTexture ? { map: look } : { color: look }, mk = (q) => (basic ? new THREE.MeshBasicMaterial(q) : new THREE.MeshLambertMaterial(q));
-    const m = new THREE.Mesh(geo, mk(o)); m.position.set(x, y + h / 2, z); m.rotation.y = rot; m.castShadow = cast; m.receiveShadow = !basic; if (ink) this.ink(geo, m, ink); parent.add(m); return m;
+  box(x, y, z, w, h, d, look, { parent = this.scene, ink = 2.6, cast = true, basic = false, rot = 0, mat, bevel, glow = 0 } = {}) { // mat = a preset of fx/three/materials.js ('warmWood', 'fabric' ...); glow > 1 = a lit screen
+    const plain = new THREE.BoxGeometry(w, h, d), geo = this.cine && !basic ? bevelBox(w, h, d, bevel) : plain, o = look && look.isTexture ? { map: look } : { color: look }, mk = (q) => (basic ? this.flat(q, glow) : this.cine ? material(mat || guess(look, w, h, d), q) : new THREE.MeshLambertMaterial(q));
+    const m = new THREE.Mesh(geo, mk(o)); m.position.set(x, y + h / 2, z); m.rotation.y = rot; m.castShadow = cast; m.receiveShadow = !basic; if (ink) { const r = this.cine && !basic ? (bevel ?? Math.min(0.022, Math.min(w, h, d) * 0.28)) * 0.5 : 0; this.ink(r ? new THREE.BoxGeometry(w - r, h - r, d - r) : plain, m, this.cine ? ink * 0.8 : ink); } parent.add(m); return m; // the ink line lies on the rounded edge
   }
+  // painted, unlit surface: keeps its exact colours through the tone curve; glow > 1 makes it a light source instead
+  flat(q, glow = 0) { const m = new THREE.MeshBasicMaterial(q); if (!this.cine) return m; if (glow) { m.color.multiplyScalar(glow); return m; } const t = m.transparent; cutout(m, this.post.exposure); m.transparent = t || true; return m; }
   glow(x, y, z, size, col, a = 0.8, parent = this.scene) {
     const t = canvasTex(128, 128, (g) => { const q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(0.3, 'rgba(255,255,255,0.45)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); });
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, color: col, transparent: true, opacity: a, depthWrite: false, blending: THREE.AdditiveBlending })); s.position.set(x, y, z); s.scale.set(size, size, 1); parent.add(s); return s;
@@ -43,16 +50,16 @@ export class World {
   // a 2D character on a card that always turns to the camera; act(t) returns its pose for that moment
   person(ch, x, y, z, act, tint = 0xffffff) {
     const cw = 760, chh = 1120, c = document.createElement('canvas'); c.width = cw; c.height = chh; const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;
-    const k = 1.72 / 1000, m = new THREE.Mesh(new THREE.PlaneGeometry(cw * k, chh * k), new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.35, color: tint, side: THREE.DoubleSide }));
+    const k = 1.72 / 1000, m = new THREE.Mesh(new THREE.PlaneGeometry(cw * k, chh * k), this.flat({ map: tex, transparent: true, alphaTest: 0.35, color: tint, side: THREE.DoubleSide }));
     m.castShadow = true; m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 }); this.scene.add(m);
     const b = this.glow(0, 0, 0, 1, 0xffffff, 0); b.visible = false; this.people.push({ ch, c, tex, m, act, x, y, z, k, chh });
     const sh = new THREE.Mesh(new THREE.CircleGeometry(0.36, 24), new THREE.MeshBasicMaterial({ color: 0x12061c, transparent: true, opacity: 0.42, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.set(x, y + 0.012, z); sh.scale.set(1, 0.6, 1); this.scene.add(sh); this.people[this.people.length - 1].sh = sh; return m;
   }
   // a painted card (hand with a spoon, a glass ...) that faces the camera; move it with .position
-  card(cw, ch, size, paint) { const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size * ch / cw), new THREE.MeshBasicMaterial({ map: canvasTex(cw, ch, paint), transparent: true, alphaTest: 0.3 })); m.userData.face = true; m.visible = false; this.scene.add(m); (this.cards ||= []).push(m); return m; }
-  shoot() { for (const m of this.cards || []) if (m.visible) { m.quaternion.copy(this.cam.quaternion); m.rotateZ(m.userData.roll || 0); } this.r.render(this.scene, this.cam); }
-  draw(t) {
-    for (const p of this.people) { const a = p.act(t); p.m.visible = p.sh.visible = !a.hide; if (a.hide) continue; const g = p.c.getContext('2d'); g.clearRect(0, 0, 760, 1120); drawRealCharacter(g, p.ch, pose({ t, view: 'three', ...a }), { x: 380, y: 1090, height: 1000, shadow: false }); p.tex.needsUpdate = true;
+  card(cw, ch, size, paint) { const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size * ch / cw), this.flat({ map: canvasTex(cw, ch, paint), transparent: true, alphaTest: 0.3 })); m.userData.face = true; m.visible = false; this.scene.add(m); (this.cards ||= []).push(m); return m; }
+  shoot(extra = false) { this.extra = extra; for (const m of this.cards || []) if (m.visible) { m.quaternion.copy(this.cam.quaternion); m.rotateZ(m.userData.roll || 0); } if (this.post) this.post.render(this.scene, this.cam, this.t, this); else this.r.render(this.scene, this.cam); }
+  draw(t) { this.t = t; for (const f of this.fx) f.update(t);
+    for (const p of this.people) { const a = p.act(t); p.m.visible = p.sh.visible = !a.hide; if (a.hide) continue; const g = p.c.getContext('2d'); g.clearRect(0, 0, 760, 1120); const body = (c) => drawRealCharacter(c, p.ch, pose({ t, view: 'three', ...a }), { x: 380, y: 1090, height: 1000, shadow: false }); if (this.cine) litSubject(g, body, { size: 1000, mood: this.cine.mood, rim: 0.6 }); else body(g); p.tex.needsUpdate = true;
       const x = p.x + (a.dx || 0), z = p.z + (a.dz || 0); if (a.lie) { // on the floor: the card lies nearly flat, (x, z) is the middle of the body, lie = turn on the floor (radians)
         p.m.rotation.set(-Math.PI / 2 + (a.rise ?? 0.22), 0, a.lie, 'XYZ'); p.m.position.set(x, p.y + 0.17 + (a.dy || 0), z); p.sh.position.set(x, p.y + 0.03, z); p.sh.rotation.set(-Math.PI / 2, 0, a.lie); p.sh.scale.set(0.62, 2.2, 1);
       } else { p.m.rotation.set(0, Math.atan2(this.cam.position.x - x, this.cam.position.z - z), a.roll || 0, 'YXZ'); p.m.position.set(x, p.y + (p.chh / 2 - 30) * p.k, z); p.sh.rotation.set(-Math.PI / 2, 0, 0); p.sh.scale.set(1, 0.6, 1); p.sh.position.set(x, p.y + 0.012, z); } }

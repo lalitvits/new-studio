@@ -5,7 +5,7 @@ import { drawHanuman, drawJambavan } from './hanuman.js';
 // A character is code + data (RULES 8.5): design params from the locked sheet + a pose contract per frame.
 // Drawn in "units": feet at (0,0), total height ~100 units, y up = negative.
 import { drawProp } from './props.js';
-import { WaterDrop } from '../fx/index.js';
+import { Steam, WaterDrop } from '../fx/index.js';
 import { clamp, lerp, noise1, hash, strSeed } from '../util.js';
 
 const BODY = {
@@ -270,14 +270,7 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
     ctx.beginPath(); ctx.arc(hand.x, hand.y, burnt ? 4.8 : 4.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     if (burnt) { // burnt hand: red glow + steam curling up off it
       ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = '#ff3b2f'; ctx.beginPath(); ctx.arc(hand.x, hand.y, 9, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-      ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1.4;
-      for (let k = 0; k < 3; k++) {
-        const ph = (t * 0.9 + k / 3) % 1, x0 = hand.x + (k - 1) * 2.6;
-        ctx.globalAlpha = Math.sin(ph * Math.PI);
-        ctx.beginPath(); ctx.moveTo(x0, hand.y - 5 - ph * 10);
-        ctx.bezierCurveTo(x0 + 2.5, hand.y - 8 - ph * 10, x0 - 2.5, hand.y - 11 - ph * 10, x0, hand.y - 14 - ph * 10); ctx.stroke();
-      }
-      ctx.restore(); ctx.fillStyle = c.skin; ctx.strokeStyle = ink; ctx.lineWidth = lw;
+      Steam(ctx, { x: hand.x, y: hand.y - 4, w: 9, h: 24, alpha: 0.8, speed: 1.3, seed: 2, t }); ctx.fillStyle = c.skin; ctx.strokeStyle = ink; ctx.lineWidth = lw;
     }
     const wrist = { x: lerp(a.ex, hand.x, 0.78), y: lerp(a.ey, hand.y, 0.78) };
     stroke2(ctx, [{ x: a.sx, y: a.sy }, { x: a.ex, y: a.ey }, wrist], 7.5, c.shirt, ink, lw);

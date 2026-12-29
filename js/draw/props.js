@@ -1,5 +1,5 @@
 import { phone as wetPhone } from './bathroom.js';
-import { WaterDrip, WaterDrop, WaterDropletCluster, WaterPuddle, WaterRipple, WaterSplash, WaterStream, WaterSurface } from '../fx/index.js';
+import { Steam, puff, emit, emitSpot, WaterDrip, WaterDrop, WaterDropletCluster, WaterPuddle, WaterRipple, WaterSplash, WaterStream, WaterSurface } from '../fx/index.js';
 // Props that matter to the gag: drawn large and readable (RULES 9). Origin = where the hand holds it.
 
 const hashp = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -26,8 +26,10 @@ export function pill(ctx, x, y, text, { bg = 'rgba(15,12,30,0.78)', fg = '#fff',
   return w;
 }
 
+let LIGHT = null, LIT = false; // LIGHT: soft light over the whole prop, from the upper left (CinematicFX on)
+export function setPropLight(on) { LIT = on; }
 function inkFill(ctx, fill, ink, lw) {
-  ctx.fillStyle = fill; ctx.fill();
+  ctx.fillStyle = fill; ctx.fill(); if (LIGHT) { ctx.fillStyle = LIGHT; ctx.fill(); }
   ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke();
 }
 
@@ -71,7 +73,7 @@ function miniFlames(ctx, x, y, w, hgt, t) {
     const g = ctx.createLinearGradient(0, y, 0, y - th);
     if (pass) { g.addColorStop(0, '#fffbe0'); g.addColorStop(0.5, '#ffe066'); g.addColorStop(1, 'rgba(255,170,40,0)'); } else { g.addColorStop(0, '#ffb703'); g.addColorStop(0.5, '#fb8500'); g.addColorStop(1, 'rgba(230,57,70,0)'); }
     ctx.beginPath(); ctx.moveTo(cx - tw, y); ctx.quadraticCurveTo(cx - tw * 0.6 + sw, y - th * 0.6, cx + sw, y - th); ctx.quadraticCurveTo(cx + tw * 0.6 + sw, y - th * 0.6, cx + tw, y); ctx.closePath();
-    ctx.fillStyle = g; ctx.fill();
+    ctx.fillStyle = g; ctx.fill(); emit(ctx, (m) => { m.globalAlpha = 0.3; m.fillStyle = '#fff'; m.beginPath(); m.moveTo(cx - tw, y); m.quadraticCurveTo(cx - tw * 0.6 + sw, y - th * 0.6, cx + sw, y - th * 0.85); m.quadraticCurveTo(cx + tw * 0.6 + sw, y - th * 0.6, cx + tw, y); m.fill(); });
   }
 }
 
@@ -98,23 +100,18 @@ function openHand(ctx, x, y, s, fill, ink, lw, burn = 0) {
   ctx.restore();
 }
 
-function steam(ctx, x, y, s, t, n = 4, alpha = 0.8) {
-  ctx.save(); ctx.strokeStyle = `rgba(255,255,255,${alpha})`; ctx.lineWidth = s * 0.025; ctx.lineCap = 'round';
-  for (let k = 0; k < n; k++) {
-    const ph = (t * 0.7 + k / n) % 1, x0 = x + (k - (n - 1) / 2) * s * 0.12;
-    ctx.globalAlpha = Math.sin(ph * Math.PI);
-    ctx.beginPath(); ctx.moveTo(x0, y - ph * s * 0.5);
-    ctx.bezierCurveTo(x0 + s * 0.08, y - s * 0.12 - ph * s * 0.5, x0 - s * 0.08, y - s * 0.24 - ph * s * 0.5, x0, y - s * 0.36 - ph * s * 0.5); ctx.stroke();
-  }
-  ctx.restore();
-}
+const steam = (ctx, x, y, s, t, n = 4, alpha = 0.8) => Steam(ctx, { x, y, w: s * 0.13 * n, h: s * 0.95, density: n / 4, alpha: alpha * 0.85, speed: 1.15, seed: n, t });
 
 function macroLabel(ctx, text, s, color = '#ffd23f', y = -0.62, size = 0.09) {
   ctx.fillStyle = color; ctx.font = `900 ${s * size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineWidth = s * 0.018; ctx.strokeStyle = '#000';
   ctx.strokeText(text, 0, s * y); ctx.fillText(text, 0, s * y);
 }
 
-export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2e', lw = 4, accent = '#4ea8de' } = {}) {
+export function drawProp(ctx, kind, o = {}) {
+  const before = LIGHT; if (LIT) { const s = o.size || 60, g = ctx.createLinearGradient(-s * 0.45, -s * 0.5, s * 0.45, s * 0.5); g.addColorStop(0, 'rgba(255,250,232,0.24)'); g.addColorStop(0.45, 'rgba(255,250,232,0)'); g.addColorStop(1, 'rgba(30,14,52,0.24)'); LIGHT = g; }
+  try { propShape(ctx, kind, o); } finally { LIGHT = before; }
+}
+function propShape(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2e', lw = 4, accent = '#4ea8de' } = {}) {
   ctx.save();
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   const s = size;
@@ -211,7 +208,7 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       const w = s * 0.52;
       roundRect(ctx, -w / 2, -s / 2, w, s, s * 0.08); inkFill(ctx, '#2b2d42', ink, lw);
       roundRect(ctx, -w / 2 + s * 0.04, -s / 2 + s * 0.08, w - s * 0.08, s * 0.8, s * 0.03);
-      ctx.fillStyle = '#eaf6ff'; ctx.fill();
+      ctx.fillStyle = '#eaf6ff'; ctx.fill(); emitSpot(ctx, 0, 0, w * 0.62, s * 0.5, 0.35); // a lit screen
       if (text) screenText(ctx, text, 0, -s * 0.02, w - s * 0.08, s * 0.11);
       else {
         // wifi icon with searching bars
@@ -307,9 +304,7 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       // smoke curling out of the grille
       for (let k = 0; k < 7; k++) {
         const ph = (t * 0.5 + k / 7) % 1;
-        ctx.globalAlpha = 0.65 * (1 - ph);
-        ctx.fillStyle = '#d9d9d9';
-        ctx.beginPath(); ctx.arc((k - 3) * s * 0.12 + Math.sin(t * 2 + k) * s * 0.05, -s * 0.1 - ph * s * 0.9, s * (0.08 + ph * 0.2), 0, 7); ctx.fill();
+        puff(ctx, { x: (k - 3) * s * 0.12 + Math.sin(t * 2 + k) * s * 0.05, y: -s * 0.1 - ph * s * 0.9, r: s * (0.12 + ph * 0.26), alpha: 0.75 * (1 - ph) * Math.min(1, ph * 6), color: '#d9d9d9', seed: k, angle: ph * 0.8 });
       }
       ctx.globalAlpha = 1;
       ctx.fillStyle = '#fff'; ctx.font = `900 ${s * 0.12}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('AC', 0, -s * 0.33);
@@ -407,7 +402,7 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-s * 0.16, -s * 0.6); ctx.lineTo(-s * 0.55, -s * 1.45); ctx.lineTo(s * 0.55, -s * 1.45); ctx.lineTo(s * 0.16, -s * 0.6); ctx.fill();
       // head + lens
       ctx.beginPath(); ctx.moveTo(-s * 0.2, -s * 0.62); ctx.lineTo(s * 0.2, -s * 0.62); ctx.lineTo(s * 0.14, -s * 0.38); ctx.lineTo(-s * 0.14, -s * 0.38); ctx.closePath(); inkFill(ctx, '#2b2d42', ink, lw);
-      ctx.beginPath(); ctx.ellipse(0, -s * 0.62, s * 0.2, s * 0.05, 0, 0, 7); inkFill(ctx, '#fffbe0', ink, lw * 0.7);
+      ctx.beginPath(); ctx.ellipse(0, -s * 0.62, s * 0.2, s * 0.05, 0, 0, 7); inkFill(ctx, '#fffbe0', ink, lw * 0.7); emitSpot(ctx, 0, -s * 0.66, s * 0.26, s * 0.12);
       // body with rubber grip rings
       roundRect(ctx, -s * 0.13, -s * 0.38, s * 0.26, s * 0.7, s * 0.06); inkFill(ctx, '#ffd23f', ink, lw);
       ctx.fillStyle = '#2b2d42'; for (let i = 0; i < 4; i++) ctx.fillRect(-s * 0.13, -s * 0.2 + i * s * 0.09, s * 0.26, s * 0.035);
@@ -534,7 +529,7 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       const boil = Math.min(1, Math.max(0, (t - 0.7) / 0.5));  // turns to steam
       const blast = Math.max(0, t - 1.1);                       // oil thrown out
       if (boil < 1) { WaterDrop(ctx, { x: 0, y: -s * 0.5 + drop * drop * s * 0.8, r: s * 0.085, seed: 2, stretch: 1 + 0.35 * drop * (1 - boil), alpha: 1 - boil }); if (drop > 0.55) WaterSplash(ctx, { x: 0, y: -s * 0.05, t: t - 0.52, dur: 0.5, count: 9, power: s * 0.9, gravity: s * 4, size: s * 0.025 }); }
-      if (boil > 0) { ctx.fillStyle = 'rgba(255,255,255,0.85)'; for (let i = 0; i < 7; i++) { const r = s * (0.03 + 0.12 * boil) * (0.6 + (i % 3) * 0.2); ctx.beginPath(); ctx.arc(Math.sin(i * 2.4) * s * 0.18 * boil, s * 0.3 - i * s * 0.07 * boil, r, 0, 7); ctx.fill(); } }
+      if (boil > 0) for (let i = 0; i < 9; i++) puff(ctx, { x: Math.sin(i * 2.4) * s * 0.18 * boil, y: s * 0.32 - i * s * 0.07 * boil, r: s * (0.06 + 0.16 * boil) * (0.7 + (i % 3) * 0.2), alpha: 0.9, seed: i, angle: t * 0.4 * (i % 2 ? 1 : -1) }); // boiling steam
       if (blast > 0) {
         const b = Math.min(1, blast / 0.5);
         for (let i = 0; i < 16; i++) { const a = -Math.PI / 2 + (i / 15 - 0.5) * 2.2, d = s * (0.2 + 0.9 * b) * (0.7 + (i % 4) * 0.12);
@@ -569,7 +564,7 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       const B = parseFloat(text) || 0.9; // seconds into the shot when the blast hits
       if (t < B + 0.1) { const fl = 0.7 + 0.3 * Math.sin(t * 40), sr = s * 0.05 * fl * Math.min(1, Math.max(0.2, t / 0.4));
         const g1 = ctx.createRadialGradient(0, s * 0.2, 1, 0, s * 0.2, sr * 4); g1.addColorStop(0, 'rgba(255,250,210,1)'); g1.addColorStop(0.4, 'rgba(255,200,80,0.8)'); g1.addColorStop(1, 'rgba(255,150,40,0)');
-        ctx.fillStyle = g1; ctx.beginPath(); ctx.arc(0, s * 0.2, sr * 4, 0, 7); ctx.fill();
+        ctx.fillStyle = g1; ctx.beginPath(); ctx.arc(0, s * 0.2, sr * 4, 0, 7); ctx.fill(); emitSpot(ctx, 0, s * 0.2, sr * 3);
         ctx.strokeStyle = '#fff3b0'; ctx.lineWidth = s * 0.012; for (let i = 0; i < 8; i++) { const a = i * 0.79 + t * 25; ctx.beginPath(); ctx.moveTo(Math.cos(a) * sr, s * 0.2 + Math.sin(a) * sr); ctx.lineTo(Math.cos(a) * sr * 3.2, s * 0.2 + Math.sin(a) * sr * 3.2); ctx.stroke(); } }
       if (t > B) { // the imagined blast: flash to white + orange, fades
         const k = Math.min(1, (t - B) / 0.25), f = 1 - Math.min(1, Math.max(0, (t - B - 0.6) / 0.8));

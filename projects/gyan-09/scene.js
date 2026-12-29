@@ -2,23 +2,24 @@
 // Moments come from project.series.cues (real word times). Units: metres; Rohan lies on the rug in the middle.
 import { World, THREE, TEX } from '../../js/world3d/set.js';
 import { livingRoom } from '../../js/world3d/rooms.js';
+import { material } from '../../js/fx/three/index.js';
 import { limb, hand, across, sh } from '../../js/draw/real.js';
 
 const W = 1080, H = 1920, cl = (x) => Math.min(1, Math.max(0, x)), sm = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, mix = (a, b, k) => a + (b - a) * k, mixv = (a, b, k) => a.map((v, i) => mix(v, b[i], k));
 const inn = (t, a, b) => t >= a && t < b, ramp = (t, a, d) => sm((t - a) / d);
 
 export async function build(p) {
-  const c = p.series.cues, who = (id) => p.characters.find((x) => x.id === id), w = new World(W, H), room = livingRoom(w), S = w.scene;
+  const c = p.series.cues, who = (id) => p.characters.find((x) => x.id === id), w = new World(W, H, p.series.cinema), room = livingRoom(w), S = w.scene;
   let env = null, rate = 60, tl = null;
   const talk = (name, t) => { if (!tl || !env) return 0; const L = tl.lines.find((l) => l.speaker === name && t >= l.start - 0.05 && t < l.end + 0.1); return L ? cl((env[Math.round(t * rate)] || 0) * 1.7) : 0; };
   const life = (t, s) => ({ blink: (t * 0.31 + s * 0.37) % 1 < 0.035 ? 1 : 0, lean: Math.sin(t * 1.7 + s) * 0.18, tilt: Math.sin(t * 1.1 + s * 2) * 0.35 });
 
   // ---- props ----
   const pg = new THREE.SphereGeometry(1, 36, 24), pp = pg.attributes.position; for (let i = 0; i < pp.count; i++) { const q = (x, e) => Math.sign(x) * Math.abs(x) ** e; pp.setXYZ(i, q(pp.getX(i), 0.45) * 0.3, pp.getY(i) * 0.1, q(pp.getZ(i), 0.45) * 0.2); } pg.computeVertexNormals(); // a soft cushion shape
-  const pillow = new THREE.Mesh(pg, new THREE.MeshLambertMaterial({ map: TEX.paint(128, 128, (g) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#7fa8d6' : '#dfe8f2'; g.fillRect(i * 16, 0, 16, 128); } }) })); pillow.castShadow = pillow.receiveShadow = true; S.add(pillow); pillow.visible = false;
+  const pillow = new THREE.Mesh(pg, (w.cine ? (q) => material('fabric', q) : (q) => new THREE.MeshLambertMaterial(q))({ map: TEX.paint(128, 128, (g) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#7fa8d6' : '#dfe8f2'; g.fillRect(i * 16, 0, 16, 128); } }) })); pillow.castShadow = pillow.receiveShadow = true; S.add(pillow); pillow.visible = false;
   const danger = new THREE.Group(); room.table.add(danger); // what is sharp on the table: a glass and scissors
-  const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.16, 16), new THREE.MeshLambertMaterial({ color: '#bfe6f6', transparent: true, opacity: 0.75 })); glass.position.set(-0.18, 0.54, 0.02); danger.add(glass); w.ink(glass.geometry, glass, 2);
-  const sciss = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.42), new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.3, map: TEX.paint(256, 256, (g) => { g.clearRect(0, 0, 256, 256); g.lineJoin = 'round'; for (const s of [-1, 1]) { g.save(); g.translate(128, 130); g.rotate(s * 0.32); g.fillStyle = '#dfe6f0'; g.strokeStyle = '#1d1024'; g.lineWidth = 6; g.beginPath(); g.moveTo(-9, 0); g.lineTo(0, -118); g.lineTo(9, 0); g.closePath(); g.fill(); g.stroke(); g.strokeStyle = '#1d1024'; g.lineWidth = 26; g.beginPath(); g.ellipse(0, 62, 22, 34, 0, 0, 7); g.stroke(); g.strokeStyle = '#e63946'; g.lineWidth = 15; g.stroke(); g.restore(); } }) })); sciss.rotation.set(-Math.PI / 2, 0, 0.9); sciss.position.set(0.05, 0.475, 0.25); danger.add(sciss);
+  const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.16, 40), w.cine ? material('frostedGlass', { color: '#bfe6f6', roughness: 0.12, opacity: 0.6 }) : new THREE.MeshLambertMaterial({ color: '#bfe6f6', transparent: true, opacity: 0.75 })); glass.position.set(-0.18, 0.54, 0.02); danger.add(glass); w.ink(glass.geometry, glass, 2);
+  const sciss = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.42), w.flat({ transparent: true, alphaTest: 0.3, map: TEX.paint(256, 256, (g) => { g.clearRect(0, 0, 256, 256); g.lineJoin = 'round'; for (const s of [-1, 1]) { g.save(); g.translate(128, 130); g.rotate(s * 0.32); g.fillStyle = '#dfe6f0'; g.strokeStyle = '#1d1024'; g.lineWidth = 6; g.beginPath(); g.moveTo(-9, 0); g.lineTo(0, -118); g.lineTo(9, 0); g.closePath(); g.fill(); g.stroke(); g.strokeStyle = '#1d1024'; g.lineWidth = 26; g.beginPath(); g.ellipse(0, 62, 22, 34, 0, 0, 7); g.stroke(); g.strokeStyle = '#e63946'; g.lineWidth = 15; g.stroke(); g.restore(); } }) })); sciss.rotation.set(-Math.PI / 2, 0, 0.9); sciss.position.set(0.05, 0.475, 0.25); danger.add(sciss);
   // a hand from the edge of the picture holding something: painted card, the thing's tip is at (tx, ty)
   const armCard = (cloth, skin, paint, size) => w.card(1024, 1024, size, (g) => { g.clearRect(0, 0, 1024, 1024); g.lineJoin = 'round'; const f = { x: 1010, y: 40 }, h = { x: 560, y: 470 }, e = { x: 760, y: 278 }; paint(g, h); limb(g, f, h, 170, 118, across(g, f, h, 170, skin)); limb(g, f, e, 236, 206, across(g, f, e, 236, cloth)); g.save(); g.translate(h.x, h.y); g.scale(5.2, 5.2); hand(g, { x: 0, y: 0 }, Math.atan2(h.y - f.y, h.x - f.x), skin, -1, 'fist'); g.restore(); });
   const stroke = (g, lw = 9) => { g.strokeStyle = '#2a1520'; g.lineWidth = lw; g.stroke(); };
@@ -98,7 +99,7 @@ export async function build(p) {
     at(onion, c.pyaaz - 0.15, c.l4 - 0.02, nose, -0.12, -0.13, Math.sin(t * 5) * 0.2, 0.01);
     at(tumbler, c.paani - 0.4, c.l6 + 0.1, mouth, 0.2, 0.2, 0, 0.008);
     drops.forEach((m, i) => { const q = t - c.paani - (i % 9) * 0.035; m.visible = q > 0 && q < 0.75 && t < c.l6 + 0.2; const a = i * 2.4, r = 0.1 + (i % 5) * 0.07, u = cl(q / 0.16), s = Math.max(0, q - 0.16); m.position.set(mix(mouth[0] + 0.2, mouth[0] - 0.02, u) + Math.cos(a) * r * s * 3.4, mix(0.62, 0.32, u) + (1 + (i % 3) * 0.4) * s - 4.2 * s * s, mouth[2] + 0.16 + Math.sin(a) * r * s * 1.6); m.userData.roll = a; });
-    room.key.intensity = 26 + (t > c.l6 && t < c.card ? Math.sin(t * 9) * 3 : 0);
+    room.pulse(1 + (t > c.l6 && t < c.card ? Math.sin(t * 9) * 0.115 : 0));
   };
   const shotCanvas = document.createElement('canvas'); shotCanvas.width = W; shotCanvas.height = H; const g2 = shotCanvas.getContext('2d'); let last = null;
   w.r.shadowMap.autoUpdate = false;
@@ -107,8 +108,8 @@ export async function build(p) {
     if (last !== t) { last = t; place(t); stage(t);
       const a = camAt(t), b = camAt(t + 1 / 60), ang = Math.hypot(...a.l.map((x, i) => (x - a.p[i]) - (b.l[i] - b.p[i]))) + Math.hypot(...a.p.map((x, i) => x - b.p[i])) * 0.5, n = Math.min(10, Math.max(1, Math.round(ang * 55))); // fast camera = several exposures in one frame
       w.r.shadowMap.needsUpdate = true; w.draw(t); g2.globalAlpha = 1; g2.drawImage(w.r.domElement, 0, 0);
-      for (let i = 1; i < n; i++) { place(t + (i / n) * (0.6 / 30)); w.shoot(); g2.globalAlpha = 1 / (i + 1); g2.drawImage(w.r.domElement, 0, 0); } g2.globalAlpha = 1; place(t);
-      const q = g2.createRadialGradient(W / 2, H * 0.48, H * 0.25, W / 2, H * 0.48, H * 0.66); q.addColorStop(0, 'rgba(15,5,30,0)'); q.addColorStop(1, 'rgba(15,5,30,0.58)'); g2.fillStyle = q; g2.fillRect(0, 0, W, H); }
+      for (let i = 1; i < n; i++) { place(t + (i / n) * (0.6 / 30)); w.shoot(true); g2.globalAlpha = 1 / (i + 1); g2.drawImage(w.r.domElement, 0, 0); } g2.globalAlpha = 1; place(t);
+      const q = g2.createRadialGradient(W / 2, H * 0.48, H * 0.25, W / 2, H * 0.48, H * 0.66); q.addColorStop(0, 'rgba(15,5,30,0)'); q.addColorStop(1, `rgba(15,5,30,${w.cine ? 0.12 : 0.58})`); g2.fillStyle = q; g2.fillRect(0, 0, W, H); }
     ctx.drawImage(shotCanvas, 0, 0, ctx.canvas.width, ctx.canvas.height);
     const heads = []; for (const [n, q] of [['r', HEAD], ['t', faceT], ['c', faceC], ['p', faceP], ['b', faceB]]) { if (n !== 'r' && n !== 't' && t < c.l3) continue; v.set(...q); const d = v.distanceTo(w.cam.position); v.project(w.cam); if (v.z < 1) heads.push({ x: (v.x + 1) * W / 2, y: (1 - v.y) * H / 2, r: 200 / d }); } return heads;
   };

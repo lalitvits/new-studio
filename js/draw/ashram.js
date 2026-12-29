@@ -1,5 +1,6 @@
 // The hermitage in the Himalaya where the Mahabharata is written down. o.calm = time of day: 0 golden morning, 0.5 dusk, 1 starry night
 // (diyas lit). o.petals = marigold petals falling. Layers and units as in places.js (floor y = 0, px).
+import { emitSpot } from '../fx/index.js';
 const c01 = (v) => Math.max(0, Math.min(1, v));
 const hash = (n) => { const s = Math.sin(n * 91.7 + 7.3) * 43758.5453; return s - Math.floor(s); };
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -16,7 +17,7 @@ function diya(ctx, x, y, s, k, t) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); const fl = 1 + 0.12 * Math.sin(t * 11 + x) + 0.07 * Math.sin(t * 23 + x), on = 0.35 + 0.65 * c01(k * 2);
   ctx.globalCompositeOperation = 'lighter'; glow(ctx, 0, -40, 230 * fl, '255,170,70', 0.5 * on); ctx.globalCompositeOperation = 'source-over';
   const g = ctx.createLinearGradient(-36, 0, 36, 0); g.addColorStop(0, '#d98a4a'); g.addColorStop(1, '#7a3a18'); ctx.fillStyle = g; ctx.strokeStyle = '#40200c'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-36, -16); ctx.quadraticCurveTo(-26, 14, 0, 14); ctx.quadraticCurveTo(28, 14, 42, -20); ctx.quadraticCurveTo(0, -4, -36, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#ff9a2a'; ctx.beginPath(); ctx.moveTo(26, -16); ctx.quadraticCurveTo(12, -38, 30 + Math.sin(t * 9) * 3, -66 * fl); ctx.quadraticCurveTo(48, -36, 26, -16); ctx.fill(); ctx.fillStyle = '#fff3b8'; ctx.beginPath(); ctx.moveTo(28, -18); ctx.quadraticCurveTo(20, -32, 30, -48 * fl); ctx.quadraticCurveTo(39, -32, 28, -18); ctx.fill(); ctx.restore();
+  ctx.fillStyle = '#ff9a2a'; ctx.beginPath(); ctx.moveTo(26, -16); ctx.quadraticCurveTo(12, -38, 30 + Math.sin(t * 9) * 3, -66 * fl); ctx.quadraticCurveTo(48, -36, 26, -16); ctx.fill(); ctx.fillStyle = '#fff3b8'; ctx.beginPath(); ctx.moveTo(28, -18); ctx.quadraticCurveTo(20, -32, 30, -48 * fl); ctx.quadraticCurveTo(39, -32, 28, -18); ctx.fill(); emitSpot(ctx, 28, -38, 18, 34, on); ctx.restore();
 }
 
 export function ashram(ctx, layer, t, o = {}) {

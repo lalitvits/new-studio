@@ -34,6 +34,10 @@ turnaround sheet, lock it, and only then build scenes (`RULES.md` section 8). Ne
 For any water, sweat, rain, spills, puddles, splashes, or condensation, ALWAYS import and use `WaterFX` primitives (`WaterDropletCluster`, `WaterDrip`, `WaterPuddle`, `WaterRipple`, `WaterSplash`, `WaterStream`). Never draw water as flat solid circles or static dots.
 Module `js/fx/water.js`, import from `js/fx/index.js`; how to use it: `RULES.md` 9.1. After changing it: `node render/water_sheet.mjs --out <dir>`.
 
+## Look: always `CinematicFX` (both pages, hard rule)
+All scenes (2D and 3D) MUST use the shared `CinematicFX` pipeline (`materials`, `lighting`, `PracticalLight`, `Reflection`, `Steam`, and `CinematicPost`). Never ship flat unlit shapes, raw ungraded renders, or non-deterministic frame animations.
+2D canvas: import from `js/fx/index.js`. 3D (three.js): the same names from `js/fx/three/index.js`. How to use it: `RULES.md` 9.2. After changing it: `node render/cinema_sheet.mjs --out <dir>`.
+
 ## Secrets
 Never write API keys into files or messages. Keys live in the platform's secret store (e.g. repository secrets) or an
 untracked `.env`. If a key is needed, name the secret and say where to add it.
