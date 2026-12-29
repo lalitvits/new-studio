@@ -15,14 +15,6 @@
   "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
   "duration": 19.2
  },
- "alarm": {
-  "id": 369847,
-  "name": "Smoke detector alarm, distant neighboring room perspective.wav",
-  "username": "SpliceSound",
-  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
-  "url": "https://freesound.org/people/SpliceSound/sounds/369847/",
-  "duration": 16.0579
- },
  "tick": {
   "id": 450509,
   "name": "ClockTickSound_01.wav",
@@ -95,28 +87,12 @@
   "url": "https://freesound.org/people/JacksonMiller0/sounds/237607/",
   "duration": 0.39517
  },
- "fireworks": {
-  "id": 117616,
-  "name": "fireworks exploding 1.wav",
-  "username": "soundmary",
+ "dial": {
+  "id": 76927,
+  "name": "cell phone dial 0-9_bip.wav",
+  "username": "iggy1345",
   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
-  "url": "https://freesound.org/people/soundmary/sounds/117616/",
-  "duration": 5.48617
- },
- "run": {
-  "id": 710765,
-  "name": "multiple people running",
-  "username": "leoanderson67",
-  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
-  "url": "https://freesound.org/people/leoanderson67/sounds/710765/",
-  "duration": 4.64733
- },
- "tap": {
-  "id": 444683,
-  "name": "Smart Phone Click",
-  "username": "AO-SoundPawz",
-  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
-  "url": "https://freesound.org/people/AO-SoundPawz/sounds/444683/",
-  "duration": 4.54152
+  "url": "https://freesound.org/people/iggy1345/sounds/76927/",
+  "duration": 10.24
  }
 }

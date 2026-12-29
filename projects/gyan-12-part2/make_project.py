@@ -117,7 +117,112 @@ def clock_fix(p):
 
 
 def build(p, tmp):
-    pass  # after the word clock
+    clock = p["voice"]["clock"]
+    words = [l["text"].split() for l in p["script"]["lines"]]
+    tokens = [(li, wi) for li, ws in enumerate(words) for wi, _ in enumerate(ws)]
+    at = lambda line, word: clock[tokens.index((line, word))]["t"]  # noqa: E731
+
+    def W(line, w, nth=0):
+        return [i for i, x in enumerate(words[line]) if re.sub(r"\W", "", x).lower().startswith(w.lower())][nth]
+
+    end_t = clock[-1]["end"]
+    R2 = lambda x: round(x, 2)  # noqa: E731
+    last = len(words[6]) - 1
+    card_at = R2(end_t + 0.35)
+    loop_at = R2(card_at + 1.5)
+    q = dict(l1=0, ghus=at(0, W(0, "ghus")), dekho=at(0, W(0, "Dekho")),
+             l2=at(1, 0), restart=at(1, W(1, "Restart")), galat1=at(1, W(1, "Galat")), virus=at(1, W(1, "virus")), online=at(1, W(1, "online")),
+             l3=at(2, 0), bank=at(2, W(2, "bank")), galat3=at(2, W(2, "Galat")), hacker=at(2, W(2, "Hacker")), pin=at(2, W(2, "PIN")),
+             l4=at(3, 0), two=at(3, W(3, "2")), airplane=at(3, W(3, "Airplane")), on=at(3, W(3, "ON")), kat=at(3, W(3, "kat")),
+             l5=at(4, 0), doosre=at(4, W(4, "doosre")), block=at(4, W(4, "block")), n1930=at(4, W(4, "1930")), report=at(4, W(4, "report")),
+             l6=at(5, 0), reset=at(5, W(5, "reset")), apk=at(5, W(5, "APK")), mat=at(5, W(5, "mat")),
+             l7=at(6, 0), shabaash=at(6, W(6, "shabaash")), follow=at(6, W(6, "follow")), papa7=at(6, W(6, "Papa")),
+             card=card_at, loop=loop_at)
+    p["series"]["cues"] = {k: R2(v) for k, v in q.items()}
+
+    def shot(offset, place, action):
+        p["shots"].append(dict(id=f"s{len(p['shots']) + 1}", trigger=dict(line=6 if offset else 0, word=last if offset else 0), offset=R2(offset - at(6, last)) if offset else 0,
+                               place=place, angle="medium", move="drift", chars=[], prop=dict(kind="none", text=""), sign="", signX=-0.48, action=action, visual="",
+                               fg="", bg="", light="day"))
+    shot(0, "world3d", "one continuous 3D scene, see scene.js"); shot(card_at, "mascot", "end card"); shot(loop_at, "world3d", "loop back to frame 0")
+    p["voice"]["audioDuration"] = R2(loop_at + 0.3)
+    a = q
+    shout = ["SHOUTOUT!"] + WINNERS if WINNERS else ["SHABAASH!", "SAHI JAWAAB WALON KO"]
+    p["hud"] = dict(
+        series="Gyan ChorDas", tag="Gyan #12 \u00b7 Part 2", tagIcon="bulb", mascot="bulb", handle="@gyan.chordas", endcard="v2", ask="KAL NAYI PAHELI!", loopAt=loop_at,
+        objective=dict(text="SAHI JAWAAB KYA HAI?", **{"from": -1}),
+        meter=dict(label="HACK", keys=[[0, 95], [R2(a["on"]), 95], [R2(a["on"] + 0.5), 40], [R2(a["kat"]), 30], [R2(a["block"]), 18], [R2(a["n1930"]), 10], [R2(a["reset"]), 5],
+                                       [loop_at - 0.01, 5], [loop_at, 95], [loop_at + 5, 95]]),
+        follow=dict(handle="@gyan.chordas", icon="bulb", **{"from": R2(a["shabaash"] + 0.3)}, to=card_at, tapAt=R2(a["follow"] + 0.1), y=1420),
+        chip=dict(text="PAPA KO BHEJO!", **{"from": R2(a["papa7"] - 0.2)}, to=card_at),
+        options=[dict(n=1, text="RESTART + UNINSTALL", at=R2(a["l2"]), mark=dict(at=R2(a["galat1"]), ok=False), to=R2(a["shabaash"] + 0.3)),
+                 dict(n=2, text="AIRPLANE MODE + 1930 CALL", at=R2(a["l4"]), hi=[[R2(a["two"]), R2(a["two"] + 1.2)]], mark=dict(at=R2(a["two"]), ok=True), to=R2(a["shabaash"] + 0.3)),
+                 dict(n=3, text="BANK APP MEIN PIN BADLO", at=R2(a["l3"]), mark=dict(at=R2(a["galat3"]), ok=False), to=R2(a["shabaash"] + 0.3))],
+        cards=[dict(lines=["KISKI SALAH", "SAHI THI?"], accent="#ffd23f", **{"from": -1}, to=R2(a["l2"]), y=270, size=84),
+               dict(lines=["RESTART? GALAT!"], accent="#ff4d4d", **{"from": R2(a["galat1"])}, to=R2(a["l3"]), y=340, size=92),
+               dict(lines=["BANK APP? GALAT!"], accent="#ff4d4d", **{"from": R2(a["galat3"])}, to=R2(a["hacker"] - 0.1), y=340, size=88),
+               dict(lines=["SAHI JAWAAB: 2"], accent="#7ee08a", **{"from": R2(a["two"])}, to=R2(a["airplane"]), y=340, size=100),
+               dict(lines=["AIRPLANE MODE ON"], accent="#7ee08a", **{"from": R2(a["airplane"])}, to=R2(a["kat"]), y=300, size=84),
+               dict(lines=["HACKER KA", "CONNECTION KAT!"], accent="#7ee08a", **{"from": R2(a["kat"])}, to=R2(a["l5"]), y=320, size=84),
+               dict(lines=["DOOSRE PHONE SE", "BANK: ACCOUNT BLOCK"], accent="#7ee08a", **{"from": R2(a["doosre"])}, to=R2(a["n1930"]), y=320, size=76),
+               dict(lines=["1930 PAR", "REPORT KARO"], accent="#ffd23f", **{"from": R2(a["n1930"])}, to=R2(a["l6"]), y=330, size=96),
+               dict(lines=["BAAD MEIN:", "FACTORY RESET"], accent="#7ee08a", **{"from": R2(a["reset"] - 0.3)}, to=R2(a["apk"]), y=320, size=88),
+               dict(lines=["ANJAAN APK?", "MAT KHOLO!"], accent="#ff4d4d", **{"from": R2(a["apk"])}, to=R2(a["l7"]), y=330, size=96),
+               dict(lines=shout, accent="#ffd23f", **{"from": R2(a["l7"])}, to=card_at, y=480, size=80)],
+    )
+    p["sounds"] = sounds(a)
+    json.dump(p, open(tmp, "w"), indent=1, ensure_ascii=False)
+    print(f"{len(clock)} words, voice {end_t:.1f}s, total {loop_at + 0.3:.1f}s, {len(p['sounds'])} sounds")
+    print(json.dumps(p["series"]["cues"]))
+
+
+def sounds(a):
+    src = json.load(open(os.path.join(HERE, "sfx", "sources.json")))
+
+    def lufs(path):
+        out = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-stream_loop", "5", "-i", path, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr  # looped: short cues are too short to measure once
+        return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", out)[-1])
+
+    voice_lufs = lufs(os.path.join(HERE, NAME + ".wav"))
+
+    def snd(sid, name, kind, at_s, key, until="", under=10, **kw):
+        m = src[key]
+        kw.setdefault("gain", round(voice_lufs - under - lufs(os.path.join(HERE, "sfx", key + ".mp3")), 1))
+        d = {"id": sid, "name": name, "kind": kind, "shot": 0, "offset": round(max(0, at_s), 2), "source": f"Freesound: {m['name']} by {m['username']}",
+             "licence": "CC0", "url": m["url"], "until": until if until == "" else round(until, 2), "file": f"sfx/{key}.mp3"}
+        d.update(kw)
+        return d
+
+    out = [
+        snd("a_buzz", "Hacked phone keeps vibrating", "ambience", 0.0, "buzz", until=a["on"], under=22),
+        snd("a_drone", "Low tension drone", "ambience", 0.0, "drone", until=a["kat"], under=19),
+        snd("a_out", "Camera pulls out of the screen", "cue", 0.2, "whoosh", under=16),
+        snd("a_ping0", "OTP", "cue", a["dekho"], "ping", under=13),
+        snd("a_sw1", "Camera swings to Rohan", "cue", a["l2"] - 0.25, "whoosh", under=17),
+        snd("a_g1", "Wrong", "cue", a["galat1"], "thud", under=9),
+        snd("a_n1", "OTP keeps coming", "cue", a["online"], "notif", under=14),
+        snd("a_sw2", "Camera swings to Bunty", "cue", a["l3"] - 0.25, "whoosh", under=17),
+        snd("a_g3", "Wrong", "cue", a["galat3"], "thud", under=9),
+        snd("a_pov", "Phone camera view", "cue", a["hacker"] - 0.2, "glitch2", under=14),
+        snd("a_type", "PIN typed", "cue", a["pin"] - 0.4, "dial", until=a["pin"] + 0.5, under=16),
+        snd("a_ok", "Right answer ding", "cue", a["two"], "sting", under=8),
+        snd("a_sw", "Airplane switch", "cue", a["on"], "click", under=8),
+        snd("a_cut", "Connection cut", "cue", a["on"] + 0.05, "glitch", until=a["on"] + 0.6, under=14),
+        snd("a_dial", "Dialling the bank", "cue", a["doosre"], "dial", until=a["block"], under=16),
+        snd("a_dial2", "Dialling 1930", "cue", a["n1930"] - 0.1, "dial", until=a["report"], under=16),
+        snd("a_reset", "Factory reset", "cue", a["reset"], "click", under=10),
+        snd("a_apk", "APK crossed out", "cue", a["apk"], "thud", under=12),
+        snd("a_crane", "Camera rises", "cue", a["l7"] - 0.2, "whoosh", under=18),
+        snd("a_shout", "Shoutout ding", "cue", a["l7"] + 0.05, "sting", under=10),
+        snd("a_ftap", "Follow button tapped", "cue", a["follow"] + 0.25, "click", under=9),
+        snd("a_click", "Bulb clicks on", "cue", a["card"] + 0.3, "click", gain=-2),
+        snd("a_sting", "End-card ding", "gag", a["card"] + 0.36, "sting", under=5),
+    ]
+    credits = ["# CREDITS \u00b7 Gyan #12 Part 2 \u00b7 APK Hack: Sahi Jawaab", "", "Sound effects (all CC0 1.0, public domain), from Freesound:", ""]
+    credits += [f"- {m['name']} by {m['username']}: {m['url']}" for m in src.values()]
+    credits += ["", "Voice: Gemini text-to-speech, one request for the whole track (render/gemini_voice_batch.py)."]
+    open(os.path.join(HERE, "CREDITS.md"), "w").write("\n".join(credits) + "\n")
+    return out
 
 
 if __name__ == "__main__":

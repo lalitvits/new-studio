@@ -1,1 +1,1951 @@
-{"id": "p_gyan12p2", "name": "Gyan #12 Part 2 · APK Hack: Sahi Jawaab", "created": "2026-12-29T00:00:00Z", "series": {"name": "Gyan ChorDas", "outline": 5, "ink": "#1f1a2e", "font": "Baloo 2, Arial Rounded MT Bold, Arial Black, sans-serif", "palette": ["#1b1f5e", "#3d4250", "#e63946", "#ffd23f", "#34608c", "#8d99ae", "#2e8b57", "#e5679a", "#7ee08a", "#f8f4e8"], "captionColors": {"NARRATOR": "#ffffff", "PAPA": "#7ec8ff", "MUMMY": "#ffa6c9", "DIDI": "#ffe08a", "CHHOTU": "#7ee08a", "PRIYA": "#7fe6dc"}, "shake": 0.2, "look": "real", "world3d": "projects/gyan-12-part2/scene.js"}, "ideas": [{"title": "APK hack: the answer", "feeling": "tension then relief", "structure": "wrong 1, wrong 3, right 2, tip, shoutout", "pain": "every family has a parent who taps WhatsApp links", "sendTo": "parents", "hero": "Priya", "twist": "cut the internet first, call from another phone", "experiment": false}], "chosenIdea": 0, "script": {"title": "Gyan #12 Part 2 · APK Hack: Sahi Jawaab", "limit": 45, "wps": 3.2, "frame0": "3D New Year room: Tum holds the phone with ₹50,000 DEBIT loading at HACK 95%, Papa hands on head, advisers around", "feeling": "tension then relief", "hookText": "", "ending": "Relieved family, SHOUTOUT, follow tapped, end card, loop to frame 0.", "drift": "Creator's answer key; added: block the account, factory reset later, never open unknown APKs; share ask 'Papa ko bhejo'.", "lines": [{"speaker": "NARRATOR", "text": "Papa ke phone mein hacker ghus gaya tha! Dekho, kiski salah sahi thi!", "voiceText": "पापा के फ़ोन में हैकर घुस गया था! देखो, किसकी सलाह सही थी!", "punch": false, "beatAfter": 0, "gap": ""}, {"speaker": "NARRATOR", "text": "Number 1, Restart? Galat! Restart se virus nahi jaata, aur phone online hi rehta hai!", "voiceText": "नंबर एक, रीस्टार्ट? गलत! रीस्टार्ट से वायरस नहीं जाता, और फ़ोन ऑनलाइन ही रहता है!", "punch": false, "beatAfter": 0, "gap": ""}, {"speaker": "NARRATOR", "text": "Number 3, bank app kholna? Galat! Hacker screen dekh raha hai, naya PIN bhi use mil jaayega!", "voiceText": "नंबर तीन, बैंक ऐप खोलना? गलत! हैकर स्क्रीन देख रहा है, नया पिन भी उसे मिल जाएगा!", "punch": false, "beatAfter": 0, "gap": ""}, {"speaker": "PRIYA", "text": "Sahi jawaab, number 2! Pehle Airplane Mode ON, internet aur Wi-Fi band. Hacker ka connection kat gaya!", "voiceText": "सही जवाब, नंबर दो! पहले एयरप्लेन मोड ऑन, इंटरनेट और वाई-फ़ाई बंद। हैकर का कनेक्शन कट गया!", "punch": false, "beatAfter": 0, "gap": ""}, {"speaker": "PRIYA", "text": "Phir doosre phone se bank ko call karke account block karao, aur 1930 par report karo!", "voiceText": "फिर दूसरे फ़ोन से बैंक को कॉल करके अकाउंट ब्लॉक कराओ, और उन्नीस सौ तीस पर रिपोर्ट करो!", "punch": false, "beatAfter": 0, "gap": ""}, {"speaker": "NARRATOR", "text": "Baad mein phone factory reset karo, aur kabhi bhi anjaan APK file mat kholna!", "voiceText": "बाद में फ़ोन फ़ैक्टरी रीसेट करो, और कभी भी अनजान ए-पी-के फ़ाइल मत खोलना!", "punch": false, "beatAfter": 0, "gap": ""}, {"speaker": "NARRATOR", "text": "Sahi jawaab dene walon ko shabaash! Agli paheli ke liye follow karo, aur ye video Papa ko bhejo!", "voiceText": "सही जवाब देने वालों को शाबाश! अगली पहेली के लिए फ़ॉलो करो, और ये वीडियो पापा को भेजो!", "punch": false, "beatAfter": 0, "gap": ""}], "versions": []}, "score": {"hook": {"v": 0, "r": ""}, "open": {"v": 0, "r": ""}, "escalation": {"v": 0, "r": ""}, "specific": {"v": 0, "r": ""}, "twist": {"v": 0, "r": ""}, "reaction": {"v": 0, "r": ""}, "ending": {"v": 0, "r": ""}, "length": {"v": 0, "r": ""}}, "characters": [{"id": "c_tum", "name": "Tum", "brief": "you, at the stove with the jhara; hook: grey kurta", "age": "adult", "body": "slim", "height": 1, "head": "round", "hair": "short", "eyes": "round", "skin": "#d9a07a", "hairColor": "#1c140f", "shirt": "#8d99ae", "pants": "#495057", "accent": "#ffd23f", "accessory": "none", "captionColor": "#ffffff", "direction": "", "locked": true}, {"id": "c_papa", "name": "Papa", "brief": "50, flustered dad; wants water on it; hook: glasses + moustache, blue shirt", "age": "adult", "body": "stocky", "height": 1, "head": "square", "hair": "short", "eyes": "round", "skin": "#d49a72", "hairColor": "#5c5c5c", "shirt": "#3a6ea5", "pants": "#2b2d42", "accent": "#ffd23f", "accessory": "glasses+mustache", "captionColor": "#7ec8ff", "direction": "loud, panicky", "locked": true}, {"id": "c_rohan", "name": "Rohan", "brief": "22, your best friend, mid-joke when it happens; hook: thick curls, bright orange shirt", "age": "adult", "body": "slim", "height": 1, "head": "round", "hair": "curly", "eyes": "round", "skin": "#cf946c", "hairColor": "#2a1a12", "shirt": "#e8793a", "pants": "#4a5b7a", "accent": "#ffd23f", "accessory": "none", "captionColor": "#ffffff", "direction": "", "locked": true}, {"id": "c_priya", "name": "Priya", "brief": "21, nursing student, stays calm; hook: long open hair, teal kurti", "age": "adult", "body": "slim", "height": 0.97, "head": "oval", "hair": "long", "eyes": "round", "skin": "#dba47c", "hairColor": "#1c140f", "shirt": "#1f9a94", "pants": "#f0e6d2", "accent": "#ffd23f", "accessory": "none", "captionColor": "#7fe6dc", "direction": "firm, quick, clear", "locked": true}, {"id": "c_bunty", "name": "Bunty", "brief": "13, strong opinions, no training; hook: blue cap, yellow-green tee", "age": "child", "body": "slim", "height": 1, "head": "round", "hair": "cap", "eyes": "round", "skin": "#c98d68", "hairColor": "#1c140f", "shirt": "#a9b83a", "pants": "#5a4a6a", "accent": "#2f6fd0", "accessory": "none", "captionColor": "#d9e86a", "direction": "fast, shouting", "locked": true}], "voice": {"source": "whisper", "clock": [{"t": 0.25, "end": 0.524}, {"t": 0.539, "end": 0.722}, {"t": 0.731, "end": 1.051}, {"t": 1.068, "end": 1.342}, {"t": 1.357, "end": 1.723}, {"t": 1.742, "end": 2.016}, {"t": 2.031, "end": 2.305}, {"t": 2.319, "end": 2.548}, {"t": 2.56, "end": 2.88}, {"t": 2.897, "end": 3.217}, {"t": 3.234, "end": 3.554}, {"t": 3.571, "end": 3.845}, {"t": 3.859, "end": 4.088}, {"t": 4.34, "end": 4.755}, {"t": 4.776, "end": 4.932}, {"t": 5.13, "end": 5.71}, {"t": 5.96, "end": 6.425}, {"t": 6.68, "end": 7.05}, {"t": 7.07, "end": 7.235}, {"t": 7.243, "end": 7.532}, {"t": 7.547, "end": 7.794}, {"t": 7.807, "end": 8.095}, {"t": 8.31, "end": 8.496}, {"t": 8.506, "end": 8.766}, {"t": 8.78, "end": 9.078}, {"t": 9.093, "end": 9.242}, {"t": 9.25, "end": 9.51}, {"t": 9.524, "end": 9.71}, {"t": 9.96, "end": 10.527}, {"t": 10.556, "end": 10.769}, {"t": 10.9, "end": 11.308}, {"t": 11.329, "end": 11.669}, {"t": 11.687, "end": 12.231}, {"t": 12.51, "end": 13.033}, {"t": 13.31, "end": 13.609}, {"t": 13.625, "end": 13.925}, {"t": 13.94, "end": 14.165}, {"t": 14.177, "end": 14.401}, {"t": 14.413, "end": 14.6}, {"t": 14.82, "end": 15.053}, {"t": 15.065, "end": 15.259}, {"t": 15.269, "end": 15.464}, {"t": 15.474, "end": 15.668}, {"t": 15.678, "end": 15.872}, {"t": 15.882, "end": 16.232}, {"t": 16.49, "end": 16.844}, {"t": 16.863, "end": 17.335}, {"t": 17.65, "end": 18.21}, {"t": 18.239, "end": 18.449}, {"t": 18.82, "end": 19.145}, {"t": 19.162, "end": 19.627}, {"t": 19.651, "end": 19.93}, {"t": 19.944, "end": 20.13}, {"t": 20.44, "end": 20.936}, {"t": 20.962, "end": 21.21}, {"t": 21.223, "end": 21.521}, {"t": 21.537, "end": 21.834}, {"t": 22.21, "end": 22.481}, {"t": 22.496, "end": 22.631}, {"t": 22.639, "end": 23.046}, {"t": 23.067, "end": 23.237}, {"t": 23.246, "end": 23.449}, {"t": 23.7, "end": 23.933}, {"t": 23.945, "end": 24.255}, {"t": 24.272, "end": 24.543}, {"t": 24.558, "end": 24.713}, {"t": 24.721, "end": 24.954}, {"t": 24.966, "end": 25.121}, {"t": 25.13, "end": 25.362}, {"t": 25.375, "end": 25.646}, {"t": 25.661, "end": 26.01}, {"t": 26.028, "end": 26.3}, {"t": 26.314, "end": 26.586}, {"t": 26.95, "end": 27.259}, {"t": 27.275, "end": 27.645}, {"t": 27.665, "end": 27.974}, {"t": 27.99, "end": 28.484}, {"t": 28.51, "end": 28.88}, {"t": 29.14, "end": 29.421}, {"t": 29.436, "end": 29.716}, {"t": 29.731, "end": 30.059}, {"t": 30.076, "end": 30.497}, {"t": 30.52, "end": 30.847}, {"t": 30.864, "end": 31.145}, {"t": 31.4, "end": 31.669}, {"t": 31.684, "end": 32.061}, {"t": 32.081, "end": 32.35}, {"t": 32.364, "end": 32.796}, {"t": 32.818, "end": 33.088}, {"t": 33.102, "end": 33.425}, {"t": 33.442, "end": 33.712}, {"t": 33.726, "end": 34.157}, {"t": 34.4, "end": 34.685}, {"t": 34.7, "end": 35.08}, {"t": 35.1, "end": 35.385}, {"t": 35.4, "end": 35.733}, {"t": 35.75, "end": 35.94}, {"t": 35.95, "end": 36.425}, {"t": 36.45, "end": 36.735}, {"t": 36.75, "end": 37.13}, {"t": 37.15, "end": 37.34}, {"t": 37.35, "end": 37.635}, {"t": 37.65, "end": 38.03}, {"t": 38.05, "end": 38.335}, {"t": 38.35, "end": 38.587}, {"t": 38.6, "end": 38.79}, {"t": 38.8, "end": 39.133}, {"t": 39.15, "end": 39.435}, {"t": 39.45, "end": 39.64}, {"t": 39.65, "end": 39.983}], "heard": [{"w": "Papa", "start": 0.25, "end": 0.524}, {"w": "ke", "start": 0.539, "end": 0.722}, {"w": "phone", "start": 0.731, "end": 1.051}, {"w": "mein", "start": 1.068, "end": 1.342}, {"w": "hacker", "start": 1.357, "end": 1.723}, {"w": "ghus", "start": 1.742, "end": 2.016}, {"w": "gaya", "start": 2.031, "end": 2.305}, {"w": "tha", "start": 2.319, "end": 2.548}, {"w": "Dekho", "start": 2.56, "end": 2.88}, {"w": "kiski", "start": 2.897, "end": 3.217}, {"w": "salah", "start": 3.234, "end": 3.554}, {"w": "sahi", "start": 3.571, "end": 3.845}, {"w": "thi", "start": 3.859, "end": 4.088}, {"w": "Number", "start": 4.34, "end": 4.755}, {"w": "1", "start": 4.776, "end": 4.932}, {"w": "Restart", "start": 5.13, "end": 5.71}, {"w": "Galat", "start": 5.96, "end": 6.425}, {"w": "Restart", "start": 6.68, "end": 7.05}, {"w": "se", "start": 7.07, "end": 7.235}, {"w": "virus", "start": 7.243, "end": 7.532}, {"w": "nahi", "start": 7.547, "end": 7.794}, {"w": "jaata", "start": 7.807, "end": 8.095}, {"w": "aur", "start": 8.31, "end": 8.496}, {"w": "phone", "start": 8.506, "end": 8.766}, {"w": "online", "start": 8.78, "end": 9.078}, {"w": "hi", "start": 9.093, "end": 9.242}, {"w": "rehta", "start": 9.25, "end": 9.51}, {"w": "hai", "start": 9.524, "end": 9.71}, {"w": "Number", "start": 9.96, "end": 10.527}, {"w": "3", "start": 10.556, "end": 10.769}, {"w": "bank", "start": 10.9, "end": 11.308}, {"w": "app", "start": 11.329, "end": 11.669}, {"w": "kholna", "start": 11.687, "end": 12.231}, {"w": "Galat", "start": 12.51, "end": 13.033}, {"w": "Hacker", "start": 13.31, "end": 13.609}, {"w": "screen", "start": 13.625, "end": 13.925}, {"w": "dekh", "start": 13.94, "end": 14.165}, {"w": "raha", "start": 14.177, "end": 14.401}, {"w": "hai", "start": 14.413, "end": 14.6}, {"w": "naya", "start": 14.82, "end": 15.053}, {"w": "PIN", "start": 15.065, "end": 15.259}, {"w": "bhi", "start": 15.269, "end": 15.464}, {"w": "use", "start": 15.474, "end": 15.668}, {"w": "mil", "start": 15.678, "end": 15.872}, {"w": "jaayega", "start": 15.882, "end": 16.232}, {"w": "Sahi", "start": 16.49, "end": 16.844}, {"w": "jawaab", "start": 16.863, "end": 17.335}, {"w": "number", "start": 17.65, "end": 18.21}, {"w": "2", "start": 18.239, "end": 18.449}, {"w": "Pehle", "start": 18.82, "end": 19.145}, {"w": "Airplane", "start": 19.162, "end": 19.627}, {"w": "Mode", "start": 19.651, "end": 19.93}, {"w": "ON", "start": 19.944, "end": 20.13}, {"w": "internet", "start": 20.44, "end": 20.936}, {"w": "aur", "start": 20.962, "end": 21.21}, {"w": "Wi-Fi", "start": 21.223, "end": 21.521}, {"w": "band", "start": 21.537, "end": 21.834}, {"w": "Hacker", "start": 22.21, "end": 22.481}, {"w": "ka", "start": 22.496, "end": 22.631}, {"w": "connection", "start": 22.639, "end": 23.046}, {"w": "kat", "start": 23.067, "end": 23.237}, {"w": "gaya", "start": 23.246, "end": 23.449}, {"w": "Phir", "start": 23.7, "end": 23.933}, {"w": "doosre", "start": 23.945, "end": 24.255}, {"w": "phone", "start": 24.272, "end": 24.543}, {"w": "se", "start": 24.558, "end": 24.713}, {"w": "bank", "start": 24.721, "end": 24.954}, {"w": "ko", "start": 24.966, "end": 25.121}, {"w": "call", "start": 25.13, "end": 25.362}, {"w": "karke", "start": 25.375, "end": 25.646}, {"w": "account", "start": 25.661, "end": 26.01}, {"w": "block", "start": 26.028, "end": 26.3}, {"w": "karao", "start": 26.314, "end": 26.586}, {"w": "aur", "start": 26.95, "end": 27.259}, {"w": "1930", "start": 27.275, "end": 27.645}, {"w": "par", "start": 27.665, "end": 27.974}, {"w": "report", "start": 27.99, "end": 28.484}, {"w": "karo", "start": 28.51, "end": 28.88}, {"w": "Baad", "start": 29.14, "end": 29.421}, {"w": "mein", "start": 29.436, "end": 29.716}, {"w": "phone", "start": 29.731, "end": 30.059}, {"w": "factory", "start": 30.076, "end": 30.497}, {"w": "reset", "start": 30.52, "end": 30.847}, {"w": "karo", "start": 30.864, "end": 31.145}, {"w": "aur", "start": 31.4, "end": 31.669}, {"w": "kabhi", "start": 31.684, "end": 32.061}, {"w": "bhi", "start": 32.081, "end": 32.35}, {"w": "anjaan", "start": 32.364, "end": 32.796}, {"w": "APK", "start": 32.818, "end": 33.088}, {"w": "file", "start": 33.102, "end": 33.425}, {"w": "mat", "start": 33.442, "end": 33.712}, {"w": "kholna", "start": 33.726, "end": 34.157}, {"w": "Sahi", "start": 34.4, "end": 34.685}, {"w": "jawaab", "start": 34.7, "end": 35.08}, {"w": "dene", "start": 35.1, "end": 35.385}, {"w": "walon", "start": 35.4, "end": 35.733}, {"w": "ko", "start": 35.75, "end": 35.94}, {"w": "shabaash", "start": 35.95, "end": 36.425}, {"w": "Agli", "start": 36.45, "end": 36.735}, {"w": "paheli", "start": 36.75, "end": 37.13}, {"w": "ke", "start": 37.15, "end": 37.34}, {"w": "liye", "start": 37.35, "end": 37.635}, {"w": "follow", "start": 37.65, "end": 38.03}, {"w": "karo", "start": 38.05, "end": 38.335}, {"w": "aur", "start": 38.35, "end": 38.587}, {"w": "ye", "start": 38.6, "end": 38.79}, {"w": "video", "start": 38.8, "end": 39.133}, {"w": "Papa", "start": 39.15, "end": 39.435}, {"w": "ko", "start": 39.45, "end": 39.64}, {"w": "bhejo", "start": 39.65, "end": 39.983}], "audioName": "gyan-12-part2.wav", "offset": 0, "geminiVoices": {"NARRATOR": ["Puck", ""], "PRIYA": ["Kore", ""]}, "placeholderVoices": {"NARRATOR": ["hi+m3", 178, 45], "PRIYA": ["hi+f4", 185, 60]}, "batch": {"speakers": {"A": {"name": "Aman", "voice": "Puck"}, "B": {"name": "Riya", "voice": "Kore"}}, "cast": {"NARRATOR": {"speaker": "A", "pitch": 0, "tempo": 1.0}, "PRIYA": {"speaker": "B", "pitch": 0.5, "tempo": 1.0}}, "style": "Aman tells the answer like an urgent, confident quiz host, relieved at the end. Riya is a calm, firm, quick young woman giving safety steps."}, "engine": "gemini-batch:1-request"}, "shots": [], "sounds": [], "winners": [], "post": {"title": "APK se phone hack ho jaaye toh kya karein? Sahi jawaab", "caption": "APK se phone hack ho jaaye toh kya karein? Sahi jawaab: 2 ✅\n\n✅ 2. Turant Airplane Mode ON (internet, Wi-Fi, data band): hacker ka connection kat jaata hai. Phir doosre phone se bank ko call karke account/card block karao aur 1930 par call karo (ya cybercrime.gov.in par report). Baad mein phone factory reset karo.\n❌ 1. Restart se virus nahi jaata, aur phone online rehta hai: hacker ko aur time mil jaata hai.\n❌ 3. Hack hue phone par bank app khologe toh hacker screen dekh raha hai, naya PIN bhi use mil jaayega.\n\n⚠️ Anjaan APK file kabhi mat kholo, chahe wish ke naam par aaye. Ye video apne Papa-Mummy ko zaroor bhejo!", "description": "Part 2: sahi jawaab number 2. #scamalert #cybersecurity #gyan", "hashtags": "#scamalert #cybersecurity #1930 #gyan #hindireels", "ask": "Ye video Papa ko bhejo!", "pinned": "Kal nayi paheli aayegi! Follow karo 👇 Kya tumhare ghar mein kisi ko aisa APK aaya hai?", "coverTime": 0}, "checks": {}, "approvals": {"script": true, "sheets": false}}
+{
+ "id": "p_gyan12p2",
+ "name": "Gyan #12 Part 2 · APK Hack: Sahi Jawaab",
+ "created": "2026-12-29T00:00:00Z",
+ "series": {
+  "name": "Gyan ChorDas",
+  "outline": 5,
+  "ink": "#1f1a2e",
+  "font": "Baloo 2, Arial Rounded MT Bold, Arial Black, sans-serif",
+  "palette": [
+   "#1b1f5e",
+   "#3d4250",
+   "#e63946",
+   "#ffd23f",
+   "#34608c",
+   "#8d99ae",
+   "#2e8b57",
+   "#e5679a",
+   "#7ee08a",
+   "#f8f4e8"
+  ],
+  "captionColors": {
+   "NARRATOR": "#ffffff",
+   "PAPA": "#7ec8ff",
+   "MUMMY": "#ffa6c9",
+   "DIDI": "#ffe08a",
+   "CHHOTU": "#7ee08a",
+   "PRIYA": "#7fe6dc"
+  },
+  "shake": 0.2,
+  "look": "real",
+  "world3d": "projects/gyan-12-part2/scene.js",
+  "cues": {
+   "l1": 0,
+   "ghus": 1.46,
+   "dekho": 2.3,
+   "l2": 4.34,
+   "restart": 5.04,
+   "galat1": 5.92,
+   "virus": 7.34,
+   "online": 8.78,
+   "l3": 9.96,
+   "bank": 10.9,
+   "galat3": 12.4,
+   "hacker": 13.24,
+   "pin": 15.19,
+   "l4": 16.2,
+   "two": 18.26,
+   "airplane": 19.18,
+   "on": 19.9,
+   "kat": 23.12,
+   "l5": 23.68,
+   "doosre": 23.92,
+   "block": 26.22,
+   "n1930": 27.3,
+   "report": 28.36,
+   "l6": 29.16,
+   "reset": 30.64,
+   "apk": 33.08,
+   "mat": 33.6,
+   "l7": 34.34,
+   "shabaash": 35.86,
+   "follow": 37.76,
+   "papa7": 39.3,
+   "card": 40.37,
+   "loop": 41.87
+  }
+ },
+ "ideas": [
+  {
+   "title": "APK hack: the answer",
+   "feeling": "tension then relief",
+   "structure": "wrong 1, wrong 3, right 2, tip, shoutout",
+   "pain": "every family has a parent who taps WhatsApp links",
+   "sendTo": "parents",
+   "hero": "Priya",
+   "twist": "cut the internet first, call from another phone",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "script": {
+  "title": "Gyan #12 Part 2 · APK Hack: Sahi Jawaab",
+  "limit": 45,
+  "wps": 3.2,
+  "frame0": "3D New Year room: Tum holds the phone with ₹50,000 DEBIT loading at HACK 95%, Papa hands on head, advisers around",
+  "feeling": "tension then relief",
+  "hookText": "",
+  "ending": "Relieved family, SHOUTOUT, follow tapped, end card, loop to frame 0.",
+  "drift": "Creator's answer key; added: block the account, factory reset later, never open unknown APKs; share ask 'Papa ko bhejo'.",
+  "lines": [
+   {
+    "speaker": "NARRATOR",
+    "text": "Papa ke phone mein hacker ghus gaya tha! Dekho, kiski salah sahi thi!",
+    "voiceText": "पापा के फ़ोन में हैकर घुस गया था! देखो, किसकी सलाह सही थी!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Number 1, Restart? Galat! Restart se virus nahi jaata, aur phone online hi rehta hai!",
+    "voiceText": "नंबर एक, रीस्टार्ट? गलत! रीस्टार्ट से वायरस नहीं जाता, और फ़ोन ऑनलाइन ही रहता है!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Number 3, bank app kholna? Galat! Hacker screen dekh raha hai, naya PIN bhi use mil jaayega!",
+    "voiceText": "नंबर तीन, बैंक ऐप खोलना? गलत! हैकर स्क्रीन देख रहा है, नया पिन भी उसे मिल जाएगा!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "PRIYA",
+    "text": "Sahi jawaab, number 2! Pehle Airplane Mode ON, internet aur Wi-Fi band. Hacker ka connection kat gaya!",
+    "voiceText": "सही जवाब, नंबर दो! पहले एयरप्लेन मोड ऑन, इंटरनेट और वाई-फ़ाई बंद। हैकर का कनेक्शन कट गया!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "PRIYA",
+    "text": "Phir doosre phone se bank ko call karke account block karao, aur 1930 par report karo!",
+    "voiceText": "फिर दूसरे फ़ोन से बैंक को कॉल करके अकाउंट ब्लॉक कराओ, और उन्नीस सौ तीस पर रिपोर्ट करो!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Baad mein phone factory reset karo, aur kabhi bhi anjaan APK file mat kholna!",
+    "voiceText": "बाद में फ़ोन फ़ैक्टरी रीसेट करो, और कभी भी अनजान ए-पी-के फ़ाइल मत खोलना!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Sahi jawaab dene walon ko shabaash! Agli paheli ke liye follow karo, aur ye video Papa ko bhejo!",
+    "voiceText": "सही जवाब देने वालों को शाबाश! अगली पहेली के लिए फ़ॉलो करो, और ये वीडियो पापा को भेजो!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ],
+  "versions": []
+ },
+ "score": {
+  "hook": {
+   "v": 0,
+   "r": ""
+  },
+  "open": {
+   "v": 0,
+   "r": ""
+  },
+  "escalation": {
+   "v": 0,
+   "r": ""
+  },
+  "specific": {
+   "v": 0,
+   "r": ""
+  },
+  "twist": {
+   "v": 0,
+   "r": ""
+  },
+  "reaction": {
+   "v": 0,
+   "r": ""
+  },
+  "ending": {
+   "v": 0,
+   "r": ""
+  },
+  "length": {
+   "v": 0,
+   "r": ""
+  }
+ },
+ "characters": [
+  {
+   "id": "c_tum",
+   "name": "Tum",
+   "brief": "you, at the stove with the jhara; hook: grey kurta",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d9a07a",
+   "hairColor": "#1c140f",
+   "shirt": "#8d99ae",
+   "pants": "#495057",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_papa",
+   "name": "Papa",
+   "brief": "50, flustered dad; wants water on it; hook: glasses + moustache, blue shirt",
+   "age": "adult",
+   "body": "stocky",
+   "height": 1,
+   "head": "square",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d49a72",
+   "hairColor": "#5c5c5c",
+   "shirt": "#3a6ea5",
+   "pants": "#2b2d42",
+   "accent": "#ffd23f",
+   "accessory": "glasses+mustache",
+   "captionColor": "#7ec8ff",
+   "direction": "loud, panicky",
+   "locked": true
+  },
+  {
+   "id": "c_rohan",
+   "name": "Rohan",
+   "brief": "22, your best friend, mid-joke when it happens; hook: thick curls, bright orange shirt",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "curly",
+   "eyes": "round",
+   "skin": "#cf946c",
+   "hairColor": "#2a1a12",
+   "shirt": "#e8793a",
+   "pants": "#4a5b7a",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_priya",
+   "name": "Priya",
+   "brief": "21, nursing student, stays calm; hook: long open hair, teal kurti",
+   "age": "adult",
+   "body": "slim",
+   "height": 0.97,
+   "head": "oval",
+   "hair": "long",
+   "eyes": "round",
+   "skin": "#dba47c",
+   "hairColor": "#1c140f",
+   "shirt": "#1f9a94",
+   "pants": "#f0e6d2",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#7fe6dc",
+   "direction": "firm, quick, clear",
+   "locked": true
+  },
+  {
+   "id": "c_bunty",
+   "name": "Bunty",
+   "brief": "13, strong opinions, no training; hook: blue cap, yellow-green tee",
+   "age": "child",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "cap",
+   "eyes": "round",
+   "skin": "#c98d68",
+   "hairColor": "#1c140f",
+   "shirt": "#a9b83a",
+   "pants": "#5a4a6a",
+   "accent": "#2f6fd0",
+   "accessory": "none",
+   "captionColor": "#d9e86a",
+   "direction": "fast, shouting",
+   "locked": true
+  }
+ ],
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.3,
+    "end": 0.7
+   },
+   {
+    "t": 0.7,
+    "end": 0.78
+   },
+   {
+    "t": 0.76,
+    "end": 0.96
+   },
+   {
+    "t": 0.96,
+    "end": 1.12
+   },
+   {
+    "t": 1.12,
+    "end": 1.46
+   },
+   {
+    "t": 1.46,
+    "end": 1.66
+   },
+   {
+    "t": 1.66,
+    "end": 1.92
+   },
+   {
+    "t": 1.92,
+    "end": 2.3
+   },
+   {
+    "t": 2.3,
+    "end": 2.96
+   },
+   {
+    "t": 2.96,
+    "end": 3.22
+   },
+   {
+    "t": 3.36,
+    "end": 3.6
+   },
+   {
+    "t": 3.6,
+    "end": 3.82
+   },
+   {
+    "t": 3.82,
+    "end": 4.34
+   },
+   {
+    "t": 4.34,
+    "end": 4.76
+   },
+   {
+    "t": 4.76,
+    "end": 5.04
+   },
+   {
+    "t": 5.04,
+    "end": 5.92
+   },
+   {
+    "t": 5.92,
+    "end": 6.58
+   },
+   {
+    "t": 6.58,
+    "end": 7.2
+   },
+   {
+    "t": 7.2,
+    "end": 7.34
+   },
+   {
+    "t": 7.34,
+    "end": 7.64
+   },
+   {
+    "t": 7.64,
+    "end": 7.82
+   },
+   {
+    "t": 7.82,
+    "end": 8.24
+   },
+   {
+    "t": 8.24,
+    "end": 8.48
+   },
+   {
+    "t": 8.48,
+    "end": 8.78
+   },
+   {
+    "t": 8.78,
+    "end": 9.2
+   },
+   {
+    "t": 9.2,
+    "end": 9.36
+   },
+   {
+    "t": 9.36,
+    "end": 9.66
+   },
+   {
+    "t": 9.66,
+    "end": 9.96
+   },
+   {
+    "t": 9.96,
+    "end": 10.4
+   },
+   {
+    "t": 10.4,
+    "end": 10.9
+   },
+   {
+    "t": 10.9,
+    "end": 11.44
+   },
+   {
+    "t": 11.44,
+    "end": 11.72
+   },
+   {
+    "t": 11.72,
+    "end": 12.06
+   },
+   {
+    "t": 12.4,
+    "end": 13.24
+   },
+   {
+    "t": 13.24,
+    "end": 13.76
+   },
+   {
+    "t": 13.76,
+    "end": 14.16
+   },
+   {
+    "t": 14.16,
+    "end": 14.44
+   },
+   {
+    "t": 14.44,
+    "end": 14.78
+   },
+   {
+    "t": 14.78,
+    "end": 14.86
+   },
+   {
+    "t": 14.983,
+    "end": 15.156
+   },
+   {
+    "t": 15.186,
+    "end": 15.359
+   },
+   {
+    "t": 15.389,
+    "end": 15.561
+   },
+   {
+    "t": 15.591,
+    "end": 15.764
+   },
+   {
+    "t": 15.794,
+    "end": 15.967
+   },
+   {
+    "t": 15.997,
+    "end": 16.17
+   },
+   {
+    "t": 16.2,
+    "end": 16.92
+   },
+   {
+    "t": 16.92,
+    "end": 17.64
+   },
+   {
+    "t": 17.64,
+    "end": 18.26
+   },
+   {
+    "t": 18.26,
+    "end": 18.7
+   },
+   {
+    "t": 18.7,
+    "end": 19.18
+   },
+   {
+    "t": 19.18,
+    "end": 19.78
+   },
+   {
+    "t": 19.78,
+    "end": 19.9
+   },
+   {
+    "t": 19.9,
+    "end": 20.38
+   },
+   {
+    "t": 20.38,
+    "end": 20.98
+   },
+   {
+    "t": 20.98,
+    "end": 21.14
+   },
+   {
+    "t": 21.14,
+    "end": 21.6
+   },
+   {
+    "t": 21.6,
+    "end": 22.14
+   },
+   {
+    "t": 22.14,
+    "end": 22.56
+   },
+   {
+    "t": 22.56,
+    "end": 22.72
+   },
+   {
+    "t": 22.72,
+    "end": 23.12
+   },
+   {
+    "t": 23.12,
+    "end": 23.26
+   },
+   {
+    "t": 23.26,
+    "end": 23.68
+   },
+   {
+    "t": 23.68,
+    "end": 23.92
+   },
+   {
+    "t": 23.92,
+    "end": 24.36
+   },
+   {
+    "t": 24.36,
+    "end": 24.6
+   },
+   {
+    "t": 24.6,
+    "end": 24.8
+   },
+   {
+    "t": 24.8,
+    "end": 25.12
+   },
+   {
+    "t": 25.12,
+    "end": 25.26
+   },
+   {
+    "t": 25.26,
+    "end": 25.5
+   },
+   {
+    "t": 25.5,
+    "end": 25.7
+   },
+   {
+    "t": 25.8,
+    "end": 26.22
+   },
+   {
+    "t": 26.22,
+    "end": 26.38
+   },
+   {
+    "t": 26.38,
+    "end": 26.94
+   },
+   {
+    "t": 26.94,
+    "end": 27.3
+   },
+   {
+    "t": 27.3,
+    "end": 28.22
+   },
+   {
+    "t": 28.22,
+    "end": 28.36
+   },
+   {
+    "t": 28.36,
+    "end": 28.72
+   },
+   {
+    "t": 28.72,
+    "end": 29.16
+   },
+   {
+    "t": 29.16,
+    "end": 29.7
+   },
+   {
+    "t": 29.7,
+    "end": 29.92
+   },
+   {
+    "t": 29.92,
+    "end": 30.24
+   },
+   {
+    "t": 30.24,
+    "end": 30.64
+   },
+   {
+    "t": 30.64,
+    "end": 30.96
+   },
+   {
+    "t": 30.96,
+    "end": 31.3
+   },
+   {
+    "t": 31.3,
+    "end": 31.66
+   },
+   {
+    "t": 31.66,
+    "end": 32.04
+   },
+   {
+    "t": 32.04,
+    "end": 32.14
+   },
+   {
+    "t": 32.14,
+    "end": 32.74
+   },
+   {
+    "t": 33.08,
+    "end": 33.24
+   },
+   {
+    "t": 33.24,
+    "end": 33.6
+   },
+   {
+    "t": 33.6,
+    "end": 33.82
+   },
+   {
+    "t": 33.82,
+    "end": 34.34
+   },
+   {
+    "t": 34.34,
+    "end": 34.82
+   },
+   {
+    "t": 34.82,
+    "end": 35.18
+   },
+   {
+    "t": 35.18,
+    "end": 35.46
+   },
+   {
+    "t": 35.46,
+    "end": 35.68
+   },
+   {
+    "t": 35.68,
+    "end": 35.86
+   },
+   {
+    "t": 35.86,
+    "end": 36.72
+   },
+   {
+    "t": 36.72,
+    "end": 37.14
+   },
+   {
+    "t": 37.14,
+    "end": 37.5
+   },
+   {
+    "t": 37.5,
+    "end": 37.66
+   },
+   {
+    "t": 37.66,
+    "end": 37.76
+   },
+   {
+    "t": 37.76,
+    "end": 38.0
+   },
+   {
+    "t": 38.0,
+    "end": 38.3
+   },
+   {
+    "t": 38.3,
+    "end": 38.64
+   },
+   {
+    "t": 38.64,
+    "end": 38.84
+   },
+   {
+    "t": 38.84,
+    "end": 39.3
+   },
+   {
+    "t": 39.3,
+    "end": 39.66
+   },
+   {
+    "t": 39.66,
+    "end": 39.74
+   },
+   {
+    "t": 39.74,
+    "end": 40.02
+   }
+  ],
+  "heard": [
+   {
+    "w": "Papa",
+    "start": 0.3,
+    "end": 0.7
+   },
+   {
+    "w": "ke",
+    "start": 0.7,
+    "end": 0.78
+   },
+   {
+    "w": "phone",
+    "start": 0.76,
+    "end": 0.96
+   },
+   {
+    "w": "mein",
+    "start": 0.96,
+    "end": 1.12
+   },
+   {
+    "w": "hacker",
+    "start": 1.12,
+    "end": 1.46
+   },
+   {
+    "w": "ghus",
+    "start": 1.46,
+    "end": 1.66
+   },
+   {
+    "w": "gaya",
+    "start": 1.66,
+    "end": 1.92
+   },
+   {
+    "w": "tha",
+    "start": 1.92,
+    "end": 2.3
+   },
+   {
+    "w": "Dekho",
+    "start": 2.3,
+    "end": 2.96
+   },
+   {
+    "w": "kiski",
+    "start": 2.96,
+    "end": 3.22
+   },
+   {
+    "w": "salah",
+    "start": 3.36,
+    "end": 3.6
+   },
+   {
+    "w": "sahi",
+    "start": 3.6,
+    "end": 3.82
+   },
+   {
+    "w": "thi",
+    "start": 3.82,
+    "end": 4.34
+   },
+   {
+    "w": "Number",
+    "start": 4.34,
+    "end": 4.76
+   },
+   {
+    "w": "1",
+    "start": 4.76,
+    "end": 5.04
+   },
+   {
+    "w": "Restart",
+    "start": 5.04,
+    "end": 5.92
+   },
+   {
+    "w": "Galat",
+    "start": 5.92,
+    "end": 6.58
+   },
+   {
+    "w": "Restart",
+    "start": 6.58,
+    "end": 7.2
+   },
+   {
+    "w": "se",
+    "start": 7.2,
+    "end": 7.34
+   },
+   {
+    "w": "virus",
+    "start": 7.34,
+    "end": 7.64
+   },
+   {
+    "w": "nahi",
+    "start": 7.64,
+    "end": 7.82
+   },
+   {
+    "w": "jaata",
+    "start": 7.82,
+    "end": 8.24
+   },
+   {
+    "w": "aur",
+    "start": 8.24,
+    "end": 8.48
+   },
+   {
+    "w": "phone",
+    "start": 8.48,
+    "end": 8.78
+   },
+   {
+    "w": "online",
+    "start": 8.78,
+    "end": 9.2
+   },
+   {
+    "w": "hi",
+    "start": 9.2,
+    "end": 9.36
+   },
+   {
+    "w": "rehta",
+    "start": 9.36,
+    "end": 9.66
+   },
+   {
+    "w": "hai",
+    "start": 9.66,
+    "end": 9.96
+   },
+   {
+    "w": "Number",
+    "start": 9.96,
+    "end": 10.4
+   },
+   {
+    "w": "3",
+    "start": 10.4,
+    "end": 10.9
+   },
+   {
+    "w": "bank",
+    "start": 10.9,
+    "end": 11.44
+   },
+   {
+    "w": "app",
+    "start": 11.44,
+    "end": 11.72
+   },
+   {
+    "w": "kholna",
+    "start": 11.72,
+    "end": 12.06
+   },
+   {
+    "w": "Galat",
+    "start": 12.4,
+    "end": 13.24
+   },
+   {
+    "w": "Hacker",
+    "start": 13.24,
+    "end": 13.76
+   },
+   {
+    "w": "screen",
+    "start": 13.76,
+    "end": 14.16
+   },
+   {
+    "w": "dekh",
+    "start": 14.16,
+    "end": 14.44
+   },
+   {
+    "w": "raha",
+    "start": 14.44,
+    "end": 14.78
+   },
+   {
+    "w": "hai",
+    "start": 14.78,
+    "end": 14.86
+   },
+   {
+    "w": "naya",
+    "start": 14.983,
+    "end": 15.156
+   },
+   {
+    "w": "PIN",
+    "start": 15.186,
+    "end": 15.359
+   },
+   {
+    "w": "bhi",
+    "start": 15.389,
+    "end": 15.561
+   },
+   {
+    "w": "use",
+    "start": 15.591,
+    "end": 15.764
+   },
+   {
+    "w": "mil",
+    "start": 15.794,
+    "end": 15.967
+   },
+   {
+    "w": "jaayega",
+    "start": 15.997,
+    "end": 16.17
+   },
+   {
+    "w": "Sahi",
+    "start": 16.2,
+    "end": 16.92
+   },
+   {
+    "w": "jawaab",
+    "start": 16.92,
+    "end": 17.64
+   },
+   {
+    "w": "number",
+    "start": 17.64,
+    "end": 18.26
+   },
+   {
+    "w": "2",
+    "start": 18.26,
+    "end": 18.7
+   },
+   {
+    "w": "Pehle",
+    "start": 18.7,
+    "end": 19.18
+   },
+   {
+    "w": "Airplane",
+    "start": 19.18,
+    "end": 19.78
+   },
+   {
+    "w": "Mode",
+    "start": 19.78,
+    "end": 19.9
+   },
+   {
+    "w": "ON",
+    "start": 19.9,
+    "end": 20.38
+   },
+   {
+    "w": "internet",
+    "start": 20.38,
+    "end": 20.98
+   },
+   {
+    "w": "aur",
+    "start": 20.98,
+    "end": 21.14
+   },
+   {
+    "w": "Wi-Fi",
+    "start": 21.14,
+    "end": 21.6
+   },
+   {
+    "w": "band",
+    "start": 21.6,
+    "end": 22.14
+   },
+   {
+    "w": "Hacker",
+    "start": 22.14,
+    "end": 22.56
+   },
+   {
+    "w": "ka",
+    "start": 22.56,
+    "end": 22.72
+   },
+   {
+    "w": "connection",
+    "start": 22.72,
+    "end": 23.12
+   },
+   {
+    "w": "kat",
+    "start": 23.12,
+    "end": 23.26
+   },
+   {
+    "w": "gaya",
+    "start": 23.26,
+    "end": 23.68
+   },
+   {
+    "w": "Phir",
+    "start": 23.68,
+    "end": 23.92
+   },
+   {
+    "w": "doosre",
+    "start": 23.92,
+    "end": 24.36
+   },
+   {
+    "w": "phone",
+    "start": 24.36,
+    "end": 24.6
+   },
+   {
+    "w": "se",
+    "start": 24.6,
+    "end": 24.8
+   },
+   {
+    "w": "bank",
+    "start": 24.8,
+    "end": 25.12
+   },
+   {
+    "w": "ko",
+    "start": 25.12,
+    "end": 25.26
+   },
+   {
+    "w": "call",
+    "start": 25.26,
+    "end": 25.5
+   },
+   {
+    "w": "karke",
+    "start": 25.5,
+    "end": 25.7
+   },
+   {
+    "w": "account",
+    "start": 25.8,
+    "end": 26.22
+   },
+   {
+    "w": "block",
+    "start": 26.22,
+    "end": 26.38
+   },
+   {
+    "w": "karao",
+    "start": 26.38,
+    "end": 26.94
+   },
+   {
+    "w": "aur",
+    "start": 26.94,
+    "end": 27.3
+   },
+   {
+    "w": "1930",
+    "start": 27.3,
+    "end": 28.22
+   },
+   {
+    "w": "par",
+    "start": 28.22,
+    "end": 28.36
+   },
+   {
+    "w": "report",
+    "start": 28.36,
+    "end": 28.72
+   },
+   {
+    "w": "karo",
+    "start": 28.72,
+    "end": 29.16
+   },
+   {
+    "w": "Baad",
+    "start": 29.16,
+    "end": 29.7
+   },
+   {
+    "w": "mein",
+    "start": 29.7,
+    "end": 29.92
+   },
+   {
+    "w": "phone",
+    "start": 29.92,
+    "end": 30.24
+   },
+   {
+    "w": "factory",
+    "start": 30.24,
+    "end": 30.64
+   },
+   {
+    "w": "reset",
+    "start": 30.64,
+    "end": 30.96
+   },
+   {
+    "w": "karo",
+    "start": 30.96,
+    "end": 31.3
+   },
+   {
+    "w": "aur",
+    "start": 31.3,
+    "end": 31.66
+   },
+   {
+    "w": "kabhi",
+    "start": 31.66,
+    "end": 32.04
+   },
+   {
+    "w": "bhi",
+    "start": 32.04,
+    "end": 32.14
+   },
+   {
+    "w": "anjaan",
+    "start": 32.14,
+    "end": 32.74
+   },
+   {
+    "w": "APK",
+    "start": 33.08,
+    "end": 33.24
+   },
+   {
+    "w": "file",
+    "start": 33.24,
+    "end": 33.6
+   },
+   {
+    "w": "mat",
+    "start": 33.6,
+    "end": 33.82
+   },
+   {
+    "w": "kholna",
+    "start": 33.82,
+    "end": 34.34
+   },
+   {
+    "w": "Sahi",
+    "start": 34.34,
+    "end": 34.82
+   },
+   {
+    "w": "jawaab",
+    "start": 34.82,
+    "end": 35.18
+   },
+   {
+    "w": "dene",
+    "start": 35.18,
+    "end": 35.46
+   },
+   {
+    "w": "walon",
+    "start": 35.46,
+    "end": 35.68
+   },
+   {
+    "w": "ko",
+    "start": 35.68,
+    "end": 35.86
+   },
+   {
+    "w": "shabaash",
+    "start": 35.86,
+    "end": 36.72
+   },
+   {
+    "w": "Agli",
+    "start": 36.72,
+    "end": 37.14
+   },
+   {
+    "w": "paheli",
+    "start": 37.14,
+    "end": 37.5
+   },
+   {
+    "w": "ke",
+    "start": 37.5,
+    "end": 37.66
+   },
+   {
+    "w": "liye",
+    "start": 37.66,
+    "end": 37.76
+   },
+   {
+    "w": "follow",
+    "start": 37.76,
+    "end": 38.0
+   },
+   {
+    "w": "karo",
+    "start": 38.0,
+    "end": 38.3
+   },
+   {
+    "w": "aur",
+    "start": 38.3,
+    "end": 38.64
+   },
+   {
+    "w": "ye",
+    "start": 38.64,
+    "end": 38.84
+   },
+   {
+    "w": "video",
+    "start": 38.84,
+    "end": 39.3
+   },
+   {
+    "w": "Papa",
+    "start": 39.3,
+    "end": 39.66
+   },
+   {
+    "w": "ko",
+    "start": 39.66,
+    "end": 39.74
+   },
+   {
+    "w": "bhejo",
+    "start": 39.74,
+    "end": 40.02
+   }
+  ],
+  "audioName": "gyan-12-part2.wav",
+  "offset": 0,
+  "geminiVoices": {
+   "NARRATOR": [
+    "Puck",
+    ""
+   ],
+   "PRIYA": [
+    "Kore",
+    ""
+   ]
+  },
+  "placeholderVoices": {
+   "NARRATOR": [
+    "hi+m3",
+    178,
+    45
+   ],
+   "PRIYA": [
+    "hi+f4",
+    185,
+    60
+   ]
+  },
+  "batch": {
+   "speakers": {
+    "A": {
+     "name": "Aman",
+     "voice": "Puck"
+    },
+    "B": {
+     "name": "Riya",
+     "voice": "Kore"
+    }
+   },
+   "cast": {
+    "NARRATOR": {
+     "speaker": "A",
+     "pitch": 0,
+     "tempo": 1.0
+    },
+    "PRIYA": {
+     "speaker": "B",
+     "pitch": 0.5,
+     "tempo": 1.0
+    }
+   },
+   "style": "Aman tells the answer like an urgent, confident quiz host, relieved at the end. Riya is a calm, firm, quick young woman giving safety steps."
+  },
+  "engine": "gemini-batch:1-request",
+  "audioDuration": 42.17
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "world3d",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "one continuous 3D scene, see scene.js",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 6,
+    "word": 17
+   },
+   "offset": 0.63,
+   "place": "mascot",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "end card",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 6,
+    "word": 17
+   },
+   "offset": 2.13,
+   "place": "world3d",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "loop back to frame 0",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  }
+ ],
+ "sounds": [
+  {
+   "id": "a_buzz",
+   "name": "Hacked phone keeps vibrating",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: cellphone vibrate hand hold_loopable.wav by mobaudio",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/mobaudio/sounds/384484/",
+   "until": 19.9,
+   "file": "sfx/buzz.mp3",
+   "gain": -28.2
+  },
+  {
+   "id": "a_drone",
+   "name": "Low tension drone",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Dark Tension Drone by HarmonicMess",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
+   "until": 23.12,
+   "file": "sfx/drone.mp3",
+   "gain": -26.9
+  },
+  {
+   "id": "a_out",
+   "name": "Camera pulls out of the screen",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 0.2,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -24.4
+  },
+  {
+   "id": "a_ping0",
+   "name": "OTP",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 2.3,
+   "source": "Freesound: Triple_Ping_Notification_Sound_Mobile_Optimized by PiesHelpfulOven",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/PiesHelpfulOven/sounds/842513/",
+   "until": "",
+   "file": "sfx/ping.mp3",
+   "gain": -23.7
+  },
+  {
+   "id": "a_sw1",
+   "name": "Camera swings to Rohan",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 4.09,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.4
+  },
+  {
+   "id": "a_g1",
+   "name": "Wrong",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 5.92,
+   "source": "Freesound: Heavy Metal Thud on Ground by 7of9Designs",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/7of9Designs/sounds/640204/",
+   "until": "",
+   "file": "sfx/thud.mp3",
+   "gain": -19.6
+  },
+  {
+   "id": "a_n1",
+   "name": "OTP keeps coming",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 8.78,
+   "source": "Freesound: Incoming Message by ImAFoley",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/ImAFoley/sounds/537072/",
+   "until": "",
+   "file": "sfx/notif.mp3",
+   "gain": 6.1
+  },
+  {
+   "id": "a_sw2",
+   "name": "Camera swings to Bunty",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 9.71,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.4
+  },
+  {
+   "id": "a_g3",
+   "name": "Wrong",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 12.4,
+   "source": "Freesound: Heavy Metal Thud on Ground by 7of9Designs",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/7of9Designs/sounds/640204/",
+   "until": "",
+   "file": "sfx/thud.mp3",
+   "gain": -19.6
+  },
+  {
+   "id": "a_pov",
+   "name": "Phone camera view",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 13.04,
+   "source": "Freesound: Glitch 01 by JacksonMiller0",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/JacksonMiller0/sounds/237607/",
+   "until": "",
+   "file": "sfx/glitch2.mp3",
+   "gain": -23.5
+  },
+  {
+   "id": "a_type",
+   "name": "PIN typed",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 14.79,
+   "source": "Freesound: cell phone dial 0-9_bip.wav by iggy1345",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/iggy1345/sounds/76927/",
+   "until": 15.69,
+   "file": "sfx/dial.mp3",
+   "gain": -3.2
+  },
+  {
+   "id": "a_ok",
+   "name": "Right answer ding",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 18.26,
+   "source": "Freesound: bell ding 1.wav by 5ro4",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/5ro4/sounds/611113/",
+   "until": "",
+   "file": "sfx/sting.mp3",
+   "gain": -14.4
+  },
+  {
+   "id": "a_sw",
+   "name": "Airplane switch",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 19.9,
+   "source": "Freesound: Switch Flip #2 by IanStarGem",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+   "until": "",
+   "file": "sfx/click.mp3",
+   "gain": -7.0
+  },
+  {
+   "id": "a_cut",
+   "name": "Connection cut",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 19.95,
+   "source": "Freesound: TV glitch by humanhasbeenneutralized",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/humanhasbeenneutralized/sounds/534695/",
+   "until": 20.5,
+   "file": "sfx/glitch.mp3",
+   "gain": -21.2
+  },
+  {
+   "id": "a_dial",
+   "name": "Dialling the bank",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 23.92,
+   "source": "Freesound: cell phone dial 0-9_bip.wav by iggy1345",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/iggy1345/sounds/76927/",
+   "until": 26.22,
+   "file": "sfx/dial.mp3",
+   "gain": -3.2
+  },
+  {
+   "id": "a_dial2",
+   "name": "Dialling 1930",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 27.2,
+   "source": "Freesound: cell phone dial 0-9_bip.wav by iggy1345",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/iggy1345/sounds/76927/",
+   "until": 28.36,
+   "file": "sfx/dial.mp3",
+   "gain": -3.2
+  },
+  {
+   "id": "a_reset",
+   "name": "Factory reset",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 30.64,
+   "source": "Freesound: Switch Flip #2 by IanStarGem",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+   "until": "",
+   "file": "sfx/click.mp3",
+   "gain": -9.0
+  },
+  {
+   "id": "a_apk",
+   "name": "APK crossed out",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 33.08,
+   "source": "Freesound: Heavy Metal Thud on Ground by 7of9Designs",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/7of9Designs/sounds/640204/",
+   "until": "",
+   "file": "sfx/thud.mp3",
+   "gain": -22.6
+  },
+  {
+   "id": "a_crane",
+   "name": "Camera rises",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 34.14,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -26.4
+  },
+  {
+   "id": "a_shout",
+   "name": "Shoutout ding",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 34.39,
+   "source": "Freesound: bell ding 1.wav by 5ro4",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/5ro4/sounds/611113/",
+   "until": "",
+   "file": "sfx/sting.mp3",
+   "gain": -16.4
+  },
+  {
+   "id": "a_ftap",
+   "name": "Follow button tapped",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 38.01,
+   "source": "Freesound: Switch Flip #2 by IanStarGem",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+   "until": "",
+   "file": "sfx/click.mp3",
+   "gain": -8.0
+  },
+  {
+   "id": "a_click",
+   "name": "Bulb clicks on",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 40.67,
+   "source": "Freesound: Switch Flip #2 by IanStarGem",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+   "until": "",
+   "file": "sfx/click.mp3",
+   "gain": -2
+  },
+  {
+   "id": "a_sting",
+   "name": "End-card ding",
+   "kind": "gag",
+   "shot": 0,
+   "offset": 40.73,
+   "source": "Freesound: bell ding 1.wav by 5ro4",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/5ro4/sounds/611113/",
+   "until": "",
+   "file": "sfx/sting.mp3",
+   "gain": -11.4
+  }
+ ],
+ "winners": [],
+ "post": {
+  "title": "APK se phone hack ho jaaye toh kya karein? Sahi jawaab",
+  "caption": "APK se phone hack ho jaaye toh kya karein? Sahi jawaab: 2 ✅\n\n✅ 2. Turant Airplane Mode ON (internet, Wi-Fi, data band): hacker ka connection kat jaata hai. Phir doosre phone se bank ko call karke account/card block karao aur 1930 par call karo (ya cybercrime.gov.in par report). Baad mein phone factory reset karo.\n❌ 1. Restart se virus nahi jaata, aur phone online rehta hai: hacker ko aur time mil jaata hai.\n❌ 3. Hack hue phone par bank app khologe toh hacker screen dekh raha hai, naya PIN bhi use mil jaayega.\n\n⚠️ Anjaan APK file kabhi mat kholo, chahe wish ke naam par aaye. Ye video apne Papa-Mummy ko zaroor bhejo!",
+  "description": "Part 2: sahi jawaab number 2. #scamalert #cybersecurity #gyan",
+  "hashtags": "#scamalert #cybersecurity #1930 #gyan #hindireels",
+  "ask": "Ye video Papa ko bhejo!",
+  "pinned": "Kal nayi paheli aayegi! Follow karo 👇 Kya tumhare ghar mein kisi ko aisa APK aaya hai?",
+  "coverTime": 0
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ },
+ "hud": {
+  "series": "Gyan ChorDas",
+  "tag": "Gyan #12 · Part 2",
+  "tagIcon": "bulb",
+  "mascot": "bulb",
+  "handle": "@gyan.chordas",
+  "endcard": "v2",
+  "ask": "KAL NAYI PAHELI!",
+  "loopAt": 41.87,
+  "objective": {
+   "text": "SAHI JAWAAB KYA HAI?",
+   "from": -1
+  },
+  "meter": {
+   "label": "HACK",
+   "keys": [
+    [
+     0,
+     95
+    ],
+    [
+     19.9,
+     95
+    ],
+    [
+     20.4,
+     40
+    ],
+    [
+     23.12,
+     30
+    ],
+    [
+     26.22,
+     18
+    ],
+    [
+     27.3,
+     10
+    ],
+    [
+     30.64,
+     5
+    ],
+    [
+     41.86,
+     5
+    ],
+    [
+     41.87,
+     95
+    ],
+    [
+     46.87,
+     95
+    ]
+   ]
+  },
+  "follow": {
+   "handle": "@gyan.chordas",
+   "icon": "bulb",
+   "from": 36.16,
+   "to": 40.37,
+   "tapAt": 37.86,
+   "y": 1420
+  },
+  "chip": {
+   "text": "PAPA KO BHEJO!",
+   "from": 39.1,
+   "to": 40.37
+  },
+  "options": [
+   {
+    "n": 1,
+    "text": "RESTART + UNINSTALL",
+    "at": 4.34,
+    "mark": {
+     "at": 5.92,
+     "ok": false
+    },
+    "to": 36.16
+   },
+   {
+    "n": 2,
+    "text": "AIRPLANE MODE + 1930 CALL",
+    "at": 16.2,
+    "hi": [
+     [
+      18.26,
+      19.46
+     ]
+    ],
+    "mark": {
+     "at": 18.26,
+     "ok": true
+    },
+    "to": 36.16
+   },
+   {
+    "n": 3,
+    "text": "BANK APP MEIN PIN BADLO",
+    "at": 9.96,
+    "mark": {
+     "at": 12.4,
+     "ok": false
+    },
+    "to": 36.16
+   }
+  ],
+  "cards": [
+   {
+    "lines": [
+     "KISKI SALAH",
+     "SAHI THI?"
+    ],
+    "accent": "#ffd23f",
+    "from": -1,
+    "to": 4.34,
+    "y": 270,
+    "size": 84
+   },
+   {
+    "lines": [
+     "RESTART? GALAT!"
+    ],
+    "accent": "#ff4d4d",
+    "from": 5.92,
+    "to": 9.96,
+    "y": 340,
+    "size": 92
+   },
+   {
+    "lines": [
+     "BANK APP? GALAT!"
+    ],
+    "accent": "#ff4d4d",
+    "from": 12.4,
+    "to": 13.14,
+    "y": 340,
+    "size": 88
+   },
+   {
+    "lines": [
+     "SAHI JAWAAB: 2"
+    ],
+    "accent": "#7ee08a",
+    "from": 18.26,
+    "to": 19.18,
+    "y": 340,
+    "size": 100
+   },
+   {
+    "lines": [
+     "AIRPLANE MODE ON"
+    ],
+    "accent": "#7ee08a",
+    "from": 19.18,
+    "to": 23.12,
+    "y": 300,
+    "size": 84
+   },
+   {
+    "lines": [
+     "HACKER KA",
+     "CONNECTION KAT!"
+    ],
+    "accent": "#7ee08a",
+    "from": 23.12,
+    "to": 23.68,
+    "y": 320,
+    "size": 84
+   },
+   {
+    "lines": [
+     "DOOSRE PHONE SE",
+     "BANK: ACCOUNT BLOCK"
+    ],
+    "accent": "#7ee08a",
+    "from": 23.92,
+    "to": 27.3,
+    "y": 320,
+    "size": 76
+   },
+   {
+    "lines": [
+     "1930 PAR",
+     "REPORT KARO"
+    ],
+    "accent": "#ffd23f",
+    "from": 27.3,
+    "to": 29.16,
+    "y": 330,
+    "size": 96
+   },
+   {
+    "lines": [
+     "BAAD MEIN:",
+     "FACTORY RESET"
+    ],
+    "accent": "#7ee08a",
+    "from": 30.34,
+    "to": 33.08,
+    "y": 320,
+    "size": 88
+   },
+   {
+    "lines": [
+     "ANJAAN APK?",
+     "MAT KHOLO!"
+    ],
+    "accent": "#ff4d4d",
+    "from": 33.08,
+    "to": 34.34,
+    "y": 330,
+    "size": 96
+   },
+   {
+    "lines": [
+     "SHABAASH!",
+     "SAHI JAWAAB WALON KO"
+    ],
+    "accent": "#ffd23f",
+    "from": 34.34,
+    "to": 40.37,
+    "y": 480,
+    "size": 80
+   }
+  ]
+ }
+}

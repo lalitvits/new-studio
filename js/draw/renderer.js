@@ -785,8 +785,8 @@ export function drawHud(ctx, p, t, minimal = false) {
     ctx.fillStyle = bad ? '#ff4d4d' : fine ? '#7ee08a' : '#ced4da'; ctx.fillRect(700, 160, 340 * m / 100, 14);
   }
   (hud.options || []).forEach((o, i) => {
-    if (t < o.at) return;
-    const k = ease.antic(clamp((t - o.at) / 0.35, 0, 1));
+    if (t < o.at || (o.to != null && t >= o.to)) return; // o.to (optional): the options leave, e.g. before a follow pill
+    const k = ease.antic(clamp((t - o.at) / 0.35, 0, 1)) * (o.to != null ? clamp((o.to - t) / 0.3, 0, 1) : 1);
     const hi = (o.hi || []).some(([a, b]) => t >= a && t < b);
     ctx.save(); ctx.translate(W / 2, 1320 + i * 92); ctx.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k); ctx.globalAlpha = clamp(k, 0, 1);
     const pw = pill(ctx, 0, 0, o.text, { size: 44, align: 'center', bg: hi ? 'rgba(255,210,63,0.98)' : 'rgba(255,255,255,0.95)', fg: '#1f1a2e',
