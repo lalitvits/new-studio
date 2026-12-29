@@ -2,7 +2,9 @@
 // Units as in human.js: 1 = 1/100 of the drawing height, floor y = 0, up negative. The body is posed by joints, so the same figure
 // sits on a rock, stands and flies. Timed acts come from the shot's character: fx = { pose: 'sit'|'stand'|'fly', bow, bowTo, bowAt,
 // bowDur, grow: {from,to,at,dur}, rise: {from,to,at,dur,dx}, aura, ring, noRock, gadaRest, lit }.
+import { slab } from './himalaya.js';
 import { clamp, mix, TAU, hash, tone, has, lock, limb, hand, namaste, elbow } from './human.js';
+import { drawLimb, ringOn, goldRing, palm } from './joints.js';
 import { gold, EDGE, gem, beads, hang, crown } from './epic.js';
 
 const smooth = (k) => { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); };
@@ -96,6 +98,9 @@ function sash(ctx, x, y, dx, dy, w, col, t, amp) { // a flying end of cloth from
   shade(ctx, S, col, Math.min(x, x + dx) - w, Math.max(x, x + dx) + w, 0.3); ctx.save(); ctx.clip(S); ctx.strokeStyle = tone(col, -0.4); ctx.lineWidth = 0.45; for (const k of [-0.4, 0.1, 0.5]) { ctx.beginPath(); ctx.moveTo(x + nx * k * 0.4, y + ny * k * 0.4); ctx.bezierCurveTo(x + dx * 0.3 + nx * k + q, y + dy * 0.3 + ny * k - r, x + dx * 0.7 + nx * k - q, y + dy * 0.7 + ny * k + r, x + dx + nx * k + q, y + dy + ny * k + r); ctx.stroke(); } ctx.strokeStyle = '#f3cf63'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x + dx - nx * 1.2 + q - dx / l, y + dy - ny * 1.2 + r - dy / l); ctx.lineTo(x + dx + nx + q - dx / l, y + dy + ny + r - dy / l); ctx.stroke(); ctx.restore();
 }
 
+// dk-09: a carved stone held over the head, or a heap of them on the raised palm. Drawn in world px so the letters never mirror.
+function stoneAt(ctx, x, y, u, face, w, h, seed, o, t) { ctx.save(); ctx.translate(x, y); ctx.scale(face / u, 1 / u); slab(ctx, 0, 0, w, h, seed, o.k ?? 0.8, t, { ground: false, snow: false, ...o }); ctx.restore(); }
+
 export function drawHanuman(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true } = {}) {
   const fx = po.fx || {}, lt = po.lt ?? 99, t = po.t, van = has(c, 'vanar'), skin = c.skin, T = po.arm, aT = clamp(po.armT ?? 1, 0, 1.1), pose = fx.pose || (po.view === 'sit' ? 'sit' : 'stand');
   const G = act(fx.grow, lt, 1), up = act(fx.rise, lt, 0), u = (height * (c.height || 1) * G) / 100, sit = pose === 'sit', fly = pose === 'fly', bow = act(fx.bowTo === undefined ? null : { from: fx.bow || 0, to: fx.bowTo, at: fx.bowAt || 0, dur: fx.bowDur || 1 }, lt, fx.bow || 0);
@@ -116,9 +121,11 @@ export function drawHanuman(ctx, c, po, { x = 0, y = 0, height = 720, shadow = t
 
   // ----- aura, tail -----
   if (aura > 0) { const hp = fly ? W(0, -36) : headP; glow(ctx, hp.x, hp.y - 3, (sit ? 36 : 44) + aura * 16 + Math.sin(t * 1.5) * 1.5, '255,214,120', Math.min(1, aura)); if (aura > 0.3) { ctx.save(); ctx.translate(headP.x, headP.y - 3); ctx.rotate(t * 0.06); ctx.strokeStyle = `rgba(255,228,140,${Math.min(0.75, aura * 0.8)})`; ctx.lineWidth = 0.7; for (let i = 0; i < 24; i++) { ctx.rotate(TAU / 24); ctx.beginPath(); ctx.moveTo(23, 0); ctx.lineTo(i % 2 ? 27 : 30, 0); ctx.stroke(); } ctx.beginPath(); ctx.arc(0, 0, 22.4, 0, TAU); ctx.stroke(); ctx.restore(); } }
-  const tw = Math.sin(t * 1.6) * 2; if (sit) tail(ctx, [[-9, -28], [-34, -30 + bow * 6], [-42, 4], [-52, mix(-24, -2, bow) + tw * 0.4]], skin); else if (fly) tail(ctx, [[-14, -46], [-34, -72], [-52, -44 + tw * 2], [-74, -66 + tw * 2]], skin, 3.8); else tail(ctx, [[6, -46], [38, -30], [44 + tw * 0.5, -78], [27 + tw, -100]], skin, 3.6);
+  const tw = Math.sin(t * 1.6) * 2; if (sit) tail(ctx, [[-9, -28], [-34, -30 + bow * 6], [-42, 4], [-52, mix(-24, -2, bow) + tw * 0.4]], skin); else if (fly) tail(ctx, [[-14, -46], [-34, -72], [-52, -44 + tw * 2], [-74, -66 + tw * 2]], skin, 3.8); else { const q = T === 'give' || T === 'carve' ? -1 : 1; tail(ctx, [[6 * q, -46], [38 * q, -30], [(44 + tw * 0.5) * q, -78], [(27 + tw) * q, -100]], skin, 3.6); } // never behind the hand that points
   if (sit && !fx.noRock) rock(ctx);
   if (fx.gadaRest) gada(ctx, 33, -11, -1.78, 0.98, fx.gadaShine || 0);
+
+  if (fx.slab && T === 'overhead') { const S = fx.slab; stoneAt(ctx, 0, mix(-70, -107, aT) + br * 0.6, u, po.facing || 1, S.w || 520, S.h || 470, S.seed || 5, { rows: S.rows || 3, size: S.size || 92, text: S.text, glow: S.glow ?? 0.7, tilt: (S.tilt || 0) + sway * 0.012, k: S.k }, t); }
 
   // ----- flying cloth behind -----
   const cl = c.accent; if (!van) { if (fly) { sash(ctx, W(-10, -31).x, W(-10, -31).y, -46, -14, 4.4, cl, t, 2.6); sash(ctx, W(-6, -30).x, W(-6, -30).y, -38, 2, 3.8, tone(cl, 0.02).startsWith('rgb') ? cl : cl, t + 1, 2.6); } else { sash(ctx, -13, sit ? -60 : -80, -9 - wind * 12, sit ? 26 : 38, 3.6, cl, t, 0.8 + wind); sash(ctx, 13, sit ? -60 : -80, 8 + wind * 3, sit ? 26 : 36, 3.4, cl, t + 2, 0.8 + wind); } }
@@ -126,20 +133,24 @@ export function drawHanuman(ctx, c, po, { x = 0, y = 0, height = 720, shadow = t
   // ----- arms: targets -----
   const armRest = (s) => (sit ? { x: s * 15.5, y: -31 } : fly ? null : { x: s * 20.6, y: -47 + br * 0.3 });
   const tgt = (s) => {
-    if (T === 'pranam') return { x: s * (turn ? 0.55 : 1.7) + turn * 9, y: W(0, -21).y };
+    if (T === 'pranam') return c.joints === 2 ? { x: turn * 4.5 + s * 1.7, y: W(0, -21).y } : { x: s * (turn ? 0.55 : 1.7) + turn * 9, y: W(0, -21).y };
     if (sit) return fx.ring && s < 0 ? { x: -5, y: -38 + Math.sin(t * 1.3) * 0.3 } : fx.ring ? { x: 14, y: -31 } : { x: s * 3.6, y: -26 + br * 0.2 };
     if (T === 'gada') return s < 0 ? { x: -25, y: -74 + br * 0.4 } : { x: 14.5, y: -52 };
+    if (T === 'overhead') return { x: s * 24, y: -113 + br * 0.6 };
+    if (T === 'carve') return s > 0 ? { x: 37 + Math.sin(t * 9) * 0.7, y: -86 + Math.sin(t * 6.3) * 2.6 } : armRest(s);
+    if (T === 'give' && s > 0) return { x: 33, y: -70 + Math.sin(t * 1.9) * 0.7 };
+    if (T === 'heart' && s < 0) return { x: 3, y: -71 + br * 0.3 };
     if (T === 'lift') return s < 0 ? { x: -25, y: -116 + br } : { x: 21, y: -50 };
     if (T === 'abhay') return s < 0 ? { x: -23, y: -82 + br * 0.4 } : { x: 23, y: -60 + br * 0.3 };
     return armRest(s);
   };
-  const arms = [-1, 1].map((s) => { const S0 = W(s * 15, -31.6); let e, h; if (fly) { if (s > 0) { h = { x: S0.x + 38, y: S0.y - 13 + Math.sin(t * 2) * 0.8 }; e = { x: S0.x + 20, y: S0.y - 1 }; } else { h = { x: S0.x - 8, y: S0.y - 24 + Math.sin(t * 1.7) * 0.6 }; e = { x: S0.x - 15, y: S0.y - 8 }; } } else { const a = armRest(s), b = tgt(s) || a, k = clamp(aT, 0, 1), q = T === 'pranam' || sit, p = elbow(S0.x, S0.y, mix(a.x, b.x, k), mix(a.y, b.y, k), q ? 17.5 : 18.5, q ? 16 : 17, s, T === 'lift' && s < 0); e = p.e; h = p.h; } return { s, S0, e, h }; });
+  const arms = [-1, 1].map((s) => { const S0 = W(s * 15, -31.6); let e, h; if (fly) { if (s > 0 && fx.carry) { h = { x: S0.x + 29, y: S0.y - 25 + Math.sin(t * 2) * 0.6 }; e = { x: S0.x + 17, y: S0.y - 8 }; } else if (s > 0) { h = { x: S0.x + 38, y: S0.y - 13 + Math.sin(t * 2) * 0.8 }; e = { x: S0.x + 20, y: S0.y - 1 }; } else { h = { x: S0.x - 8, y: S0.y - 24 + Math.sin(t * 1.7) * 0.6 }; e = { x: S0.x - 15, y: S0.y - 8 }; } } else { const a = armRest(s), b = tgt(s) || a, k = clamp(aT, 0, 1), q = T === 'pranam' || sit, p = elbow(S0.x, S0.y, mix(a.x, b.x, k), mix(a.y, b.y, k), q ? 17.5 : 18.5, q ? 16 : 17, s, (T === 'lift' && s < 0) || T === 'overhead'); e = p.e; h = p.h; } return { s, S0, e, h }; });
   const drawArm = (a, noHand) => { const { s, S0, e, h } = a; if (a.behindGada) a.behindGada();
-    arm2(ctx, S0, e, h, 11.6, 7.4, 4.8, skin, 0.9);
+    const j2 = c.joints === 2; let L2; if (j2) L2 = drawLimb(ctx, S0, e, h, s, 12, skin, -19, 19); else arm2(ctx, S0, e, h, 11.6, 7.4, 4.8, skin, 0.9);
     ctx.strokeStyle = tone(skin, -0.42); ctx.globalAlpha = 0.5; ctx.lineWidth = 0.4; { const p = mid(S0, e, 0.3), q = mid(S0, e, 0.86), nx = -(e.y - S0.y) / 18 * 2.4 * s, ny = (e.x - S0.x) / 18 * 2.4 * s; ctx.beginPath(); ctx.moveTo(p.x + nx, p.y + ny); ctx.quadraticCurveTo((p.x + q.x) / 2 - nx * 0.2, (p.y + q.y) / 2 - ny * 0.2, q.x + nx * 0.6, q.y + ny * 0.6); ctx.stroke(); } ctx.globalAlpha = 1;
-    band(ctx, S0, e, 0.42, 5.3, 2.8); if (!van) band(ctx, e, h, 0.86, 3.1, 2.4, false); else band(ctx, e, h, 0.86, 3, 1.6, false);
-    if (noHand) return; const fa = Math.atan2(h.y - e.y, h.x - e.x), grip = (fly && s < 0) || (T === 'gada' && s < 0) || (T === 'lift' && s < 0) || (T === 'gada' && s > 0), flat = (T === 'abhay' && s < 0) || (fly && s > 0) || (fx.ring && s < 0), ang = T === 'abhay' && s < 0 ? -Math.PI / 2 : fly && s > 0 ? -0.42 : grip && s < 0 ? (fly ? -0.4 : T === 'lift' ? -1.2 : -0.9) : sit ? (fx.ring && s < 0 ? -0.35 : fx.ring ? 2.1 : s > 0 ? 2.5 : 0.65) : T === 'gada' ? 2.4 : fa * 0.4 + Math.PI / 2 * 0.6;
-    ctx.save(); ctx.translate(h.x, h.y); ctx.scale(1.36, 1.36); hand(ctx, 0, 0, ang, s, tone(skin, 0.06), flat ? 'flat' : grip ? 'hold' : 'soft'); ctx.restore(); };
+    if (j2) { ringOn(ctx, L2, 0.27, 12, 2.9, (r, q) => goldRing(ctx, r, q, true)); ringOn(ctx, L2, 0.92, 12, 2.6, (r, q) => goldRing(ctx, r, q, false)); } else { band(ctx, S0, e, 0.42, 5.3, 2.8); if (!van) band(ctx, e, h, 0.86, 3.1, 2.4, false); else band(ctx, e, h, 0.86, 3, 1.6, false); }
+    if (noHand) return; const fa = Math.atan2(h.y - e.y, h.x - e.x), grip = T === 'overhead' || (fly && s < 0) || (T === 'gada' && s < 0) || (T === 'lift' && s < 0) || (T === 'gada' && s > 0), flat = (T === 'abhay' && s < 0) || (fly && s > 0) || (fx.ring && s < 0) || (T === 'give' && s > 0) || (T === 'heart' && s < 0), ang = T === 'overhead' ? -Math.PI / 2 : T === 'carve' && s > 0 ? -0.15 : T === 'give' && s > 0 ? -0.1 : T === 'heart' && s < 0 ? -0.25 : fly && s > 0 && fx.carry ? -0.05 : T === 'abhay' && s < 0 ? -Math.PI / 2 : fly && s > 0 ? -0.42 : grip && s < 0 ? (fly ? -0.4 : T === 'lift' ? -1.2 : -0.9) : sit ? (fx.ring && s < 0 ? -0.35 : fx.ring ? 2.1 : s > 0 ? 2.5 : 0.65) : T === 'gada' ? 2.4 : fa * 0.4 + Math.PI / 2 * 0.6;
+    ctx.save(); ctx.translate(h.x, h.y); ctx.scale(1.36, 1.36); hand(ctx, 0, 0, ang, s, tone(skin, c.joints === 2 && s > 0 ? -0.18 : 0.06), flat ? 'flat' : grip ? 'hold' : 'soft'); ctx.restore(); };
   const gadaIn = () => { if (van) return; if (fly) gada(ctx, arms[0].h.x + 2, arms[0].h.y - 2, -2.5, 0.92, 0.2); else if (T === 'gada') gada(ctx, arms[0].h.x + 1, arms[0].h.y - 2.5, -1.95 + sway * 0.012, 1, 0.12); else if (T === 'lift') gada(ctx, arms[0].h.x + 1.5, arms[0].h.y - 3, -1.25, 1.02, 0.35); };
   const wrap = () => { const a = arms[0]; ctx.fillStyle = tone(skin, 0.08); ctx.strokeStyle = tone(skin, -0.5); ctx.lineWidth = 0.3; const g = fly ? -2.5 : T === 'lift' ? -1.25 : -1.95; ctx.save(); ctx.translate(a.h.x + 1, a.h.y - 2.6); ctx.rotate(g + Math.PI / 2); for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.roundRect(-2.6, -3 + i * 1.6, 5.2, 1.6, 0.8); ctx.fill(); ctx.stroke(); } ctx.restore(); };
   if (fly) { gadaIn(); drawArm(arms[0]); wrap(); }
@@ -161,12 +172,13 @@ export function drawHanuman(ctx, c, po, { x = 0, y = 0, height = 720, shadow = t
   ctx.restore();
 
   // ----- arms and head -----
-  const pr = T === 'pranam' && !fly, joined = (a) => { ctx.save(); ctx.translate(a.h.x, a.h.y); ctx.scale(1.3, 1.3); namaste(ctx, 0, 0, a.s, clamp(aT, 0, 1), skin, turn); ctx.restore(); };
+  const pr = T === 'pranam' && !fly, joined = (a) => { if (c.joints === 2) { ctx.save(); ctx.translate(turn * 4.5, a.h.y); ctx.scale(1.28, 1.28); palm(ctx, (a.h.x - turn * 4.5 - a.s * 1.7) / 1.28, 0, a.s, clamp(aT, 0, 1), skin, a.s > 0 && turn ? 0.8 : 1); ctx.restore(); return; } ctx.save(); ctx.translate(a.h.x, a.h.y); ctx.scale(1.3, 1.3); namaste(ctx, 0, 0, a.s, clamp(aT, 0, 1), skin, turn); ctx.restore(); };
   if (!pr && !fly) { if (T === 'gada' || T === 'lift') { gadaIn(); } drawArm(arms[1]); drawArm(arms[0]); if (T === 'gada' || T === 'lift') wrap(); }
+  if (fly && fx.carry) { const h = arms[1].h; [[-190, -70, 330, 330, 5, -0.24], [190, -60, 340, 300, 37, 0.2], [0, -10, 400, 400, 23, 0.03]].forEach(([ox, oy, w, hh, sd, a]) => stoneAt(ctx, h.x + 5 + ox / u, h.y - 3 + oy / u, u, 1, w, hh, sd, { rows: 3, size: 66, glow: 0.8, tilt: a + sway * 0.012, text: ['श्रीराम', 'जय राम', 'सीताराम'] }, t)); }
   if (fly) drawArm(arms[1]);
   if (fx.ring && sit) { const h = arms[0].h, rx = h.x + 6.4, ry = h.y - 4.4; glow(ctx, rx, ry, 8 + Math.sin(t * 5), '255,236,150', 0.7); ctx.strokeStyle = '#8a5210'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(rx, ry, 1.9, 1.5, -0.2, 0, TAU); ctx.stroke(); ctx.strokeStyle = '#ffd95e'; ctx.lineWidth = 0.75; ctx.stroke(); gem(ctx, rx, ry - 1.9, 0.85, '#c0182a'); }
   ctx.save(); ctx.translate(headP.x, headP.y); ctx.rotate(headA); ctx.scale(1.12, 1.12); face(ctx, c, po, turn, { van, bow: sit ? bow : fx.bow || 0, look: fx.look, josh: fx.josh || 0, shut: pr && aT > 0.6 }); ctx.restore();
-  if (pr) { if (turn) { joined(arms[1]); drawArm(arms[1], true); drawArm(arms[0], true); joined(arms[0]); } else { drawArm(arms[1], true); drawArm(arms[0], true); joined(arms[1]); joined(arms[0]); } }
+  if (pr) { if (turn && c.joints !== 2) { joined(arms[1]); drawArm(arms[1], true); drawArm(arms[0], true); joined(arms[0]); } else { drawArm(arms[1], true); drawArm(arms[0], true); joined(arms[1]); joined(arms[0]); } }
   // rising sparks when the strength returns
   if (fx.sparks !== undefined && lt > fx.sparks) for (let i = 0; i < 26; i++) { const c0 = 0.9 + hash(i) * 0.8, q = ((lt - fx.sparks + hash(i + 3) * c0) % c0) / c0, px = (hash(i + 7) - 0.5) * 60, py = 2 - q * 110; ctx.fillStyle = `rgba(255,${220 + (i % 3) * 14},130,${(1 - q) * 0.9})`; ctx.beginPath(); ctx.ellipse(px, py, 0.55, 2.4, 0, 0, TAU); ctx.fill(); }
   ctx.restore();

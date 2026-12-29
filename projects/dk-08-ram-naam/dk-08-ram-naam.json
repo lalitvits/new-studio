@@ -1,0 +1,3092 @@
+{
+ "id": "p_dk08",
+ "name": "dharam.gita.gyan #8 · हनुमान जी श्रीराम के सामने क्यों खड़े हुए?",
+ "script": {
+  "title": "dharam.gita.gyan #8 · हनुमान जी श्रीराम के सामने क्यों खड़े हुए?",
+  "limit": 32,
+  "wps": 2.7,
+  "lines": [
+   {
+    "speaker": "SUTRADHAR",
+    "text": "अपने ही प्रभु श्रीराम के सामने… हनुमान जी क्यों खड़े हो गए?",
+    "voiceText": "अपने ही प्रभु श्रीराम के सामने… हनुमान जी क्यों खड़े हो गए?",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "कथा है कि राजा ययाति से ऋषि विश्वामित्र का अपमान हो गया।",
+    "voiceText": "कथा है कि राजा ययाति से ऋषि विश्वामित्र का अपमान हो गया।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "विश्वामित्र ने श्रीराम से राजा को दंड देने को कहा।",
+    "voiceText": "विश्वामित्र ने श्रीराम से राजा को दंड देने को कहा।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "राजा हनुमान जी की शरण में पहुँचे… और उन्होंने रक्षा का वचन दे दिया!",
+    "voiceText": "राजा हनुमान जी की शरण में पहुँचे… और उन्होंने रक्षा का वचन दे दिया!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "श्रीराम ने बाण चलाए… पर हनुमान जी बस \"राम-राम\" जपते रहे।",
+    "voiceText": "श्रीराम ने बाण चलाए… पर हनुमान जी बस राम… राम… जपते रहे।",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "हर बाण, उनके पास पहुँचते ही, फूल बन गया!",
+    "voiceText": "हर बाण, उनके पास पहुँचते ही, फूल बन गया!",
+    "punch": false,
+    "beatAfter": 0.6,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "श्रीराम मुस्कुराए… श्रीराम से भी बड़ा है, श्रीराम का नाम!",
+    "voiceText": "श्रीराम मुस्कुराए… श्रीराम से भी बड़ा है, श्रीराम का नाम!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "SUTRADHAR",
+    "text": "सच्चे राम भक्त को Share करो… ऐसी कथाओं के लिए Follow करो!",
+    "voiceText": "सच्चे राम भक्त को शेयर करो… ऐसी कथाओं के लिए फ़ॉलो करो!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ],
+  "frame0": "Shri Ram's bow is drawn; Hanuman ji stands in front of it with joined palms, the frightened king behind him.",
+  "feeling": "tension, wonder, warmth",
+  "hookText": "",
+  "ending": "Shri Ram and Hanuman ji together, flowers falling; follow pill to the last frame.",
+  "drift": "See script.md."
+ },
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.27,
+    "end": 0.54
+   },
+   {
+    "t": 0.57,
+    "end": 0.732
+   },
+   {
+    "t": 0.75,
+    "end": 1.074
+   },
+   {
+    "t": 1.11,
+    "end": 1.542
+   },
+   {
+    "t": 1.59,
+    "end": 1.752
+   },
+   {
+    "t": 1.77,
+    "end": 2.148
+   },
+   {
+    "t": 2.5,
+    "end": 2.872
+   },
+   {
+    "t": 2.913,
+    "end": 3.072
+   },
+   {
+    "t": 3.22,
+    "end": 3.415
+   },
+   {
+    "t": 3.437,
+    "end": 3.599
+   },
+   {
+    "t": 3.617,
+    "end": 3.715
+   },
+   {
+    "t": 3.726,
+    "end": 3.856
+   },
+   {
+    "t": 4.15,
+    "end": 4.369
+   },
+   {
+    "t": 4.394,
+    "end": 4.558
+   },
+   {
+    "t": 4.576,
+    "end": 4.741
+   },
+   {
+    "t": 4.759,
+    "end": 5.033
+   },
+   {
+    "t": 5.063,
+    "end": 5.392
+   },
+   {
+    "t": 5.428,
+    "end": 5.593
+   },
+   {
+    "t": 5.611,
+    "end": 5.83
+   },
+   {
+    "t": 5.855,
+    "end": 6.512
+   },
+   {
+    "t": 6.585,
+    "end": 6.749
+   },
+   {
+    "t": 6.768,
+    "end": 7.096
+   },
+   {
+    "t": 7.133,
+    "end": 7.297
+   },
+   {
+    "t": 7.316,
+    "end": 7.59
+   },
+   {
+    "t": 7.86,
+    "end": 8.425
+   },
+   {
+    "t": 8.488,
+    "end": 8.63
+   },
+   {
+    "t": 8.645,
+    "end": 9.022
+   },
+   {
+    "t": 9.064,
+    "end": 9.205
+   },
+   {
+    "t": 9.221,
+    "end": 9.457
+   },
+   {
+    "t": 9.483,
+    "end": 9.624
+   },
+   {
+    "t": 9.64,
+    "end": 9.828
+   },
+   {
+    "t": 9.849,
+    "end": 10.085
+   },
+   {
+    "t": 10.111,
+    "end": 10.253
+   },
+   {
+    "t": 10.268,
+    "end": 10.504
+   },
+   {
+    "t": 10.82,
+    "end": 11.057
+   },
+   {
+    "t": 11.083,
+    "end": 11.415
+   },
+   {
+    "t": 11.452,
+    "end": 11.594
+   },
+   {
+    "t": 11.61,
+    "end": 11.752
+   },
+   {
+    "t": 11.768,
+    "end": 11.957
+   },
+   {
+    "t": 11.978,
+    "end": 12.168
+   },
+   {
+    "t": 12.189,
+    "end": 12.568
+   },
+   {
+    "t": 12.87,
+    "end": 13.014
+   },
+   {
+    "t": 13.03,
+    "end": 13.461
+   },
+   {
+    "t": 13.509,
+    "end": 13.796
+   },
+   {
+    "t": 13.828,
+    "end": 13.972
+   },
+   {
+    "t": 13.988,
+    "end": 14.18
+   },
+   {
+    "t": 14.201,
+    "end": 14.345
+   },
+   {
+    "t": 14.361,
+    "end": 14.648
+   },
+   {
+    "t": 14.92,
+    "end": 15.314
+   },
+   {
+    "t": 15.358,
+    "end": 15.506
+   },
+   {
+    "t": 15.522,
+    "end": 15.72
+   },
+   {
+    "t": 15.741,
+    "end": 16.037
+   },
+   {
+    "t": 16.37,
+    "end": 16.56
+   },
+   {
+    "t": 16.581,
+    "end": 17.025
+   },
+   {
+    "t": 17.074,
+    "end": 17.264
+   },
+   {
+    "t": 17.285,
+    "end": 17.475
+   },
+   {
+    "t": 17.496,
+    "end": 18.13
+   },
+   {
+    "t": 18.2,
+    "end": 18.488
+   },
+   {
+    "t": 18.52,
+    "end": 18.808
+   },
+   {
+    "t": 19.08,
+    "end": 19.34
+   },
+   {
+    "t": 19.369,
+    "end": 19.802
+   },
+   {
+    "t": 20.1,
+    "end": 20.361
+   },
+   {
+    "t": 20.39,
+    "end": 20.6
+   },
+   {
+    "t": 20.623,
+    "end": 21.041
+   },
+   {
+    "t": 21.088,
+    "end": 21.297
+   },
+   {
+    "t": 21.64,
+    "end": 21.829
+   },
+   {
+    "t": 21.85,
+    "end": 21.992
+   },
+   {
+    "t": 22.008,
+    "end": 22.244
+   },
+   {
+    "t": 23.18,
+    "end": 23.574
+   },
+   {
+    "t": 23.618,
+    "end": 24.16
+   },
+   {
+    "t": 24.55,
+    "end": 24.973
+   },
+   {
+    "t": 25.02,
+    "end": 25.178
+   },
+   {
+    "t": 25.196,
+    "end": 25.354
+   },
+   {
+    "t": 25.372,
+    "end": 25.636
+   },
+   {
+    "t": 25.665,
+    "end": 25.877
+   },
+   {
+    "t": 26.23,
+    "end": 26.703
+   },
+   {
+    "t": 26.755,
+    "end": 26.932
+   },
+   {
+    "t": 26.952,
+    "end": 27.247
+   },
+   {
+    "t": 27.57,
+    "end": 27.829
+   },
+   {
+    "t": 27.858,
+    "end": 28.03
+   },
+   {
+    "t": 28.049,
+    "end": 28.265
+   },
+   {
+    "t": 28.289,
+    "end": 28.418
+   },
+   {
+    "t": 28.433,
+    "end": 28.692
+   },
+   {
+    "t": 28.72,
+    "end": 28.936
+   },
+   {
+    "t": 29.27,
+    "end": 29.426
+   },
+   {
+    "t": 29.444,
+    "end": 29.678
+   },
+   {
+    "t": 29.704,
+    "end": 29.822
+   },
+   {
+    "t": 29.835,
+    "end": 29.991
+   },
+   {
+    "t": 30.009,
+    "end": 30.282
+   },
+   {
+    "t": 30.313,
+    "end": 30.508
+   }
+  ],
+  "heard": [
+   {
+    "w": "अपने",
+    "start": 0.27,
+    "end": 0.54
+   },
+   {
+    "w": "ही",
+    "start": 0.57,
+    "end": 0.732
+   },
+   {
+    "w": "प्रभु",
+    "start": 0.75,
+    "end": 1.074
+   },
+   {
+    "w": "श्रीराम",
+    "start": 1.11,
+    "end": 1.542
+   },
+   {
+    "w": "के",
+    "start": 1.59,
+    "end": 1.752
+   },
+   {
+    "w": "सामने",
+    "start": 1.77,
+    "end": 2.148
+   },
+   {
+    "w": "हनुमान",
+    "start": 2.5,
+    "end": 2.872
+   },
+   {
+    "w": "जी",
+    "start": 2.913,
+    "end": 3.072
+   },
+   {
+    "w": "क्यों",
+    "start": 3.22,
+    "end": 3.415
+   },
+   {
+    "w": "खड़े",
+    "start": 3.437,
+    "end": 3.599
+   },
+   {
+    "w": "हो",
+    "start": 3.617,
+    "end": 3.715
+   },
+   {
+    "w": "गए",
+    "start": 3.726,
+    "end": 3.856
+   },
+   {
+    "w": "कथा",
+    "start": 4.15,
+    "end": 4.369
+   },
+   {
+    "w": "है",
+    "start": 4.394,
+    "end": 4.558
+   },
+   {
+    "w": "कि",
+    "start": 4.576,
+    "end": 4.741
+   },
+   {
+    "w": "राजा",
+    "start": 4.759,
+    "end": 5.033
+   },
+   {
+    "w": "ययाति",
+    "start": 5.063,
+    "end": 5.392
+   },
+   {
+    "w": "से",
+    "start": 5.428,
+    "end": 5.593
+   },
+   {
+    "w": "ऋषि",
+    "start": 5.611,
+    "end": 5.83
+   },
+   {
+    "w": "विश्वामित्र",
+    "start": 5.855,
+    "end": 6.512
+   },
+   {
+    "w": "का",
+    "start": 6.585,
+    "end": 6.749
+   },
+   {
+    "w": "अपमान",
+    "start": 6.768,
+    "end": 7.096
+   },
+   {
+    "w": "हो",
+    "start": 7.133,
+    "end": 7.297
+   },
+   {
+    "w": "गया",
+    "start": 7.316,
+    "end": 7.59
+   },
+   {
+    "w": "विश्वामित्र",
+    "start": 7.86,
+    "end": 8.425
+   },
+   {
+    "w": "ने",
+    "start": 8.488,
+    "end": 8.63
+   },
+   {
+    "w": "श्रीराम",
+    "start": 8.645,
+    "end": 9.022
+   },
+   {
+    "w": "से",
+    "start": 9.064,
+    "end": 9.205
+   },
+   {
+    "w": "राजा",
+    "start": 9.221,
+    "end": 9.457
+   },
+   {
+    "w": "को",
+    "start": 9.483,
+    "end": 9.624
+   },
+   {
+    "w": "दंड",
+    "start": 9.64,
+    "end": 9.828
+   },
+   {
+    "w": "देने",
+    "start": 9.849,
+    "end": 10.085
+   },
+   {
+    "w": "को",
+    "start": 10.111,
+    "end": 10.253
+   },
+   {
+    "w": "कहा",
+    "start": 10.268,
+    "end": 10.504
+   },
+   {
+    "w": "राजा",
+    "start": 10.82,
+    "end": 11.057
+   },
+   {
+    "w": "हनुमान",
+    "start": 11.083,
+    "end": 11.415
+   },
+   {
+    "w": "जी",
+    "start": 11.452,
+    "end": 11.594
+   },
+   {
+    "w": "की",
+    "start": 11.61,
+    "end": 11.752
+   },
+   {
+    "w": "शरण",
+    "start": 11.768,
+    "end": 11.957
+   },
+   {
+    "w": "में",
+    "start": 11.978,
+    "end": 12.168
+   },
+   {
+    "w": "पहुँचे",
+    "start": 12.189,
+    "end": 12.568
+   },
+   {
+    "w": "और",
+    "start": 12.87,
+    "end": 13.014
+   },
+   {
+    "w": "उन्होंने",
+    "start": 13.03,
+    "end": 13.461
+   },
+   {
+    "w": "रक्षा",
+    "start": 13.509,
+    "end": 13.796
+   },
+   {
+    "w": "का",
+    "start": 13.828,
+    "end": 13.972
+   },
+   {
+    "w": "वचन",
+    "start": 13.988,
+    "end": 14.18
+   },
+   {
+    "w": "दे",
+    "start": 14.201,
+    "end": 14.345
+   },
+   {
+    "w": "दिया",
+    "start": 14.361,
+    "end": 14.648
+   },
+   {
+    "w": "श्रीराम",
+    "start": 14.92,
+    "end": 15.314
+   },
+   {
+    "w": "ने",
+    "start": 15.358,
+    "end": 15.506
+   },
+   {
+    "w": "बाण",
+    "start": 15.522,
+    "end": 15.72
+   },
+   {
+    "w": "चलाए",
+    "start": 15.741,
+    "end": 16.037
+   },
+   {
+    "w": "पर",
+    "start": 16.37,
+    "end": 16.56
+   },
+   {
+    "w": "हनुमान",
+    "start": 16.581,
+    "end": 17.025
+   },
+   {
+    "w": "जी",
+    "start": 17.074,
+    "end": 17.264
+   },
+   {
+    "w": "बस",
+    "start": 17.285,
+    "end": 17.475
+   },
+   {
+    "w": "राम-राम",
+    "start": 17.496,
+    "end": 18.13
+   },
+   {
+    "w": "जपते",
+    "start": 18.2,
+    "end": 18.488
+   },
+   {
+    "w": "रहे",
+    "start": 18.52,
+    "end": 18.808
+   },
+   {
+    "w": "हर",
+    "start": 19.08,
+    "end": 19.34
+   },
+   {
+    "w": "बाण",
+    "start": 19.369,
+    "end": 19.802
+   },
+   {
+    "w": "उनके",
+    "start": 20.1,
+    "end": 20.361
+   },
+   {
+    "w": "पास",
+    "start": 20.39,
+    "end": 20.6
+   },
+   {
+    "w": "पहुँचते",
+    "start": 20.623,
+    "end": 21.041
+   },
+   {
+    "w": "ही",
+    "start": 21.088,
+    "end": 21.297
+   },
+   {
+    "w": "फूल",
+    "start": 21.64,
+    "end": 21.829
+   },
+   {
+    "w": "बन",
+    "start": 21.85,
+    "end": 21.992
+   },
+   {
+    "w": "गया",
+    "start": 22.008,
+    "end": 22.244
+   },
+   {
+    "w": "श्रीराम",
+    "start": 23.18,
+    "end": 23.574
+   },
+   {
+    "w": "मुस्कुराए",
+    "start": 23.618,
+    "end": 24.16
+   },
+   {
+    "w": "श्रीराम",
+    "start": 24.55,
+    "end": 24.973
+   },
+   {
+    "w": "से",
+    "start": 25.02,
+    "end": 25.178
+   },
+   {
+    "w": "भी",
+    "start": 25.196,
+    "end": 25.354
+   },
+   {
+    "w": "बड़ा",
+    "start": 25.372,
+    "end": 25.636
+   },
+   {
+    "w": "है",
+    "start": 25.665,
+    "end": 25.877
+   },
+   {
+    "w": "श्रीराम",
+    "start": 26.23,
+    "end": 26.703
+   },
+   {
+    "w": "का",
+    "start": 26.755,
+    "end": 26.932
+   },
+   {
+    "w": "नाम",
+    "start": 26.952,
+    "end": 27.247
+   },
+   {
+    "w": "सच्चे",
+    "start": 27.57,
+    "end": 27.829
+   },
+   {
+    "w": "राम",
+    "start": 27.858,
+    "end": 28.03
+   },
+   {
+    "w": "भक्त",
+    "start": 28.049,
+    "end": 28.265
+   },
+   {
+    "w": "को",
+    "start": 28.289,
+    "end": 28.418
+   },
+   {
+    "w": "Share",
+    "start": 28.433,
+    "end": 28.692
+   },
+   {
+    "w": "करो",
+    "start": 28.72,
+    "end": 28.936
+   },
+   {
+    "w": "ऐसी",
+    "start": 29.27,
+    "end": 29.426
+   },
+   {
+    "w": "कथाओं",
+    "start": 29.444,
+    "end": 29.678
+   },
+   {
+    "w": "के",
+    "start": 29.704,
+    "end": 29.822
+   },
+   {
+    "w": "लिए",
+    "start": 29.835,
+    "end": 29.991
+   },
+   {
+    "w": "Follow",
+    "start": 30.009,
+    "end": 30.282
+   },
+   {
+    "w": "करो",
+    "start": 30.313,
+    "end": 30.508
+   }
+  ],
+  "audioName": "dk-08-ram-naam.wav",
+  "offset": 0,
+  "geminiVoices": {
+   "SUTRADHAR": [
+    "Charon",
+    ""
+   ]
+  },
+  "batch": {
+   "speakers": {
+    "A": {
+     "name": "Sutradhar",
+     "voice": "Charon"
+    },
+    "B": {
+     "name": "Shrota",
+     "voice": "Algenib"
+    }
+   },
+   "cast": {
+    "SUTRADHAR": {
+     "speaker": "A",
+     "pitch": 0,
+     "tempo": 1.12
+    }
+   },
+   "style": "Direction: Sutradhar is a deep, warm, grown-up storyteller, crisp and urgent, never slow. He opens with a sharp, gripping question; tense on 'अपमान हो गया' and 'दंड देने को कहा'; firm and proud on 'रक्षा का वचन दे दिया'; urgent on 'बाण चलाए', then soft and devoted on 'राम… राम…'; a sudden hush of wonder on 'फूल बन गया'; then slow, warm and full of devotion on 'श्रीराम से भी बड़ा है, श्रीराम का नाम'; friendly and bright on the Share and Follow line. Natural everyday Hindi, short natural pauses between lines. Say each line only once."
+  },
+  "engine": "gemini-batch:1-request",
+  "audioDuration": 31.71
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "ayodhya",
+   "angle": "wide",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_ram",
+     "x": -0.74,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "aim",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "armNow": true
+    },
+    {
+     "id": "c_yayati",
+     "x": 1.12,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "scale": 0.94
+    },
+    {
+     "id": "c_hanuman",
+     "x": 0.62,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "scale": 0.95,
+     "armNow": true
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Ram's bow drawn at Hanuman",
+   "visual": "prabhu ke saamne",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb070",
+    "cool": "#3a1c30",
+    "coolAmt": 0.14,
+    "warmAmt": 0.2,
+    "bloom": 0.14,
+    "shafts": 0.0,
+    "dust": 18,
+    "vignette": 0.4
+   },
+   "calm": 0.15,
+   "fx": {
+    "punch": 0.05
+   },
+   "ay": {
+    "from": {
+     "x": -290,
+     "y": -640
+    },
+    "to": {
+     "x": 494,
+     "y": -400
+    },
+    "bloomR": 270,
+    "heapX": 494,
+    "groundY": 10,
+    "gada": {
+     "x": 60,
+     "y": 110
+    }
+   },
+   "roll": {
+    "from": -3,
+    "to": 0,
+    "at": 0,
+    "dur": 1.3
+   },
+   "path": [
+    {
+     "x": 40,
+     "y": -470,
+     "z": 0.86
+    },
+    {
+     "x": 10,
+     "y": -490,
+     "z": 0.97,
+     "at": 0.1,
+     "dur": 2.2
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 0,
+    "word": 6
+   },
+   "offset": 0,
+   "place": "ayodhya",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_yayati",
+     "x": 1.5,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_hanuman",
+     "x": 0.95,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "scale": 0.95,
+     "armNow": true
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "why does he stand here?",
+   "visual": "Hanuman ji",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb070",
+    "cool": "#3a1c30",
+    "coolAmt": 0.14,
+    "warmAmt": 0.2,
+    "bloom": 0.14,
+    "shafts": 0.0,
+    "dust": 18,
+    "vignette": 0.4
+   },
+   "calm": 0.2,
+   "ay": {
+    "from": {
+     "x": -290,
+     "y": -640
+    },
+    "to": {
+     "x": 494,
+     "y": -400
+    },
+    "bloomR": 270,
+    "heapX": 494,
+    "groundY": 10,
+    "gada": {
+     "x": 230,
+     "y": 70
+    }
+   },
+   "path": [
+    {
+     "x": 580,
+     "y": -600,
+     "z": 1.2
+    },
+    {
+     "x": 560,
+     "y": -620,
+     "z": 1.42,
+     "at": 0.1,
+     "dur": 1.65
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "trigger": {
+    "line": 1,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "ayodhya",
+   "angle": "wide",
+   "move": "crane",
+   "chars": [
+    {
+     "id": "c_vishwamitra",
+     "x": 0.75,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_yayati",
+     "x": -0.35,
+     "enterFrom": -1.4,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the king walks into the court",
+   "visual": "raja Yayati",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffd09a",
+    "cool": "#3a1c30",
+    "coolAmt": 0.08,
+    "warmAmt": 0.18,
+    "bloom": 0.14,
+    "shafts": 0.08,
+    "dust": 16,
+    "vignette": 0.36
+   },
+   "calm": 0.6,
+   "ay": {
+    "scene": "sabha"
+   },
+   "path": [
+    {
+     "x": 0,
+     "y": -780,
+     "z": 0.62
+    },
+    {
+     "x": 90,
+     "y": -600,
+     "z": 0.86,
+     "at": 0.1,
+     "dur": 1.46
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "trigger": {
+    "line": 1,
+    "word": 6
+   },
+   "offset": 0,
+   "place": "ayodhya",
+   "angle": "closeup",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_yayati",
+     "x": -0.1,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "happy",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_vishwamitra",
+     "x": 0.75,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "stern",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Vishwamitra is insulted",
+   "visual": "Vishwamitra, apmaan",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffd09a",
+    "cool": "#3a1c30",
+    "coolAmt": 0.08,
+    "warmAmt": 0.18,
+    "bloom": 0.14,
+    "shafts": 0.08,
+    "dust": 16,
+    "vignette": 0.36
+   },
+   "calm": 0.45,
+   "focus": "c_vishwamitra",
+   "ay": {
+    "scene": "sabha"
+   },
+   "path": [
+    {
+     "x": 330,
+     "y": -600,
+     "z": 1.2
+    },
+    {
+     "x": 375,
+     "y": -640,
+     "z": 1.62,
+     "at": 0.2,
+     "dur": 1.95
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "trigger": {
+    "line": 2,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "ayodhya",
+   "angle": "medium",
+   "move": "orbit",
+   "chars": [
+    {
+     "id": "c_vishwamitra",
+     "x": -0.5,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "stern",
+     "arm": "abhay",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_ram",
+     "x": 0.58,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "bow",
+     "look": 0,
+     "facing": -1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "he asks Ram to punish the king",
+   "visual": "Vishwamitra aur Shri Ram",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffd09a",
+    "cool": "#3a1c30",
+    "coolAmt": 0.08,
+    "warmAmt": 0.18,
+    "bloom": 0.14,
+    "shafts": 0.08,
+    "dust": 16,
+    "vignette": 0.36
+   },
+   "calm": 0.45,
+   "ay": {
+    "scene": "sabha"
+   },
+   "path": [
+    {
+     "x": -30,
+     "y": -540,
+     "z": 0.96
+    },
+    {
+     "x": 0,
+     "y": -560,
+     "z": 1.04,
+     "at": 0.1,
+     "dur": 1.78
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "trigger": {
+    "line": 2,
+    "word": 6
+   },
+   "offset": 0,
+   "place": "ayodhya",
+   "angle": "low",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_ram",
+     "x": 0.1,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "aim",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Ram solemnly lifts the bow",
+   "visual": "dand, dhanush",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffd09a",
+    "cool": "#3a1c30",
+    "coolAmt": 0.08,
+    "warmAmt": 0.18,
+    "bloom": 0.14,
+    "shafts": 0.08,
+    "dust": 16,
+    "vignette": 0.36
+   },
+   "calm": 0.35,
+   "ay": {
+    "scene": "sabha"
+   },
+   "fx": {
+    "punch": 0.05
+   },
+   "path": [
+    {
+     "x": 90,
+     "y": -560,
+     "z": 1.15
+    },
+    {
+     "x": 110,
+     "y": -600,
+     "z": 1.35,
+     "at": 0.1,
+     "dur": 1.18
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "trigger": {
+    "line": 3,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "ayodhya",
+   "angle": "medium",
+   "move": "pan-right",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0.55,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "scale": 0.95
+    },
+    {
+     "id": "c_yayati",
+     "x": -0.55,
+     "enterFrom": -1.5,
+     "view": "three",
+     "expr": "scared",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the king comes for shelter",
+   "visual": "sharan",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb070",
+    "cool": "#3a1c30",
+    "coolAmt": 0.14,
+    "warmAmt": 0.2,
+    "bloom": 0.14,
+    "shafts": 0.0,
+    "dust": 18,
+    "vignette": 0.4
+   },
+   "calm": 0.35,
+   "ay": {
+    "from": {
+     "x": -290,
+     "y": -640
+    },
+    "to": {
+     "x": 494,
+     "y": -400
+    },
+    "bloomR": 270,
+    "heapX": 494,
+    "groundY": 10,
+    "gada": {
+     "x": 520,
+     "y": 90
+    }
+   },
+   "path": [
+    {
+     "x": -160,
+     "y": -540,
+     "z": 0.92
+    },
+    {
+     "x": 10,
+     "y": -530,
+     "z": 1.04,
+     "at": 0.1,
+     "dur": 2.05
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "trigger": {
+    "line": 3,
+    "word": 7
+   },
+   "offset": 0,
+   "place": "ayodhya",
+   "angle": "closeup",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0.2,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "abhay",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "scale": 0.95,
+     "fx": {
+      "aura": {
+       "from": 0.2,
+       "to": 0.9,
+       "at": 0.4,
+       "dur": 1.0
+      }
+     }
+    },
+    {
+     "id": "c_yayati",
+     "x": 1.0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "sad",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "armNow": true
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "his promise",
+   "visual": "raksha ka vachan",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb070",
+    "cool": "#3a1c30",
+    "coolAmt": 0.14,
+    "warmAmt": 0.2,
+    "bloom": 0.14,
+    "shafts": 0.0,
+    "dust": 18,
+    "vignette": 0.4
+   },
+   "calm": 0.45,
+   "ay": {
+    "from": {
+     "x": -290,
+     "y": -640
+    },
+    "to": {
+     "x": 494,
+     "y": -400
+    },
+    "bloomR": 270,
+    "heapX": 494,
+    "groundY": 10
+   },
+   "path": [
+    {
+     "x": 170,
+     "y": -590,
+     "z": 1.12
+    },
+    {
+     "x": 150,
+     "y": -610,
+     "z": 1.38,
+     "at": 0.1,
+     "dur": 2.05
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "trigger": {
+    "line": 4,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "ayodhya",
+   "angle": "low",
+   "move": "pan-right",
+   "chars": [
+    {
+     "id": "c_ram",
+     "x": -1.0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "aim",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "armNow": true
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "arrows leave the bow",
+   "visual": "baan",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb070",
+    "cool": "#3a1c30",
+    "coolAmt": 0.14,
+    "warmAmt": 0.2,
+    "bloom": 0.14,
+    "shafts": 0.0,
+    "dust": 18,
+    "vignette": 0.4
+   },
+   "calm": 0.15,
+   "fx": {
+    "shake": 0.6
+   },
+   "ay": {
+    "from": {
+     "x": -290,
+     "y": -640
+    },
+    "to": {
+     "x": 494,
+     "y": -400
+    },
+    "bloomR": 270,
+    "heapX": 494,
+    "groundY": 10,
+    "volley": {
+     "from": 0,
+     "to": 1,
+     "at": 0.5,
+     "dur": 0.12
+    }
+   },
+   "path": [
+    {
+     "x": -420,
+     "y": -560,
+     "z": 1.2
+    },
+    {
+     "x": -330,
+     "y": -590,
+     "z": 1.02,
+     "at": 0.25,
+     "dur": 1.1
+    }
+   ],
+   "roll": {
+    "from": 3,
+    "to": -1,
+    "at": 0,
+    "dur": 1.2
+   }
+  },
+  {
+   "id": "s10",
+   "trigger": {
+    "line": 4,
+    "word": 4
+   },
+   "offset": 0,
+   "place": "ayodhya",
+   "angle": "medium",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_yayati",
+     "x": 1.75,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "scared",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": -1
+    },
+    {
+     "id": "c_hanuman",
+     "x": 0.95,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "scale": 0.95,
+     "armNow": true,
+     "fx": {
+      "pose": "sit",
+      "gadaRest": true,
+      "aura": {
+       "from": 0.3,
+       "to": 1,
+       "at": 0.2,
+       "dur": 1.4
+      }
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "only Ram's name",
+   "visual": "Ram-naam",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb070",
+    "cool": "#3a1c30",
+    "coolAmt": 0.14,
+    "warmAmt": 0.2,
+    "bloom": 0.14,
+    "shafts": 0.0,
+    "dust": 18,
+    "vignette": 0.4
+   },
+   "calm": 0.35,
+   "focus": "c_hanuman",
+   "ay": {
+    "from": {
+     "x": -290,
+     "y": -640
+    },
+    "to": {
+     "x": 494,
+     "y": -400
+    },
+    "bloomR": 270,
+    "heapX": 494,
+    "groundY": 10,
+    "volley": 0.75,
+    "heap": {
+     "from": 0,
+     "to": 0.35,
+     "at": 0.4,
+     "dur": 2.2
+    },
+    "ring": {
+     "from": 0,
+     "to": 0.8,
+     "at": 0.5,
+     "dur": 1.0
+    }
+   },
+   "path": [
+    {
+     "x": 400,
+     "y": -500,
+     "z": 0.92
+    },
+    {
+     "x": 450,
+     "y": -470,
+     "z": 1.22,
+     "at": 0.1,
+     "dur": 2.71
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "trigger": {
+    "line": 5,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "ayodhya",
+   "angle": "wide",
+   "move": "follow",
+   "chars": [
+    {
+     "id": "c_ram",
+     "x": -1.0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "aim",
+     "held": "none",
+     "look": 0,
+     "facing": 1,
+     "armNow": true
+    },
+    {
+     "id": "c_hanuman",
+     "x": 0.95,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "scale": 0.95,
+     "armNow": true,
+     "fx": {
+      "pose": "sit",
+      "gadaRest": true,
+      "aura": 1
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "every arrow",
+   "visual": "har baan",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffb070",
+    "cool": "#3a1c30",
+    "coolAmt": 0.14,
+    "warmAmt": 0.2,
+    "bloom": 0.14,
+    "shafts": 0.0,
+    "dust": 18,
+    "vignette": 0.4
+   },
+   "calm": 0.45,
+   "ay": {
+    "from": {
+     "x": -290,
+     "y": -640
+    },
+    "to": {
+     "x": 494,
+     "y": -400
+    },
+    "bloomR": 270,
+    "heapX": 494,
+    "groundY": 10,
+    "volley": 1,
+    "heap": {
+     "from": 0.35,
+     "to": 0.5,
+     "at": 0,
+     "dur": 1
+    },
+    "ring": 0.8
+   },
+   "path": [
+    {
+     "x": -160,
+     "y": -560,
+     "z": 0.86
+    },
+    {
+     "x": 120,
+     "y": -520,
+     "z": 0.8,
+     "at": 0.0,
+     "dur": 1.02
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "trigger": {
+    "line": 5,
+    "word": 2
+   },
+   "offset": 0,
+   "place": "ayodhya",
+   "angle": "closeup",
+   "move": "push-in",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0.95,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "scale": 0.95,
+     "armNow": true,
+     "fx": {
+      "pose": "sit",
+      "gadaRest": true,
+      "aura": 1
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the arrow touches the aura",
+   "visual": "paas pahunchte hi",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.05,
+    "warmAmt": 0.22,
+    "bloom": 0.2,
+    "shafts": 0.1,
+    "dust": 26,
+    "vignette": 0.3
+   },
+   "calm": 0.6,
+   "ay": {
+    "from": {
+     "x": -290,
+     "y": -640
+    },
+    "to": {
+     "x": 494,
+     "y": -400
+    },
+    "bloomR": 270,
+    "heapX": 494,
+    "groundY": 10,
+    "volley": 1,
+    "heap": 0.5,
+    "ring": 1
+   },
+   "path": [
+    {
+     "x": 330,
+     "y": -500,
+     "z": 1.35
+    },
+    {
+     "x": 385,
+     "y": -470,
+     "z": 1.55,
+     "at": 0.1,
+     "dur": 1.54
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "trigger": {
+    "line": 5,
+    "word": 6
+   },
+   "offset": 0,
+   "place": "ayodhya",
+   "angle": "wide",
+   "move": "crane",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0.95,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "scale": 0.95,
+     "armNow": true,
+     "fx": {
+      "pose": "sit",
+      "gadaRest": true,
+      "aura": 1
+     }
+    },
+    {
+     "id": "c_yayati",
+     "x": 1.72,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "armNow": true
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "flowers",
+   "visual": "phool",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.05,
+    "warmAmt": 0.22,
+    "bloom": 0.2,
+    "shafts": 0.1,
+    "dust": 26,
+    "vignette": 0.3
+   },
+   "calm": 0.85,
+   "petals": 1.3,
+   "focus": "c_hanuman",
+   "ay": {
+    "from": {
+     "x": -290,
+     "y": -640
+    },
+    "to": {
+     "x": 494,
+     "y": -400
+    },
+    "bloomR": 270,
+    "heapX": 494,
+    "groundY": 10,
+    "volley": {
+     "from": 1,
+     "to": 0,
+     "at": 0.2,
+     "dur": 0.5
+    },
+    "heap": {
+     "from": 0.5,
+     "to": 1,
+     "at": 0,
+     "dur": 1.2
+    },
+    "ring": {
+     "from": 1,
+     "to": 0.3,
+     "at": 0.3,
+     "dur": 1
+    }
+   },
+   "path": [
+    {
+     "x": 480,
+     "y": -420,
+     "z": 1.05
+    },
+    {
+     "x": 520,
+     "y": -520,
+     "z": 0.86,
+     "at": 0.1,
+     "dur": 1.54
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "trigger": {
+    "line": 6,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "ayodhya",
+   "angle": "reaction",
+   "move": "dolly-in",
+   "chars": [
+    {
+     "id": "c_ram",
+     "x": -1.0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "tender",
+     "arm": "down",
+     "held": "bow",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "Ram smiles",
+   "visual": "muskuraye",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.05,
+    "warmAmt": 0.22,
+    "bloom": 0.2,
+    "shafts": 0.1,
+    "dust": 26,
+    "vignette": 0.3
+   },
+   "calm": 0.95,
+   "petals": 0.6,
+   "ay": {
+    "from": {
+     "x": -290,
+     "y": -640
+    },
+    "to": {
+     "x": 494,
+     "y": -400
+    },
+    "bloomR": 270,
+    "heapX": 494,
+    "groundY": 10,
+    "heap": 1,
+    "halo": {
+     "x": -520,
+     "y": -700,
+     "r": 460,
+     "a": {
+      "from": 0,
+      "to": 0.9,
+      "at": 0.1,
+      "dur": 0.9
+     }
+    }
+   },
+   "path": [
+    {
+     "x": -500,
+     "y": -640,
+     "z": 1.4
+    },
+    {
+     "x": -510,
+     "y": -665,
+     "z": 1.72,
+     "at": 0.1,
+     "dur": 1.37
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "trigger": {
+    "line": 6,
+    "word": 2
+   },
+   "offset": 0,
+   "place": "ayodhya",
+   "angle": "medium",
+   "move": "orbit",
+   "chars": [
+    {
+     "id": "c_ram",
+     "x": -0.6,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "tender",
+     "arm": "down",
+     "held": "bow",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_hanuman",
+     "x": 0.55,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "scale": 0.95,
+     "armNow": true,
+     "fx": {
+      "aura": 0.5
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the devotee before his Lord",
+   "visual": "Ram aur Hanuman",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.05,
+    "warmAmt": 0.22,
+    "bloom": 0.2,
+    "shafts": 0.1,
+    "dust": 26,
+    "vignette": 0.3
+   },
+   "calm": 1,
+   "petals": 0.7,
+   "ay": {
+    "from": {
+     "x": -290,
+     "y": -640
+    },
+    "to": {
+     "x": 494,
+     "y": -400
+    },
+    "bloomR": 270,
+    "heapX": 0,
+    "groundY": 10,
+    "heap": 0.6,
+    "halo": {
+     "x": -312,
+     "y": -660,
+     "r": 620,
+     "a": 0.8
+    }
+   },
+   "path": [
+    {
+     "x": -60,
+     "y": -540,
+     "z": 0.98
+    },
+    {
+     "x": 20,
+     "y": -560,
+     "z": 1.08,
+     "at": 0.1,
+     "dur": 1.68
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "trigger": {
+    "line": 6,
+    "word": 7
+   },
+   "offset": 0,
+   "place": "ayodhya",
+   "angle": "closeup",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "scale": 0.95,
+     "armNow": true,
+     "fx": {
+      "aura": 0.7
+     }
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "the name of Ram glows",
+   "visual": "Ram ka naam",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.05,
+    "warmAmt": 0.22,
+    "bloom": 0.2,
+    "shafts": 0.1,
+    "dust": 26,
+    "vignette": 0.3
+   },
+   "calm": 1,
+   "petals": 0.9,
+   "ay": {
+    "from": {
+     "x": -290,
+     "y": -640
+    },
+    "to": {
+     "x": 494,
+     "y": -400
+    },
+    "bloomR": 270,
+    "heapX": 494,
+    "groundY": 10,
+    "naam": {
+     "x": 0,
+     "y": -1160,
+     "s": 280,
+     "a": {
+      "from": 0,
+      "to": 1,
+      "at": 0.1,
+      "dur": 0.6
+     }
+    },
+    "halo": {
+     "x": 0,
+     "y": -1140,
+     "r": 640,
+     "a": {
+      "from": 0.3,
+      "to": 1,
+      "at": 0,
+      "dur": 0.8
+     }
+    }
+   },
+   "path": [
+    {
+     "x": 0,
+     "y": -760,
+     "z": 1.3
+    },
+    {
+     "x": 0,
+     "y": -820,
+     "z": 1.02,
+     "at": 0.0,
+     "dur": 1.34
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "trigger": {
+    "line": 7,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "ayodhya",
+   "angle": "wide",
+   "move": "orbit",
+   "chars": [
+    {
+     "id": "c_vishwamitra",
+     "x": -1.02,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_ram",
+     "x": -0.36,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "tender",
+     "arm": "down",
+     "held": "bow",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_hanuman",
+     "x": 0.38,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "scale": 0.95,
+     "armNow": true
+    },
+    {
+     "id": "c_yayati",
+     "x": 1.04,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "armNow": true
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "share it",
+   "visual": "Share",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.05,
+    "warmAmt": 0.22,
+    "bloom": 0.2,
+    "shafts": 0.1,
+    "dust": 26,
+    "vignette": 0.3
+   },
+   "calm": 1,
+   "petals": 0.9,
+   "ay": {
+    "from": {
+     "x": -290,
+     "y": -640
+    },
+    "to": {
+     "x": 494,
+     "y": -400
+    },
+    "bloomR": 270,
+    "heapX": 0,
+    "groundY": 10,
+    "heap": 0.7,
+    "halo": {
+     "x": -230,
+     "y": -660,
+     "r": 700,
+     "a": 0.7
+    }
+   },
+   "path": [
+    {
+     "x": -20,
+     "y": -500,
+     "z": 0.76
+    },
+    {
+     "x": 10,
+     "y": -510,
+     "z": 0.8,
+     "at": 0.1,
+     "dur": 1.7
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "trigger": {
+    "line": 7,
+    "word": 6
+   },
+   "offset": 0,
+   "place": "ayodhya",
+   "angle": "medium",
+   "move": "pull-out",
+   "chars": [
+    {
+     "id": "c_ram",
+     "x": -0.5,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "tender",
+     "arm": "down",
+     "held": "bow",
+     "look": 0,
+     "facing": 1
+    },
+    {
+     "id": "c_hanuman",
+     "x": 0.5,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "serene",
+     "arm": "pranam",
+     "held": "none",
+     "look": 0,
+     "facing": -1,
+     "scale": 0.95,
+     "armNow": true
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "follow",
+   "visual": "Follow",
+   "fg": "",
+   "bg": "",
+   "light": "day",
+   "grade": {
+    "warm": "#ffcf8f",
+    "cool": "#24406b",
+    "coolAmt": 0.05,
+    "warmAmt": 0.22,
+    "bloom": 0.2,
+    "shafts": 0.1,
+    "dust": 26,
+    "vignette": 0.3
+   },
+   "calm": 1,
+   "petals": 1.0,
+   "ay": {
+    "from": {
+     "x": -290,
+     "y": -640
+    },
+    "to": {
+     "x": 494,
+     "y": -400
+    },
+    "bloomR": 270,
+    "heapX": 494,
+    "groundY": 10,
+    "gada": {
+     "x": 250,
+     "y": 110
+    },
+    "halo": {
+     "x": -100,
+     "y": -680,
+     "r": 760,
+     "a": 0.8
+    }
+   },
+   "path": [
+    {
+     "x": 10,
+     "y": -540,
+     "z": 1.12
+    },
+    {
+     "x": 0,
+     "y": -520,
+     "z": 0.9,
+     "at": 0.1,
+     "dur": 2.4400000000000013
+    }
+   ]
+  }
+ ],
+ "series": {
+  "name": "dharam.gita.gyan",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "SUTRADHAR": "#ffffff"
+  },
+  "shake": 0.16,
+  "grade": {
+   "warm": "#ffb070",
+   "cool": "#3a1c30",
+   "coolAmt": 0.14,
+   "warmAmt": 0.2,
+   "bloom": 0.14,
+   "shafts": 0.0,
+   "dust": 18,
+   "vignette": 0.4
+  }
+ },
+ "characters": [
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "style": "epic",
+   "id": "c_ram",
+   "name": "Shri Ram",
+   "brief": "Shri Ram: grown, calm and kind, navdurvadal-shyam (dark blue-green) skin, long black hair, tall gold kirita, Vaishnav tilak, janeu, pearl string and white-red flower garland, yellow peetambar with a red sash, golden uttariya, Kodanda bow and quiver",
+   "body": "tall",
+   "height": 0.95,
+   "hair": "bun",
+   "skin": "#517f8a",
+   "hairColor": "#15121a",
+   "shirt": "#7ea6b0",
+   "pants": "#f2c23a",
+   "accent": "#c0392b",
+   "cloth": "#e2a12a",
+   "accessory": "ram+quiver",
+   "captionColor": "#ffffff",
+   "lip": "#9a5a6a",
+   "joints": 2
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "style": "epic",
+   "id": "c_vishwamitra",
+   "name": "Vishwamitra",
+   "brief": "Brahmarshi Vishwamitra: old, upright, stern but dignified, long grey-white hair in a tall jata knot, long white beard, tripundra, rudraksha mala and bands, janeu, ochre-saffron dhoti and uttariya",
+   "body": "tall",
+   "height": 0.93,
+   "hair": "bun",
+   "skin": "#b07850",
+   "hairColor": "#dcd6cb",
+   "shirt": "#d9822b",
+   "pants": "#d9822b",
+   "accent": "#a8461c",
+   "cloth": "#e8953e",
+   "accessory": "rishi",
+   "captionColor": "#ffffff",
+   "lip": "#94584a",
+   "joints": 2
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "style": "epic",
+   "id": "c_yayati",
+   "name": "Raja Yayati",
+   "brief": "Raja Yayati (folk tale): middle-aged king, moustache, shorter gold crown, gold ornaments, cream dhoti with saffron sash, peacock-blue uttariya; frightened at first, calm at the end",
+   "body": "warrior",
+   "height": 0.9,
+   "hair": "bun",
+   "skin": "#c58a5c",
+   "hairColor": "#1d1410",
+   "shirt": "#1F5F8B",
+   "pants": "#eadcb8",
+   "accent": "#F28C28",
+   "cloth": "#1F5F8B",
+   "crown": 3,
+   "accessory": "king+mustache",
+   "captionColor": "#ffffff",
+   "lip": "#97503f",
+   "joints": 2
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "hair": "short",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_hanuman",
+   "name": "Hanuman",
+   "brief": "Hanuman ji: golden fur, strong, gold mukut, kundal, Vaishnava tilak, janeu, tulsi garland, saffron short dhoti, gada, tail",
+   "body": "round",
+   "height": 1.0,
+   "skin": "#d8964a",
+   "lip": "#efae84",
+   "hairColor": "#8a4a20",
+   "shirt": "#e8841f",
+   "pants": "#ee8a22",
+   "accent": "#c22a1c",
+   "accessory": "hanuman",
+   "joints": 2
+  }
+ ],
+ "ideas": [
+  {
+   "title": "हनुमान जी श्रीराम के सामने क्यों खड़े हुए",
+   "feeling": "tension → wonder",
+   "structure": "question → insult → promise → arrows → flowers → lesson",
+   "pain": "torn between love and a promise",
+   "sendTo": "a Ram bhakt in the family",
+   "hero": "Hanuman ji",
+   "twist": "every arrow becomes a flower",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "score": {
+  "hook": {
+   "v": 2,
+   "r": ""
+  },
+  "open": {
+   "v": 1,
+   "r": ""
+  },
+  "escalation": {
+   "v": 1,
+   "r": ""
+  },
+  "specific": {
+   "v": 2,
+   "r": ""
+  },
+  "twist": {
+   "v": 2,
+   "r": ""
+  },
+  "reaction": {
+   "v": 1,
+   "r": ""
+  },
+  "ending": {
+   "v": 1,
+   "r": ""
+  },
+  "length": {
+   "v": 2,
+   "r": ""
+  }
+ },
+ "hud": {
+  "follow": {
+   "handle": "@dharam.gita.gyan",
+   "from": 25.71,
+   "to": 31.71,
+   "tapAt": 30.01,
+   "y": 1480
+  },
+  "loopAt": 36.71,
+  "cards": [
+   {
+    "lines": [
+     "हनुमान जी",
+     "vs श्रीराम?"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 96,
+    "y": 400,
+    "from": -0.5,
+    "to": 4.05
+   },
+   {
+    "lines": [
+     "राजा ययाति",
+     "की शरण!"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 80,
+    "y": 400,
+    "from": 11.61,
+    "to": 12.82
+   },
+   {
+    "lines": [
+     "वचन और धर्म",
+     "का टकराव!"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 80,
+    "y": 400,
+    "from": 13.51,
+    "to": 14.87
+   },
+   {
+    "lines": [
+     "शस्त्र नहीं,",
+     "सिर्फ राम नाम!"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 80,
+    "y": 400,
+    "from": 17.07,
+    "to": 18.98
+   },
+   {
+    "lines": [
+     "राम से बड़ा",
+     "राम का नाम!"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 80,
+    "y": 400,
+    "from": 24.55,
+    "to": 26.18
+   },
+   {
+    "lines": [
+     "Share करो"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 84,
+    "y": 400,
+    "from": 27.57,
+    "to": 31.71
+   }
+  ]
+ },
+ "post": {
+  "title": "हनुमान जी श्रीराम के सामने क्यों खड़े हुए? | राम से बड़ा राम का नाम",
+  "caption": "हनुमान जी श्रीराम के सामने क्यों खड़े हुए? राम से बड़ा राम का नाम\n\nComment में जय श्री राम 🙏 लिखें!\n\nजब भक्ति सच्ची हो, तो प्रभु का नाम खुद ढाल बन जाता है। आज मुश्किल में एक बार मन से राम नाम लो। इस कथा को अपने परिवार या दोस्तों के साथ Share ज़रूर करें।\n\n📖 यह एक प्रचलित लोककथा है (वाल्मीकि रामायण या रामचरितमानस का प्रसंग नहीं)।\n\n#HanumanJi #ShriRam #RamNaam #SanatanDharma #DharamGitaGyan #HindiStories",
+  "description": "राम से बड़ा राम का नाम | हनुमान जी और राजा ययाति की लोककथा",
+  "hashtags": "#HanumanJi #ShriRam #RamNaam #SanatanDharma #DharamGitaGyan #HindiStories",
+  "ask": "Comment में जय श्री राम लिखें",
+  "pinned": "क्या आप हनुमान जी और राजा ययाति की ये कथा पहले से जानते थे? हाँ या ना Comment करें 👇 (ऐसी और कथाओं के लिए Follow कर लें!)",
+  "coverTime": 1.0
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ },
+ "sounds": [
+  {
+   "id": "a_draw",
+   "name": "Bow string drawn",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Bow Drawn by Paveroux",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Paveroux/sounds/490556/",
+   "until": 1.6,
+   "file": "sfx/bowdraw.mp3",
+   "gain": 6
+  },
+  {
+   "id": "a_whoosh0",
+   "name": "Whoosh: the hook",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Gritty woosh by Sadiquecat",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/737238/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": 6
+  },
+  {
+   "id": "a_river",
+   "name": "The Sarayu",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Shallow River.m4a by xBlueMoonx",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/xBlueMoonx/sounds/490762/",
+   "until": 4.15,
+   "file": "sfx/river.mp3",
+   "gain": -4.2
+  },
+  {
+   "id": "a_crowd",
+   "name": "Court murmur",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 3.95,
+   "source": "Freesound: USC Busy Reception Hall, Distant Walla by CHallSmith",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/CHallSmith/sounds/870659/",
+   "until": 10.82,
+   "file": "sfx/crowd.mp3",
+   "gain": -24
+  },
+  {
+   "id": "a_tabla",
+   "name": "Tabla under the story",
+   "kind": "music",
+   "shot": 0,
+   "offset": 3.95,
+   "source": "Freesound: duggi-8 by Sycopation",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Sycopation/sounds/738147/",
+   "until": 21.64,
+   "file": "sfx/tabla.mp3",
+   "gain": -22.9
+  },
+  {
+   "id": "a_bell0",
+   "name": "Bell: the insult",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 6.77,
+   "source": "Freesound: BELLS 05 by ganapataye",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/ganapataye/sounds/390203/",
+   "until": 8.46,
+   "file": "sfx/bell.mp3",
+   "gain": -6.8
+  },
+  {
+   "id": "a_draw2",
+   "name": "The bow comes up",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 9.64,
+   "source": "Freesound: Bow Drawn by Paveroux",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Paveroux/sounds/490556/",
+   "until": 10.82,
+   "file": "sfx/bowdraw.mp3",
+   "gain": 4.7
+  },
+  {
+   "id": "a_river2",
+   "name": "The Sarayu",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 10.72,
+   "source": "Freesound: Shallow River.m4a by xBlueMoonx",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/xBlueMoonx/sounds/490762/",
+   "until": 31.71,
+   "file": "sfx/river.mp3",
+   "gain": -6.2
+  },
+  {
+   "id": "a_steps",
+   "name": "The king runs",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 10.72,
+   "source": "Freesound: footsteps shoes dirt walk.flac by kyles",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/kyles/sounds/637550/",
+   "until": 11.92,
+   "file": "sfx/steps.mp3",
+   "gain": 6
+  },
+  {
+   "id": "a_conch",
+   "name": "Conch: the promise",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 13.51,
+   "source": "Freesound: Conch.wav by RoofDog",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/RoofDog/sounds/78974/",
+   "until": 15.22,
+   "file": "sfx/conch.mp3",
+   "gain": -14.2
+  },
+  {
+   "id": "a_shot",
+   "name": "Arrow released",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 15.52,
+   "source": "Freesound: Bow Release (Bow and Arrow) 2 by Ali_6868",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Ali_6868/sounds/384916/",
+   "until": "",
+   "file": "sfx/bowshot.mp3",
+   "gain": -5.3
+  },
+  {
+   "id": "a_arrows",
+   "name": "Arrows flying",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 15.72,
+   "source": "Freesound: Arrows Fly By.mp3 by DigPro120",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/DigPro120/sounds/394004/",
+   "until": 20.1,
+   "file": "sfx/arrows.mp3",
+   "gain": -23.7
+  },
+  {
+   "id": "a_spark1",
+   "name": "Chime: an arrow touches the light",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 21.09,
+   "source": "Freesound: Celesta Chime Descending by Qvantor",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Qvantor/sounds/879801/",
+   "until": "",
+   "file": "sfx/sparkle.mp3",
+   "gain": -12.9
+  },
+  {
+   "id": "a_chime",
+   "name": "Chime: flowers",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 21.64,
+   "source": "Freesound: Shine Chime by Qvantor",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Qvantor/sounds/879797/",
+   "until": "",
+   "file": "sfx/chime.mp3",
+   "gain": -11.4
+  },
+  {
+   "id": "a_flute",
+   "name": "Bansuri",
+   "kind": "music",
+   "shot": 0,
+   "offset": 21.64,
+   "source": "Freesound: Flute Sargams by roguentropy",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/roguentropy/sounds/844538/",
+   "until": 31.71,
+   "file": "sfx/flute.mp3",
+   "gain": -15.8
+  },
+  {
+   "id": "a_birds",
+   "name": "Evening birds",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 23.18,
+   "source": "Freesound: Australian Bush Morning Bird Atmos by theauteurist",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/theauteurist/sounds/669105/",
+   "until": 31.71,
+   "file": "sfx/birds.mp3",
+   "gain": -6.7
+  },
+  {
+   "id": "a_bell",
+   "name": "Temple bell: the name",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 26.95,
+   "source": "Freesound: BELLS 05 by ganapataye",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/ganapataye/sounds/390203/",
+   "until": 28.37,
+   "file": "sfx/bell.mp3",
+   "gain": -3.8
+  }
+ ]
+}
