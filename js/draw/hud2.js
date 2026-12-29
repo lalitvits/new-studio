@@ -102,7 +102,7 @@ function drawHeadlines(ctx, p, t) {
   for (const c of p.hud.cards || []) {
     const to = Math.min(c.to, phaseAt(p, Math.max(0, c.from)).to) - TRANSITION / 2; // gone when the next scene starts to come in
     if (t < c.from || t >= to) continue;
-    const beat = c.pulse ? 1 + 0.07 * Math.max(0, Math.sin((t - c.from) * 9)) : 1, k = (c.from <= 0 ? 1 : spring(t - c.from, 2.6, 14)) * beat, out = snap(clamp((to - t) / 0.12, 0, 1)), size = c.size || 78, lines = c.lines || [c.text];
+    const beat = c.pulse ? 1 + 0.07 * Math.max(0, Math.sin((t - c.from) * 9)) : 1, k = Math.min(c.pulse ? 1.07 : 9, (c.from <= 0 ? 1 : spring(t - c.from, 2.6, 14)) * beat), out = snap(clamp((to - t) / 0.12, 0, 1)), size = c.size || 78, lines = c.lines || [c.text];
     ctx.font = `900 ${size}px ${FONT}`; const fit = Math.min(1, 800 / Math.max(...lines.map((ln) => ctx.measureText(ln).width))); // room for the outline and the spring overshoot
     ctx.save(); ctx.translate(CX, c.y || 400); ctx.scale(k * out * fit, k * out * fit); // pops out instead of fading: never half-transparent
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';

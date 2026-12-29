@@ -82,11 +82,34 @@ def voice(tmp):
     subprocess.run([sys.executable, os.path.join(ROOT, "render", engine), tmp, HERE], check=True, env=env)
 
 
+# where each line's clip starts and ends in gyan-11.wav (from the voice step, exact)
+CLIPS = [(0.27, 3.61), (3.99, 9.82), (10.38, 13.79), (14.37, 18.65), (19.19, 21.94), (22.54, 25.41), (25.90, 28.37), (28.83, 32.75)]
+
+
+def clock_fix(p):
+    """Real word times from the Word clock action (words.json). Whisper pulls a line's first word into the pause before it: put it on the clip."""
+    sys.path.insert(0, os.path.join(ROOT, "render"))
+    import align_words  # noqa: E402
+    clock, p["voice"]["heard"] = align_words.align(p, json.load(open(os.path.join(HERE, "words.json"))))
+    i = 0
+    for li, l in enumerate(p["script"]["lines"]):
+        n, (a, b) = len(l["text"].split()), CLIPS[li]
+        c = clock[i:i + n]
+        c[0]["t"] = a
+        for k in range(1, n):
+            c[k]["t"] = round(min(max(c[k]["t"], c[k - 1]["t"] + 0.09), b - 0.09 * (n - k)), 3)
+        for k in range(n):
+            c[k]["end"] = round(c[k + 1]["t"] - 0.01 if k + 1 < n else b, 3)
+        i += n
+    p["voice"].update(clock=clock, source="whisper")
+
+
 def main():
     p, tmp = project(), os.path.join(HERE, NAME + ".json")
     if "--no-voice" in sys.argv:
         old = json.load(open(tmp))["voice"]
         p["voice"].update({k: old[k] for k in ("source", "clock", "heard", "audioName", "offset", "engine", "audioDuration") if k in old})
+        clock_fix(p)
         json.dump(p, open(tmp, "w"), ensure_ascii=False)
     else:
         json.dump(p, open(tmp, "w"), ensure_ascii=False)

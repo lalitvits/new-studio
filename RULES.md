@@ -286,8 +286,15 @@ have weight: they settle after stopping.
   burn `realburn, realtap, realice, realpaste, realwatch, realcloth, realwrap` · choking `realdrink, realfinger, realback, realthrust, realpop`.
   A new topic gets its own macros in the same file.
 - **Topics done** (do not repeat): #2 car in flood water, #3 oil fire, #4 gas leak, #5 stuck lift, #6 cooler shock, #7 choking, #8 hot-oil burn,
-  #9 seizure (3D), #10 wet phone. All Part 2s are made up to #10 (#9 Part 2 is `projects/gyan-09-part2`, 3D; #10 Part 2 is `projects/gyan-10-part2`). Update this line with every new video.
+  #9 seizure (3D), #10 wet phone, #11 jammed pressure cooker (Part 1 only so far, `projects/gyan-11`). All other Part 2s are made up to #10 (#9 Part 2 is `projects/gyan-09-part2`, 3D; #10 Part 2 is `projects/gyan-10-part2`). Update this line with every new video.
 - The gods and epic characters (`epic.js`, `ganesh.js`, `hanuman.js`, `human.js`) belong to @dharam.gita.gyan (`RULES-DHARMA.md`), never to a Gyan video.
+
+- **Neta ji** (`c_neta`: cream kurta, teal sleeveless jacket, twirled moustache) is in the locked cast since #11. Seen from behind (`view: 'back'`) every
+  real-look person has a true back: no buttons or collar points, hair to the nape, bun/braid/pallu.
+- Pressure cooker: `js/draw/cooker.js` (`place: "kitchen"` + shot field `cooker: {x, y, s, liftAt, steam, steamPre, sides}`; `sides: [1]` = steam only on the right, use it to
+  keep steam off a face) and the macros `realwhistle`, `realknobcook`, `realgasket`, `reallid`, `realchimta`, `realbahar`, `realsinkcooker`.
+- Part 1 on engine v2: `option.at` (card appears when its adviser speaks, no `mark`), `card.arrow`, `card.pulse`, `followCta.to`. `render/check_v2.mjs` knows Part 1.
+- `render/motion_check.mjs p.json 2/4` checks one stretch: run 1/4 to 4/4 side by side.
 
 ### 8.0b 3D rooms (first used in Gyan #9)
 - `series.world3d = "projects/<name>/scene.js"`; shots with `place: "world3d"` are drawn by that scene, captions/HUD/end card stay the normal ones.
