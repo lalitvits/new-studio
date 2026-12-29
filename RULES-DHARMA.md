@@ -30,6 +30,7 @@ Everything the page needs is in this repo; no old chat is needed.
 | 7 | `dk-07-bhishma-pratigya` | Krishna breaks his own vow (the wheel) to keep Bhishma's | Mahabharata, Bhishma Parva; vow: Udyoga Parva | जय श्री कृष्ण |
 | 8 | `dk-08-ram-naam` | Hanuman ji stands before Shri Ram's arrows with only the name of Ram | Folk tale (लोककथा), not in the Valmiki Ramayana or Ramcharitmanas | जय श्री राम |
 | 9 | `dk-09-hanumad-ramayan` | Hanuman ji sinks his own Ramayan so that Valmiki's is read | Folk tale (लोककथा, हनुमद् रामायण), not in the Valmiki Ramayana or Ramcharitmanas | जय बजरंगबली |
+| 10 | `dk-10-vanthi-mazdoor` | Mahadev works as a labourer for old Vanthi amma of Madurai; the king's blow is felt by everybody | Halasya Mahatmya / Tiruvilaiyadal Puranam, leela 61 (not the Shiva Purana) | हर हर महादेव |
 
 Add a row for every new reel, in the same commit as its render.
 
@@ -37,8 +38,8 @@ Add a row for every new reel, in the same commit as its render.
 - **Characters** (`style`, `accessory` in `cast.json`; copy the entry from that reel's cast):
   grown Krishna, Arjun (`epic`, dk-02) · Neha, Maa (`real`, dk-03) · Ganesha, Vyasa (`epic`, seated, dk-04; never mirror Ganesha) ·
   Hanuman, Jambavan, Angad, vanaras (`epic`, dk-05). Valmiki (`epic`, dk-09; `held`/`arm: 'pothi'`, `view: 'back'`) ·
-  Hanuman arms `overhead` (+ `fx.slab`), `carve`, `give`, `heart`, flying `fx.carry` (dk-09). The bal (child) versions in dk-01 are the old cartoon look: do not use them in new reels.
-- **Places:** `banyan`, `kurukshetra`, `bedroom`, `ashram`, `sagar` (sea shore), `gagan` (sky), `himalaya` (`hm: {carve, glow, wall, big, slabs}`), `sindhu` (sea cliff; `hm: {edge, stones, deep}`), `verse` (the card). `calm` 0→1 turns the mood from storm/night to
+  Hanuman arms `overhead` (+ `fx.slab`), `carve`, `give`, `heart`, flying `fx.carry` (dk-09). Mahadev, king on horse or on foot, Vanthi amma, labourer (dk-10; arms `back`, `dance`, `cheek`, `tip`, `eat`, `give`; face `pain`; `weep: 0..1` = tears). The bal (child) versions in dk-01 are the old cartoon look: do not use them in new reels.
+- **Places:** `banyan`, `kurukshetra`, `bedroom`, `ashram`, `sagar` (sea shore), `gagan` (sky), `himalaya` (`hm: {carve, glow, wall, big, slabs}`), `sindhu` (sea cliff; `hm: {edge, stones, deep}`), `verse` (the card). 3D with the flying camera: `vaigai` (`js/world3d/vaigai.js`: river in flood or calm, breach, bank, huts, Madurai gopurams, storm to golden sky), hooked up as in `projects/dk-10-vanthi-mazdoor/scene.js`. `calm` 0→1 turns the mood from storm/night to
   golden light (in `ashram` it is the time of day: 0 morning, 1 night). A new place goes in its own `js/draw/<name>.js` and is registered in `places.js`
   (PLACES, WITH_OVER, WITH_FAR) and `js/store.js`.
 - **Voices** (Gemini, one batch request): Sutradhar = Charon, tempo 1.10-1.20 · Krishna = Achird · Ganesha = Achird · Hanuman = Orus, pitch -1 · Vyasa = Charon, pitch -2 ·

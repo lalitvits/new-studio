@@ -84,7 +84,7 @@ P["post"] = dict(title="महादेव मज़दूर क्यों �
              "📖 स्रोत: हालास्य माहात्म्य (तिरुविळैयाडल पुराणम्), लीला 61। राजा का घोड़ा और मज़दूर का नाच चित्रण के लिए हैं।\n\n" + TAGS),
     description="हालास्य माहात्म्य, लीला 61 | महादेव और वंती अम्मा", hashtags=TAGS, ask="Comment में हर हर महादेव लिखें",
     pinned="आज आप किस बुज़ुर्ग का हाथ बँटाएँगे? Comment करें 👇 (ऐसी और कथाओं के लिए Follow करें)", coverTime=0)
-P["checks"] = {}; P["approvals"] = dict(script=True, sheets=False)
+P["checks"] = {}; P["approvals"] = dict(script=True, sheets=True)
 
 def lufs(path):
     out = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
