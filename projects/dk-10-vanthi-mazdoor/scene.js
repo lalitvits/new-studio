@@ -86,10 +86,10 @@ export async function build(p) {
   fly(at(3, 0) - 0.06, [
     { t: at(3, 0) - 0.06, p: [-2.9, 1.25, 1.2], l: [-5.0, 0.1, -5.2], fov: 58, roll: 0.05, y: 1000 },
     { t: at(3, 1) + 0.1, p: [-3.9, 0.05, -1.3], l: [-4.9, -0.35, -4.6], fov: 52, roll: 0, y: 930 },
-    { t: at(3, 5) - 0.15, p: [-4.1, -0.05, -1.9], l: [-4.85, -0.32, -4.5], fov: 48, y: 930 },
-    { t: at(3, 5) + 0.25, p: [-4.5, 0.02, -3.0], l: [-4.74, -0.1, -4.4], fov: 36, roll: -0.03, y: 850 },
-    { t: at(3, 6), p: [-4.52, 0.02, -3.08], l: [-4.76, -0.1, -4.4], fov: 35, y: 850 },
-    { t: at(3, 7), p: [-4.95, -0.2, -1.55], l: [-5.16, -0.55, -4.45], fov: 47, y: 900 },
+    { t: at(3, 5) - 0.3, p: [-4.1, -0.05, -1.9], l: [-4.85, -0.32, -4.5], fov: 48, y: 930 },
+    { t: at(3, 5) + 0.05, p: [-4.5, 0.02, -3.0], l: [-4.74, -0.1, -4.4], fov: 36, roll: -0.03, y: 850 },
+    { t: at(3, 6) + 0.1, p: [-4.52, 0.02, -3.08], l: [-4.76, -0.1, -4.4], fov: 35, y: 850 },
+    { t: at(3, 7) + 0.12, p: [-4.95, -0.2, -1.55], l: [-5.16, -0.55, -4.45], fov: 47, y: 900 },
     { t: at(4, 0) - 0.1, p: [-4.92, -0.18, -1.7], l: [-5.14, -0.52, -4.45], fov: 46, y: 900 },
     { t: at(4, 2), p: [-3.6, -0.05, -0.9], l: [-3.25, -0.2, -4.35], fov: 52, roll: 0.03, y: 900 },
     { t: at(5, 0) - 0.12, p: [-3.7, 0.0, -1.2], l: [-3.6, -0.18, -4.35], fov: 50, y: 900 },
@@ -102,7 +102,7 @@ export async function build(p) {
     { t: eat + 0.32, p: [-3.76, 0.12, -2.65], l: [-3.44, 0.06, -4.3], fov: 40, roll: -0.03, y: 860 },
     { t: at(6, 2), p: [-3.72, 0.14, -2.75], l: [-3.44, 0.08, -4.3], fov: 38, y: 860 }],
   (t) => { set.update(t, 0, 0); const call = t > at(3, 5) - 0.25 && t < at(4, 1), gives = t > at(5, 1) - 0.1, his = t > eat;
-    go(amma, t, ...AM, call ? { arm: 'pranam', expr: 'sad', facing: -1, armT: ramp(t, at(3, 5) - 0.25, 0.35), blink: 1 } : gives && !his ? { arm: 'give', held: 'pittu', expr: 'happy', facing: 1, armT: ramp(t, at(5, 1) - 0.1, 0.3) } : t > at(4, 1) ? { arm: his ? 'pranam' : 'down', armT: his ? ramp(t, eat, 0.4) : 1, expr: his ? 'happy' : t > at(5, 0) ? 'tender' : 'thinking', facing: 1 } : { arm: 'down', expr: 'sad', facing: 1, lookY: 1 });
+    go(amma, t, ...AM, call ? { arm: 'pranam', expr: 'sad', facing: -1, armT: ramp(t, at(3, 5) - 0.25, 0.35), blink: 1, weep: 1 } : gives && !his ? { arm: 'give', held: 'pittu', expr: 'happy', facing: 1, armT: ramp(t, at(5, 1) - 0.1, 0.3) } : t > at(4, 1) ? { arm: his ? 'pranam' : 'down', armT: his ? ramp(t, eat, 0.4) : 1, expr: his ? 'happy' : t > at(5, 0) ? 'tender' : 'thinking', facing: 1 } : { arm: 'down', expr: 'sad', facing: 1, lookY: 1, weep: 0.8 });
     if (t > at(4, 0) - 0.4) { const x = LX(t), mv = t < at(4, 0) + 0.95; go(shram, t, x, -4.3, his ? { arm: 'eat', held: 'pittu', left: 1 - ramp(t, eat + 0.2, 0.9) * 0.75, expr: 'happy', facing: -1 } : { arm: 'carry', held: 'basket', full: 0, expr: t > at(5, 5) ? 'happy' : 'tender', facing: -1, step: mv ? Math.sin(t * 9) : 0.4, talk }, { dy: mv ? Math.abs(Math.sin(t * 9)) * 0.03 : 0 }); }
     if (his) { tokri.full = 0; tokri.tilt = 0; tokri.on = true; tokri.pose(t, { x: -2.95, y: G(-2.95, -4.0), z: -4.0 }); } },
   { rain: 0.35 });
@@ -172,7 +172,7 @@ export async function build(p) {
     { t: at(13, 0) + 1.5, p: [0.1, 1.9, 2.4], l: [0.1, 3.5, -8], fov: 62, y: 960, focus: 6 },
     { t: 60, p: [0.05, 2.1, 3.6], l: [0.1, 3.7, -8], fov: 62, y: 960, focus: 7 }],
   (t) => { set.update(t, 1, 1, 1); const help = t > at(12, 0) - 0.12, k = ramp(t, KNEEL - 0.1, 0.32), end = t > at(13, 0) + 0.3;
-    if (!help || end) go(rajaF, t, end ? 1.0 : RF[0], end ? -3.9 : RF[1], { arm: 'pranam', armT: end ? 1 : ramp(t, KNEEL + 0.05, 0.4), expr: 'sad', facing: end ? -1 : 1, kneel: end ? 1 : k }, { dy: t > KNEEL + 0.2 && t < KNEEL + 0.5 ? -0.01 : 0 });
+    if (!help || end) go(rajaF, t, end ? 1.0 : RF[0], end ? -3.9 : RF[1], { arm: 'pranam', armT: end ? 1 : ramp(t, KNEEL + 0.05, 0.4), expr: 'sad', weep: ramp(t, at(10, 0), 0.5), facing: end ? -1 : 1, kneel: end ? 1 : k }, { dy: t > KNEEL + 0.2 && t < KNEEL + 0.5 ? -0.01 : 0 });
     if (t > at(11, 0) - 0.4) { const a = help ? A3 : A2, tm = Math.min(t, at(13, 0) + 1.2), mv = help && t < at(13, 0) + 1.2; go(amma, t, a[0], a[1] + (help ? (tm - at(12, 0)) * 0.12 : 0), help ? { arm: end ? 'pranam' : 'give', held: end ? 'none' : 'pittu', armT: end ? ramp(t, at(13, 0) + 0.3, 0.3) : 1, expr: 'happy', facing: 1 } : { arm: 'give', held: 'pittu', expr: 'happy', facing: 1 }, { dy: mv ? Math.abs(Math.sin(t * 4)) * 0.012 : 0 });
       const g = end ? 1 - ramp(t, at(13, 0) + 0.3, 0.4) : 1; leafG.position.set(a[0] + 0.42, G(...a) + 0.97, a[1] + 0.12 + (help ? (tm - at(12, 0)) * 0.12 : 0)); leafG.scale.setScalar(0.5 + Math.sin(t * 4) * 0.04); leafG.material.opacity = 0.6 * g * (help ? 0.5 : 1); }
     if (help) { const m = men[2], tm = Math.min(t, at(13, 0) + 1.2), mv = t < at(13, 0) + 1.2; go(m, t, 0.4, -3.3 + (tm - at(12, 0)) * 0.12, { arm: 'carry', held: 'basket', expr: 'happy', facing: -1, step: mv ? Math.sin(t * 4) * 0.7 : 0.3 }, { dy: mv ? Math.abs(Math.sin(t * 4)) * 0.015 : 0 }); }

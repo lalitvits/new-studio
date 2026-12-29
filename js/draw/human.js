@@ -2,6 +2,7 @@
 // hair made of strands, cloth with folds. Same call as drawCharacter; the cartoon style of other series is not touched.
 // Units: 1 = 1/100 of the drawing height; feet at y = 0, up is negative, +x is where the person faces.
 import { ammaFace, pittuLeaf } from './madurai.js';
+import { WaterDrop } from '../fx/water.js';
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const mix = (a, b, k) => a + (b - a) * k;
 const TAU = Math.PI * 2;
@@ -201,6 +202,12 @@ function drawFace(ctx, c, po, f, turn, mature) {
   if (f.cheek) for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * (w + 0.7), -1.5); ctx.quadraticCurveTo(sd * (w + 1.25), -0.5, sd * (w + 0.75), 0.4); ctx.stroke(); }
   if (mature) for (const sd of [-1, 1]) { ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.moveTo(sd * 2, -2.6); ctx.quadraticCurveTo(sd * 3.4, -1.5, sd * 3.5, 0); ctx.stroke(); ctx.globalAlpha = 1; }
   ctx.restore();
+  if (po.weep) for (const sd of [-1, 1]) { // po.weep 0..1: a wet brim, a thin track and one slow tear on each cheek (dk-10)
+    const X = sd * 3.95 * (1 - turn * 0.12) + fx * 0.92 + sd * 0.7, q = ((po.t || 0) * 0.42 + (sd > 0 ? 0.5 : 0)) % 1, y = 2.5 + q * q * 5.4, fade = po.weep * Math.min(1, (1 - q) * 6);
+    ctx.save(); ctx.globalAlpha *= po.weep; ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(240,250,255,0.9)'; ctx.lineWidth = 0.32; ctx.beginPath(); ctx.moveTo(X - 1.7, 1.75); ctx.quadraticCurveTo(X - 0.4 * sd, 2.35, X + 1.1, 1.6); ctx.stroke();
+    ctx.strokeStyle = 'rgba(235,248,255,0.38)'; ctx.lineWidth = 0.5; ctx.beginPath(); ctx.moveTo(X, 2.2); ctx.lineTo(X + sd * 0.25, Math.max(y, 6.2)); ctx.stroke(); ctx.restore();
+    WaterDrop(ctx, { x: X + sd * 0.25 * q, y, r: 0.62 * Math.min(1, 0.45 + q * 3), seed: sd > 0 ? 3 : 8, stretch: 1.25, alpha: fade, body: 0.6 });
+  }
   if (has(c, 'bindi')) { ctx.fillStyle = '#b3131b'; ctx.beginPath(); ctx.arc(fx * 1.02, -2.9, mature ? 0.72 : 0.46, 0, TAU); ctx.fill(); }
 }
 
