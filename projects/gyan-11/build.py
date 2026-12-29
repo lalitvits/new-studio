@@ -71,7 +71,7 @@ def build(p, tmp, HERE, NAME):
     # 19 the friend who cooks for himself
     shot(6, 0, "medium", "drift", [RO("happy", -0.3, 1, arm="reach", reach=dict(x=200, y=-600), held="jhara")], noKadhai=False, path=F(-40, -646, 1.75, 800), action="the friend who cooks for himself", visual="dost bhejo khud khana banata")
     # 20 follow, 21 the comment ask over Tum
-    shot(7, 0, "closeup", "drift", [TU("scared", 0.0, 1, arm="shrug")], cooker=pot(0, 0.54, steam=0.4, steamPre=2), path=F(0, -646, 1.7, 960), tilt=-3, action="follow for the answer", visual="kal jawaab follow")
+    shot(7, 0, "closeup", "drift", [TU("scared", 0.0, 1, arm="shrug")], cooker=pot(0, 0.44, steam=0.4, steamPre=2), path=F(0, -646, 1.7, 960), tilt=-3, action="follow for the answer", visual="kal jawaab follow")
     shot(7, W(7, "Aur"), "medium", "drift", [TU("scream", 0.0, 1, arm="head")], cooker=pot(0, 0.42, liftAt=0, steam=0.85, steamPre=2), path=F(0, -646, 1.7, 1010), fx={"shake": 0.05}, action="COMMENT KARO 1, 2 YA 3", visual="comment karo 1 2 3")
     last = len(words[7]) - 1
     card_off = R2(end_t - at(7, last) + 0.45)
