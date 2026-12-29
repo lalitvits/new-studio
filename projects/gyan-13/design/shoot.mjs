@@ -1,0 +1,7 @@
+// node projects/gyan-13/design/shoot.mjs out.jpg
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright'), ROOT = path.resolve(import.meta.dirname, '../../..'), T = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
+const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (!f.startsWith(ROOT) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0); await new Promise((r) => srv.on('listening', r));
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage(); p.on('pageerror', (e) => console.log('ERR', e.message)); p.on('console', (m) => m.type() === 'error' && console.log(m.text().slice(0, 600)));
+await p.goto(`http://127.0.0.1:${srv.address().port}/projects/gyan-13/design/sheet.html`); await p.waitForFunction(() => window.done, null, { timeout: 50000 });
+fs.writeFileSync(process.argv[2], Buffer.from((await p.evaluate(() => document.getElementById('c').toDataURL('image/jpeg', 0.92))).split(',')[1], 'base64')); await b.close(); srv.close();

@@ -1,0 +1,2 @@
+<!doctype html><meta charset=utf-8><script type="importmap">{"imports":{"three":"/js/world3d/vendor/three.module.min.js","three/addons/lines/":"/js/world3d/vendor/lines/"}}</script><canvas id=c width=2400 height=2000></canvas>
+<script type=module>import {run} from './sheet.js'; const c=(await (await fetch('/projects/real-style/cast.json')).json()).characters.find(x=>x.id==='c_tum'); await run({...c,accessory:'helmet'},document.getElementById('c')); window.done=1;</script>

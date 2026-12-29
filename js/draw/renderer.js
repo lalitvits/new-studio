@@ -595,10 +595,13 @@ function drawFollowPill(ctx, f, t) {
   ctx.save(); ctx.globalAlpha = k; ctx.translate(W / 2, y + (1 - k) * 60);
   ctx.shadowColor = 'rgba(30,5,0,0.45)'; ctx.shadowBlur = 26 * S; ctx.shadowOffsetY = 8 * S; ctx.fillStyle = '#fffaf0'; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, h / 2); ctx.fill(); ctx.shadowColor = 'transparent';
   ctx.lineWidth = 5; ctx.strokeStyle = '#e59a1f'; ctx.stroke();
-  // page picture: a lamp on a lotus
-  ctx.save(); ctx.translate(-w / 2 + h / 2, 0); const r = h / 2 - 12, g = ctx.createRadialGradient(0, -8, 4, 0, 0, r); g.addColorStop(0, '#ffcf5c'); g.addColorStop(1, '#d9480f'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
+  // page picture: a lamp on a lotus (dharam), or the Gyan bulb (icon: 'bulb')
+  if (f.icon === 'bulb') { ctx.save(); ctx.translate(-w / 2 + h / 2, 0); const r = h / 2 - 12; ctx.fillStyle = '#1d1640'; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
+    const gl = ctx.createRadialGradient(0, -8, 2, 0, -8, r); gl.addColorStop(0, 'rgba(255,226,122,0.9)'); gl.addColorStop(1, 'rgba(255,226,122,0)'); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = '#1f1a2e'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, -10, 24, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#adb5bd'; ctx.fillRect(-11, 12, 22, 16); ctx.strokeRect(-11, 12, 22, 16); ctx.restore(); }
+  else { ctx.save(); ctx.translate(-w / 2 + h / 2, 0); const r = h / 2 - 12, g = ctx.createRadialGradient(0, -8, 4, 0, 0, r); g.addColorStop(0, '#ffcf5c'); g.addColorStop(1, '#d9480f'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
   ctx.fillStyle = '#ffe49a'; ctx.strokeStyle = '#b5650f'; ctx.lineWidth = 1.5; for (const a of [-1.15, 1.15, -0.6, 0.6, 0]) { ctx.save(); ctx.translate(0, 26); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-13, -16, 0, -36); ctx.quadraticCurveTo(13, -16, 0, 0); ctx.fill(); ctx.stroke(); ctx.restore(); }
-  const fl = Math.sin(t * 9) * 1.5; ctx.fillStyle = '#fffbe0'; ctx.beginPath(); ctx.moveTo(0, -12); ctx.quadraticCurveTo(-10, -20, fl, -40); ctx.quadraticCurveTo(10, -20, 0, -12); ctx.fill(); ctx.restore();
+  const fl = Math.sin(t * 9) * 1.5; ctx.fillStyle = '#fffbe0'; ctx.beginPath(); ctx.moveTo(0, -12); ctx.quadraticCurveTo(-10, -20, fl, -40); ctx.quadraticCurveTo(10, -20, 0, -12); ctx.fill(); ctx.restore(); }
   const bw = 236, bh = 84, bx = w / 2 - bw / 2 - 26;
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; let sz = 58; ctx.font = `900 ${sz}px "Baloo 2", "DK Deva", sans-serif`; while (ctx.measureText(f.handle).width > w - bw - h - 50 && sz > 24) { sz -= 1; ctx.font = `900 ${sz}px "Baloo 2", "DK Deva", sans-serif`; } ctx.fillStyle = '#4a120c'; ctx.fillText(f.handle, -w / 2 + h + 6, 4);
   ctx.translate(bx, 0); ctx.scale(1 - tap * 0.1, 1 - tap * 0.1); ctx.fillStyle = on ? '#2f7d3b' : '#d9480f'; ctx.beginPath(); ctx.roundRect(-bw / 2, -bh / 2, bw, bh, bh / 2); ctx.fill(); ctx.textAlign = 'center'; ctx.font = '900 46px "Baloo 2", "DK Deva", sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText('FOLLOW', 0, 4);
@@ -797,6 +800,9 @@ export function drawHud(ctx, p, t, minimal = false) {
     }
   });
   if (hud.follow && t >= hud.follow.from && t < (hud.follow.to ?? 1e9)) drawFollowPill(ctx, hud.follow, t);
+  if (hud.chip && t >= hud.chip.from && t < hud.chip.to) { // small reminder under the meter, no voice
+    const k = ease.out(clamp((t - hud.chip.from) / 0.3, 0, 1)) * clamp((hud.chip.to - t) / 0.2, 0, 1); ctx.globalAlpha = k;
+    pill(ctx, 1040 + (1 - k) * 80, 232, hud.chip.text, { size: 28, align: 'right', bg: 'rgba(217,72,15,0.92)' }); ctx.globalAlpha = 1; }
   for (const c of hud.cards || []) {
     if (t < c.from || t >= c.to) continue;
     const k = ease.antic(clamp((t - c.from) / 0.35, 0, 1));
@@ -809,6 +815,11 @@ export function drawHud(ctx, p, t, minimal = false) {
       if (c.glow) { ctx.save(); ctx.shadowColor = c.glowColor || '#ffe27a'; ctx.shadowBlur = 40 + 14 * Math.sin(t * 4 + i); ctx.fillStyle = '#fff3b0'; ctx.fillText(ln, 0, y); ctx.fillText(ln, 0, y); ctx.restore(); }
       ctx.fillStyle = i === arr.length - 1 && c.accent ? c.accent : (c.glow ? '#fff3b0' : '#fff'); ctx.fillText(ln, 0, y);
     });
+    if (c.bar) { // a loading bar under the text that fills from bar[0] to bar[1] (debit in progress)
+      const y = (c.lines || [1]).length * (c.size || 78) * 0.55 + 22, bw = 640, f = clamp((t - c.bar[0]) / (c.bar[1] - c.bar[0]), 0, 1);
+      roundRect(ctx, -bw / 2, y, bw, 34, 17); ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#000'; ctx.stroke();
+      roundRect(ctx, -bw / 2 + 6, y + 6, (bw - 12) * Math.max(0.04, f), 22, 11); ctx.fillStyle = c.accent || '#ff4d4d'; ctx.fill();
+    }
     if (c.arrow) { // bouncing arrow under the text, pointing at the person below
       const y = (c.lines || [1]).length * (c.size || 78) * 0.55 + 16 + Math.abs(Math.sin(t * 6)) * 16; ctx.beginPath(); ctx.moveTo(-22, y); ctx.lineTo(22, y); ctx.lineTo(22, y + 40); ctx.lineTo(54, y + 40); ctx.lineTo(0, y + 96); ctx.lineTo(-54, y + 40); ctx.lineTo(-22, y + 40); ctx.closePath();
       ctx.lineWidth = 16; ctx.strokeStyle = '#000'; ctx.stroke(); ctx.fillStyle = c.accent || '#ffd23f'; ctx.fill();
