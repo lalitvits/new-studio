@@ -48,7 +48,7 @@ function drawQuizCards(ctx, p, t) { // all cards mount together, neutral; each b
   ctx.font = `900 42px ${FONT}`;
   const w = Math.max(...opts.map((o) => ctx.measureText(o.text).width)) + 160, leaving = t >= win[1];
   opts.forEach((o, i) => {
-    const k = mountK(p, 'quiz', t, i * 0.035);
+    const k = o.at === undefined || leaving ? mountK(p, 'quiz', t, i * 0.035) : t < o.at ? 0 : spring(t - o.at); // o.at: a Part 1 card comes in when its adviser speaks
     if (k <= 0) return;
     const y = CARDS_Y + i * CARD_GAP, marked = o.mark && t >= o.mark.at, hi = (o.hi || []).some(([a, b]) => t >= a && t < b);
     const pop = marked ? spring(t - o.mark.at) : 0, focus = hi ? 1 + 0.03 * spring(t - o.hi.find(([a, b]) => t >= a && t < b)[0]) : 1;
@@ -83,16 +83,18 @@ function ripple(ctx, x, y, w, h, d) { // tap ring in the shape of the button, dr
 
 function drawFollowCta(ctx, p, t) { // bouncing arrow whose tip lands on the real button right below it
   const f = p.hud.followCta, win = mountWindow(p, 'follow');
-  if (!f || !win) return;
-  const k = mountK(p, 'follow', t);
+  if (!f || !win || (f.to !== undefined && t >= f.to)) return;
+  const k = mountK(p, 'follow', t) * (f.to === undefined ? 1 : snap(clamp((f.to - t) / 0.12, 0, 1)));
   if (k <= 0) return;
   const lt = t - win[0], b = Math.abs(Math.sin(lt * 5.2)), y = f.y, press = f.tapAt !== undefined ? Math.max(0, 1 - Math.abs(t - f.tapAt - 0.09) / 0.09) : 0;
   ctx.save(); ctx.translate(CX, 0); ctx.translate(0, y); ctx.scale(k, k); ctx.translate(0, -y); // pops in place: never travels over the headline
   const { h } = followButton(ctx, 0, y, p.hud.handle, { scale: (1 + 0.035 * (1 - b)) * (1 - 0.08 * press), size: f.size || 56, tapped: f.tapAt === undefined ? -1 : t - f.tapAt - 0.09 });
-  ctx.translate(0, y - h / 2 - 14 - b * 26);
+  ctx.translate(0, y - h / 2 - 14 - b * 26); downArrow(ctx);
+  ctx.restore();
+}
+function downArrow(ctx) { // tip at 0,0
   ctx.beginPath(); ctx.moveTo(-24, -100); ctx.lineTo(24, -100); ctx.lineTo(24, -56); ctx.lineTo(58, -56); ctx.lineTo(0, 0); ctx.lineTo(-58, -56); ctx.lineTo(-24, -56); ctx.closePath();
   ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = '#000'; ctx.stroke(); ctx.fillStyle = '#7ee08a'; ctx.fill();
-  ctx.restore();
 }
 
 function drawHeadlines(ctx, p, t) {
@@ -100,11 +102,12 @@ function drawHeadlines(ctx, p, t) {
   for (const c of p.hud.cards || []) {
     const to = Math.min(c.to, phaseAt(p, Math.max(0, c.from)).to) - TRANSITION / 2; // gone when the next scene starts to come in
     if (t < c.from || t >= to) continue;
-    const k = c.from <= 0 ? 1 : spring(t - c.from, 2.6, 14), out = snap(clamp((to - t) / 0.12, 0, 1)), size = c.size || 78, lines = c.lines || [c.text];
+    const beat = c.pulse ? 1 + 0.07 * Math.max(0, Math.sin((t - c.from) * 9)) : 1, k = (c.from <= 0 ? 1 : spring(t - c.from, 2.6, 14)) * beat, out = snap(clamp((to - t) / 0.12, 0, 1)), size = c.size || 78, lines = c.lines || [c.text];
     ctx.font = `900 ${size}px ${FONT}`; const fit = Math.min(1, 800 / Math.max(...lines.map((ln) => ctx.measureText(ln).width))); // room for the outline and the spring overshoot
     ctx.save(); ctx.translate(CX, c.y || 400); ctx.scale(k * out * fit, k * out * fit); // pops out instead of fading: never half-transparent
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     lines.forEach((ln, i) => { const y = (i - (lines.length - 1) / 2) * size * 1.1; ctx.lineWidth = 20; ctx.strokeStyle = '#000'; ctx.strokeText(ln, 0, y); ctx.fillStyle = i === lines.length - 1 && c.accent ? c.accent : '#fff'; ctx.fillText(ln, 0, y); });
+    if (c.arrow) { ctx.translate(0, lines.length * size * 0.55 + 118 + Math.abs(Math.sin((t - c.from) * 5.2)) * 24); downArrow(ctx); }
     ctx.restore();
   }
 }

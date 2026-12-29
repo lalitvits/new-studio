@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Gyan #11 · Cooker Ki Seeti Jam Ho Gayi! (Survival Paheli, real look, engine v2, front-counter cooker)
+
+Answer (for Part 2): 2, Dadi. The gas is already off, so nothing heats it any more: leave the kitchen, do not touch it, let it cool and
+lose its pressure on its own. Lifting the whistle (1) puts hand and face over the vent; carrying it to the sink (3) brings a cooker that
+may burst to the chest, and cold water shocks the stressed lid. Creator's script and answer key, words unchanged.
+
+Run:  python3 projects/gyan-11/make_project.py --voice-only   (Gemini voice: ONE request, cached)
+      python3 projects/gyan-11/make_project.py --no-voice     (rebuild shots, HUD and sounds on the saved voice)
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+NAME = "gyan-11"
+G3 = json.load(open(os.path.join(ROOT, "projects", "gyan-03", "gyan-03.json")))
+REAL = json.load(open(os.path.join(ROOT, "projects", "real-style", "cast.json")))["characters"]  # locked cast, real look
+COLORS = json.load(open(os.path.join(ROOT, "projects", "gyan-08", "cast.json")))["series"]["captionColors"]
+
+LINES = [
+    ("NARRATOR", "Dopahar ko daal banate waqt achanak cooker ki seeti bilkul jaam ho gayi!", "दोपहर को दाल बनाते वक़्त अचानक कुकर की सीटी बिल्कुल जाम हो गई!"),
+    ("NARRATOR", "Tumne turant gas band kar di, par rubber side se phoolne laga hai, tez phuss-phuss ki awaaz aa rahi hai aur dhakkan kaamp raha hai!",
+     "तुमने तुरंत गैस बंद कर दी, पर रबर साइड से फूलने लगा है, तेज़ फुस्स-फुस्स की आवाज़ आ रही है और ढक्कन काँप रहा है!"),
+    ("NETA", "Chimte se seeti halke se uthao, bhap nikalte hi sab shaant!", "चिमटे से सीटी हल्के से उठाओ, भाप निकलते ही सब शांत!"),
+    ("DADI", "Khabardaar kisi ne chhua! Kitchen se seedha baahar bhaago!", "ख़बरदार किसी ने छुआ! किचन से सीधा बाहर भागो!"),
+    ("BUNTY", "Rukne se phatega! Sink mein le jaakar thanda paani chala do!", "रुकने से फटेगा! सिंक में ले जाकर ठंडा पानी चला दो!"),
+    ("NARRATOR", "Pressure badh raha hai, tum kiski sunoge: 1, 2 ya 3?", "प्रेशर बढ़ रहा है, तुम किसकी सुनोगे: एक, दो या तीन?"),
+    ("NARRATOR", "Yeh us dost ko bhejo jo roz khud khana banata hai!", "ये उस दोस्त को भेजो जो रोज़ ख़ुद खाना बनाता है!"),
+    ("NARRATOR", "Kal ka jawaab chahiye? Follow karo! Aur jaldi comment karo, 1, 2 ya 3!", "कल का जवाब चाहिए? फ़ॉलो करो! और जल्दी कमेंट करो, एक, दो या तीन!"),
+]
+BEATS = [0.15, 0.3, 0.3, 0.3, 0.35, 0.25, 0.2, 0]  # extra pause after each line (seconds)
+GEMINI_VOICES = {"NARRATOR": ["Puck", ""], "NETA": ["Puck", ""], "DADI": ["Kore", ""], "BUNTY": ["Puck", ""]}
+BATCH = {
+    "speakers": {"A": {"name": "Aman", "voice": "Puck"}, "B": {"name": "Riya", "voice": "Kore"}},
+    "cast": {"NARRATOR": {"speaker": "A", "pitch": 0, "tempo": 0.83}, "NETA": {"speaker": "A", "pitch": -3, "tempo": 0.83},
+             "DADI": {"speaker": "B", "pitch": -2, "tempo": 0.83}, "BUNTY": {"speaker": "A", "pitch": 4, "tempo": 0.83}},
+    "style": "Aman narrates fast and panicked, like an emergency happening right now. His line that starts with Chimte is a loud, smug, very sure "
+             "local politician. His line that starts with Rukne is a shouting, over-confident boy. Riya's line is a panicked grandmother shouting a warning.",
+}
+ESPEAK = {"NARRATOR": ["hi+m3", 178, 45], "NETA": ["hi+m1", 165, 30], "DADI": ["hi+f2", 172, 40], "BUNTY": ["hi+m3", 190, 80]}
+CAPTION = ("Comment karo 1, 2 ya 3 👇\n"
+           "Hostel ya flat mein khud khana banane wale dost ko bhejo! Part 2 kal aayega—follow kar lo taaki miss na ho.")
+
+
+def project():
+    return {
+        "id": "p_gyan11", "name": "Gyan #11 · Cooker Ki Seeti Jam Ho Gayi!", "created": "2026-12-29T00:00:00Z",
+        "series": dict(G3["series"], look="real", engine="v2", captionColors=dict(COLORS, BUNTY="#d9e86a", NETA="#f0c86a", DADI="#ffb3c1")),
+        "ideas": [{"title": "Jammed cooker: lift the whistle, get out, or cold water", "feeling": "panic", "structure": "situation, 3 advisers, viewer picks",
+                   "pain": "every Indian kitchen has a cooker that scares someone", "sendTo": "the friend who cooks for himself", "hero": "Tum",
+                   "twist": "answer in Part 2", "experiment": False}],
+        "chosenIdea": 0,
+        "script": {"title": "Gyan #11 · Cooker Ki Seeti Jam Ho Gayi!", "limit": 42, "wps": 3.0,
+                   "frame0": "Kitchen: Tum screams, hands on his head; the cooker in front of him shakes, whistle stuck, steam from the bulging rubber",
+                   "feeling": "panic", "hookText": "", "ending": "Tum frozen, 1-2-3, share, follow, COMMENT KARO 1, 2 YA 3, end card.",
+                   "drift": "Creator's words unchanged. Frame 0 shows Tum with the cooker instead of the cooker alone.",
+                   "lines": [{"speaker": sp, "text": tx, "voiceText": vt, "punch": False, "beatAfter": BEATS[i], "gap": ""} for i, (sp, tx, vt) in enumerate(LINES)],
+                   "versions": []},
+        "score": {k: {"v": 0, "r": ""} for k in ["hook", "open", "escalation", "specific", "twist", "reaction", "ending", "length"]},
+        "characters": [c for c in REAL if c["id"] in ("c_tum", "c_neta", "c_dadi", "c_bunty", "c_rohan")],
+        "voice": {"source": "estimate", "clock": [], "heard": [], "audioName": "", "offset": 0, "geminiVoices": GEMINI_VOICES,
+                  "placeholderVoices": ESPEAK, "batch": BATCH},
+        "shots": [], "sounds": [],
+        "post": {"title": "Cooker ki seeti jaam ho gayi! Tum kiski sunoge?", "caption": CAPTION,
+                 "description": "1, 2 ya 3? Comment karo. #cooker #paheli #hindireels", "hashtags": "#kitchenhacks #paheli #survival #hindireels",
+                 "ask": "", "pinned": "Kal ka jawaab chahiye? Follow karo! 👇 Apna answer (1, 2 ya 3) yahan likho!", "coverTime": 0},
+        "checks": {}, "approvals": {"script": True, "sheets": False},
+    }
+
+
+def voice(tmp):
+    mode = sys.argv[sys.argv.index("--voice") + 1] if "--voice" in sys.argv else "batch"
+    engine = {"espeak": "placeholder_voice.py", "lines": "gemini_voice.py"}.get(mode, "gemini_voice_batch.py")
+    env = dict(os.environ)
+    env.setdefault("GEMINI_TTS_BATCH_MODELS", "gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts")
+    env.setdefault("GEMINI_TTS_MODEL", "gemini-3.8-flash-lite-tts")
+    env.setdefault("GEMINI_TTS_FALLBACKS", "gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts,gemini-3.8-flash-tts")
+    subprocess.run([sys.executable, os.path.join(ROOT, "render", engine), tmp, HERE], check=True, env=env)
+
+
+def main():
+    p, tmp = project(), os.path.join(HERE, NAME + ".json")
+    if "--no-voice" in sys.argv:
+        old = json.load(open(tmp))["voice"]
+        p["voice"].update({k: old[k] for k in ("source", "clock", "heard", "audioName", "offset", "engine", "audioDuration") if k in old})
+        json.dump(p, open(tmp, "w"), ensure_ascii=False)
+    else:
+        json.dump(p, open(tmp, "w"), ensure_ascii=False)
+        voice(tmp)
+    if "--voice-only" in sys.argv:
+        return
+    from build import build
+    build(json.load(open(tmp)), tmp, HERE, NAME)
+
+
+if __name__ == "__main__":
+    main()

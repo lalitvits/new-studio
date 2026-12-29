@@ -1,4 +1,5 @@
 import { phone as wetPhone } from './bathroom.js';
+import { chimta } from './cooker.js';
 import { Steam, puff, emit, emitSpot, WaterDrip, WaterDrop, WaterDropletCluster, WaterPuddle, WaterRipple, WaterSplash, WaterStream, WaterSurface } from '../fx/index.js';
 // Props that matter to the gag: drawn large and readable (RULES 9). Origin = where the hand holds it.
 
@@ -116,6 +117,7 @@ function propShape(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2e', lw
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   const s = size;
   switch (kind) {
+    case 'chimta': ctx.save(); ctx.translate(0, s * 0.9); ctx.rotate(-Math.PI / 2 + 0.12); chimta(ctx, s * 3.4, 0.9, s * 0.02); ctx.restore(); break;
     case 'wetphone': wetPhone(ctx, 0, 0, s / 190, 0.12, t, 1, { blink: true }); { const a = 0.12, b = s * 0.84; WaterDrip(ctx, { x: -Math.sin(a) * b, y: Math.cos(a) * b, width: s * 0.5, count: 3, size: s * 0.06, period: 1.1, gravity: s * 14, seed: 6, t }); } break; // dripping, blinking
     case 'flute': { // bamboo bansuri, held at the right fist, hanging down at the side
       ctx.rotate(-1.38);

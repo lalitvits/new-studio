@@ -3,6 +3,7 @@
 import { limb, hand, across, sh, lin, rad, rnd, drawRealCharacter } from './real.js';
 import { pose } from './character.js';
 import { phone } from './bathroom.js';
+import { COOKER_MACROS } from './cooker.js';
 import { holdFromBelow, holdFromSide, pressFinger, pinch } from './grip.js';
 import { PracticalLight, Steam, emitSpot, WaterDrip, WaterDropletCluster, WaterPuddle, WaterSplash, WaterStream, WaterSurface } from '../fx/index.js';
 
@@ -51,6 +52,7 @@ const offScreen = (k) => (c) => { // the power-off slider; k 0..1 slides the kno
   c.beginPath(); c.arc(-34 + k * 68, -16, 17, 0, 7); c.fillStyle = '#ff4d4d'; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3.4; c.beginPath(); c.arc(-34 + k * 68, -16, 8, -0.9, Math.PI + 0.9); c.moveTo(-34 + k * 68, -27); c.lineTo(-34 + k * 68, -17); c.stroke(); };
 
 export const REAL_MACROS = {
+  ...COOKER_MACROS,
   // wet phone in the hand: the screen blinks, water runs off, small sparks at the port
   realwetphone(ctx, t, { v2 } = {}) { holdPhone(ctx, t, '#8d99ae', '#d9a07a', 1.95, -0.08, { blink: true, v2 }); drips(ctx, -30, 250, 290, t, 7, 520); spark(ctx, -20, 268, 120, t); ctx.fillStyle = `rgba(90,200,255,${0.1 + 0.08 * Math.sin(t * 21)})`; ctx.fillRect(-700, -1100, 1400, 2300); },
   // option 1: the phone is pushed into a steel box of raw rice, more rice pours on top

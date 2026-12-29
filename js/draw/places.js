@@ -7,6 +7,7 @@ import { roundRect, drawProp } from './props.js';
 import { hash, noise1 } from '../util.js';
 import { PracticalLight, emit, emitSpot, puff, WaterDrip, WaterPuddle, WaterRipple, WaterSplash, WaterStream, WaterSurface } from '../fx/index.js';
 import { bathroomPlace as bathroom } from './bathroom.js';
+import { cookerFront } from './cooker.js';
 
 const INK = '#1f1a2e';
 let SOFT = false; // set per drawPlace call: series.look === 'real'
@@ -634,6 +635,7 @@ export function flames(ctx, x, y, w, hgt, t, k = 1) {
 }
 
 function kitchen(ctx, layer, t, o) {
+  if (layer === 'over' && o.cooker) return cookerFront(ctx, t, o.cooker);
   const fire = clampK(o.fire || 0);
   // thali dropped onto the kadhai (o.coverAt = seconds since the drop): lands in 0.35 s, the flames die over 0.6 s
   const cov = o.coverAt === null || o.coverAt === undefined ? (o.covered ? 1 : -1) : clampK(o.coverAt / 0.35);
@@ -731,6 +733,7 @@ function kitchen(ctx, layer, t, o) {
     ctx.fillStyle = hg; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
     ctx.fillStyle = '#495057'; ctx.fillRect(-280, -1172, 560, 22);
     if (FH > 0.6) { ctx.fillStyle = `rgba(40,30,30,${(FH - 0.6) * 1.4})`; ctx.fillRect(-280, -1330, 560, 180); } // soot
+    if (o.cooker) return; // the stove stands on the front counter (layer 'over')
     // gas stove on the counter + knob (turns off on o.knobOff)
     box(ctx, -270, -385, 540, 42, '#2b2d42', 6, 10);
     ctx.fillStyle = '#495057'; ctx.fillRect(-240, -392, 480, 8);
