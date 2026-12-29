@@ -1,0 +1,275 @@
+{
+ "id": "p_dk11",
+ "name": "dk-11 frame 0",
+ "script": {
+  "title": "dk-11",
+  "limit": 60,
+  "wps": 2.5,
+  "lines": [
+   {
+    "speaker": "SUTRADHAR",
+    "text": "तुलसी सबसे पवित्र… फिर भी गणेश जी को चढ़ाना मना है!",
+    "voiceText": "तुलसी सबसे पवित्र… फिर भी गणेश जी को चढ़ाना मना है!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ]
+ },
+ "voice": {
+  "source": "placeholder",
+  "clock": [
+   {
+    "t": 0.1,
+    "end": 0.4
+   },
+   {
+    "t": 0.44999999999999996,
+    "end": 0.75
+   },
+   {
+    "t": 0.7999999999999999,
+    "end": 1.1
+   },
+   {
+    "t": 1.15,
+    "end": 1.4499999999999997
+   },
+   {
+    "t": 1.5,
+    "end": 1.7999999999999998
+   },
+   {
+    "t": 1.85,
+    "end": 2.15
+   },
+   {
+    "t": 2.1999999999999997,
+    "end": 2.4999999999999996
+   },
+   {
+    "t": 2.55,
+    "end": 2.8499999999999996
+   },
+   {
+    "t": 2.9,
+    "end": 3.1999999999999997
+   },
+   {
+    "t": 3.25,
+    "end": 3.55
+   },
+   {
+    "t": 3.6,
+    "end": 3.9
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "world3d",
+   "angle": "low",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_bhakt",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": 0,
+   "action": "",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  }
+ ],
+ "series": {
+  "name": "dharam.gita.gyan",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "SUTRADHAR": "#ffffff",
+   "GANESHA": "#ffe08a"
+  },
+  "shake": 0.16,
+  "grade": {
+   "warm": "#ffd9a0",
+   "cool": "#29456e",
+   "coolAmt": 0.04,
+   "warmAmt": 0.12,
+   "bloom": 0.14,
+   "shafts": 0.05,
+   "dust": 10,
+   "vignette": 0.3
+  },
+  "world3d": "projects/dk-11-ganesh-tulsi/scene.js"
+ },
+ "characters": [
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hair": "bun",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_ganesh",
+   "name": "Ganesha",
+   "brief": "Ganesha as in dk-04 (locked colours), seated without the desk; one tusk (Ekadant); dhyan, abhay and modak hands; trunk to his left",
+   "body": "round",
+   "height": 1.12,
+   "skin": "#e9a183",
+   "hairColor": "#4a2415",
+   "shirt": "#c8321e",
+   "pants": "#f2b632",
+   "accent": "#a3202a",
+   "accessory": "ganesha"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "captionColor": "#ffffff",
+   "style": "real",
+   "body": "slim",
+   "hair": "long",
+   "hairColor": "#1a1110",
+   "id": "c_tulsi",
+   "name": "Devi Tulsi",
+   "brief": "Young devi, unmarried (no bindi, no sindoor): long open hair, slim gold mukut with a wreath of tulsi leaves, leaf-green silk saree with a maroon border, tulsi-wood mala, emerald jewels",
+   "height": 0.98,
+   "skin": "#c98d63",
+   "shirt": "#4f9a48",
+   "pants": "#4f9a48",
+   "accent": "#8e2430",
+   "accessory": "saree+devi+tulsi+earrings+bangles+nosepin",
+   "gem": "#1f8a5b",
+   "fw": 0.95,
+   "fh": 1.02
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "captionColor": "#ffffff",
+   "style": "real",
+   "body": "slim",
+   "hair": "long",
+   "hairColor": "#1a1110",
+   "id": "c_riddhi",
+   "name": "Riddhi",
+   "brief": "Wife of Ganesha: deep rose silk saree with a gold-ochre blouse, gold mukut, ruby jewels, bindi, sindoor and mangalsutra",
+   "height": 0.96,
+   "skin": "#c08a5e",
+   "shirt": "#c43a5a",
+   "pants": "#c43a5a",
+   "accent": "#d99a2c",
+   "accessory": "saree+devi+suhag+bindi+earrings+bangles+nosepin",
+   "gem": "#c0182a",
+   "fw": 1.04,
+   "fh": 0.97
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "captionColor": "#ffffff",
+   "style": "real",
+   "body": "slim",
+   "hair": "long",
+   "hairColor": "#1a1110",
+   "id": "c_siddhi",
+   "name": "Siddhi",
+   "brief": "Wife of Ganesha: marigold silk saree with a peacock-blue blouse, gold mukut, sapphire jewels, bindi, sindoor and mangalsutra",
+   "height": 0.96,
+   "skin": "#b97c54",
+   "shirt": "#eda52c",
+   "pants": "#eda52c",
+   "accent": "#1f5f8b",
+   "accessory": "saree+devi+suhag+bindi+earrings+bangles+nosepin",
+   "gem": "#2456b0",
+   "fw": 0.99,
+   "fh": 0.99
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hairColor": "#241815",
+   "accent": "#8e2430",
+   "id": "c_bhakt",
+   "name": "Devotee",
+   "brief": "The devotee at home: Maa of dk-03 unchanged; puja thali in one hand, a tulsi sprig in the other",
+   "body": "round",
+   "height": 0.92,
+   "hair": "bun",
+   "skin": "#b97c54",
+   "shirt": "#d99a3a",
+   "pants": "#f1d9a8",
+   "accessory": "saree+bindi+earrings+bangles+nosepin",
+   "captionColor": "#ffe3b0",
+   "style": "real"
+  }
+ ],
+ "hud": {
+  "cards": [
+   {
+    "lines": [
+     "गणेश जी को तुलसी",
+     "क्यों नहीं चढ़ती?"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 92,
+    "lead": 1.36,
+    "y": 235,
+    "from": -0.5,
+    "to": 4
+   }
+  ]
+ },
+ "sounds": [],
+ "checks": {},
+ "approvals": {}
+}

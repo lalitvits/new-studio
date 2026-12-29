@@ -2,6 +2,7 @@
 // hair made of strands, cloth with folds. Same call as drawCharacter; the cartoon style of other series is not touched.
 // Units: 1 = 1/100 of the drawing height; feet at y = 0, up is negative, +x is where the person faces.
 import { ammaFace, pittuLeaf } from './madurai.js';
+import { deviHead, deviJewels, sprig, thali } from './tulsi.js';
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const mix = (a, b, k) => a + (b - a) * k;
 const TAU = Math.PI * 2;
@@ -202,12 +203,12 @@ function frontHair(ctx, c, turn, mature) {
   // two swept halves from the parting: over the temple and behind the ear
   lock(ctx, [p, -8.1, p + 3.6, -7.7, 7.6 * R + turn, -5, 8.2 * R + turn * 0.6, mature ? 0.4 : 2.8], [p, -12.9, p + 6.4, -15.2, 11.6 * R, -9.6, 9.9 * R, mature ? 0.8 : 4], h, 30, 11, g);
   lock(ctx, [p, -8.1, p - 4.4, -7.9, -7.1 + turn * 1.6, -4.6, -7.7 + turn * 1.4, mature ? 0.3 : 2.6], [p, -12.9, p - 7.8, -15.4, -12.2, -9.4, -10, mature ? 1.2 : 4.4], h, 38, 41, g);
-  const single = !mature || has(c, 'amma'); ctx.strokeStyle = single ? tone(c.skin, -0.25) : '#b3131b'; ctx.lineWidth = single ? 0.32 : 0.55; ctx.lineCap = 'round'; // parting (sindoor for Maa)
+  const single = (!mature && !has(c, 'suhag')) || has(c, 'amma'); ctx.strokeStyle = single ? tone(c.skin, -0.25) : '#b3131b'; ctx.lineWidth = single ? 0.32 : 0.55; ctx.lineCap = 'round'; // parting (sindoor for Maa)
   ctx.beginPath(); ctx.moveTo(p, -8.2); ctx.quadraticCurveTo(p - 0.1, -10.4, p - 0.3, -12.3); ctx.stroke();
 }
 
 export function drawHuman(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true } = {}) {
-  const u = (height * (c.height || 1)) / 100, t = po.t, B = BUILD[c.body] || BUILD.slim, mature = has(c, 'saree') ? 1 : 0;
+  const u = (height * (c.height || 1)) / 100, t = po.t, B = BUILD[c.body] || BUILD.slim, mature = has(c, 'saree') ? 1 : 0, dv = has(c, 'devi'), old = dv ? 0 : mature; // mature = the saree, old = the older face and the bun (dk-11: a devi wears the saree with long open hair)
   const turn = po.view === 'three' ? 0.62 : po.view === 'side' ? 0.8 : 0, f = FACE[po.expr] || FACE.neutral, facing = po.facing || 1;
   if (po.arm === 'pranam' && (po.armT ?? 1) > 0.6) po = { ...po, blink: 1 };
   const br = Math.sin(t * 1.9) * 0.35, sway = Math.sin(t * 0.8) * 0.35, k = 1 - turn * 0.16, skin = c.skin;
@@ -217,8 +218,12 @@ export function drawHuman(ctx, c, po, { x = 0, y = 0, height = 720, shadow = tru
   const headX = turn * 1.8 + sway * 0.4, headY = HEAD_Y + br * 0.5, tilt = (po.tilt || 0) * 0.12 + Math.sin(t * 0.9) * 0.015 + (f.wet ? 0.05 : 0) + (po.arm === 'pranam' && turn ? 0.07 : 0);
 
   // ----- hair behind the body -----
-  ctx.save(); ctx.translate(headX, headY); ctx.rotate(tilt); ctx.translate(0, 10); ctx.scale(1.12, 1.12); ctx.translate(0, -10);
-  if (!mature) { lock(ctx, [-3, -8, -8, 2, -9, 14, -8.6 + sway, 33], [-9, -8, -13.5, 2, -15.5, 16, -10.6 + sway, 34], c.hairColor, 30, 71); lock(ctx, [2, -8, 7, 2, 8, 12, 5 + sway, 28], [8, -8, 12.4, 0, 13.2, 14, 10.5 + sway, 29], c.hairColor, 24, 91);
+  ctx.save(); ctx.translate(headX, headY); ctx.rotate(tilt); ctx.translate(0, 10); ctx.scale(1.12 * (c.fw || 1), 1.12 * (c.fh || 1)); ctx.translate(0, -10);
+  if (dv) { // open hair to the hips: wavy locks that end in a point
+    ctx.fillStyle = tone(c.hairColor, -0.3); ctx.beginPath(); ctx.ellipse(-0.5, 9, 9.6, 14, 0, 0, TAU); ctx.fill();
+    for (const s of [-1, 1]) for (let i = 3; i >= 0; i--) { const q = i * 1.9, w = sway * (1 + i * 0.3), e = 46 - i * 4.2 - (s > 0 ? 3 : 0), X = 1.5 + (s > 0 ? -turn * 0.6 : turn * 0.2), wv = i % 2 ? 2.6 : -1.4; lock(ctx, [s * 2.5, -8, s * (5 + q * 0.7 + X), 6, s * (4.5 + q + wv), 22, s * (7 + q * 0.9) + w, e], [s * 8.4, -7, s * (13 + q * 0.75), 4, s * (11.5 + q + wv), 24, s * (7.6 + q * 0.9) + w, e + 0.6], c.hairColor, 20, 171 + i * 7 + s * 30); }
+  } else
+  if (!old) { lock(ctx, [-3, -8, -8, 2, -9, 14, -8.6 + sway, 33], [-9, -8, -13.5, 2, -15.5, 16, -10.6 + sway, 34], c.hairColor, 30, 71); lock(ctx, [2, -8, 7, 2, 8, 12, 5 + sway, 28], [8, -8, 12.4, 0, 13.2, 14, 10.5 + sway, 29], c.hairColor, 24, 91);
     ctx.fillStyle = tone(c.hairColor, -0.3); ctx.beginPath(); ctx.ellipse(-0.5, 9, 9, 13, 0, 0, TAU); ctx.fill(); }
   else { // low bun at the nape with a few jasmine flowers
     const bx = -9.6 + (1 - turn) * 2.5, by = 4.4; ctx.fillStyle = c.hairColor; ctx.beginPath(); ctx.ellipse(bx, by, 5.2, 5.6, 0.2, 0, TAU); ctx.fill();
@@ -267,20 +272,20 @@ export function drawHuman(ctx, c, po, { x = 0, y = 0, height = 720, shadow = tru
 
   // ----- arms: joints first, drawn in depth order -----
   const seatHand = { x: 0, y: 0 }, L1 = 17.5, L2 = 15.5, T = po.arm, aT = clamp(po.armT ?? 1, 0, 1.1);
-  const target = (s, arm) => arm === 'type' ? (s > 0 ? { x: 7.6, y: -72.5 } : { x: 1.8, y: -71 }) : arm === 'head' ? { x: s * 11.5 + turn * (s > 0 ? 1.4 : 0), y: -100 } : arm === 'give' && s > 0 ? { x: 23, y: -71 + Math.sin(t * 2) * 0.6 }
+  const target = (s, arm) => arm === 'type' ? (s > 0 ? { x: 7.6, y: -72.5 } : { x: 1.8, y: -71 }) : arm === 'head' ? { x: s * 11.5 + turn * (s > 0 ? 1.4 : 0), y: -100 } : arm === 'give' && s > 0 ? { x: 23, y: -71 + Math.sin(t * 2) * 0.6 } : arm === 'offer' ? (s > 0 ? { x: 31, y: -74 + Math.sin(t * 2.2) * 0.5 } : { x: 7, y: -65.5 + br * 0.3 }) : arm === 'raise' && s > 0 ? { x: 22, y: -99 + Math.sin(t * 2.6) * 0.5 }
     : arm === 'pranam' ? { x: s * (turn ? 0.5 : 1.45) + turn * 9, y: -75.5 + Math.sin(t * 1.6) * 0.25 } : { x: s * (sh + 1.2) + turn, y: -52.4 + br * 0.3 };
   const arms = [-1, 1].map((s) => { const a = target(s, 'down'), b = target(s, T), S0 = { x: s * (sh - 2.3), y: SHOULDER_Y + 3.2 }; const r = elbow(S0.x, S0.y, mix(a.x, b.x, aT), mix(a.y, b.y, aT), T === 'pranam' ? mix(L1, 14.6, aT) : L1, T === 'pranam' ? mix(L2, 13.6, aT) : L2, s, T === 'head'); return { s, S0, ...r }; });
   const drawArm = (a) => {
     const w = a.h, fa = Math.atan2(w.y - a.e.y, w.x - a.e.x);
-    const ha = T === 'pranam' ? -Math.PI / 2 + a.s * -0.06 : T === 'head' ? -Math.PI / 2 - a.s * 0.45 : T === 'type' ? (a.s > 0 ? -Math.PI / 2 - 0.5 : -0.5) : T === 'give' && a.s > 0 ? 0.05 : Math.PI / 2 + (fa - Math.PI / 2) * 0.4;
-    if (T === 'pranam') { if (a.s > 0 || !turn) namaste(ctx, w.x, w.y, a.s, clamp(aT, 0, 1), skin, turn); } else if (T !== 'type' || a.s < 0) hand(ctx, w.x, w.y, ha, a.s, tone(skin, a.s > 0 ? -0.1 : 0.02), T === 'pranam' || T === 'give' ? 'flat' : T === 'type' ? 'hold' : 'soft');
+    const ha = T === 'pranam' ? -Math.PI / 2 + a.s * -0.06 : T === 'head' ? -Math.PI / 2 - a.s * 0.45 : T === 'type' ? (a.s > 0 ? -Math.PI / 2 - 0.5 : -0.5) : T === 'give' && a.s > 0 ? 0.05 : T === 'offer' ? (a.s > 0 ? 0.35 : 0.1) : T === 'raise' && a.s > 0 ? -Math.PI / 2 + 0.06 : Math.PI / 2 + (fa - Math.PI / 2) * 0.4;
+    if (T === 'pranam') { if (a.s > 0 || !turn) namaste(ctx, w.x, w.y, a.s, clamp(aT, 0, 1), skin, turn); } else if (T !== 'type' || a.s < 0) hand(ctx, w.x, w.y, ha, a.s, tone(skin, a.s > 0 ? -0.1 : 0.02), T === 'pranam' || T === 'give' || (T === 'raise' && a.s > 0) || (T === 'offer' && a.s < 0) ? 'flat' : T === 'offer' ? 'hold' : T === 'type' ? 'hold' : 'soft');
     limb(ctx, [a.S0, a.e, w], mature ? 6 : 5, 3, skin);
     const cut = mature ? 0.4 : 0.8, qx = (k2) => { const q = 1 - k2, cx = a.e.x * 1.7 - (a.S0.x + w.x) * 0.35, cy = a.e.y * 1.7 - (a.S0.y + w.y) * 0.35; return { x: q * q * a.S0.x + 2 * q * k2 * cx + k2 * k2 * w.x, y: q * q * a.S0.y + 2 * q * k2 * cy + k2 * k2 * w.y }; };
     const end = qx(cut), mid = qx(cut / 2); ctx.fillStyle = a.s < 0 ? tone(topCol, 0.08) : tone(topCol, -0.12); ctx.beginPath(); ctx.arc(a.S0.x, a.S0.y, mature ? 3.75 : 3.45, 0, TAU); ctx.fill(); ctx.strokeStyle = tone(topCol, -0.5); ctx.lineWidth = 0.28; ctx.beginPath(); ctx.arc(a.S0.x, a.S0.y, mature ? 3.75 : 3.45, a.s < 0 ? Math.PI * 0.95 : -Math.PI * 0.62, a.s < 0 ? Math.PI * 1.62 : Math.PI * 0.05); ctx.stroke(); limb(ctx, [a.S0, { x: mid.x * 1.0, y: mid.y }, end], mature ? 7.6 : 7, mature ? 6.8 : 5.4, topCol);
     const an = qx(cut + 0.03), dx = an.x - end.x, dy = an.y - end.y, l = Math.hypot(dx, dy) || 1, hw = mature ? 3.3 : 2.6; ctx.strokeStyle = mature ? gold : tone(topCol, 0.4); ctx.lineWidth = 0.6; ctx.beginPath(); ctx.moveTo(end.x - (dy / l) * hw, end.y + (dx / l) * hw); ctx.lineTo(end.x + (dy / l) * hw, end.y - (dx / l) * hw); ctx.stroke();
     if (has(c, 'bangles')) for (let i = 0; i < (mature ? 4 : 2); i++) { const b = qx(0.95 - i * 0.03); ctx.strokeStyle = i % 2 ? '#b3131b' : gold; ctx.lineWidth = 0.42; ctx.beginPath(); ctx.ellipse(b.x, b.y, 1.85, 0.55, fa + Math.PI / 2, 0, TAU); ctx.stroke(); }
   };
-  const over = T === 'head' || T === 'pranam' || T === 'type' || T === 'give';
+  const over = T === 'head' || T === 'pranam' || T === 'type' || T === 'give' || T === 'offer' || T === 'raise';
   if (!over) arms.forEach(drawArm);
   if (mature) { // pallu: from the right hip, across the chest, over the left shoulder and down the back
     const pl = new Path2D(); pl.moveTo(-sh - 0.6, SHOULDER_Y + 5); pl.quadraticCurveTo(-sh * 0.8, SHOULDER_Y - 1.6, -5.2, SHOULDER_Y - 1.6);
@@ -289,21 +294,25 @@ export function drawHuman(ctx, c, po, { x = 0, y = 0, height = 720, shadow = tru
     ctx.save(); ctx.clip(pl); for (let i = 0; i < 6; i++) { ctx.strokeStyle = i % 2 ? tone(c.shirt, 0.25) : tone(c.shirt, -0.34); ctx.lineWidth = 0.45; ctx.beginPath(); ctx.moveTo(-sh + i * 1.5, SHOULDER_Y); ctx.bezierCurveTo(-8 + i * 1.4, -78, -2, -72 + i * 1.6, 15, -69 + i * 1.8); ctx.stroke(); } ctx.restore();
     for (const [o2, wd, col] of [[0, 1.5, c.accent], [-0.75, 0.35, gold], [0.75, 0.35, gold]]) { ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.beginPath(); ctx.moveTo(-5.4, SHOULDER_Y - 0.8 + o2); ctx.bezierCurveTo(-1, -79.3 + o2, 6, -74.3 + o2, B.bust * k + turn, -71.3 + o2); ctx.stroke(); }
     if (has(c, 'amma')) { for (let i = 0; i < 13; i++) { const q = i / 12 * 2 - 1; ctx.fillStyle = i % 2 ? '#5a2410' : '#7d3a1a'; ctx.beginPath(); ctx.arc(q * 4.8 + turn * 0.4, -88.2 + (1 - q * q) * 5, 0.55, 0, TAU); ctx.fill(); } } // rudraksha, not a mangalsutra
-    else { ctx.strokeStyle = '#1b1210'; ctx.lineWidth = 0.4; ctx.beginPath(); ctx.moveTo(-4.4, -88.5); ctx.quadraticCurveTo(turn, -80, 5, -88.5); ctx.stroke(); ctx.fillStyle = gold; ctx.beginPath(); ctx.arc(turn * 1.1, -83.9, 0.8, 0, TAU); ctx.fill(); }
+    else if (!dv || has(c, 'suhag')) { ctx.strokeStyle = '#1b1210'; ctx.lineWidth = 0.4; ctx.beginPath(); ctx.moveTo(-4.4, -88.5); ctx.quadraticCurveTo(turn, -80, 5, -88.5); ctx.stroke(); ctx.fillStyle = gold; ctx.beginPath(); ctx.arc(turn * 1.1, -83.9, 0.8, 0, TAU); ctx.fill(); }
   }
 
+  if (dv) deviJewels(ctx, c, turn, t, B);
+
   // ----- head -----
-  ctx.save(); ctx.translate(headX, headY); ctx.rotate(tilt); ctx.translate(0, 10); ctx.scale(1.12, 1.12); ctx.translate(0, -10);
-  drawFace(ctx, c, po, f, turn, mature); if (has(c, 'amma')) ammaFace(ctx, c, turn, f); frontHair(ctx, c, turn, mature);
+  ctx.save(); ctx.translate(headX, headY); ctx.rotate(tilt); ctx.translate(0, 10); ctx.scale(1.12 * (c.fw || 1), 1.12 * (c.fh || 1)); ctx.translate(0, -10);
+  drawFace(ctx, c, po, f, turn, old); if (has(c, 'amma')) ammaFace(ctx, c, turn, f); frontHair(ctx, c, turn, old); if (dv) deviHead(ctx, c, turn, t);
   if (has(c, 'earrings')) for (const sd of turn > 0.2 ? [-1] : [-1, 1]) { const ex = sd * 8.7 + turn * 1.5, dg = Math.sin(t * 2.2) * 0.15; ctx.fillStyle = gold; ctx.beginPath(); ctx.arc(ex, 4.3, 0.55, 0, TAU); ctx.fill(); if (mature) { ctx.beginPath(); ctx.moveTo(ex + dg - 1, 6.6); ctx.quadraticCurveTo(ex + dg, 4.2, ex + dg + 1, 6.6); ctx.closePath(); ctx.fill(); } else { ctx.strokeStyle = gold; ctx.lineWidth = 0.3; ctx.beginPath(); ctx.arc(ex + dg, 5.7, 1, 0, TAU); ctx.stroke(); } }
-  if (!mature) { // one lock falls forward over the near shoulder
-    lock(ctx, [-7.7 + turn * 1.4, 2, -7.4, 9, -8.6, 18, -7 + sway, 31], [-10, 1, -12.4, 10, -13.4, 19, -8.8 + sway, 32], c.hairColor, 24, 131);
+  if (!old) { // one lock falls forward over the near shoulder
+    if (dv) { lock(ctx, [-7.8 + turn * 1.4, 1, -5.6, 10, -11, 20, -6.4 + sway, 37], [-10, 0, -11.6, 9, -15.6, 21, -6 + sway, 37.6], c.hairColor, 22, 131); lock(ctx, [-8.4 + turn * 1.4, 2, -9, 9, -13, 16, -11.4 + sway, 30], [-10.4, 1, -13.6, 9, -16.4, 17, -11 + sway, 30.5], c.hairColor, 14, 151); }
+    else lock(ctx, [-7.7 + turn * 1.4, 2, -7.4, 9, -8.6, 18, -7 + sway, 31], [-10, 1, -12.4, 10, -13.4, 19, -8.8 + sway, 32], c.hairColor, 24, 131);
   }
   ctx.restore();
 
   // ----- phone and arms in front -----
   if (over) {
     if (T === 'pranam') { [...arms].reverse().forEach(drawArm); if (turn) namaste(ctx, arms[0].h.x, arms[0].h.y, -1, clamp(aT, 0, 1), skin, turn); } else arms.forEach(drawArm);
+    if (T === 'offer') { thali(ctx, arms[0].h.x + 4, arms[0].h.y - 2.6, t); if (po.held === 'tulsi') { const h = arms[1].h; sprig(ctx, h.x + 4.4, h.y + 2.8, 1.6, -0.42, t); ctx.fillStyle = tone(skin, 0.02); ctx.strokeStyle = tone(skin, -0.45); ctx.lineWidth = 0.24; for (let i = 0; i < 2; i++) { ctx.beginPath(); ctx.ellipse(h.x + 4.9 - i * 1.1, h.y + 1.5 + i * 0.9, 1.7, 0.72, 0.5, 0, TAU); ctx.fill(); ctx.stroke(); } } } // the sprig sits between thumb and fingers
     if (po.held === 'pittu' && T === 'give') pittuLeaf(ctx, arms[1].h.x + 3, arms[1].h.y - 2.4, t, 1, po.left ?? 1);
     if (po.held === 'phone') { // she looks at the screen, we see the back and its light on her
       ctx.save(); ctx.translate(8.2, -78.5); ctx.rotate(0.16);
