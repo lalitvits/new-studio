@@ -37,6 +37,21 @@ export function tulsiPlant(ctx, x, y, s, t, { grow = 1, glow = 0, pot = true } =
   ctx.restore();
 }
 
+// a wedding garland hung between two points: roses, jasmine and marigolds, with a tassel at the lowest flower
+export function varmala(ctx, ax, ay, bx, by, drop, t, s = 1) {
+  const n = 34, P = (k) => { return [mix(ax, bx, k) - Math.sin(k * TAU) * drop * 0.1, mix(ay, by, k) + drop * (1 - Math.pow(Math.abs(k * 2 - 1), 2.4)) + Math.sin(t * 2 + k * 3) * 0.2]; };
+  const [mx, my] = P(0.5); ctx.strokeStyle = '#e2a62e'; ctx.lineWidth = 0.4 * s; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(mx, my); ctx.quadraticCurveTo(mx + i * 0.6, my + 3 * s, mx + i * 0.9 + Math.sin(t * 2.4) * 0.3, my + 6.2 * s); ctx.stroke(); }
+  for (let i = 0; i <= n; i++) { const [x, y] = P(i / n), kind = i % 6 === 0 ? 0 : i % 3 === 0 ? 2 : 1, r = (kind === 0 ? 1.75 : kind === 2 ? 1.45 : 1.15) * s, col = ['#c5283f', '#fff6e2', '#ff9b21'][kind], q = kind === 1 ? 5 : 8;
+    ctx.fillStyle = tone(col, -0.42); ctx.beginPath(); ctx.arc(x, y + r * 0.12, r * 1.08, 0, TAU); ctx.fill();
+    for (let j = 0; j < q; j++) { const a = (j / q) * TAU + i; ctx.fillStyle = j % 2 ? col : tone(col, kind === 1 ? -0.08 : 0.2); ctx.beginPath(); ctx.arc(x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55, r * 0.5, 0, TAU); ctx.fill(); } ctx.fillStyle = kind === 1 ? '#f4d27a' : tone(col, 0.35); ctx.beginPath(); ctx.arc(x, y, r * 0.34, 0, TAU); ctx.fill(); }
+}
+// a small bundle of durva grass tied with a red thread (what Ganesha ji is offered)
+export function durva(ctx, x, y, s, ang, t) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang + Math.PI / 2); ctx.scale(s, s); ctx.lineCap = 'round';
+  for (let i = 0; i < 21; i++) { const q = i / 20 * 2 - 1, L = 15 - Math.abs(q) * 4 + (i % 3) * 1.3, e = q * 8 + Math.sin(t * 1.8 + i) * 0.25; for (const [w, c] of [[0.95, '#1f5a26'], [0.55, ['#5cb84a', '#7ccf58', '#3f9a3a'][i % 3]]]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(q * 0.9, 4); ctx.quadraticCurveTo(q * 1.4, -L * 0.5, e, -L); ctx.stroke(); } }
+  ctx.strokeStyle = '#c0182a'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(-1.6, 0.4); ctx.lineTo(1.6, 0); ctx.moveTo(-1.6, 1.4); ctx.lineTo(1.6, 1.1); ctx.stroke(); ctx.restore();
+}
+
 // ----- the devi figures -----
 export function deviHead(ctx, c, turn, t) { // head-local: slim mukut, maang tikka, a leaf wreath for Tulsi, flowers for Riddhi and Siddhi
   const tul = has(c, 'tulsi'), p = turn * 2.2 + 0.4;
