@@ -3,7 +3,7 @@
 import { pill, roundRect, FONT } from './props.js';
 import { pointerHand } from './grip.js';
 import { clamp } from '../util.js';
-import { SAFE, spring, snap, mountK, mountWindow, phaseAt, EXIT, meterValue, meterColor, meterAlert } from './motion.js';
+import { TRANSITION, SAFE, spring, snap, mountK, mountWindow, phaseAt, EXIT, meterValue, meterColor, meterAlert } from './motion.js';
 
 const CX = 520, INK = '#1f1a2e';
 const METER_BG = { red: ['rgba(214,40,57,0.96)', '#fff', '#ff4d4d'], amber: ['rgba(255,159,28,0.97)', INK, '#ff9f1c'], green: ['rgba(43,182,115,0.96)', '#fff', '#5fe08f'] };
@@ -87,7 +87,7 @@ function drawFollowCta(ctx, p, t) { // bouncing arrow whose tip lands on the rea
   const k = mountK(p, 'follow', t);
   if (k <= 0) return;
   const lt = t - win[0], b = Math.abs(Math.sin(lt * 5.2)), y = f.y, press = f.tapAt !== undefined ? Math.max(0, 1 - Math.abs(t - f.tapAt - 0.09) / 0.09) : 0;
-  ctx.save(); ctx.translate(CX, 0); ctx.translate(0, (1 - k) * -500);
+  ctx.save(); ctx.translate(CX, 0); ctx.translate(0, y); ctx.scale(k, k); ctx.translate(0, -y); // pops in place: never travels over the headline
   const { h } = followButton(ctx, 0, y, p.hud.handle, { scale: (1 + 0.035 * (1 - b)) * (1 - 0.08 * press), size: f.size || 56, tapped: f.tapAt === undefined ? -1 : t - f.tapAt - 0.09 });
   ctx.translate(0, y - h / 2 - 14 - b * 26);
   ctx.beginPath(); ctx.moveTo(-24, -100); ctx.lineTo(24, -100); ctx.lineTo(24, -56); ctx.lineTo(58, -56); ctx.lineTo(0, 0); ctx.lineTo(-58, -56); ctx.lineTo(-24, -56); ctx.closePath();
@@ -98,7 +98,7 @@ function drawFollowCta(ctx, p, t) { // bouncing arrow whose tip lands on the rea
 function drawHeadlines(ctx, p, t) {
   if (!mountK(p, 'headline', t)) return;
   for (const c of p.hud.cards || []) {
-    const to = Math.min(c.to, phaseAt(p, Math.max(0, c.from)).to); // a headline never outlives its phase
+    const to = Math.min(c.to, phaseAt(p, Math.max(0, c.from)).to) - TRANSITION / 2; // gone when the next scene starts to come in
     if (t < c.from || t >= to) continue;
     const k = c.from <= 0 ? 1 : spring(t - c.from, 2.6, 14), out = snap(clamp((to - t) / 0.12, 0, 1)), size = c.size || 78, lines = c.lines || [c.text];
     ctx.font = `900 ${size}px ${FONT}`; const fit = Math.min(1, 800 / Math.max(...lines.map((ln) => ctx.measureText(ln).width))); // room for the outline and the spring overshoot

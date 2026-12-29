@@ -52,6 +52,7 @@ const S = M.SAFE, inSafe = (q) => !q || (q[0] >= S.x0 - 6 && q[1] >= S.y0 - 6 &&
 const list = (L) => L.slice(0, 5).map((o) => `${o.t.toFixed(1)}s ${JSON.stringify(o.all)} ${JSON.stringify(o.cap)}`).join(' | ');
 let f = boxes.filter((o) => settled(o.t) && !(inSafe(o.all) && inSafe(o.cap))); ok(`all overlays inside the safe zone x ${S.x0}-${S.x1}, y ${S.y0}-${S.y1}`, !f.length, list(f));
 for (const [n, a, c] of [['captions never touch the quiz cards', 'cap', 'quiz'], ['headline never touches the top pills', 'head', 'top'], ['Follow button never touches headline', 'cta', 'head'], ['captions never touch the Follow button', 'cap', 'cta']]) { f = boxes.filter((o) => settled(o.t) && hit(o[a], o[c])); ok(n, !f.length, f.slice(0, 4).map((o) => `${o.t.toFixed(1)}s ${o[a]} / ${o[c]}`).join(' | ')); }
+f = boxes.filter((o) => hit(o.cta, o.head) || hit(o.cta, o.top)); ok('  … nor while either of them pops in or out', !f.length, f.map((o) => o.t.toFixed(1)).join(', '));
 f = boxes.filter((o) => hit(o.cap, o.quiz)); ok('  … also while the cards move in and out', !f.length, f.map((o) => o.t.toFixed(1)).join(', '));
 f = boxes.filter((o) => o.t >= revealTo + M.EXIT && o.quiz); ok('no quiz pixels after REVEAL_CORRECT', !f.length);
 const q0 = boxes.find((o) => o.t > quizFrom + 0.6)?.quiz; ok('all three cards stand together from the start of QUIZ_EVAL', q0 && q0[3] - q0[1] > 230 && boxes.filter((o) => o.t > quizFrom + 0.6 && o.t < revealTo).every((o) => Math.abs(o.quiz[3] - o.quiz[1] - (q0[3] - q0[1])) < 20));

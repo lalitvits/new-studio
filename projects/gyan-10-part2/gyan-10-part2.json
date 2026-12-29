@@ -1868,9 +1868,9 @@
    "noKadhai": true,
    "path": [
     {
-     "x": -30,
-     "y": -504,
-     "z": 2.15
+     "x": -10,
+     "y": -519,
+     "z": 1.88
     }
    ],
    "trans": "wipe-left"
@@ -2073,7 +2073,7 @@
     },
     {
      "id": "c_tum",
-     "x": 0.2,
+     "x": 0.17,
      "enterFrom": 0,
      "view": "three",
      "expr": "happy",
@@ -2083,13 +2083,13 @@
      "facing": 1,
      "armNow": true,
      "reach": {
-      "x": 165,
-      "y": -660
+      "x": 128,
+      "y": -600
      }
     },
     {
      "id": "c_bunty",
-     "x": 0.72,
+     "x": 0.76,
      "enterFrom": 0,
      "view": "three",
      "expr": "happy",
@@ -2113,9 +2113,9 @@
    "noKadhai": true,
    "path": [
     {
-     "x": 14,
-     "y": -588,
-     "z": 1.16
+     "x": 20,
+     "y": -583,
+     "z": 1.06
     }
    ],
    "trans": "slide-left"
@@ -2193,8 +2193,8 @@
      "facing": 1,
      "armNow": true,
      "reach": {
-      "x": 165,
-      "y": -640
+      "x": 200,
+      "y": -800
      }
     },
     {

@@ -66,7 +66,7 @@ export const EXIT = 0.24; // seconds an overlay takes to slide out after its pha
 // 0 = unmounted, 1 = in place. In: spring from the start of the window. Out: snaps away right after its end.
 export function mountK(p, ui, t, delay = 0) {
   const w = mountWindow(p, ui);
-  if (w && phaseAt(p, w[1]).name === PHASE.OUTRO) w[1] -= EXIT; // gone before the end card starts
+  if (w && phaseAt(p, w[1]).name === PHASE.OUTRO) w[1] -= EXIT + TRANSITION / 2; // gone before the end card starts to wipe in
   if (!w || t < w[0] || t >= w[1] + EXIT) return 0;
   if (t >= w[1]) return 1 - snap((t - w[1]) / EXIT);
   return w[0] <= 0 ? 1 : spring(t - w[0] - delay);

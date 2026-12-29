@@ -190,7 +190,7 @@ def build(p, tmp):
     shot(2, W(2, "Galat"), "macro", "push-in", action="the dryer blows into the port", visual="galat garam hawa", **mac("realdryer"))
     shot(2, W(2, "aur", 1), "macro", "drift", action="water pushed inside, the seal fails", visual="paani andar dhakelti seal kharab", **mac("realheat"))
     # 9-12 the answer
-    shot(3, 0, "closeup", "drift", [DI("happy", -0.32, 1, arm="point"), TU("scared", 0.34, -1, armNow=True, **wet)], path=F(-30, -625, 1.95, 700, 2.15), action="Didi: sahi jawaab 2", visual="didi sahi jawaab number 2")
+    shot(3, 0, "closeup", "drift", [DI("happy", -0.32, 1, arm="point"), TU("scared", 0.34, -1, armNow=True, **wet)], path=F(-10, -625, 1.8, 760, 1.88), action="Didi: sahi jawaab 2", visual="didi sahi jawaab number 2")
     shot(3, W(3, "Turant"), "macro", "push-in", action="switch off, SIM tray out", visual="turant switch off sim tray bahar",
          **mac("realoff", simAt=rel(3, W(3, "SIM"), 3, W(3, "Turant"))))
     shot(3, W(3, "aur"), "macro", "drift", action="port down, open air", visual="port neeche khuli hawa", **mac("realport"))
@@ -201,11 +201,11 @@ def build(p, tmp):
     # 15 service centre
     shot(6, 0, "macro", "drift", action="still dead: service centre", visual="phone on na service centre", **mac("realservice"))
     # 16 shoutout over the happy family
-    shot(7, 0, "wide", "drift", [MU("happy", -0.68, 1), DI("happy", -0.27, 1, arm="wave"), TU("happy", 0.2, 1, armNow=True, **dry), BU("happy", 0.72, -1, arm="wave")],
-         path=F(14, -640, 1.08, 900, 1.16), action="shoutout", visual="shoutout gungun aryan")
+    shot(7, 0, "wide", "drift", [MU("happy", -0.68, 1), DI("happy", -0.27, 1, arm="wave"), TU("happy", 0.17, 1, armNow=True, arm="reach", reach=dict(x=128, y=-600), held="phone"), BU("happy", 0.76, -1, arm="wave")],
+         path=F(20, -640, 1.02, 900, 1.06), action="shoutout", visual="shoutout gungun aryan")
     # 17 follow + share, Tum close
     shot(8, 0, "closeup", "drift", [TU("happy", 0, 1, armNow=True, **dry)], tilt=-3, path=F(10, -646, 1.7, 950, 1.75), action="follow, share", visual="agli paheli follow dost bhejo")
-    shot(8, W(8, "Aur"), "medium", "drift", [BU("shocked", -0.38, 1, armNow=True, **wet), TU("happy", 0.4, -1, arm="point")], path=F(0, -646, 1.6, 930, 1.66), action="the friend who always drops his phone", visual="dost phone hamesha girta")
+    shot(8, W(8, "Aur"), "medium", "drift", [BU("shocked", -0.38, 1, armNow=True, arm="reach", reach=dict(x=200, y=-800), held="wetphone"), TU("happy", 0.4, -1, arm="point")], path=F(0, -646, 1.6, 930, 1.66), action="the friend who always drops his phone", visual="dost phone hamesha girta")
     last = len(words[L]) - 1
     card_off = round(end_t - at(L, last) + 0.35, 2)
     shot(L, last, "medium", "drift", [], place="mascot", offset=card_off, action="end card", visual="")
