@@ -5,6 +5,7 @@ import { drawHanuman, drawJambavan } from './hanuman.js';
 // A character is code + data (RULES 8.5): design params from the locked sheet + a pose contract per frame.
 // Drawn in "units": feet at (0,0), total height ~100 units, y up = negative.
 import { drawProp } from './props.js';
+import { WaterDrop } from '../fx/index.js';
 import { clamp, lerp, noise1, hash, strSeed } from '../util.js';
 
 const BODY = {
@@ -530,9 +531,7 @@ export function drawCharacter(ctx, c, po, { x = 0, y = 0, height = 700, ink = '#
       ctx.beginPath(); ctx.moveTo(mx - mw, my); ctx.quadraticCurveTo(mx, my + ex.curve * 5, mx + mw, my); ctx.stroke();
     }
     if (ex.sweat) {
-      ctx.fillStyle = '#9ad7ff'; ctx.strokeStyle = ink; ctx.lineWidth = lw * 0.7;
-      const sy = -r * 0.6 + ((t * 8) % 10);
-      ctx.beginPath(); ctx.moveTo(r * 0.85, sy - 4); ctx.quadraticCurveTo(r * 0.85 + 3, sy + 1, r * 0.85, sy + 2); ctx.quadraticCurveTo(r * 0.85 - 3, sy + 1, r * 0.85, sy - 4); ctx.fill(); ctx.stroke();
+      const q = (t * 0.7) % 1; WaterDrop(ctx, { x: r * 0.85, y: -r * 0.6 + q * q * 10, body: 0.75, r: 3.1 * Math.min(1, q * 6), seed: 3, stretch: 1 + q * 0.3, alpha: Math.min(1, (1 - q) * 5), shadow: true });
     }
     if (has(c, 'mask')) { // cloth over nose and mouth
       ctx.fillStyle = '#2f2a2a'; ctx.strokeStyle = ink; ctx.lineWidth = lw;

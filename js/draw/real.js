@@ -2,6 +2,7 @@
 // Same call and same return value as drawCharacter (character.js), so the renderer can swap it in (series.look === 'real').
 // Figure space: feet at (0,0), y negative = up, body about 1000 units tall.
 import { drawProp } from './props.js';
+import { WaterDrop } from '../fx/index.js';
 import { clamp, lerp } from '../util.js';
 
 const rgb = (hex) => { const n = parseInt(hex.replace('#', ''), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
@@ -132,7 +133,7 @@ function head(ctx, c, e, po, turn) {
       ctx.beginPath(); ctx.moveTo(fx - 6, -31); ctx.quadraticCurveTo(fx, -35, fx + 6, -31); ctx.moveTo(fx - 50, -31); ctx.lineTo(-60, -34); ctx.stroke(); }
     if (has(c, 'glasses')) { ctx.strokeStyle = '#2a2024'; ctx.lineWidth = 3.6; for (const s of [-1, 1]) { ctx.beginPath(); ctx.roundRect(fx + s * 28 - 24, -48, 48, 37, 13); ctx.fillStyle = 'rgba(220,240,255,0.14)'; ctx.fill(); ctx.stroke(); }
       ctx.beginPath(); ctx.moveTo(fx - 4, -34); ctx.lineTo(fx + 4, -34); ctx.moveTo(fx - 52, -34); ctx.lineTo(-61, -37); ctx.stroke(); }
-    if (e.sweat) { const sy = -70 + ((t * 40) % 50); ctx.fillStyle = 'rgba(160,220,255,0.9)'; ctx.beginPath(); ctx.moveTo(52, sy - 12); ctx.quadraticCurveTo(61, sy + 4, 52, sy + 5); ctx.quadraticCurveTo(43, sy + 4, 52, sy - 12); ctx.fill(); }
+    if (e.sweat) for (const [i, sx] of [[0, 52], [1, -50]]) { const q = (t * 0.55 + i * 0.47) % 1; WaterDrop(ctx, { x: sx + i * 4 - q * 3, y: -66 + q * q * 62, body: 0.75, r: (11 - i * 2) * Math.min(1, q * 6), seed: i + 2, stretch: 1 + q * 0.35, alpha: Math.min(1, (1 - q) * 5), shadow: true }); }
   }
   // hair over the forehead: one mass with a hairline, then strands clipped to it
   const H = new Path2D(), px = fx * 0.9, low = c.fem ? -14 : -34, back = po.view === 'back';

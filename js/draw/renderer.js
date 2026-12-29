@@ -7,6 +7,7 @@ import { drawPlace, drawDog, waterY, hasFar } from './places.js';
 import { drawProp, setFont, roundRect, pill, FONT } from './props.js';
 import { isV2, transitionAt, cameraWrap, idleRig, mouthState, mouthClock, meterValue } from './motion.js';
 import { drawHudV2, drawCaptionsV2, endBackdrop, endButton } from './hud2.js';
+import { WaterDrop, WaterDropletCluster, WaterRain, setWaterTheme } from '../fx/index.js';
 import { shotAt, wordAt } from '../analysis.js';
 import { clamp, ease, noise1, lerp, hash } from '../util.js';
 
@@ -204,10 +205,7 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
       if (p.series.look !== 'real') { ctx.save(); ctx.beginPath(); ctx.rect(hx2 - hr * 1.3, hy2 - hr * 0.15, hr * 2.6, hr * 1.4); ctx.clip();
       ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = Math.min(1, sc.choke) * 0.45; ctx.fillStyle = '#ff5a48';
       ctx.beginPath(); ctx.ellipse(hx2, hy2, hr * 0.93, hr * 0.97, 0, 0, 7); ctx.fill(); ctx.restore(); }
-      ctx.save(); ctx.fillStyle = '#9fe0ff'; ctx.strokeStyle = ink0(p0); ctx.lineWidth = 3;
-      for (let k = 0; k < 3; k++) { const ph = (t * 1.6 + k / 3) % 1; const sd = k % 2 ? 1 : -1; ctx.globalAlpha = 1 - ph;
-        ctx.beginPath(); ctx.ellipse(hx2 + sd * (hr * 0.95 + ph * hr * 0.7), hy2 - hr * 0.6 + ph * hr * 0.5, hr * 0.07, hr * 0.12, 0, 0, 7); ctx.fill(); ctx.stroke(); }
-      ctx.restore();
+      for (let k = 0; k < 4; k++) { const T = t * 1.5 + k / 4, ph = T % 1, sd = k % 2 ? 1 : -1; WaterDrop(ctx, { x: hx2 + sd * hr * (0.95 + ph * 0.75), y: hy2 - hr * 0.6 + (ph * 1.35 * ph - ph * 0.6) * hr, r: hr * (0.1 - (k % 3) * 0.018) * Math.min(1, ph * 6), angle: Math.atan2(2.7 * ph - 0.6, sd * 0.75), stretch: 1.25, body: 0.75, alpha: Math.min(1, (1 - ph) * 3), seed: k }); }
     }
     if (sc.electro && !inFg) { // blue zig-zag current around the body
       const top = r.headY - r.headR, cy0 = charY(sc, lt);
@@ -445,10 +443,7 @@ function drawDash(ctx, p, entry, lt, t, S, shake, fx) {
   if (s.dog) drawDog(ctx, 300, 120, 1.2, t);
   scr();
   if (s.rain) { // drops sliding down the glass + wipers
-    for (let i = 0; i < 70; i++) {
-      const x = 60 + ((i * 151) % 960), y0 = (i * 97) % 880, y = (y0 + ((t * (20 + (i % 7) * 12)) % 300)) % 900;
-      ctx.fillStyle = 'rgba(220,240,255,0.55)'; ctx.beginPath(); ctx.ellipse(x, y, 6, 9, 0, 0, 7); ctx.fill();
-    }
+    WaterDropletCluster(ctx, { x: 540, y: 450, w: 1080, h: 900, seed: 12, size: 17, density: 3.6, slideSpeed: 190, t });
     for (const [px, ph] of [[330, 0], [720, 0.3]]) {
       const a = -Math.PI / 2 + Math.sin(t * 3.2 + ph) * 1.05;
       ctx.strokeStyle = '#111'; ctx.lineWidth = 16; ctx.lineCap = 'round';
@@ -543,15 +538,7 @@ function drawDash(ctx, p, entry, lt, t, S, shake, fx) {
 // ---------- rain over the whole frame ----------
 function drawRain(ctx, S, t, k = 1) {
   ctx.save(); ctx.setTransform(S, 0, 0, S, 0, 0);
-  ctx.strokeStyle = 'rgba(200,225,255,0.55)'; ctx.lineWidth = 3;
-  const n = Math.round(160 * k);
-  ctx.beginPath();
-  for (let i = 0; i < n; i++) {
-    const sp = 1400 + (i % 5) * 220, x0 = ((i * 97.3) % (W + 300)) - 150;
-    const y = ((i * 211.7) + t * sp) % (H + 200) - 100, x = x0 - (y * 0.18);
-    ctx.moveTo(x, y); ctx.lineTo(x - 14, y + 70);
-  }
-  ctx.stroke();
+  WaterRain(ctx, { w: W, h: H, k, t });
   // lightning flash every ~7 s
   const ph = t % 7.3;
   if (ph < 0.09 || (ph > 0.16 && ph < 0.2)) { ctx.fillStyle = 'rgba(230,240,255,0.28)'; ctx.fillRect(0, 0, W, H); }
@@ -964,7 +951,7 @@ function drawSceneV2(ctx, p, tl, cur, t, opts, info) {
 }
 
 export function renderFrame(ctx, p, tl, t, opts = {}) {
-  setFont(p.series.font);
+  setFont(p.series.font); setWaterTheme(p.series.water);
   const S = ctx.canvas.width / W;
   opts = { ...opts, S };
   const info = { heads: [], shot: -1 };

@@ -105,6 +105,7 @@ Hook (person + problem, 0-3 s) → Story / question → Teaching (the verse or l
 - Text: one bold Devanagari font family (needs a Devanagari font on the render machine), big, outline/shadow, never thin.
 - Backgrounds: rich, alive (river, banyan roots, fireflies, diya flicker, petals); every shot 3 depth layers.
 - Fresh place per video; recurring main characters are fine.
+- Water (pouring, rain, tears, puddles): only `WaterFX`, see `RULES.md` 9.1. Painted sea and river landscapes stay as they are.
 
 ## 6. Sound
 - Soft bansuri / flute or tanpura, **licensed (CC0 / Freesound) and low, ducked under the voice**; nature ambience (river, birds, wind).

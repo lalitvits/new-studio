@@ -275,7 +275,7 @@ have weight: they settle after stopping.
 - Set `series.look = "real"`. Characters come from `projects/real-style/cast.json` (Tum, Chhotu, Papa, Chachi, Mummy, Didi, Dadi, Rohan, Chacha, Priya, Bunty), all locked;
   copy the entries unchanged. Code: `js/draw/real.js`. Sheets: `projects/real-style/preview.png` and `poses.png`.
 - New person: add an entry in the same format, check it on both sheets next to the others, get the creator's OK, then lock.
-- Never mix looks in one video. Finished videos keep their old look (no `look` field = the old drawing).
+- Never mix looks in one video. Finished videos keep their old look (no `look` field = the old drawing). Only water is the same everywhere (9.1).
 - Real-look heads are smaller: frame closer (zoom about 1.2x the old value), faces above the caption band.
 - Rooms: `coolerroom`, `dining`, `kitchen` and `bathroom` were used in this look (Gyan #7-#10). Before using another place, add the same kind of detail behind `if (SOFT)` in `places.js`
   (wallpaper, pictures, shelf, skirting) and look at it at full size.
@@ -320,6 +320,37 @@ with spelling errors, extra fingers. Always look at frames.
 - Text on signs/screens must be real, legible and spelled right.
 - Light: one clear key light direction per place; soft shadows under props; a gentle vignette.
 - No empty walls. No tiled-looking repetition.
+
+### 9.1 Water: `WaterFX` (hard rule, every page and every video)
+
+**For any water, sweat, rain, spills, puddles, splashes, or condensation, ALWAYS import and use `WaterFX` primitives (`WaterDropletCluster`, `WaterDrip`, `WaterPuddle`, `WaterRipple`, `WaterSplash`, `WaterStream`). Never draw water as flat solid circles or static dots.**
+
+```js
+import { WaterDropletCluster, WaterDrip } from '../fx/index.js';
+WaterDropletCluster(ctx, { x: 0, y: 0, w: 150, h: 310, seed: 7, wetness: 0.8, slideSpeed: 26, t });
+WaterDrip(ctx, { x: 0, y: 160, impactY: 700, size: 12, seed: 3, t }); // makes its own ripple and splash
+```
+
+| Use | Primitive | Main props |
+|---|---|---|
+| wet screen, glass, bottle, skin, condensation | `WaterDropletCluster` | `x,y` middle, `w,h`, `shape`, `clip` (Path2D), `density`, `size`, `wetness` 0-1 (animate it to dry), `slideSpeed`, `worldGravityAngle` |
+| leaking tap, wet edge, melting ice | `WaterDrip` | `impactY`, `size`, `period`, `gravity`, `width` + `count` (an edge), `impact` both / ripple / splash / none |
+| spill, wet floor | `WaterPuddle` | `rx, ry`, `spread` 0-1 (it grows), `flow {angle, k}` (air or slope pushes it) |
+| ring after a hit | `WaterRipple` | `r, ratio` (0.28 on a floor, 1 from above), `dur`, `loop`, `every` |
+| hit, spray, thing dropped in a bucket | `WaterSplash` | `count, power, size, angle, arc, gravity`, `loop`, `crown {rx, ry, h, k}` |
+| tap, pouring | `WaterStream` | `x,y` to `x2,y2`, `via` (bend), `w`, `flow`, `head` 0-1 (coming out), `foam`, `taper` |
+| sweat, tear, one drop | `WaterDrop` | `r, angle, stretch, body` |
+| flood, glass, tank, engine | `WaterSurface` | `x0, x1, y, bottom, body, sheen` (clip it to the glass yourself) |
+| rain | `WaterRain` | `w, h, k` strength, `slant` |
+
+- **Time and seed only.** Pass `t` (or `frame` + `fps`) and a fixed `seed`. No `Math.random`, no clock, no state between frames. Never put `t` in `seed`.
+- **Look per series:** `series.water = { "tintColor": "#6ec3ff", "lightAngle": -2.36, "outlineOpacity": 0.42 }` in the project JSON; one call can override it with `style`. Leave it out for the default (light from the top left).
+- Drops hang, slide and shine the right way up in the world even when the phone or bottle under them is turned.
+- Water has a beginning and an end: a drop lands, a stream starts behind a tap or a rim and lands in a puddle or foam. No cut-off ends in the air.
+- Sizes in the units of the drawing around it: a drop on a phone about 5 % of its width. Water never hides the face, the problem or the text.
+- Check after changing the module: `node render/water_sheet.mjs --out <dir>` (same picture in any order, no flicker, no page errors), then look at the sheet at full size.
+- This replaced the old water in the engine for all projects. Posted videos stay as posted; an old project rendered again gets the new water, everything else in it is unchanged.
+- Not water, keep as they are: oil, chai, lava, painted sea and river landscapes (`sagar.js`, `ashram.js`).
 
 ---
 
@@ -420,6 +451,7 @@ Show the sheets and a 5-line summary of findings (what you fixed, what is still 
 
 ## 16. Final checklist (tick every line before showing)
 
+- [ ] All water, sweat and rain drawn with `WaterFX` (9.1), nothing as flat dots; streams and drops land somewhere
 - [ ] Frame 0 = person + problem; first sentence = the problem
 - [ ] One idea, 15-35 s, punchline on last word, reaction beat held, loop ending
 - [ ] Share test written; 3 ideas differed; script scored ≥ 12/16; gap check done

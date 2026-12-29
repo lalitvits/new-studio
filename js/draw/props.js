@@ -1,4 +1,5 @@
 import { phone as wetPhone } from './bathroom.js';
+import { WaterDrip, WaterDrop, WaterDropletCluster, WaterPuddle, WaterRipple, WaterSplash, WaterStream, WaterSurface } from '../fx/index.js';
 // Props that matter to the gag: drawn large and readable (RULES 9). Origin = where the hand holds it.
 
 const hashp = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -118,7 +119,7 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   const s = size;
   switch (kind) {
-    case 'wetphone': wetPhone(ctx, 0, 0, s / 190, 0.12, t, 1, { blink: true }); for (let i = 0; i < 4; i++) { const q = (t * 1.3 + i / 4) % 1; ctx.globalAlpha = 1 - q; ctx.fillStyle = '#d9f3ff'; ctx.beginPath(); ctx.ellipse((i - 1.5) * s * 0.16, s * (0.85 + q * q * 2.2), s * 0.04, s * 0.07, 0, 0, 7); ctx.fill(); } break; // dripping, blinking
+    case 'wetphone': wetPhone(ctx, 0, 0, s / 190, 0.12, t, 1, { blink: true }); { const a = 0.12, b = s * 0.84; WaterDrip(ctx, { x: -Math.sin(a) * b, y: Math.cos(a) * b, width: s * 0.5, count: 3, size: s * 0.06, period: 1.1, gravity: s * 14, seed: 6, t }); } break; // dripping, blinking
     case 'flute': { // bamboo bansuri, held at the right fist, hanging down at the side
       ctx.rotate(-1.38);
       roundRect(ctx, -s * 2.15, -s * 0.11, s * 2.3, s * 0.22, s * 0.1); inkFill(ctx, '#d9a441', ink, lw);
@@ -201,7 +202,9 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       // the clay pot tips from the top-right; a stream of water falls on the seed
       ctx.save(); ctx.translate(s * 0.42, -s * 0.5); ctx.rotate(-0.85 - Math.sin(t * 3) * 0.02);
       ctx.beginPath(); ctx.moveTo(-s * 0.16, -s * 0.2); ctx.quadraticCurveTo(-s * 0.4, s * 0.0, -s * 0.2, s * 0.22); ctx.lineTo(s * 0.2, s * 0.22); ctx.quadraticCurveTo(s * 0.4, 0, s * 0.16, -s * 0.2); ctx.closePath(); inkFill(ctx, '#c4553f', ink, lw * 1.2); ctx.restore();
-      if (t < 2.4) { ctx.strokeStyle = 'rgba(120,200,240,0.9)'; ctx.lineWidth = s * 0.03; ctx.lineCap = 'round'; ctx.setLineDash([s * 0.05, s * 0.035]); ctx.lineDashOffset = -t * s * 0.5; ctx.globalAlpha = pour; ctx.beginPath(); ctx.moveTo(s * 0.2, -s * 0.36); ctx.quadraticCurveTo(s * 0.05, -s * 0.1, 0, s * 0.1); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; }
+      const pr = Math.min(1, Math.max(0, (t - 0.35) / 1.4)); if (pr > 0) WaterPuddle(ctx, { x: 0, y: s * 0.14, rx: s * 0.3, ry: s * 0.18, seed: 5, spread: pr, alpha: 0.6 * Math.min(1, Math.max(0, (4.2 - t) / 1.6)), t }); // soaks away
+      if (t < 2.4) { const end = Math.min(1, (2.4 - t) / 0.3), lands = Math.min(1, Math.max(0, (t - 0.35) * 5)); WaterStream(ctx, { x: s * 0.2, y: -s * 0.36, via: [s * 0.03, -s * 0.24], x2: 0, y2: s * 0.1, w: s * 0.075, flow: end, head: pour, seed: 3, t });
+        if (pour >= 1) { WaterRipple(ctx, { x: 0, y: s * 0.12, r: s * 0.24, ratio: 0.6, width: s * 0.012, loop: true, every: 0.5, alpha: end, t }); WaterSplash(ctx, { x: 0, y: s * 0.09, loop: true, every: 0.45, dur: 0.45, count: 9, power: s * 0.75, gravity: s * 3, size: s * 0.018, alpha: end * lands, t }); } }
       break;
     }
     case 'phone': {
@@ -334,9 +337,7 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       const k = Math.max(0, Math.min(1, t / 1.6));
       // water outside, rising
       const wy = s * (0.5 - 0.25 * k);
-      ctx.save(); ctx.fillStyle = 'rgba(52,96,140,0.75)'; ctx.beginPath(); ctx.moveTo(-s * 0.9, s * 0.9);
-      for (let x = -s * 0.9; x <= s * 0.9; x += s * 0.05) ctx.lineTo(x, wy + Math.sin(x / (s * 0.06) + t * 4) * s * 0.012);
-      ctx.lineTo(s * 0.9, s * 0.9); ctx.closePath(); ctx.fill(); ctx.restore();
+      const body = { amp: s * 0.014, wave: s * 0.3, width: s * 0.009, t }; WaterSurface(ctx, { ...body, x0: -s * 0.9, x1: s * 0.9, y: wy, bottom: s * 0.9, body: 0.75, sheen: 0.2, glints: 5, style: { tintColor: '#3a6c9c' } });
       // engine block + cylinder head
       roundRect(ctx, -s * 0.42, -s * 0.2, s * 0.84, s * 0.55, s * 0.05); inkFill(ctx, '#6c757d', ink, lw);
       roundRect(ctx, -s * 0.46, -s * 0.32, s * 0.92, s * 0.14, s * 0.04); inkFill(ctx, '#495057', ink, lw);
@@ -344,15 +345,15 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
         const cx = -s * 0.25 + i * s * 0.25;
         roundRect(ctx, cx - s * 0.08, -s * 0.15, s * 0.16, s * 0.38, s * 0.03); inkFill(ctx, '#2b2d42', ink, lw * 0.7);
         const f = Math.max(0, Math.min(1, (t - 0.5 - i * 0.25) / 0.8));
-        ctx.fillStyle = '#4ea8de'; ctx.fillRect(cx - s * 0.07, s * 0.22 - s * 0.36 * f, s * 0.14, s * 0.36 * f);
+        if (f > 0.02) WaterSurface(ctx, { ...body, x0: cx - s * 0.07, x1: cx + s * 0.07, y: s * 0.22 - s * 0.36 * f, bottom: s * 0.22, wave: s * 0.12, amp: s * 0.01, body: 0.85, glints: 2, seed: i });
       }
       // air intake pipe from the water up to the head
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       const pipe = () => { ctx.beginPath(); ctx.moveTo(-s * 0.7, s * 0.6); ctx.lineTo(-s * 0.7, -s * 0.45); ctx.quadraticCurveTo(-s * 0.7, -s * 0.55, -s * 0.6, -s * 0.55); ctx.lineTo(-s * 0.25, -s * 0.55); ctx.lineTo(-s * 0.25, -s * 0.32); };
       pipe(); ctx.strokeStyle = ink; ctx.lineWidth = s * 0.11; ctx.stroke(); pipe(); ctx.strokeStyle = '#adb5bd'; ctx.lineWidth = s * 0.08; ctx.stroke();
       // water racing up the pipe, with bubbles
-      ctx.save(); pipe(); ctx.strokeStyle = '#4ea8de'; ctx.lineWidth = s * 0.05; ctx.setLineDash([s * 2.2 * k, s * 3]); ctx.stroke(); ctx.restore();
-      for (let i = 0; i < 8; i++) { const ph = (t * 1.4 + i / 8) % 1; ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.beginPath(); ctx.arc(-s * 0.7 + Math.sin(i * 3 + t * 5) * s * 0.015, s * 0.55 - ph * s * 0.95 * k, s * 0.014, 0, 7); ctx.fill(); }
+      for (const [c, w] of [['rgba(110,195,255,0.95)', 0.052], ['rgba(215,242,255,0.6)', 0.03]]) { ctx.save(); pipe(); ctx.strokeStyle = c; ctx.lineWidth = s * w; ctx.setLineDash([s * 2.2 * k, s * 3]); ctx.stroke(); ctx.restore(); }
+      for (let i = 0; i < 8; i++) { const ph = (t * 1.4 + i / 8) % 1; WaterDrop(ctx, { x: -s * 0.7 + Math.sin(i * 3 + t * 5) * s * 0.015, y: s * 0.55 - ph * s * 0.95 * k, r: s * 0.014, kind: 'micro', seed: i }); }
       // the hit: red cross over the block
       if (t > 1.3) {
         const a = Math.min(1, (t - 1.3) / 0.2), sc2 = 1 + 0.3 * (1 - a);
@@ -379,8 +380,9 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       // window above, outside water pressing on it
       roundRect(ctx, -s * 0.55, -s * 0.52, s * 1.1, s * 0.42, s * 0.05); ctx.fillStyle = '#1f3a5f'; ctx.fill();
       ctx.save(); roundRect(ctx, -s * 0.55, -s * 0.52, s * 1.1, s * 0.42, s * 0.05); ctx.clip();
-      ctx.fillStyle = 'rgba(70,140,200,0.85)'; ctx.fillRect(-s * 0.6, -s * 0.32 + Math.sin(t * 3) * s * 0.02, s * 1.2, s * 0.3);
-      for (let i = 0; i < 6; i++) { ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.beginPath(); ctx.arc(-s * 0.45 + i * s * 0.18, -s * 0.2 - ((t * 0.4 + i * 0.3) % 0.25) * s, s * 0.02, 0, 7); ctx.fill(); }
+      WaterSurface(ctx, { x0: -s * 0.6, x1: s * 0.6, y: -s * 0.32 + Math.sin(t * 3) * s * 0.02, bottom: -s * 0.05, amp: s * 0.02, wave: s * 0.4, width: s * 0.01, body: 0.8, t });
+      for (let i = 0; i < 6; i++) { WaterDrop(ctx, { x: -s * 0.45 + i * s * 0.18, y: -s * 0.12 - ((t * 0.4 + i * 0.3) % 0.25) * s * 0.7, r: s * 0.018, kind: 'micro', seed: i }); }
+      WaterDropletCluster(ctx, { x: 0, y: -s * 0.42, w: s * 1.1, h: s * 0.22, size: s * 0.018, density: 1.3, seed: 8, slideSpeed: s * 0.09, t });
       ctx.restore(); ctx.lineWidth = lw; ctx.strokeStyle = ink; roundRect(ctx, -s * 0.55, -s * 0.52, s * 1.1, s * 0.42, s * 0.05); ctx.stroke();
       roundRect(ctx, -s * 0.4, s * 0.02, s * 0.3, s * 0.1, s * 0.04); inkFill(ctx, '#adb5bd', ink, lw); // handle
       ctx.fillStyle = '#ff4d4d'; ctx.font = `900 ${s * 0.11}px ${FONT}`; ctx.textAlign = 'center';
@@ -471,10 +473,10 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       ctx.beginPath(); ctx.moveTo(-s * 0.4, -s * 0.3); ctx.lineTo(s * 0.4, -s * 0.3); ctx.lineTo(s * 0.32, s * 0.45); ctx.lineTo(-s * 0.32, s * 0.45); ctx.closePath();
       const g = ctx.createLinearGradient(-s * 0.4, 0, s * 0.4, 0); g.addColorStop(0, '#adb5bd'); g.addColorStop(0.5, '#f1f3f5'); g.addColorStop(1, '#868e96');
       ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(0, -s * 0.3, s * 0.4, s * 0.08, 0, 0, 7); ctx.fillStyle = '#4ea8de'; ctx.fill(); ctx.stroke();
-      ctx.fillStyle = 'rgba(255,255,255,0.7)'; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(-s * 0.15 + i * s * 0.15, -s * 0.31 + Math.sin(t * 6 + i) * s * 0.01, s * 0.05, s * 0.012, 0, 0, 7); ctx.fill(); }
+      ctx.beginPath(); ctx.ellipse(0, -s * 0.3, s * 0.4, s * 0.08, 0, 0, 7); ctx.fillStyle = '#5c8fb0'; ctx.fill(); ctx.save(); ctx.clip(); WaterPuddle(ctx, { x: Math.sin(t * 5) * s * 0.01, y: -s * 0.295, rx: s * 0.4, ry: s * 0.08, seed: 3, wobble: 3, t }); WaterRipple(ctx, { x: 0, y: -s * 0.295, r: s * 0.36, ratio: 0.2, loop: true, every: 0.8, width: s * 0.012, t }); ctx.restore();
+      ctx.beginPath(); ctx.ellipse(0, -s * 0.3, s * 0.4, s * 0.08, 0, 0, 7); ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke();
       ctx.beginPath(); ctx.arc(0, -s * 0.3, s * 0.42, Math.PI * 1.1, Math.PI * 1.9); ctx.lineWidth = lw * 1.5; ctx.stroke();
-      for (let i = 0; i < 4; i++) { ctx.fillStyle = '#4ea8de'; ctx.beginPath(); ctx.arc(s * 0.35 + i * s * 0.04, -s * 0.3 + ((t * 2 + i * 0.25) % 1) * s * 0.4, s * 0.025, 0, 7); ctx.fill(); }
+      WaterSplash(ctx, { x: s * 0.36, y: -s * 0.32, loop: true, every: 0.6, dur: 0.6, count: 6, angle: -1, arc: 1.4, power: s * 0.9, gravity: s * 4.5, size: s * 0.03, t });
       break;
     }
     case 'cloth': { // kitchen towel wrapped on a burning kadhai's handle
@@ -531,7 +533,7 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       const drop = Math.min(1, Math.max(0, t / 0.7));         // water falls in and sinks
       const boil = Math.min(1, Math.max(0, (t - 0.7) / 0.5));  // turns to steam
       const blast = Math.max(0, t - 1.1);                       // oil thrown out
-      if (boil < 1) { ctx.globalAlpha = 1 - boil; ctx.fillStyle = '#4ea8de'; ctx.beginPath(); ctx.ellipse(0, -s * 0.5 + drop * s * 0.8, s * 0.08, s * 0.1, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+      if (boil < 1) { WaterDrop(ctx, { x: 0, y: -s * 0.5 + drop * drop * s * 0.8, r: s * 0.085, seed: 2, stretch: 1 + 0.35 * drop * (1 - boil), alpha: 1 - boil }); if (drop > 0.55) WaterSplash(ctx, { x: 0, y: -s * 0.05, t: t - 0.52, dur: 0.5, count: 9, power: s * 0.9, gravity: s * 4, size: s * 0.025 }); }
       if (boil > 0) { ctx.fillStyle = 'rgba(255,255,255,0.85)'; for (let i = 0; i < 7; i++) { const r = s * (0.03 + 0.12 * boil) * (0.6 + (i % 3) * 0.2); ctx.beginPath(); ctx.arc(Math.sin(i * 2.4) * s * 0.18 * boil, s * 0.3 - i * s * 0.07 * boil, r, 0, 7); ctx.fill(); } }
       if (blast > 0) {
         const b = Math.min(1, blast / 0.5);
@@ -665,7 +667,7 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
     case 'waterplug': { // water thrown on the floor runs to the live cord: current jumps along the puddle (t = seconds into the shot)
       const k = Math.min(1, Math.max(0, t / 1.0));
       ctx.fillStyle = '#d9c6a3'; ctx.fillRect(-s, -s * 0.3, s * 2, s * 1.2);
-      ctx.fillStyle = 'rgba(110,190,230,0.8)'; ctx.beginPath(); ctx.ellipse(-s * 0.5 + k * s * 0.35, s * 0.35, s * (0.2 + 0.45 * k), s * (0.08 + 0.12 * k), 0, 0, 7); ctx.fill();
+      WaterPuddle(ctx, { x: -s * 0.5 + k * s * 0.35, y: s * 0.35, rx: s * 0.65, ry: s * 0.2, seed: 7, spread: 0.3 + 0.7 * k, flow: { angle: 0, k: 0.5 * (1 - k) }, t });
       ctx.strokeStyle = '#2b2d42'; ctx.lineWidth = s * 0.05; ctx.beginPath(); ctx.moveTo(s * 0.9, -s * 0.2); ctx.quadraticCurveTo(s * 0.5, s * 0.4, s * 0.1, s * 0.33); ctx.stroke();
       ctx.strokeStyle = '#d4a373'; ctx.lineWidth = s * 0.02; ctx.beginPath(); ctx.moveTo(s * 0.12, s * 0.33); ctx.lineTo(s * 0.06, s * 0.28); ctx.moveTo(s * 0.12, s * 0.33); ctx.lineTo(s * 0.06, s * 0.38); ctx.stroke();
       if (k > 0.6) for (let i = 0; i < 5; i++) { // current runs through the water
@@ -678,7 +680,7 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
     case 'chappal': { // a blue rubber chappal on the wet floor, and a hand grabbing a green shirt to pull (t = seconds)
       ctx.save(); ctx.scale(0.66, 0.66); // drawn on a wide canvas: fit it inside the 9:16 frame
       ctx.fillStyle = '#d9c6a3'; ctx.fillRect(-s, s * 0.05, s * 2, s);
-      ctx.fillStyle = 'rgba(110,190,230,0.6)'; ctx.beginPath(); ctx.ellipse(-s * 0.35, s * 0.45, s * 0.5, s * 0.1, 0, 0, 7); ctx.fill();
+      WaterPuddle(ctx, { x: -s * 0.35, y: s * 0.45, rx: s * 0.56, ry: s * 0.14, seed: 4, t });
       ctx.save(); ctx.translate(-s * 0.4, s * 0.3); ctx.rotate(-0.2);
       ctx.beginPath(); ctx.ellipse(0, 0, s * 0.18, s * 0.42, Math.PI / 2, 0, 7); inkFill(ctx, '#3a86ff', ink, lw); // sole
       ctx.beginPath(); ctx.ellipse(0, 0, s * 0.13, s * 0.36, Math.PI / 2, 0, 7); ctx.fillStyle = '#8ecae6'; ctx.fill();
@@ -704,9 +706,9 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       const tip = -0.35 - Math.min(1, t / 0.8) * 0.5;
       ctx.save(); ctx.translate(-s * 0.1, -s * 0.1); ctx.rotate(tip);
       ctx.beginPath(); ctx.moveTo(-s * 0.2, -s * 0.38); ctx.lineTo(s * 0.2, -s * 0.38); ctx.lineTo(s * 0.15, s * 0.32); ctx.lineTo(-s * 0.15, s * 0.32); ctx.closePath(); inkFill(ctx, 'rgba(190,230,250,0.75)', ink, lw);
-      ctx.fillStyle = 'rgba(80,160,230,0.8)'; ctx.beginPath(); ctx.moveTo(-s * 0.185, -s * 0.1); ctx.lineTo(s * 0.185, -s * 0.1); ctx.lineTo(s * 0.15, s * 0.3); ctx.lineTo(-s * 0.15, s * 0.3); ctx.fill();
+      ctx.save(); ctx.clip(); ctx.rotate(-tip); WaterSurface(ctx, { x0: -s * 0.6, x1: s * 0.6, y: -s * 0.12, bottom: s * 0.4, amp: s * 0.015, wave: s * 0.3, width: s * 0.01, glints: 4, t }); ctx.restore(); // the water stays level while the glass tips
       ctx.restore();
-      ctx.fillStyle = 'rgba(80,160,230,0.85)'; for (let i = 0; i < 6; i++) { const ph = (t * 1.4 + i / 6) % 1; ctx.beginPath(); ctx.ellipse(s * 0.2 + Math.sin(i) * s * 0.03, -s * 0.42 + ph * s * 0.9, s * 0.025, s * 0.045, 0, 0, 7); ctx.fill(); }
+      WaterStream(ctx, { x: -s * 0.36, y: -s * 0.2, via: [-s * 0.46, -s * 0.18], x2: -s * 0.48, y2: s * 0.42, w: s * 0.06, flow: Math.min(1, Math.max(0, (t - 0.5) * 3)), t }); if (t > 0.6) WaterSplash(ctx, { x: -s * 0.48, y: s * 0.4, loop: true, every: 0.5, dur: 0.5, count: 9, power: s * 0.5, gravity: s * 2.4, size: s * 0.02, t });
       ctx.restore();
       ctx.fillStyle = '#ffd23f'; ctx.font = `900 ${s * 0.09}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = s * 0.018; ctx.strokeStyle = '#000';
       ctx.strokeText('PAANI + SAR PEECHE?', 0, -s * 0.55); ctx.fillText('PAANI + SAR PEECHE?', 0, -s * 0.55);
@@ -817,9 +819,9 @@ export function drawProp(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2
       openHand(ctx, s * 0.05, s * 0.48, s * 0.6, '#e0a07a', ink, lw, Math.max(0.25, 1 - t / 4));
       roundRect(ctx, -s * 0.36, -s * 0.5, s * 0.5, s * 0.1, s * 0.04); inkFill(ctx, '#adb5bd', ink, lw);   // the tap
       roundRect(ctx, s * 0.04, -s * 0.5, s * 0.1, s * 0.2, s * 0.03); inkFill(ctx, '#adb5bd', ink, lw);
-      const g = ctx.createLinearGradient(0, -s * 0.3, 0, s * 0.35); g.addColorStop(0, 'rgba(120,190,240,0.95)'); g.addColorStop(1, 'rgba(160,215,250,0.6)');
-      ctx.fillStyle = g; ctx.fillRect(s * 0.055 + Math.sin(t * 20) * 2, -s * 0.3, s * 0.07, s * 0.62);
-      ctx.fillStyle = 'rgba(150,210,250,0.9)'; for (let i = 0; i < 10; i++) { const ph = (t * 2.2 + i / 10) % 1; ctx.beginPath(); ctx.arc(s * 0.09 + Math.cos(i * 1.7) * ph * s * 0.4, s * 0.33 - Math.sin(ph * Math.PI) * s * 0.16, s * 0.02, 0, 7); ctx.fill(); }
+      WaterPuddle(ctx, { x: s * 0.09, y: s * 0.36, rx: s * 0.2, ry: s * 0.06, seed: 3, wobble: 5, alpha: 0.85, t });
+      WaterStream(ctx, { x: s * 0.09, y: -s * 0.3, x2: s * 0.09, y2: s * 0.34, w: s * 0.085, seed: 2, t });
+      WaterSplash(ctx, { x: s * 0.09, y: s * 0.32, loop: true, every: 0.5, dur: 0.5, count: 14, power: s * 0.8, gravity: s * 3, size: s * 0.022, arc: 2.6, t });
       const left = Math.max(0, 20 * 60 - Math.floor(t * 9)), mm = String(Math.floor(left / 60)).padStart(2, '0'), ss = String(left % 60).padStart(2, '0');
       roundRect(ctx, s * 0.32, -s * 0.42, s * 0.42, s * 0.2, s * 0.05); inkFill(ctx, '#1f1a2e', ink, lw);
       ctx.fillStyle = '#7ee08a'; ctx.font = `900 ${s * 0.11}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`${mm}:${ss}`, s * 0.53, -s * 0.32);

@@ -4,6 +4,7 @@ import { limb, hand, across, sh, lin, rad, rnd, drawRealCharacter } from './real
 import { pose } from './character.js';
 import { phone } from './bathroom.js';
 import { holdFromBelow, holdFromSide, pressFinger, pinch } from './grip.js';
+import { WaterDrip, WaterDropletCluster, WaterPuddle, WaterSplash, WaterStream, WaterSurface } from '../fx/index.js';
 
 const SKIN = '#c98d68', A = { x: -680, y: 330 }, B = { x: 40, y: 120 }, ANG = Math.atan2(B.y - A.y, B.x - A.x);
 const on = (k, off = 0) => ({ x: A.x + (B.x - A.x) * k - Math.sin(ANG) * off, y: A.y + (B.y - A.y) * k + Math.cos(ANG) * off });
@@ -36,8 +37,7 @@ function helper(ctx, p, col, skin, bangles, mode = 'fist') { // somebody else's 
 }
 const ink = (ctx, w = 7) => { ctx.strokeStyle = 'rgba(48,26,32,0.9)'; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.stroke(); };
 
-const drop = (ctx, x, y, r) => { ctx.beginPath(); ctx.moveTo(x, y - r * 1.9); ctx.quadraticCurveTo(x + r * 1.15, y - r * 0.2, x + r * 0.8, y + r * 0.35); ctx.arc(x, y + r * 0.2, r * 0.82, 0.2, Math.PI - 0.2); ctx.quadraticCurveTo(x - r * 1.15, y - r * 0.2, x, y - r * 1.9); ctx.fillStyle = rad(ctx, x - r * 0.3, y - r * 0.2, r * 1.6, '#ffffff', '#7fc6e6'); ctx.fill(); ctx.strokeStyle = 'rgba(40,110,150,0.7)'; ctx.lineWidth = 2.5; ctx.stroke(); };
-const drips = (ctx, x, w, y, t, n = 6, h = 420) => { for (let i = 0; i < n; i++) { const q = (t * 1.15 + rnd(i + 11)) % 1, X = x + (rnd(i + 3) - 0.5) * w; if (q < 0.3) drop(ctx, X, y, 4 + q * 34); else { const u = (q - 0.3) / 0.7; drop(ctx, X, y + u * u * h, 14); } } };
+const drips = (ctx, x, w, y, t, n = 6, h = 420, o = {}) => WaterDrip(ctx, { x, y, width: w, count: Math.max(2, Math.round(n * 0.7)), impactY: y + h, impact: 'none', size: 15, period: 1.15, gravity: 2100, seed: 11, t, ...o }); // water falling off an edge; h = how far
 const spark = (ctx, x, y, s, t) => { ctx.save(); ctx.translate(x, y); ctx.lineJoin = 'round'; for (let k = 0; k < 3; k++) { const n = Math.floor(t * 14) + k * 9; if (rnd(n) < 0.4) continue; ctx.rotate(rnd(n) * 6.3); ctx.beginPath(); ctx.moveTo(0, 0); for (let i = 1; i < 5; i++) ctx.lineTo(i * s * 0.3, (rnd(n + i) - 0.5) * s * 0.5); ctx.strokeStyle = '#5ac8ff'; ctx.lineWidth = 15; ctx.stroke(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 6; ctx.stroke(); } ctx.restore(); };
 function holdPhone(ctx, t, col, skin, s, a, o = {}, y = -40) { // forearm from below, phone in the hand, fingers over its left edge, thumb on the right
   if (o.v2) { ctx.save(); ctx.translate(0, y + Math.sin(t * 2.4) * 8); ctx.rotate(a); holdFromBelow(ctx, { s, skin, cloth: col, thumb: !o.noThumb }, () => phone(ctx, 0, 0, s, 0, t, o.wet ?? 1, o)); ctx.restore(); return; }
@@ -78,7 +78,7 @@ export const REAL_MACROS = {
   // option 2b: port down, water runs out of it, open air flows past
   realport(ctx, t, { v2 } = {}) { const P = [[-520, 0], [520, 0]]; ctx.lineCap = 'round'; for (let i = 0; i < 9; i++) { const q = (t * 0.75 + rnd(i + 2)) % 1, y = -470 + i * 96, x = -800 + q * 1500; ctx.globalAlpha = Math.sin(q * Math.PI) * 0.75; ctx.strokeStyle = '#eafaff'; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(x, y); ctx.bezierCurveTo(x + 90, y - 34, x + 180, y + 34, x + 280, y - 4); ctx.stroke(); } ctx.globalAlpha = 1;
     const y = (v2 ? -110 : -160) + Math.sin(t * 2.4) * 8, S = v2 ? 1.65 : 1.75, a = Math.sin(t * 9) * 0.03, k = '#d49a72';
-    if (v2) { ctx.save(); ctx.translate(0, y); ctx.rotate(a); holdFromSide(ctx, { s: S, skin: k, cloth: '#f2b134', side: 1, y: -70, from: { x: 960, y: -470 } }, () => phone(ctx, 0, 0, S, 0, t, 1, { screen: offScreen(1) })); ctx.restore(); } else {
+    if (v2) { ctx.save(); ctx.translate(0, y); ctx.rotate(a); holdFromSide(ctx, { s: S, skin: k, cloth: '#f2b134', side: 1, y: -70, from: { x: 960, y: -470 } }, () => phone(ctx, 0, 0, S, 0, t, Math.max(0.5, 1 - t * 0.16), { screen: offScreen(1) })); ctx.restore(); } else {
     limb(ctx, { x: 900, y: -560 }, { x: 250, y: y - 150 }, 260, 180, across(ctx, { x: 900, y: -560 }, { x: 250, y: y - 150 }, 230, k)); limb(ctx, { x: 980, y: -590 }, { x: 520, y: y - 250 }, 330, 290, across(ctx, { x: 980, y: -590 }, { x: 520, y: y - 250 }, 300, '#f2b134'));
     ctx.beginPath(); ctx.ellipse(175, y - 90, 120, 105, 0.2, 0, 7); ctx.fillStyle = sh(k, -0.08); ctx.fill(); ink(ctx, 5); phone(ctx, 0, y, S, a, t, 1, { screen: offScreen(1) }); for (let i = 0; i < 4; i++) limb(ctx, { x: 178, y: y - 170 + i * 60 }, { x: 92 + Math.abs(i - 1.5) * 9, y: y - 158 + i * 60 }, 58, 48, sh(k, 0.03 - i * 0.03)); }
     drips(ctx, 0, 46, y + 160 * S + 14, t, 7, 560); const b = Math.sin(t * 6) * 14; ctx.save(); ctx.translate(-300, -10 + b); ctx.beginPath(); ctx.moveTo(-34, -120); ctx.lineTo(34, -120); ctx.lineTo(34, 10); ctx.lineTo(84, 10); ctx.lineTo(0, 110); ctx.lineTo(-84, 10); ctx.lineTo(-34, 10); ctx.closePath(); ctx.fillStyle = '#7ee08a'; ctx.fill(); ink(ctx, 9); ctx.restore(); },
@@ -111,8 +111,9 @@ export const REAL_MACROS = {
       for (let i = 0; i < 9; i++) { c.beginPath(); c.moveTo(-60 + i * 15, -150); c.lineTo(-60 + i * 15, -40 + (i % 3) * 20); c.lineTo(-40 + i * 9, 40); c.stroke(); }
       for (const [x, y, w, h] of [[-44, -110, 52, 40], [14, -96, 40, 30], [-30, -20, 60, 46], [-50, 60, 34, 28], [18, 52, 36, 36]]) { c.fillStyle = '#20232c'; c.fillRect(x, y, w, h); c.strokeStyle = '#b7bfcc'; c.lineWidth = 1.5; c.strokeRect(x, y, w, h); }
       c.fillStyle = lin(c, 0, 160, 0, -60, [0, `rgba(255,110,30,${0.75 * hot})`], [1, 'rgba(255,110,30,0)']); c.fillRect(-80, -160, 160, 320);
-      for (let i = 0; i < 8; i++) { const q = Math.min(1, ((t * 0.7 + rnd(i + 4) * 0.6) % 1.2)), X = -40 + rnd(i + 9) * 80 + Math.sin(t * 3 + i) * 6, Yd = 150 - q * (150 + rnd(i) * 90), r = 5 + rnd(i + 2) * 4;
-        c.beginPath(); c.ellipse(X, Yd, r, r * 1.3, 0, 0, 7); c.fillStyle = 'rgba(130,210,255,0.95)'; c.fill(); c.strokeStyle = '#e9f8ff'; c.lineWidth = 1.2; c.stroke(); } };
+      const up = 1 - Math.pow(1 - k, 2); // the hot air drives the moisture up over the parts
+      for (const [i, x, y, a] of [[0, -22, 118, 30], [1, 26, 78, 24], [2, -30, 34, 22]]) WaterPuddle(c, { x: x + Math.sin(t * 2.2 + i * 2) * 2, y: y - up * (72 + i * 30), rx: a, ry: a * 0.72, seed: 12 + i, spread: 0.5 + 0.5 * up, flow: { angle: -Math.PI / 2, k: 0.15 + 0.6 * up }, t });
+      WaterDropletCluster(c, { y: -8 - up * 26, w: 128, h: 270, seed: 31, size: 6.5, density: 0.75, wetness: 0.95, slideSpeed: 60, worldGravityAngle: -Math.PI / 2, t }); };
     phone(ctx, 0, Y, S, 0, t, 0, { screen: inside });
     ctx.save(); ctx.translate(0, Y); ctx.beginPath(); ctx.roundRect(-71 * S, -153 * S, 142 * S, 306 * S, 20 * S); ctx.lineWidth = 13; ctx.strokeStyle = `rgba(255,${Math.round(150 - 110 * k)},40,${0.45 + 0.4 * hot + 0.15 * Math.sin(t * 11)})`; ctx.setLineDash([60 - 30 * k, 10 + 26 * k]); ctx.stroke(); ctx.setLineDash([]); ctx.restore(); // the seal
     const ny = Y + 160 * S + 110, j = Math.sin(t * 38) * 3; ctx.save(); ctx.translate(j, 0); // dryer nozzle from below, pointing up into the port
@@ -123,7 +124,7 @@ export const REAL_MACROS = {
   // Part 2: no charger until the phone is fully dry (prop.stopAt: seconds into the shot when the red sign stops it)
   realcharger(ctx, t, { prop }) { top(ctx, '#7f8b97', 140); const st = prop.stopAt ?? 1.4, k = Math.min(1, t / Math.max(0.5, st)), e = k * k * (3 - 2 * k), stop = Math.max(0, Math.min(1, (t - st) / 0.25)), back = stop * 90;
     ctx.fillStyle = 'rgba(20,8,10,0.35)'; ctx.beginPath(); ctx.ellipse(-110, 170, 430, 50, 0, 0, 7); ctx.fill();
-    phone(ctx, -170, -40, 1.85, -Math.PI / 2, t, 1, { screen: offScreen(1) }); drips(ctx, -170, 420, 120, t, 5, 300);
+    phone(ctx, -170, -40, 1.85, -Math.PI / 2, t, Math.max(0.55, 0.9 - t * 0.1), { screen: offScreen(1) }); WaterPuddle(ctx, { x: -190, y: 232, rx: 330, ry: 36, seed: 6, spread: 0.55 + 0.45 * Math.min(1, t / 2), t }); drips(ctx, -190, 400, 118, t, 4, 112, { size: 11, impact: 'both', gravity: 1500 });
     const px = 820 - e * 670 + back, py = -40; // plug end, moving left toward the port at x about 120
     ctx.strokeStyle = '#f2f2f2'; ctx.lineWidth = 26; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(px + 150, py); ctx.bezierCurveTo(px + 400, py + 20, px + 420, py + 400, px + 700, py + 520); ctx.stroke(); ctx.strokeStyle = 'rgba(48,26,32,0.5)'; ctx.lineWidth = 4; ctx.stroke();
     ctx.beginPath(); ctx.roundRect(px, py - 38, 150, 76, 14); ctx.fillStyle = lin(ctx, 0, py - 38, 0, py + 38, [0, '#ffffff'], [1, '#c9ced8']); ctx.fill(); ink(ctx, 6); ctx.beginPath(); ctx.roundRect(px - 40, py - 14, 44, 28, 6); ctx.fillStyle = '#b7bfcc'; ctx.fill(); ink(ctx, 4);
@@ -148,13 +149,11 @@ export const REAL_MACROS = {
   realtap(ctx, t) { top(ctx, '#aeb8c4', 230);
     ctx.fillStyle = lin(ctx, 0, 300, 0, 900, [0, '#7f8b99'], [1, '#cfd8e2']); ctx.beginPath(); ctx.roundRect(-760, 300, 1520, 1100, 90); ctx.fill(); ink(ctx, 6);
     arm(ctx, Math.max(0.35, 1 - t / 5), t); const m = on(0.62), x = m.x + 10;
-    ctx.fillStyle = lin(ctx, x - 40, 0, x + 40, 0, [0, 'rgba(120,195,240,0.75)'], [0.35, 'rgba(235,250,255,0.95)'], [1, 'rgba(90,170,225,0.8)']); ctx.beginPath(); ctx.moveTo(x - 32, -250);
-    for (let i = 0; i <= 8; i++) ctx.lineTo(x - 28 + Math.sin(t * 22 + i) * 3.5, -250 + (m.y + 170) * i / 8); for (let i = 8; i >= 0; i--) ctx.lineTo(x + 28 + Math.sin(t * 19 + i * 1.3) * 3.5, -250 + (m.y + 170) * i / 8); ctx.closePath(); ctx.fill();
-    // the water sheets over the forearm and falls off its lower edge in separate, uneven streams
-    ctx.save(); ctx.translate(x, m.y - 62); ctx.rotate(ANG); ctx.fillStyle = rad(ctx, 0, 0, 230, 'rgba(225,244,255,0.75)', 'rgba(180,222,248,0)'); ctx.scale(1, 0.42); ctx.beginPath(); ctx.arc(0, 0, 230, 0, 7); ctx.fill(); ctx.restore();
-    for (let i = 0; i < 9; i++) { const k = 0.4 + i * 0.058 + Math.sin(t * 3 + i * 2) * 0.006, a = on(k, -40), b = on(k, 92 - k * 12), w = 7 + rnd(i + 2) * 15, len = 150 + rnd(i + 6) * 190, wob = Math.sin(t * 13 + i) * 5;
-      ctx.fillStyle = lin(ctx, 0, a.y, 0, b.y + len, [0, 'rgba(215,240,255,0.25)'], [0.35, 'rgba(205,236,255,0.8)'], [1, 'rgba(170,215,245,0)']); ctx.beginPath(); ctx.moveTo(a.x - w * 0.5, a.y); ctx.quadraticCurveTo(b.x - w, b.y, b.x - w * 0.5 + wob, b.y + len); ctx.lineTo(b.x + w * 0.5 + wob, b.y + len); ctx.quadraticCurveTo(b.x + w, b.y, a.x + w * 0.5, a.y); ctx.fill(); }
-    for (let i = 0; i < 22; i++) { const ph = (t * 1.9 + rnd(i)) % 1, a = -Math.PI * rnd(i + 30), d = (90 + rnd(i + 8) * 190) * ph; ctx.globalAlpha = 1 - ph; ctx.fillStyle = '#e4f6ff'; ctx.beginPath(); ctx.arc(x + Math.cos(a) * d, m.y - 80 + Math.sin(a) * d * 0.7 + ph * ph * 170, 5 + rnd(i + 3) * 9, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
+    const land = m.y + 400; WaterPuddle(ctx, { x: x - 30, y: land + 6, rx: 330, ry: 46, seed: 9, spread: Math.min(1, 0.35 + t * 0.4), t }); // it runs over the arm, off the lower edge and onto the counter
+    for (let i = 0; i < 4; i++) { const b = on(0.45 + i * 0.12 + Math.sin(t * 1.7 + i * 2) * 0.004, 26); WaterStream(ctx, { x: b.x, y: b.y, x2: b.x - 6 + i * 4, y2: land - 14 + (i % 2) * 22, w: [26, 17, 30, 15][i], seed: 20 + i, t, taper: [0, 0.35], alpha: 0.9 }); }
+    ctx.save(); ctx.translate(x, m.y - 14); ctx.rotate(ANG); WaterPuddle(ctx, { rx: 205, ry: 66, seed: 4, t, wobble: 5, alpha: 0.9 }); ctx.restore(); // the sheet of water over the skin
+    WaterStream(ctx, { x, y: -250, x2: x, y2: m.y - 66, w: 74, seed: 2, t });
+    WaterSplash(ctx, { x, y: m.y - 72, loop: true, every: 0.5, dur: 0.5, count: 18, power: 430, gravity: 1700, size: 13, arc: 2.7, spread: 80, seed: 5, t });
     const M = [[0, '#6f7a86'], [0.3, '#f6fafd'], [0.55, '#aab5c0'], [1, '#56606c']]; // chrome tap
     ctx.fillStyle = lin(ctx, 0, -440, 0, -350, ...M); ctx.beginPath(); ctx.roundRect(x - 420, -440, 470, 92, 40); ctx.fill(); ink(ctx);
     ctx.fillStyle = lin(ctx, x - 48, 0, x + 48, 0, ...M); ctx.beginPath(); ctx.roundRect(x - 48, -430, 96, 190, 24); ctx.fill(); ink(ctx);
@@ -162,7 +161,7 @@ export const REAL_MACROS = {
     const left = Math.max(0, 1200 - Math.floor(t * 9)), txt = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`; // 20-minute timer
     ctx.fillStyle = lin(ctx, 0, -330, 0, -150, [0, '#33304a'], [1, '#14121f']); ctx.beginPath(); ctx.roundRect(110, -330, 370, 170, 34); ctx.fill(); ink(ctx); ctx.fillStyle = '#7ee08a'; ctx.font = '900 118px "Baloo 2", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 295, -240); },
   realice(ctx, t) { top(ctx, '#6d6480'); arm(ctx, 1, t); const m = on(0.6), dx = Math.sin(t * 9) * 95, x = m.x + dx * Math.cos(ANG), y = m.y - 74 + dx * Math.sin(ANG);
-    for (let i = 0; i < 5; i++) { const q = on(0.55 + rnd(i) * 0.4, 100), ph = (t * 0.8 + rnd(i + 4)) % 1; ctx.globalAlpha = 1 - ph; ctx.fillStyle = '#d6f1ff'; ctx.beginPath(); ctx.ellipse(q.x, q.y + ph * 90, 8, 13, 0, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
+    for (let i = 0; i < 3; i++) { const q = on(0.5 + i * 0.17, 84); WaterDrip(ctx, { x: q.x, y: q.y, size: 13, period: 1.3, seed: 40 + i, t }); } // the ice melts off the arm
     helper(ctx, { x: x + 60, y: y - 70 }, '#3a6ea5', '#d49a72');
     ctx.save(); ctx.translate(x, y); ctx.rotate(ANG + Math.sin(t * 9) * 0.08); ctx.beginPath(); ctx.roundRect(-92, -78, 184, 156, 30); ctx.fillStyle = lin(ctx, -90, -80, 90, 80, [0, 'rgba(250,254,255,0.96)'], [0.5, 'rgba(178,222,246,0.86)'], [1, 'rgba(112,178,222,0.9)']); ctx.fill(); ink(ctx, 5);
     ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.roundRect(-70, -58, 34, 84, 14); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-10, -40); ctx.lineTo(20, 10); ctx.lineTo(8, 52); ctx.moveTo(20, 10); ctx.lineTo(62, -8); ctx.stroke();
@@ -205,9 +204,9 @@ export const REAL_MACROS = {
     const gx = 98 - k * 28, gy = 196 + (1 - k) * 60;
     helper(ctx, { x: gx + 95, y: gy - 60 }, '#3a6ea5', '#d49a72');
     ctx.save(); ctx.translate(gx + 55, gy - 45); ctx.rotate(-0.35 - k * 0.75); const w = new Path2D(); w.moveTo(-78, -120); w.lineTo(78, -120); w.lineTo(60, 130); w.lineTo(-60, 130); w.closePath();
-    ctx.fillStyle = 'rgba(215,240,252,0.5)'; ctx.fill(w); ctx.save(); ctx.clip(w); ctx.rotate(0.35 + k * 0.75); ctx.fillStyle = 'rgba(96,176,230,0.75)'; ctx.fillRect(-260, -42 + Math.sin(t * 9) * 5, 520, 400); ctx.restore(); ctx.strokeStyle = 'rgba(60,90,120,0.9)'; ctx.lineWidth = 6; ctx.stroke(w); ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fillRect(-52, -90, 12, 170); 
+    ctx.fillStyle = 'rgba(215,240,252,0.5)'; ctx.fill(w); ctx.save(); ctx.clip(w); ctx.rotate(0.35 + k * 0.75); WaterSurface(ctx, { x0: -260, x1: 260, y: -42, bottom: 200, amp: 9, wave: 170, width: 5, body: 0.6, glints: 5, speed: 1.6, t }); ctx.restore(); ctx.strokeStyle = 'rgba(60,90,120,0.9)'; ctx.lineWidth = 6; ctx.stroke(w); ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fillRect(-52, -90, 12, 170); 
     for (let i = 0; i < 4; i++) limb(ctx, { x: 88, y: -50 + i * 40 }, { x: 34, y: -46 + i * 40 }, 42, 36, '#d49a72'); ctx.restore();
-    for (let i = 0; i < 12 && k === 1; i++) { const ph = (t * 1.5 + rnd(i)) % 1, X = 45 + (rnd(i + 5) - 0.4) * 120, Y = 140 + ph * 260; ctx.globalAlpha = 1 - ph; ctx.fillStyle = '#8fd0f4'; ctx.beginPath(); ctx.ellipse(X, Y, 8 + rnd(i + 8) * 7, 15 + rnd(i) * 10, 0, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; },
+    if (k === 1) { WaterDrip(ctx, { x: 50, y: 158, width: 110, count: 4, size: 15, period: 0.6, gravity: 1500, seed: 8, t, start: 0.5 }); WaterSplash(ctx, { x: 40, y: 140, loop: true, every: 0.7, dur: 0.6, count: 7, power: 210, gravity: 1300, size: 13, arc: 2.6, seed: 9, t }); } },
   realfinger(ctx, t, o) { const m = kid(ctx, o, 1.85, { expr: 'scream', tilt: 0 }, 1, -60, -50), k = Math.min(1, t / 0.45), j = Math.sin(t * 11) * 14 * k, d = 178 + (1 - k) * 240 + j; helper(ctx, { x: m.x + 12 + 0.766 * d, y: m.y + 105 - 0.643 * d }, '#853c59', '#e0a982', true, 'point'); },
   realback(ctx, t0, o) { const t = Math.max(0, t0 - 0.9), bend = Math.min(1, t0 / 0.7), per = 0.44, n = Math.min(5, Math.floor(t / per) + 1), ph = t0 < 0.9 ? 0.99 : t < per * 5 ? (t % per) / per : 0.99, sw = ph < 0.4 ? 1 - (ph / 0.4) ** 2 : Math.min(1, (ph - 0.5) / 0.4), lift = Math.max(0, sw), hit = ph >= 0.36 && ph < 0.62 ? 1 : 0;
     const U = 1.2, X = -290, Y = 760, tx = 68 - lift * 130, ty = 66 - lift * 330; person(ctx, o, 'c_didi', X, Y, U, { expr: 'angry', arm: 'reach', reach: { x: (tx - X) / U, y: (ty - Y) / U }, lookX: 0.8, lookY: 1, view: 'three' });

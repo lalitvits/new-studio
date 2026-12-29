@@ -5,6 +5,7 @@ import { ashram } from './ashram.js';
 import { sagar, gagan } from './sagar.js';
 import { roundRect, drawProp } from './props.js';
 import { hash, noise1 } from '../util.js';
+import { WaterDrip, WaterPuddle, WaterRipple, WaterSplash, WaterStream, WaterSurface } from '../fx/index.js';
 import { bathroomPlace as bathroom } from './bathroom.js';
 
 const INK = '#1f1a2e';
@@ -455,11 +456,7 @@ export function drawCar(ctx, layer, x, t, o = {}) {
     const g = ctx.createLinearGradient(640, -400, 1500, -300); g.addColorStop(0, 'rgba(255,250,200,0.55)'); g.addColorStop(1, 'rgba(255,250,200,0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(640, -430); ctx.lineTo(1600, -620); ctx.lineTo(1600, -80); ctx.lineTo(640, -370); ctx.fill();
   }
-  if (o.splash) for (let i = 0; i < 18; i++) { // spray from the wheels while driving through water
-    const ph = (t * 2 + hash(i)) % 1, wx = i % 2 ? -420 : 430;
-    ctx.globalAlpha = (1 - ph) * o.splash; ctx.fillStyle = '#d0e8ff';
-    ctx.beginPath(); ctx.arc(wx - 120 - ph * 260 * (0.5 + hash(i + 3)), -60 - Math.sin(ph * Math.PI) * 260 * hash(i + 5), 10 + hash(i) * 10, 0, 7); ctx.fill();
-  }
+  if (o.splash) for (const wx of [-420, 430]) WaterSplash(ctx, { x: wx - 100, y: -50, loop: true, every: 0.55, dur: 0.6, count: 16, angle: -2.45, arc: 1.1, power: 640, gravity: 1900, size: 19, spread: 90, alpha: o.splash, seed: wx, t }); // spray from the wheels while driving through water
   ctx.globalAlpha = 1;
   for (const wx of [-420, 430]) { // wheels
     ctx.beginPath(); ctx.arc(wx, -125, 125, 0, 7); ctx.fillStyle = '#2b2d42'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
@@ -551,18 +548,9 @@ function pressureArrows(ctx, x, t) {
 function water(ctx, level, t, x0 = -2200, x1 = 2200) {
   if (!level) return;
   const y = waterY(level);
-  ctx.save();
-  ctx.beginPath(); ctx.moveTo(x0, 1600);
-  for (let x = x0; x <= x1; x += 40) ctx.lineTo(x, y + Math.sin(x / 90 + t * 3) * 10 + Math.sin(x / 37 - t * 5) * 5);
-  ctx.lineTo(x1, 1600); ctx.closePath();
-  ctx.fillStyle = 'rgba(52,96,140,0.62)'; ctx.fill();
-  ctx.strokeStyle = 'rgba(200,230,255,0.8)'; ctx.lineWidth = 6; ctx.stroke();
-  for (let i = 0; i < 26; i++) { // rain rings on the surface
-    const ph = (t * 1.7 + hash(i)) % 1, x = x0 + hash(i + 11) * (x1 - x0);
-    ctx.globalAlpha = 1 - ph; ctx.strokeStyle = '#d0e8ff'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.ellipse(x, y + 12, 10 + ph * 50, 3 + ph * 10, 0, 0, 7); ctx.stroke();
-  }
-  ctx.restore();
+  const style = { tintColor: '#3a6c9c' }; // night water: deeper than the default tint
+  WaterSurface(ctx, { x0, x1, y, bottom: 1600, amp: 15, wave: 300, width: 6, body: 0.66, glints: 22, seed: 3, sheen: 0.2, t, style });
+  for (let i = 0; i < 20; i++) WaterRipple(ctx, { x: x0 + hash(i + 11) * (x1 - x0), y: y + 26 + hash(i + 40) * 60, r: 62, ratio: 0.24, rings: 2, width: 4, dur: 0.7, loop: true, every: 0.75, t: t + hash(i) }); // rain rings
 }
 
 function underpass(ctx, layer, t, o) {
@@ -730,11 +718,10 @@ function kitchen(ctx, layer, t, o) {
     ctx.beginPath(); ctx.ellipse(780, -340, 210, 34, 0, 0, 7); ctx.fillStyle = '#9aa5b1'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
     ctx.beginPath(); ctx.ellipse(780, -336, 180, 24, 0, 0, 7); ctx.fillStyle = '#6c757d'; ctx.fill();
     ctx.strokeStyle = '#ced4da'; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(780, -360); ctx.lineTo(780, -470); ctx.quadraticCurveTo(780, -520, 840, -520); ctx.lineTo(860, -490); ctx.stroke();
-    const dp = (t * 1.4) % 1; ctx.fillStyle = '#7ec8ff'; ctx.beginPath(); ctx.arc(860, -480 + dp * 130, 7, 0, 7); ctx.fill();
     if (o.tap) { // tap running full into the sink (o.tap), with a splash
-      ctx.save(); ctx.strokeStyle = 'rgba(126,200,255,0.95)'; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(860, -485); ctx.lineTo(860 + Math.sin(t * 20) * 3, -350); ctx.stroke();
-      ctx.fillStyle = 'rgba(200,235,255,0.9)'; for (let i = 0; i < 6; i++) { const ph = (t * 3 + i / 6) % 1; ctx.beginPath(); ctx.arc(860 + (i - 2.5) * 14 * ph * 3, -350 - Math.sin(ph * Math.PI) * 40, 6, 0, 7); ctx.fill(); }
-      ctx.restore(); }
+      WaterStream(ctx, { x: 860, y: -486, x2: 860, y2: -342, w: 22, seed: 4, t });
+      WaterSplash(ctx, { x: 860, y: -345, loop: true, every: 0.45, dur: 0.45, count: 9, power: 230, gravity: 1500, size: 7, floorY: -326, seed: 6, t });
+    } else WaterDrip(ctx, { x: 860, y: -488, impactY: -338, size: 8, period: 1.1, seed: 2, t });
     for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.ellipse(1150 + i * 34, -420, 12, 70, 0.15, 0, 7); ctx.fillStyle = ['#ffffff', '#e9ecef', '#ffd6a5'][i % 3]; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); }
     box(ctx, 1120, -360, 210, 20, '#868e96', 4, 6);
     box(ctx, 420, -470, 120, 130, '#8d6e63', 5, 12);
@@ -1096,9 +1083,8 @@ function coolerroom(ctx, layer, t, o) {
     // wet floor: puddles with reflections around the cooler
     const wet = o.wet ?? 1;
     for (const [px, py, rw, rh] of [[350, 60, 520, 70], [-150, 160, 320, 50], [820, 200, 380, 60], [200, 330, 260, 40]]) {
-      ctx.globalAlpha = 0.55 * wet; ctx.fillStyle = '#9fd3e6'; ctx.beginPath(); ctx.ellipse(px, py, rw, rh, 0, 0, 7); ctx.fill();
-      ctx.globalAlpha = 0.5 * wet; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(px - rw * 0.3, py - rh * 0.3, rw * 0.3, rh * 0.25, 0, Math.PI, Math.PI * 1.7); ctx.stroke();
-      if (live) { ctx.globalAlpha = 0.35 * shock * (0.5 + 0.5 * Math.sin(t * 40)); ctx.fillStyle = '#7ad7ff'; ctx.beginPath(); ctx.ellipse(px, py, rw, rh, 0, 0, 7); ctx.fill(); }
+      const pd = { x: px, y: py, rx: rw, ry: rh, seed: px, spread: wet, t }; WaterPuddle(ctx, pd);
+      if (live) WaterPuddle(ctx, { ...pd, alpha: 0.75 * shock * (0.5 + 0.5 * Math.sin(t * 40)), highlight: false, style: { tintColor: '#2fc4ff', outlineOpacity: 0 } }); // the current lights the water up
     }
     ctx.globalAlpha = 1;
     // a dry wooden broom leaning on the wall (the danda for Part 2)
@@ -1266,7 +1252,7 @@ function matka(ctx, x, y, s, t, full) { // clay pot, a little water inside
   ctx.beginPath(); ctx.moveTo(-34, -92); ctx.quadraticCurveTo(-92, -40, -52, 0); ctx.lineTo(52, 0); ctx.quadraticCurveTo(92, -40, 34, -92); ctx.closePath();
   ctx.fillStyle = '#c4553f'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
   ctx.fillStyle = '#a63d2a'; ctx.fillRect(-50, -60, 100, 10); ctx.fillRect(-42, -30, 84, 8);
-  ctx.beginPath(); ctx.ellipse(0, -92, 38, 10, 0, 0, 7); ctx.fillStyle = full ? '#2e8a8f' : '#3a2010'; ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, -92, 38, 10, 0, 0, 7); ctx.fillStyle = '#3a2010'; ctx.fill(); if (full) WaterPuddle(ctx, { x: 0, y: -91, rx: 36, ry: 9, seed: 2, t }); ctx.beginPath(); ctx.ellipse(0, -92, 38, 10, 0, 0, 7); ctx.stroke();
   ctx.restore();
 }
 

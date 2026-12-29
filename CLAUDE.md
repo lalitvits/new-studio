@@ -30,6 +30,10 @@ The creator designs their own characters. Ask for (or propose, then confirm) a o
 turnaround sheet, lock it, and only then build scenes (`RULES.md` section 8). Never mix art styles inside one video.
 **Gyan cast is locked in the "real" look** (`series.look = "real"`, `projects/real-style/cast.json`, `RULES.md` 8.0): use it for every new Gyan video.
 
+## Water: always `WaterFX` (both pages, hard rule)
+For any water, sweat, rain, spills, puddles, splashes, or condensation, ALWAYS import and use `WaterFX` primitives (`WaterDropletCluster`, `WaterDrip`, `WaterPuddle`, `WaterRipple`, `WaterSplash`, `WaterStream`). Never draw water as flat solid circles or static dots.
+Module `js/fx/water.js`, import from `js/fx/index.js`; how to use it: `RULES.md` 9.1. After changing it: `node render/water_sheet.mjs --out <dir>`.
+
 ## Secrets
 Never write API keys into files or messages. Keys live in the platform's secret store (e.g. repository secrets) or an
 untracked `.env`. If a key is needed, name the secret and say where to add it.

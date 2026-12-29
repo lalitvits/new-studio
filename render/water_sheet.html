@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset="utf-8"><title>WaterFX sheet</title><style>body{margin:0;background:#223}canvas{display:block}</style><canvas id="c" width="1500" height="1500"></canvas>
+<script type="module">
+import * as FX from '../js/fx/index.js';
+import { phone, bucket } from '../js/draw/bathroom.js';
+const c = document.getElementById('c').getContext('2d'), P = Math.PI;
+// window.dirty: leave another drawing's state on the canvas before every water call; the picture must not change
+const F = Object.fromEntries(Object.entries(FX).map(([k, f]) => [k, k.startsWith('Water') && typeof f === 'function' ? (ctx, o) => { ctx.save(); if (window.dirty) { ctx.lineJoin = 'bevel'; ctx.lineCap = 'square'; ctx.setLineDash([9, 4]); ctx.shadowBlur = 9; ctx.shadowColor = 'red'; ctx.lineWidth = 31; ctx.strokeStyle = ctx.fillStyle = 'red'; } f(ctx, o); ctx.restore(); } : f]));
+const label = (s, x, y) => { c.font = '700 22px sans-serif'; c.fillStyle = '#fff'; c.fillText(s, x, y); };
+window.draw = (t, style) => { F.setWaterTheme(style); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.fillStyle = '#31425a'; c.fillRect(0, 0, 1500, 1500);
+  for (const [i, col] of ['#e8e0cf', '#c98d68', '#15171f', '#2d7f8c'].entries()) { const x = 20 + i * 190; c.fillStyle = col; c.fillRect(x, 40, 170, 260); F.WaterDropletCluster(c, { x: x + 85, y: 170, w: 170, h: 260, seed: 3 + i, slideSpeed: 60, t }); } label('WaterDropletCluster', 20, 30);
+  [1, 0.65, 0.3].forEach((w, i) => { c.fillStyle = '#495a78'; c.fillRect(790 + i * 110, 40, 100, 260); F.WaterDropletCluster(c, { x: 840 + i * 110, y: 170, w: 100, h: 260, seed: 5, wetness: w, t }); }); label('wetness 1 / .65 / .3', 790, 30);
+  label('gravity stays down when it turns', 1130, 30); phone(c, 1210, 170, 0.75, 0, t); phone(c, 1380, 170, 0.75, -P / 2 + 0.3, t);
+  c.fillStyle = '#7d9da3'; c.fillRect(20, 350, 460, 380); c.fillStyle = '#cfd8dc'; c.fillRect(60, 370, 380, 26); F.WaterPuddle(c, { x: 250, y: 680, rx: 190, ry: 34, t, seed: 4 }); F.WaterDrip(c, { x: 250, y: 396, impactY: 680, width: 300, count: 3, size: 15, t }); label('WaterDrip + WaterRipple', 20, 340);
+  c.fillStyle = '#d9c6a3'; c.fillRect(500, 350, 460, 380); [0.15, 0.5, 1].forEach((k, i) => F.WaterPuddle(c, { x: 700, y: 410 + i * 125, rx: 170, ry: 44, spread: k, seed: 9 + i, t })); label('WaterPuddle spread .15 / .5 / 1', 500, 340);
+  c.fillStyle = '#1f6b4a'; c.fillRect(980, 350, 500, 380); F.WaterPuddle(c, { x: 1180, y: 460, rx: 110, ry: 60, flow: { angle: 0, k: 0.8 * (t % 1) }, seed: 2, t }); F.WaterRipple(c, { x: 1230, y: 640, r: 150, loop: true, t }); label('flow (pushed by air), WaterRipple', 980, 340);
+  c.fillStyle = '#8fa6b0'; c.fillRect(20, 780, 460, 680); F.WaterStream(c, { x: 160, y: 800, y2: 1250, w: 60, t }); F.WaterStream(c, { x: 420, y: 830, x2: 300, y2: 1250, via: [320, 850], w: 34, t, seed: 3 }); F.WaterSplash(c, { x: 160, y: 1250, t, loop: true, count: 16, power: 420, spread: 60 }); label('WaterStream + WaterSplash', 20, 770);
+  c.fillStyle = '#c9e6e2'; c.fillRect(500, 780, 460, 680); bucket(c, 730, 1080, 190, t, null, 1); label('crown splash, bucket', 500, 770);
+  c.fillStyle = '#1c2440'; c.fillRect(980, 780, 500, 680); c.save(); c.beginPath(); c.rect(980, 780, 500, 680); c.clip(); F.WaterSurface(c, { x0: 980, x1: 1480, y: 1260, bottom: 1460, t }); F.WaterRain(c, { x: 980, y: 780, w: 500, h: 480, t, k: 0.6 }); F.WaterSplash(c, { x: 1230, y: 1120, t: t % 1, count: 18, floorY: 1260 }); c.restore(); label('WaterSurface, WaterRain, one splash', 980, 770);
+};
+window.ready = true;
+</script>
