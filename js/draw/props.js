@@ -117,6 +117,12 @@ function propShape(ctx, kind, { size = 60, text = '', t = 0, ink = '#1f1a2e', lw
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   const s = size;
   switch (kind) {
+    case 'bat': { // cricket bat hanging from the fist (text 'up': held upright): grip, shoulders, blade with a red mark where the ball hit
+      ctx.save(); ctx.translate(-s * 0.1, s * 0.3); ctx.rotate(text === 'up' ? Math.PI + 0.16 : -0.1); ctx.lineJoin = 'round'; ctx.lineWidth = lw; ctx.strokeStyle = ink;
+      ctx.beginPath(); ctx.roundRect(-s * 0.13, -s * 0.85, s * 0.26, s * 2.0, s * 0.1); ctx.fillStyle = '#d23a3f'; ctx.fill(); ctx.stroke(); ctx.lineWidth = lw * 0.7; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.moveTo(-s * 0.13, -s * 0.7 + i * s * 0.2); ctx.lineTo(s * 0.13, -s * 0.62 + i * s * 0.2); ctx.stroke(); }
+      ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(-s * 0.13, s * 1.1); ctx.quadraticCurveTo(-s * 0.4, s * 1.2, -s * 0.4, s * 1.55); ctx.lineTo(-s * 0.42, s * 4.0); ctx.quadraticCurveTo(-s * 0.4, s * 4.3, 0, s * 4.32); ctx.quadraticCurveTo(s * 0.4, s * 4.3, s * 0.42, s * 4.0); ctx.lineTo(s * 0.4, s * 1.55); ctx.quadraticCurveTo(s * 0.4, s * 1.2, s * 0.13, s * 1.1); ctx.closePath();
+      { const q = ctx.createLinearGradient(-s * 0.42, 0, s * 0.42, 0); q.addColorStop(0, '#f6dca6'); q.addColorStop(0.45, '#eac583'); q.addColorStop(1, '#b98a4c'); ctx.fillStyle = q; } ctx.fill(); ctx.stroke(); ctx.lineWidth = lw * 0.5; ctx.strokeStyle = 'rgba(120,70,30,0.45)'; for (let i = -2; i < 3; i++) { ctx.beginPath(); ctx.moveTo(i * s * 0.14, s * 1.5); ctx.lineTo(i * s * 0.15, s * 4.15); ctx.stroke(); }
+      ctx.fillStyle = '#2f6fd0'; ctx.fillRect(-s * 0.3, s * 1.75, s * 0.6, s * 0.5); ctx.fillStyle = 'rgba(200,40,45,0.6)'; ctx.beginPath(); ctx.ellipse(s * 0.05, s * 3.3, s * 0.16, s * 0.2, 0, 0, 7); ctx.fill(); ctx.restore(); break; }
     case 'chimta': ctx.save(); ctx.translate(0, s * 0.8); ctx.rotate(-Math.PI / 2 + 0.16); chimta(ctx, s * 3.1, 0.75, s * 0.018); ctx.restore(); break;
     case 'wetphone': wetPhone(ctx, 0, 0, s / 190, 0.12, t, 1, { blink: true }); { const a = 0.12, b = s * 0.84; WaterDrip(ctx, { x: -Math.sin(a) * b, y: Math.cos(a) * b, width: s * 0.5, count: 3, size: s * 0.06, period: 1.1, gravity: s * 14, seed: 6, t }); } break; // dripping, blinking
     case 'flute': { // bamboo bansuri, held at the right fist, hanging down at the side

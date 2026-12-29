@@ -1,0 +1,485 @@
+{
+ "id": "p_gyan15",
+ "name": "Gyan #15 · Park Mein Chhatta Toot Gaya!",
+ "created": "2026-12-29T00:00:00Z",
+ "series": {
+  "name": "Gyan ChorDas",
+  "outline": 5,
+  "ink": "#1f1a2e",
+  "font": "Baloo 2, Arial Rounded MT Bold, Arial Black, sans-serif",
+  "palette": [
+   "#1b1f5e",
+   "#3d4250",
+   "#e63946",
+   "#ffd23f",
+   "#34608c",
+   "#8d99ae",
+   "#2e8b57",
+   "#e5679a",
+   "#7ee08a",
+   "#f8f4e8"
+  ],
+  "captionColors": {
+   "NARRATOR": "#ffffff",
+   "PAPA": "#7ec8ff",
+   "MUMMY": "#ffa6c9",
+   "DIDI": "#ffe08a",
+   "CHHOTU": "#7ee08a",
+   "BUNTY": "#d9e86a",
+   "NETA": "#f0c86a",
+   "DADI": "#ffb3c1"
+  },
+  "shake": 0.2,
+  "look": "real",
+  "engine": "v2",
+  "world3d": "projects/gyan-15/scene.js",
+  "cues": {
+   "ball": 2.9,
+   "chhatte": 4.49,
+   "l2": 6.03,
+   "baadal": 8.91,
+   "jhapat": 10.53,
+   "l3": 12.07,
+   "l4": 16.47,
+   "kood": 17.54,
+   "l5": 20.62,
+   "seedhi": 21.68,
+   "kamre": 23.09,
+   "l6": 24.62,
+   "jhund": 24.97,
+   "tum": 26.64,
+   "n1": 27.85,
+   "l7": 29.38,
+   "l8": 34.09,
+   "aur": 36.66,
+   "card": 39.73,
+   "end": 39.73
+  }
+ },
+ "ideas": [
+  {
+   "title": "Broken beehive: freeze, jump in the pool, or cover your face and run",
+   "feeling": "panic",
+   "structure": "situation, 3 advisers, viewer picks",
+   "pain": "every colony park has a hive and a bad batsman",
+   "sendTo": "the friend whose shots go to the wrong place",
+   "hero": "Tum",
+   "twist": "answer in Part 2",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "script": {
+  "title": "Gyan #15 · Park Mein Chhatta Toot Gaya!",
+  "limit": 42,
+  "wps": 3.0,
+  "frame0": "Tum with the bat, hand on his head; the ball sits in the broken honeycomb above him, bees pour out",
+  "feeling": "panic",
+  "hookText": "",
+  "ending": "Cloud over Tum, 1-2-3, share, follow, COMMENT KARO 1, 2 YA 3, end card.",
+  "drift": "Creator's words unchanged.",
+  "lines": [
+   {
+    "speaker": "NARRATOR",
+    "text": "Shaam ko colony ke park mein cricket ki ball seedha madhumakkhi ke chhatte par lagi!",
+    "voiceText": "शाम को कॉलोनी के पार्क में क्रिकेट की बॉल सीधा मधुमक्खी के छत्ते पर लगी!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Ek second mein sainkdon gussail madhumakkhiyan kaala baadal bankar tumhari taraf jhapat padi hain!",
+    "voiceText": "एक सेकंड में सैंकड़ों गुस्सैल मधुमक्खियाँ काला बादल बनकर तुम्हारी तरफ़ झपट पड़ी हैं!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "DADI",
+    "text": "Zara mat hilo, patthar bankar khade raho, khud chali jayengi!",
+    "voiceText": "ज़रा मत हिलो, पत्थर बनकर खड़े रहो, ख़ुद चली जाएँगी!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "BUNTY",
+    "text": "Saamne pool mein kood kar dubki maaro, dangk nahi lagega!",
+    "voiceText": "सामने पूल में कूद कर डुबकी मारो, डंक नहीं लगेगा!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NETA",
+    "text": "Chehra dhako aur seedhi line mein band kamre tak bhaago!",
+    "voiceText": "चेहरा ढको और सीधी लाइन में बंद कमरे तक भागो!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Jhund sar par aa chuka hai, tum kiski sunoge: 1, 2 ya 3?",
+    "voiceText": "झुंड सर पर आ चुका है, तुम किसकी सुनोगे: एक, दो या तीन?",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Yeh un doston ko bhejo jinki batting hamesha galat jagah jaati hai!",
+    "voiceText": "ये उन दोस्तों को भेजो जिनकी बैटिंग हमेशा ग़लत जगह जाती है!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Kal ka jawaab chahiye? Follow karo! Aur jaldi comment karo, 1, 2 ya 3!",
+    "voiceText": "कल का जवाब चाहिए? फ़ॉलो करो! और जल्दी कमेंट करो, एक, दो या तीन!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ],
+  "versions": []
+ },
+ "score": {
+  "hook": {
+   "v": 0,
+   "r": ""
+  },
+  "open": {
+   "v": 0,
+   "r": ""
+  },
+  "escalation": {
+   "v": 0,
+   "r": ""
+  },
+  "specific": {
+   "v": 0,
+   "r": ""
+  },
+  "twist": {
+   "v": 0,
+   "r": ""
+  },
+  "reaction": {
+   "v": 0,
+   "r": ""
+  },
+  "ending": {
+   "v": 0,
+   "r": ""
+  },
+  "length": {
+   "v": 0,
+   "r": ""
+  }
+ },
+ "characters": [
+  {
+   "id": "c_tum",
+   "name": "Tum",
+   "brief": "you, at the stove with the jhara; hook: grey kurta",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d9a07a",
+   "hairColor": "#1c140f",
+   "shirt": "#8d99ae",
+   "pants": "#495057",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_dadi",
+   "name": "Dadi",
+   "brief": "68, sure of every gharelu nuskha; hook: silver bun, round gold spectacles, cream saree with maroon border",
+   "age": "old",
+   "body": "slim",
+   "height": 0.93,
+   "head": "round",
+   "hair": "bun",
+   "eyes": "round",
+   "skin": "#cf9a74",
+   "hairColor": "#b9b4b0",
+   "shirt": "#eadfc4",
+   "pants": "#eadfc4",
+   "accent": "#8e2f3c",
+   "accessory": "sash+bangles+roundglasses",
+   "captionColor": "#ffb0a0",
+   "direction": "bossy, certain",
+   "locked": true,
+   "blouse": "#7d2a38"
+  },
+  {
+   "id": "c_bunty",
+   "name": "Bunty",
+   "brief": "13, strong opinions, no training; hook: blue cap, yellow-green tee",
+   "age": "child",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "cap",
+   "eyes": "round",
+   "skin": "#c98d68",
+   "hairColor": "#1c140f",
+   "shirt": "#a9b83a",
+   "pants": "#5a4a6a",
+   "accent": "#2f6fd0",
+   "accessory": "none",
+   "captionColor": "#d9e86a",
+   "direction": "fast, shouting",
+   "locked": true
+  },
+  {
+   "id": "c_neta",
+   "name": "Neta ji",
+   "brief": "52, mohalla ke neta, never touched a stove, always sure; hook: big curled moustache, cream kurta, dark teal sleeveless jacket",
+   "age": "adult",
+   "body": "stocky",
+   "height": 1.02,
+   "head": "square",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#c68a62",
+   "hairColor": "#1c140f",
+   "shirt": "#efe6d2",
+   "pants": "#e6dbc4",
+   "accent": "#d9b45a",
+   "vest": "#2b5a63",
+   "kurta": true,
+   "accessory": "twirl",
+   "captionColor": "#f0c86a",
+   "direction": "loud, slow, very sure of himself",
+   "locked": true
+  }
+ ],
+ "voice": {
+  "source": "estimate",
+  "clock": [],
+  "heard": [],
+  "audioName": "",
+  "offset": 0
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "world3d",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "one continuous 3D scene, see scene.js",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  },
+  {
+   "id": "s2",
+   "trigger": {
+    "line": 7,
+    "word": 13
+   },
+   "offset": 0.65,
+   "place": "mascot",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "end card",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  }
+ ],
+ "sounds": [],
+ "post": {
+  "title": "Park mein chhatta toot gaya! Tum kiski sunoge?",
+  "caption": "Comment karo 1, 2 ya 3 👇\nPark ya chhat par khelne wale dost ko zaroor bhejo! Part 2 kal aayega—follow kar lo taaki miss na ho.",
+  "description": "1, 2 ya 3? Comment karo. #survival #paheli #hindireels",
+  "hashtags": "#survival #paheli #relatable #hindireels",
+  "ask": "",
+  "pinned": "Kal ka jawaab chahiye? Follow karo! 👇 Apna answer (1, 2 ya 3) yahan likho!",
+  "coverTime": 0
+ },
+ "checks": {},
+ "approvals": {
+  "script": false,
+  "sheets": false
+ },
+ "hud": {
+  "series": "Gyan ChorDas",
+  "tag": "Gyan #15",
+  "tagIcon": "bulb",
+  "mascot": "bulb",
+  "handle": "@gyan.chordas",
+  "endcard": "v2",
+  "ask": "COMMENT KARO: 1, 2 YA 3!",
+  "phases": [
+   {
+    "phase": "HOOK",
+    "from": 0
+   },
+   {
+    "phase": "QUIZ_EVAL",
+    "from": 12.07
+   },
+   {
+    "phase": "CTA",
+    "from": 34.09
+   },
+   {
+    "phase": "OUTRO",
+    "from": 39.73
+   }
+  ],
+  "objective": {
+   "text": "DANGK SE BACHO"
+  },
+  "meter": {
+   "label": "JHUND",
+   "targets": [
+    {
+     "at": 0,
+     "to": 55
+    },
+    {
+     "at": 8.91,
+     "to": 64
+    },
+    {
+     "at": 12.07,
+     "to": 70
+    },
+    {
+     "at": 16.47,
+     "to": 81
+    },
+    {
+     "at": 20.62,
+     "to": 92
+    },
+    {
+     "at": 24.62,
+     "to": 98
+    }
+   ]
+  },
+  "options": [
+   {
+    "n": 1,
+    "text": "BILKUL MAT HILO",
+    "at": 12.17
+   },
+   {
+    "n": 2,
+    "text": "PAANI MEIN KOOD JAO",
+    "at": 16.57
+   },
+   {
+    "n": 3,
+    "text": "CHEHRA DHAK KAR BHAAGO",
+    "at": 20.72
+   }
+  ],
+  "cards": [
+   {
+    "lines": [
+     "CHHATTA TOOT GAYA!"
+    ],
+    "from": -1,
+    "to": 11.97,
+    "accent": "#ff4d4d",
+    "y": 350,
+    "size": 96
+   },
+   {
+    "lines": [
+     "SAINKDON MADHUMAKKHIYAN!"
+    ],
+    "from": -1,
+    "to": 11.97,
+    "y": 438,
+    "size": 62
+   },
+   {
+    "lines": [
+     "TUM"
+    ],
+    "from": 26.64,
+    "to": 27.85,
+    "accent": "#ffd23f",
+    "arrow": true,
+    "y": 360,
+    "size": 120
+   },
+   {
+    "lines": [
+     "1, 2 YA 3?"
+    ],
+    "from": 27.85,
+    "to": 29.38,
+    "accent": "#ffd23f",
+    "pulse": true,
+    "y": 400,
+    "size": 140
+   },
+   {
+    "lines": [
+     "FOLLOW KARO!"
+    ],
+    "from": 34.09,
+    "to": 36.66,
+    "accent": "#7ee08a",
+    "y": 335,
+    "size": 106
+   },
+   {
+    "lines": [
+     "COMMENT KARO",
+     "1, 2 YA 3"
+    ],
+    "from": 36.66,
+    "to": 39.73,
+    "accent": "#7ee08a",
+    "arrow": true,
+    "pulse": true,
+    "y": 520,
+    "size": 116
+   }
+  ],
+  "followCta": {
+   "y": 615,
+   "tapAt": 36.11,
+   "to": 36.66
+  }
+ }
+}
