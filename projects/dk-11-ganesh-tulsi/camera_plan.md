@@ -13,10 +13,10 @@ Pattern: fast travel, arrive on the spoken word, slow push. Times are nominal; t
 | 19-24 | क्रोध / दो विवाह | the varmala falls (camera follows it down), whips up to her face on **क्रोध**; wind, clouds; two garlands of light behind him on **दो** |
 | 24-26 | गणेश जी ने भी श्राप | camera pulled round to him, low angle; stern but calm |
 | 26-31 | असुर शंखचूड़ / पौधा | an asura's shadow passes on the water on **शंखचूड़**; leaves spiral up round her on **पौधा**, she turns into the plant (slow orbit, under 60 degrees a second) |
-| 31-35 | हाथ जोड़कर क्षमा | her form of light over the plant, joined palms, close-up; the wind stops on **पिघल गए** |
+| 31-35 | क्षमा माँगी / पिघल गए | her form of light over the plant, joined palms, close-up; the wind stops on **पिघल गए** |
 | 35-40 | विष्णु जी को प्रिय / मेरी पूजा में नहीं | gold light over the plant, a shaligram beside it on **विष्णु**; pulls back wide: Riddhi and Siddhi behind Ganesha ji; 0.6 s hold |
-| 40-46 | गुस्से में / गहरी साँस | back in the mandir through the flame: she smiles, breathes out, takes the sprig to the courtyard pot, lays durva before Ganesha ji (calm) |
-| 46-50 | फ़ॉलो करो / मोरया | slow pull-back only, whole mandir glowing; follow pill readable, stays to the last frame |
-| 50-54 | source card | flute, light moving |
+| 40-44 | गुस्से में / गहरी साँस | back in the mandir through the flame: she smiles, breathes out, takes the sprig to the courtyard pot, lays durva before Ganesha ji (calm) |
+| 44-48 | फ़ॉलो करो / मोरया | slow pull-back only, whole mandir glowing; follow pill readable, stays to the last frame |
+| 48-52 | source card | flute, light moving |
 
 The curse is shown by light, wind and water: no fire on anyone, no fearful face, no figure of Shankhachuda.
