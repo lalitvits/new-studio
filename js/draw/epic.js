@@ -3,7 +3,7 @@
 import { clamp, mix, TAU, hash, tone, has, FACE, lock, limb, hand, namaste, elbow, drawFace } from './human.js';
 import { jataLow, pothi, tears, valBeard, valBack } from './valmiki.js';
 import { drawLimb, ringOn, goldRing, beadRing, palm } from './joints.js';
-import { kneeWrap, headCloth, mudBasket, shivHead, vasuki, trishul, cane, CANE } from './madurai.js';
+import { kneeWrap, headCloth, mudBasket, pittuLeaf, shivHead, vasuki, trishul, cane, CANE } from './madurai.js';
 
 function gold(ctx, x0, x1) {
   const g = ctx.createLinearGradient(x0, 0, x1, 0);
@@ -186,6 +186,12 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
     if (arm === 'reach') return s > 0 ? { x: 29 + grab * 2, y: -97 + Math.sin(t * 2.3) * 3 } : { x: turn ? 17 - grab * 2 : -29, y: -90 + Math.cos(t * 2.3) * 2.6 };
     if (arm === 'lift') return { x: s * 12.5 + turn * 2, y: -121 + Math.sin(t * 2.4) * 0.6 }; // both hands up, holding the wheel over the head
     if (arm === 'strike' && s > 0) return CANE(clamp(po.swing || 0, 0, 1)); // the king's cane (dk-10)
+    if (arm === 'back') return { x: s * 12.2 + turn, y: s > 0 ? -66 : -71 + Math.sin(t * 9) * 0.5 }; // both hands go to the hurting back (dk-10)
+    if (arm === 'dance') { const q = Math.sin((po.beat ?? t * 4.4)) * 0.5 + 0.5, up = s > 0 ? q : 1 - q; return { x: s * mix(27, 22, up) + turn, y: mix(-82, -114, up) }; }
+    if (arm === 'cheek') return s > 0 ? { x: 13.2 + turn, y: -99 } : { x: -(sh - 1) + turn, y: -54 }; // asleep, the head on one hand
+    if (arm === 'eat') { const q = Math.max(0, Math.sin(t * 5.2)); return s > 0 ? { x: mix(17, 9, q) + turn, y: mix(-82, -96, q) } : { x: 7 + turn, y: -76 }; } // from the leaf to the mouth
+    if (arm === 'tip') return { x: (s > 0 ? 30 : 12) + turn, y: mix(-90, -84, clamp(po.tip || 0, 0, 1)) }; // empties the basket in front of him
+    if (arm === 'hip') return s > 0 ? { x: 13 + turn, y: -119 } : { x: -13 + turn, y: -66 };
     if (arm === 'carry') return s > 0 ? { x: 13.4 + turn, y: -119 } : { x: -(sh + 1.6) + turn, y: -50.6 + br * 0.3 }; // one hand steadies the basket on the head
     if (po.held === 'trishul' && s > 0) return { x: 20.6 + turn * 2, y: -76 };
     if (po.held === 'reins' && s < 0) return { x: 3, y: -65 };
@@ -206,9 +212,9 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
     ctx.strokeStyle = tone(cloth, -0.6); ctx.lineWidth = 0.28; ctx.stroke(Q); };
   const drawArm = (a) => {
     const w = a.h, fa = Math.atan2(w.y - a.e.y, w.x - a.e.x), s = a.s, fluteHand = po.held === 'flute' && s > 0 && T !== 'pranam', bow = T === 'aim';
-    const ha = (T === 'carry' && s > 0) || (T === 'lift' && po.held === 'basket') ? -Math.PI / 2 - s * 0.35 : T === 'strike' && s > 0 ? CANE(clamp(po.swing || 0, 0, 1)).a + 1.35 : po.held === 'trishul' && s > 0 ? -0.12 : po.held === 'reins' && s < 0 ? 0.25 : T === 'pothi' || (po.held === 'pothi' && s < 0) ? (s < 0 ? -0.2 : Math.PI + 0.2) : T === 'pranam' ? -Math.PI / 2 - s * 0.06 : T === 'head' ? -Math.PI / 2 - s * 0.45 : T === 'abhay' && s < 0 ? -Math.PI / 2 : T === 'give' && s > 0 ? 0.05 : T === 'reach' ? fa * 0.7 - 0.15 : bow ? (s > 0 ? -0.1 : 0.15) : fluteHand ? -0.35 : Math.PI / 2 + (fa - Math.PI / 2) * 0.4;
+    const ha = T === 'dance' ? -Math.PI / 2 + s * 0.35 : T === 'cheek' && s > 0 ? -Math.PI / 2 - 0.25 : T === 'back' ? Math.PI / 2 + s * 0.9 : T === 'eat' ? (s > 0 ? -2.2 : 0.1) : T === 'tip' ? 0.3 : (T === 'carry' && s > 0) || (T === 'lift' && po.held === 'basket') ? -Math.PI / 2 - s * 0.35 : T === 'strike' && s > 0 ? CANE(clamp(po.swing || 0, 0, 1)).a + 1.35 : po.held === 'trishul' && s > 0 ? -0.12 : po.held === 'reins' && s < 0 ? 0.25 : T === 'pothi' || (po.held === 'pothi' && s < 0) ? (s < 0 ? -0.2 : Math.PI + 0.2) : T === 'pranam' ? -Math.PI / 2 - s * 0.06 : T === 'head' ? -Math.PI / 2 - s * 0.45 : T === 'abhay' && s < 0 ? -Math.PI / 2 : T === 'give' && s > 0 ? 0.05 : T === 'reach' ? fa * 0.7 - 0.15 : bow ? (s > 0 ? -0.1 : 0.15) : fluteHand ? -0.35 : Math.PI / 2 + (fa - Math.PI / 2) * 0.4;
     const grip = (T === 'strike' && s > 0) || (po.held === 'trishul' && s > 0) || (T === 'carry' && s > 0) || (po.held === 'reins' && s < 0);
-    const mode = grip ? 'hold' : T === 'pothi' || (po.held === 'pothi' && s < 0) ? 'hold' : T === 'lift' || po.held === 'wheel' || (j2 && po.held === 'bow' && T === 'down' && s < 0) ? 'hold' : T === 'pranam' || (T === 'give' && s > 0) || (T === 'abhay' && s < 0) ? 'flat' : bow || fluteHand || (T === 'reach' && grab * s > 0.1) ? 'hold' : 'soft';
+    const mode = T === 'dance' ? 'flat' : T === 'tip' || grip ? 'hold' : T === 'pothi' || (po.held === 'pothi' && s < 0) ? 'hold' : T === 'lift' || po.held === 'wheel' || (j2 && po.held === 'bow' && T === 'down' && s < 0) ? 'hold' : T === 'pranam' || (T === 'give' && s > 0) || (T === 'abhay' && s < 0) ? 'flat' : bow || fluteHand || (T === 'reach' && grab * s > 0.1) ? 'hold' : 'soft';
     const sk = tone(skin, s > 0 ? -0.07 : 0.03);
     if (T === 'pranam') { if (!j2 && (s > 0 || !turn)) joined(a); } else if (!j2) { ctx.save(); ctx.translate(w.x, w.y); ctx.scale(1.18, 1.18); ctx.translate(-w.x, -w.y); hand(ctx, w.x, w.y, ha, s, sk, mode); ctx.restore(); }
     if (j2) { // one shape with the chest; ornaments follow the limb
@@ -274,7 +280,9 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
   if (kr) feather(ctx, 2.6 + turn * 2.4, -11.5, 0.32 + Math.sin(t * 1.3) * 0.05 + wind * 0.02, 20);
   if (val) jataLow(ctx, turn, c.hairColor, t); else if (shr) headCloth(ctx, turn, c.cloth, t); else if (rishi || shiv) { jata(ctx, turn, c.hairColor, t); if (shiv) shivHead(ctx, turn, fx, t); } else crown(ctx, turn, kr ? 1.5 : bh ? 0.5 : ram ? 7.5 : c.crown ?? 6, t);
   ctx.restore();
-  if (po.held === 'basket') mudBasket(ctx, headX * 0.9 + turn * 0.6, -119 + br * 0.5, t, 1, po.full ?? 1);
+  if (po.held === 'basket' && T === 'tip') { const q = clamp(po.tip || 0, 0, 1); ctx.save(); ctx.translate(23 + turn, -80); ctx.rotate(q * 1.95); mudBasket(ctx, 0, 6, t, 1, po.full ?? 1); ctx.restore(); arms.forEach((a) => { ctx.save(); ctx.translate(a.h.x, a.h.y); ctx.scale(1.3, 1.3); hand(ctx, 0, 0, 0.3, a.s, tone(skin, a.s > 0 ? -0.2 : 0.06), 'hold'); ctx.restore(); }); }
+  else if (po.held === 'pittu' && T === 'eat') { pittuLeaf(ctx, 9 + turn, -78, t, 0.95, po.left ?? 1); drawArm(arms[1]); }
+  else if (po.held === 'basket') mudBasket(ctx, headX * 0.9 + turn * 0.6, -119 + br * 0.5, t, 1, po.full ?? 1);
   if (T === 'strike') cane(ctx, { x: arms[1].h.x + 1, y: arms[1].h.y }, CANE(clamp(po.swing || 0, 0, 1)).a);
 
   if (T === 'aim') { // the bow, string and arrow, then the drawing arm
@@ -285,7 +293,7 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
     ctx.save(); ctx.translate(d.x + 3, d.y); ctx.rotate(Math.atan2(gy - d.y, gx - d.x)); const L = gx - d.x + 7; ctx.strokeStyle = '#7a4a1c'; ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(L, 0); ctx.stroke(); ctx.fillStyle = '#dfe6ee'; ctx.strokeStyle = '#4a5360'; ctx.lineWidth = 0.2; ctx.beginPath(); ctx.moveTo(L + 4, 0); ctx.lineTo(L - 0.6, -1.5); ctx.lineTo(L + 0.4, 0); ctx.lineTo(L - 0.6, 1.5); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#c0232c'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(0.4, 0); ctx.lineTo(1, s * 1.5); ctx.lineTo(5, s * 1.3); ctx.lineTo(6, 0); ctx.closePath(); ctx.fill(); } ctx.restore();
     ctx.fillStyle = tone(skin, -0.05); ctx.strokeStyle = tone(skin, -0.5); ctx.lineWidth = 0.24; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.roundRect(gx - 2.1, gy - 2.4 + i * 1.35, 3.8, 1.3, 0.6); ctx.fill(); ctx.stroke(); }
     drawArm(arms[0]);
-  } else if (front) { order.forEach(drawArm); if (T === 'pranam' && j2) { joined(arms[1]); joined(arms[0]); } else if (T === 'pranam' && turn) joined(arms[0]); if (po.held === 'flute' && T !== 'pranam') flute(); if (val) book(); }
+  } else if (front) { if (T === 'back') { const q = new Path2D(); q.rect(-90, -160, 180, 200); q.moveTo(-ch + 0.4, -80); q.lineTo(-wa - 0.4, -67); q.lineTo(-wa - 1.2, -56); q.lineTo(wa + 1.2, -56); q.lineTo(wa + 0.4, -67); q.lineTo(ch + turn - 0.4, -80); q.closePath(); ctx.save(); ctx.clip(q, 'evenodd'); order.forEach(drawArm); ctx.restore(); } else order.forEach(drawArm); if (T === 'pranam' && j2) { joined(arms[1]); joined(arms[0]); } else if (T === 'pranam' && turn) joined(arms[0]); if (po.held === 'flute' && T !== 'pranam') flute(); if (val) book(); }
   ctx.restore();
   return { u, P: { headR: 12, headY: -106 }, top: y - 128 * u, headY: y - 106 * u, headR: 12 * u };
 }

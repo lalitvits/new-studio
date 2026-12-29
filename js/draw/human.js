@@ -3,6 +3,7 @@
 // Units: 1 = 1/100 of the drawing height; feet at y = 0, up is negative, +x is where the person faces.
 import { ammaFace, pittuLeaf } from './madurai.js';
 import { deviHead, deviJewels, sprig, thali } from './tulsi.js';
+import { WaterDrop } from '../fx/water.js';
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const mix = (a, b, k) => a + (b - a) * k;
 const TAU = Math.PI * 2;
@@ -29,6 +30,7 @@ const FACE = { // brow lift, inner brow, eye opening, mouth curve, mouth width, 
   weary: { lift: 0, inner: 0.8, eye: 0.52, curve: -0.5, w: 0.92, down: 0.7, wet: 1 },
   serene: { lift: 0.3, inner: 0.1, eye: 0.62, curve: 0.75, w: 1.1, cheek: 0.6 },
   stern: { lift: -0.35, inner: -0.95, eye: 1.04, curve: -0.6, w: 0.9 }, // a rishi's anger, kept dignified (dk-08)
+  pain: { lift: -1.3, inner: -0.75, eye: 0, curve: -0.7, w: 1.25, grit: 1 }, // a sudden blow: eyes squeezed shut, teeth clenched (dk-10)
   tender: { lift: 0.55, inner: 0.55, eye: 0.8, curve: 0.8, w: 1.08 }, // a warm, loving smile: soft raised brows (Shri Ram, dk-08)
   resolute: { lift: -0.25, inner: -0.7, eye: 1.02, curve: -0.25, w: 0.88 }, // fierce but calm: brows drawn down, lips closed (Krishna in dk-07)
   thinking: { lift: 0.4, inner: 0.35, eye: 0.92, curve: -0.05, w: 0.9, side: 0.5, down: -0.5 },
@@ -135,6 +137,7 @@ function eye(ctx, x, y, w, dir, open, f, po, skin) { // dir: +1 = outer corner t
   if (open > 0.12) { ctx.moveTo(-2.15, 0.35); ctx.bezierCurveTo(-1.3, -up * 0.95, 0.7, -up * 1.35, 2.25, -0.25); ctx.lineTo(2.45, -0.42); }
   else { ctx.moveTo(-2.1, 0.1); ctx.quadraticCurveTo(0.1, f.curve > 0.5 ? -0.6 : 1.1, 2.4, 0); ctx.lineTo(2.5, 0); }
   ctx.stroke();
+  if (f.grit) { ctx.lineWidth = 0.3; ctx.strokeStyle = tone(skin, -0.45); for (const [y, a] of [[-0.7, -1], [0.2, -0.05], [1, 0.95]]) { ctx.beginPath(); ctx.moveTo(2.5, y * 0.4); ctx.lineTo(3.8, a); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(-1.9, 1.3); ctx.quadraticCurveTo(0.2, 2.3, 2.2, 1.2); ctx.stroke(); ctx.restore(); return; }
   ctx.lineWidth = 0.2; ctx.strokeStyle = tone(skin, -0.5); ctx.beginPath(); ctx.moveTo(-1.6, -up - 0.25); ctx.quadraticCurveTo(0.4, -up - 1.05, 2.2, -up * 0.5 - 0.75); ctx.stroke(); // lid crease
   if (open > 0.12) { ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.moveTo(-1.5, lo * 0.7); ctx.quadraticCurveTo(0, lo * 1.15, 2, 0.05); ctx.stroke(); ctx.globalAlpha = 1; }
   ctx.restore();
@@ -183,6 +186,12 @@ function drawFace(ctx, c, po, f, turn, mature) {
   // lips: a real upper and lower lip, parted by the loudness of the voice
   const talk = clamp(po.talk || 0, 0, 1), mx = fx * 1.08, my = 7.55, w = 2.55 * f.w * (1 - turn * 0.12) * (1 - talk * 0.12), cu = f.curve * 0.62, o = talk * 1.9;
   const lip = c.lip || (mature ? '#a6493f' : '#b9574f');
+  if (f.grit) { // clenched teeth, corners pulled wide, creases from nose to mouth
+    const h = 1.5 + talk * 1.1, W = 3.5 * (1 - turn * 0.12); ctx.save(); ctx.translate(mx, my - 0.1);
+    const lipP = (k) => { ctx.beginPath(); ctx.moveTo(-W * k, 0.9 * k); ctx.bezierCurveTo(-W * 0.9 * k, -0.9 * k, -W * 0.4, -1.05 * k, 0, -0.75 * k); ctx.bezierCurveTo(W * 0.4, -1.05 * k, W * 0.9 * k, -0.9 * k, W * k, 0.9 * k); ctx.bezierCurveTo(W * 0.7, h * 1.25 * k, W * 0.35, h * k, 0, h * k); ctx.bezierCurveTo(-W * 0.35, h * k, -W * 0.7, h * 1.25 * k, -W * k, 0.9 * k); ctx.closePath(); };
+    lipP(1.12); ctx.fillStyle = lip; ctx.fill(); ctx.strokeStyle = '#5a1f1c'; ctx.lineWidth = 0.24; ctx.stroke(); lipP(0.86); ctx.fillStyle = '#f7f1ea'; ctx.fill(); ctx.save(); ctx.clip(); ctx.strokeStyle = '#8d5a55'; ctx.lineWidth = 0.2; ctx.beginPath(); ctx.moveTo(-W, 0.35); ctx.quadraticCurveTo(0, 0.1, W, 0.35); ctx.stroke(); ctx.lineWidth = 0.13; for (let i = -4; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(i * 0.72, -1.2); ctx.lineTo(i * 0.72, h); ctx.stroke(); } ctx.restore();
+    ctx.strokeStyle = tone(s, -0.42); ctx.lineWidth = 0.28; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * 2.1, -3); ctx.quadraticCurveTo(sd * 4.2, -1.8, sd * 4.5, 0.8); ctx.stroke(); } ctx.restore(); return;
+  }
   ctx.save(); ctx.translate(mx, my);
   if (o > 0.15) { ctx.fillStyle = '#451218'; ctx.beginPath(); ctx.moveTo(-w * 0.9, -cu * 0.8); ctx.quadraticCurveTo(0, -0.5, w * 0.9, -cu * 0.8); ctx.quadraticCurveTo(0, o * 1.9 + 0.3, -w * 0.9, -cu * 0.8); ctx.fill();
     ctx.save(); ctx.clip(); ctx.fillStyle = '#f7f1ea'; ctx.fillRect(-w * 0.62, -0.6, w * 1.24, 0.95); ctx.fillStyle = '#c4626a'; ctx.beginPath(); ctx.ellipse(0, o * 1.05 + 0.4, w * 0.5, o * 0.35, 0, 0, TAU); ctx.fill(); ctx.restore(); }
@@ -194,6 +203,12 @@ function drawFace(ctx, c, po, f, turn, mature) {
   if (f.cheek) for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * (w + 0.7), -1.5); ctx.quadraticCurveTo(sd * (w + 1.25), -0.5, sd * (w + 0.75), 0.4); ctx.stroke(); }
   if (mature) for (const sd of [-1, 1]) { ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.moveTo(sd * 2, -2.6); ctx.quadraticCurveTo(sd * 3.4, -1.5, sd * 3.5, 0); ctx.stroke(); ctx.globalAlpha = 1; }
   ctx.restore();
+  if (po.weep) for (const sd of [-1, 1]) { // po.weep 0..1: a wet brim, a thin track and one slow tear on each cheek (dk-10)
+    const X = sd * 3.95 * (1 - turn * 0.12) + fx * 0.92 + sd * 0.7, q = ((po.t || 0) * 0.42 + (sd > 0 ? 0.5 : 0)) % 1, y = 2.5 + q * q * 5.4, fade = po.weep * Math.min(1, (1 - q) * 6);
+    ctx.save(); ctx.globalAlpha *= po.weep; ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(240,250,255,0.9)'; ctx.lineWidth = 0.32; ctx.beginPath(); ctx.moveTo(X - 1.7, 1.75); ctx.quadraticCurveTo(X - 0.4 * sd, 2.35, X + 1.1, 1.6); ctx.stroke();
+    ctx.strokeStyle = 'rgba(235,248,255,0.38)'; ctx.lineWidth = 0.5; ctx.beginPath(); ctx.moveTo(X, 2.2); ctx.lineTo(X + sd * 0.25, Math.max(y, 6.2)); ctx.stroke(); ctx.restore();
+    WaterDrop(ctx, { x: X + sd * 0.25 * q, y, r: 0.62 * Math.min(1, 0.45 + q * 3), seed: sd > 0 ? 3 : 8, stretch: 1.25, alpha: fade, body: 0.6 });
+  }
   if (has(c, 'bindi')) { ctx.fillStyle = '#b3131b'; ctx.beginPath(); ctx.arc(fx * 1.02, -2.9, mature ? 0.72 : 0.46, 0, TAU); ctx.fill(); }
 }
 
