@@ -80,6 +80,17 @@ def clock_fix(p):
     return clock
 
 
+def lift_dadi():
+    """Dadi's hushed line is about 5 dB quieter than the others but has high peaks: compress and lift only her clip, always from the untouched track."""
+    raw, out = os.path.join(HERE, "voice_cache", NAME + "_raw.wav"), os.path.join(HERE, NAME + ".wav")
+    if not os.path.exists(raw):
+        os.replace(out, raw)
+    a, b = CLIPS[2][0] - 0.12, CLIPS[2][1] + 0.2
+    graph = (f"[0:a]asplit=3[x][y][z];[x]atrim=0:{a:.3f}[p];[y]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,acompressor=threshold=-26dB:ratio=4:attack=2:release=80:makeup=13dB,alimiter=limit=0.88:level=false[q];"
+             f"[z]atrim={b:.3f},asetpts=PTS-STARTPTS[r];[p][q][r]concat=n=3:v=0:a=1[o]")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-filter_complex", graph, "-map", "[o]", "-ar", "24000", "-ac", "1", out], check=True)
+
+
 def sounds(a):
     src = json.load(open(os.path.join(HERE, "sfx", "sources.json")))
 
@@ -96,7 +107,7 @@ def sounds(a):
                      "url": m["url"], "until": until if until == "" else round(until, 2), "file": f"sfx/{key}.mp3"}, **kw)
     land = a["kood"] + 0.42
     out = [
-        snd("a_crunch", "Comb cracks", "cue", 0.0, "crunch", until=1.4, under=6),
+        snd("a_crunch", "Comb cracks", "cue", 0.0, "crunch", until=1.4, under=9),
         snd("a_hit", "Ball hits the comb", "cue", 0.0, "thud", under=6),
         snd("a_swarm0", "Swarm pours out", "ambience", 0.0, "swarm", until=a["l3"] + 0.2, under=13),
         snd("a_swarm1", "Swarm behind the advisers", "ambience", a["l3"], "swarm", until=a["l6"], under=21),
@@ -110,7 +121,7 @@ def sounds(a):
         snd("a_dive", "The cloud dives", "cue", a["jhapat"] - 0.25, "whoosh", under=14),
         snd("a_bee2", "Bees all around the head", "cue", a["jhapat"], "bee", until=a["l3"], under=11),
         snd("a_w1", "Whip to Dadi", "cue", a["l3"] - 0.1, "whoosh", under=18),
-        snd("a_bee3", "One bee on Dadi's nose", "cue", a["patthar"] - 0.7, "bee", until=a["chali"] + 0.6, under=16),
+        snd("a_bee3", "One bee on Dadi's nose", "cue", a["patthar"] - 0.7, "bee", until=a["chali"] + 0.6, under=19),
         snd("a_w2", "Whip to Bunty", "cue", a["l4"] - 0.1, "whoosh", under=18),
         snd("a_run1", "Bunty runs", "cue", a["pool"] + 0.1, "run", until=a["kood"] + 0.05, under=13),
         snd("a_fountain", "Fountain", "ambience", a["l4"], "fountain", until=a["l5"] + 0.1, under=20),
@@ -149,6 +160,8 @@ def main():
     real = os.path.exists(os.path.join(HERE, "words.json"))
     q = {"script": {"lines": [{"text": t, "voiceText": v} for _, t, v in LINES]}, "voice": {}}
     clock = clock_fix(q) if real else estimate()
+    if real and "--voice-only" not in sys.argv:
+        lift_dadi()
     words = [l[1].split() for l in LINES]
     start = [sum(len(w) for w in words[:i]) for i in range(len(words))]
 
