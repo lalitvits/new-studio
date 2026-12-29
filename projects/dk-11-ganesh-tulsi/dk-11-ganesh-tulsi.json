@@ -2673,9 +2673,22 @@
    "source": "Freesound: Flute Sargams by roguentropy",
    "licence": "CC0",
    "url": "https://freesound.org/people/roguentropy/sounds/844538/",
-   "until": 44.92,
+   "until": 40.52,
    "file": "sfx/flute.mp3",
    "gain": -16.1
+  },
+  {
+   "id": "a_flute4",
+   "name": "Bansuri under the card",
+   "kind": "music",
+   "shot": 0,
+   "offset": 40.22,
+   "source": "Freesound: Flute Sargams by roguentropy",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/roguentropy/sounds/844538/",
+   "until": 44.92,
+   "file": "sfx/flute.mp3",
+   "gain": -7.1
   },
   {
    "id": "a_birds2",
