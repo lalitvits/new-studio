@@ -3,6 +3,7 @@
 import { clamp, mix, TAU, hash, tone, has, FACE, lock, limb, hand, namaste, elbow, drawFace } from './human.js';
 import { jataLow, pothi, tears, valBeard, valBack } from './valmiki.js';
 import { drawLimb, ringOn, goldRing, beadRing, palm } from './joints.js';
+import { kneeWrap, headCloth, mudBasket, shivHead, vasuki, trishul, cane, CANE } from './madurai.js';
 
 function gold(ctx, x0, x1) {
   const g = ctx.createLinearGradient(x0, 0, x1, 0);
@@ -110,7 +111,7 @@ function dhoti(ctx, c, k, turn, t, wind, back) {
 
 export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true } = {}) {
   if (po.arm === 'pranam' && (po.armT ?? 1) > 0.6) po = { ...po, blink: 1 }; // eyes closed in the greeting
-  const u = (height * (c.height || 1)) / 100, t = po.t, kr = has(c, 'krishna'), bh = has(c, 'bhishma'), ram = has(c, 'ram'), rishi = has(c, 'rishi'), val = has(c, 'valmiki'), back = val && po.view === 'back', king = has(c, 'king'), bare = kr || ram || rishi || king, j2 = c.joints === 2, old = bh || rishi, skin = c.skin, facing = po.facing || 1;
+  const u = (height * (c.height || 1)) / 100, t = po.t, kr = has(c, 'krishna'), bh = has(c, 'bhishma'), ram = has(c, 'ram'), rishi = has(c, 'rishi'), val = has(c, 'valmiki'), back = val && po.view === 'back', king = has(c, 'king'), shr = has(c, 'shramik'), shiv = has(c, 'shiv'), plain = rishi || shr || shiv, bare = kr || ram || king || plain, j2 = c.joints === 2, old = bh || rishi, skin = c.skin, facing = po.facing || 1;
   const turn = po.view === 'three' ? 0.62 : po.view === 'side' ? 0.8 : 0, f = val && po.expr === 'happy' ? { ...FACE.happy, inner: 0.6, lift: 0.75, eye: 0.66, cheek: 1.5, curve: 1.9, w: FACE.happy.w * 1.15 } : FACE[po.expr] || FACE.neutral, k = 1 - turn * 0.12;
   const br = Math.sin(t * 1.8) * 0.4, sway = Math.sin(t * 0.8) * 0.4, wind = po.expr === 'weary' || po.expr === 'scared' ? 1 : 0.15, fl = sway + wind * Math.sin(t * 4.3) * 1.2;
   const sh = (j2 ? 18.2 : bare ? 16 : 17.6) * k, ch = (j2 ? 14.2 : bare ? 13.2 : 14.6) * k, wa = 10.6 * k, SY = -87.5, T = po.arm, aT = clamp(po.armT ?? 1, 0, 1.1);
@@ -126,14 +127,15 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
     ctx.fillStyle = '#6b2a1c'; ctx.beginPath(); ctx.roundRect(-3.9, -9, 7.8, 36, 2.4); ctx.fill(); ctx.strokeStyle = '#32110a'; ctx.lineWidth = 0.3; ctx.stroke(); ctx.fillStyle = gold(ctx, -4, 4); ctx.fillRect(-4.1, -9.4, 8.2, 3.2); ctx.fillRect(-4.1, 4, 8.2, 1.4); ctx.restore(); }
   const scarf = (s, len, col) => { const X = s * (sh - 1), S = new Path2D(); S.moveTo(X - s * 3, SY); S.bezierCurveTo(X + s * 5, -76, X + s * (4 + fl), -60, X + s * 6 + fl * 1.6 - wind * 4, SY + len); S.lineTo(X - s * 0.6 + fl * 1.6 - wind * 4, SY + len + 2); S.bezierCurveTo(X - s * 1 + fl, -60, X - s * 3, -74, X - s * 6, SY + 2); S.closePath();
     const g = ctx.createLinearGradient(X - 7, 0, X + 7, 0); g.addColorStop(0, tone(col, 0.15)); g.addColorStop(1, tone(col, -0.38)); ctx.fillStyle = g; ctx.fill(S); ctx.save(); ctx.clip(S); for (let i = 0; i < 6; i++) { ctx.strokeStyle = i % 2 ? tone(col, -0.45) : tone(col, 0.3); ctx.lineWidth = 0.45; ctx.beginPath(); ctx.moveTo(X - s * (5 - i), SY); ctx.bezierCurveTo(X + s * (i - 1), -72, X + s * i + fl, -58, X + s * (i * 1.3 - 1) + fl * 1.6 - wind * 4, SY + len + 3); ctx.stroke(); } ctx.fillStyle = '#f3cf63'; ctx.fillRect(X - 14, SY + len - 3, 28, 0.8); ctx.restore(); ctx.strokeStyle = tone(col, -0.6); ctx.lineWidth = 0.28; ctx.stroke(S); };
-  const cloth = c.cloth || (kr ? '#e98a1e' : c.accent); scarf(-1, 52, cloth); if (!turn) scarf(1, 48, cloth);
+  const cloth = c.cloth || (kr ? '#e98a1e' : c.accent), noScarf = shr || shiv; if (!noScarf) { scarf(-1, 52, cloth); if (!turn) scarf(1, 48, cloth); }
   ctx.save(); headSpace(); // long wavy hair to the shoulders
   ctx.fillStyle = tone(c.hairColor, -0.25); ctx.beginPath(); ctx.ellipse(-0.5 - turn, 4, 10.4, 13, 0, 0, TAU); ctx.fill();
-  const curl = kr || ram ? 2.4 : rishi ? 0.6 : 1.4;
+  const curl = kr || ram || shr ? 2.4 : rishi ? 0.6 : 1.4;
   for (let i = 0; i < 4; i++) { const q = i * 1.7; lock(ctx, [-6 - q * 0.4, -7, -8 - q - curl, 3, -5.4 - q + curl, 10, -8 - q + fl * 0.5, 17.4 - q], [-9.4 - q * 0.3, -7, -12 - q * 0.6 - curl, 4, -8.6 - q * 0.8 + curl, 11, -11.4 - q * 0.6 + fl * 0.5, 16 - q], c.hairColor, 9, 200 + i * 9); lock(ctx, [5 + q * 0.4, -7, 7 + q * (1 - turn) + curl, 3, 4.6 + q * (1 - turn) - curl, 10, 7 + q * (1 - turn) + fl * 0.5, 17 - q], [9 + q * 0.2, -7, 10.8 + q * 0.5 * (1 - turn) + curl, 4, 7.6 + q * 0.7 * (1 - turn) - curl, 11, 10.4 + q * 0.5 * (1 - turn) + fl * 0.5, 15.6 - q], c.hairColor, 9, 260 + i * 9); }
   ctx.restore();
 
-  dhoti(ctx, c, k, turn, t, wind, back);
+  if (shiv && po.held === 'trishul') trishul(ctx, 25 + turn * 2, 1, t);
+  if (noScarf) kneeWrap(ctx, c, k, turn, t, wind, shiv, po.step || 0); else dhoti(ctx, c, k, turn, t, wind, back);
 
   // ----- torso -----
   const B = new Path2D(); B.moveTo(headX - 5, -98); B.quadraticCurveTo(-5, -91.5, -9, SY - 0.8); B.quadraticCurveTo(-sh * 0.9, SY - 0.6, -sh, SY + 4 + br * 0.2); B.bezierCurveTo(-sh + 0.6, -79, -ch - 0.5, -78, -ch, -74.5 + br * 0.2); B.bezierCurveTo(-ch + 0.4, -70, -wa, -68, -wa, -62); B.lineTo(wa, -62); B.bezierCurveTo(wa, -68, ch + turn, -70, ch + turn, -74.5 + br * 0.2); B.bezierCurveTo(ch + 0.5 + turn, -78, sh - 0.6, -79, sh, SY + 4 + br * 0.2); B.quadraticCurveTo(sh * 0.9, SY - 0.6, 9, SY - 0.8); B.quadraticCurveTo(5.4, -91.5, headX + 5, -98); B.closePath();
@@ -160,27 +162,33 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
   }
   // cloth over the left shoulder, across the chest
   const D = new Path2D(); D.moveTo(-sh - 1, SY + 1); D.lineTo(-7, SY - 2); D.bezierCurveTo(-3, -80, 5, -72, wa + 1, -66); D.lineTo(wa + 1, -60); D.bezierCurveTo(2, -66, -9, -73, -sh - 1, SY + 7); D.closePath();
-  if (bare) { const g = ctx.createLinearGradient(-sh, 0, sh, 0); g.addColorStop(0, tone(cloth, 0.2)); g.addColorStop(1, tone(cloth, -0.3)); ctx.fillStyle = g; ctx.fill(D); ctx.save(); ctx.clip(D); for (let i = 0; i < 7; i++) { ctx.strokeStyle = i % 2 ? tone(cloth, -0.4) : tone(cloth, 0.35); ctx.lineWidth = 0.42; ctx.beginPath(); ctx.moveTo(-sh + i * 1.5, SY - 1); ctx.bezierCurveTo(-8 + i * 1.3, -78 + i * 0.4, 1, -72 + i, 13, -65.5 + i * 0.8); ctx.stroke(); } ctx.restore(); ctx.strokeStyle = '#f7d774'; ctx.lineWidth = 0.7; ctx.stroke(D); }
+  if (bare && !noScarf) { const g = ctx.createLinearGradient(-sh, 0, sh, 0); g.addColorStop(0, tone(cloth, 0.2)); g.addColorStop(1, tone(cloth, -0.3)); ctx.fillStyle = g; ctx.fill(D); ctx.save(); ctx.clip(D); for (let i = 0; i < 7; i++) { ctx.strokeStyle = i % 2 ? tone(cloth, -0.4) : tone(cloth, 0.35); ctx.lineWidth = 0.42; ctx.beginPath(); ctx.moveTo(-sh + i * 1.5, SY - 1); ctx.bezierCurveTo(-8 + i * 1.3, -78 + i * 0.4, 1, -72 + i, 13, -65.5 + i * 0.8); ctx.stroke(); } ctx.restore(); ctx.strokeStyle = '#f7d774'; ctx.lineWidth = 0.7; ctx.stroke(D); }
   ctx.restore();
   // necklaces and, for Krishna, the vaijayanti garland
-  if ((ram || rishi) && !back) { ctx.strokeStyle = '#fbf4e2'; ctx.lineWidth = 0.55; ctx.beginPath(); ctx.moveTo(-sh + 3.6, SY + 0.6); ctx.bezierCurveTo(-4, -79, 4 + cx, -70, wa - 0.6, -63); ctx.stroke(); ctx.strokeStyle = 'rgba(120,100,70,0.5)'; ctx.lineWidth = 0.18; ctx.stroke(); } // janeu (sacred thread)
-  if (back) { /* the mala hangs in front */ } else if (rishi) beads(ctx, hang(-6.6, 7.4 + turn, SY - 1.2, 22, 30, turn * 1.2), 0.8, ['#6a2e14', '#7d3a1a', '#5a2410']); // rudraksha mala
+  if ((ram || rishi || shiv) && !back) { ctx.strokeStyle = '#fbf4e2'; ctx.lineWidth = 0.55; ctx.beginPath(); ctx.moveTo(-sh + 3.6, SY + 0.6); ctx.bezierCurveTo(-4, -79, 4 + cx, -70, wa - 0.6, -63); ctx.stroke(); ctx.strokeStyle = 'rgba(120,100,70,0.5)'; ctx.lineWidth = 0.18; ctx.stroke(); } // janeu (sacred thread)
+  if (back) { /* the mala hangs in front */ } else if (rishi || shiv) beads(ctx, hang(-6.6, 7.4 + turn, SY - 1.2, 22, 30, turn * 1.2), 0.8, ['#6a2e14', '#7d3a1a', '#5a2410']); // rudraksha mala
+  else if (shr) beads(ctx, hang(-5, 5.6 + turn, SY - 1.4, 7.6, 17, turn), 0.62, ['#6a2e14', '#7d3a1a']); // one plain string
   else { beads(ctx, hang(-5.4, 6 + turn, SY - 1.4, 6.4, 17, turn), 0.55, ['#ffe08a', '#e2a62e']); gem(ctx, cx * 0.9 + 0.3, SY + 6.3, 1.2, ram ? '#c0182a' : '#1f8a5b'); }
   // waist sash and belt
-  { const sw = fl * 0.8; for (const [px, len, w] of back ? [] : [[-3.4, 25, 3.2], [-6, 20, 2.8]]) { const S = new Path2D(); S.moveTo(px - w / 2 + cx, -62); S.lineTo(px + w / 2 + cx, -62); S.quadraticCurveTo(px + w + cx, -50, px + w * 0.9 + sw + cx, -62 + len); S.lineTo(px - w * 0.8 + sw + cx, -61 + len); S.quadraticCurveTo(px - w * 0.8 + cx, -50, px - w / 2 + cx, -62); ctx.fillStyle = tone(c.accent, w > 3 ? 0.08 : -0.2); ctx.fill(S); ctx.strokeStyle = tone(c.accent, -0.55); ctx.lineWidth = 0.26; ctx.stroke(S); ctx.strokeStyle = '#f3cf63'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(px + w * 0.9 + sw + cx, -64 + len); ctx.lineTo(px - w * 0.8 + sw + cx, -63 + len); ctx.stroke(); }
+  { const sw = fl * 0.8; for (const [px, len, w] of back ? [] : [[-3.4, 25, 3.2], [-6, 20, 2.8]]) { const S = new Path2D(); S.moveTo(px - w / 2 + cx, -62); S.lineTo(px + w / 2 + cx, -62); S.quadraticCurveTo(px + w + cx, -50, px + w * 0.9 + sw + cx, -62 + len); S.lineTo(px - w * 0.8 + sw + cx, -61 + len); S.quadraticCurveTo(px - w * 0.8 + cx, -50, px - w / 2 + cx, -62); ctx.fillStyle = tone(c.accent, w > 3 ? 0.08 : -0.2); ctx.fill(S); ctx.strokeStyle = tone(c.accent, -0.55); ctx.lineWidth = 0.26; ctx.stroke(S); ctx.strokeStyle = shr ? tone(c.accent, 0.35) : '#f3cf63'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(px + w * 0.9 + sw + cx, -64 + len); ctx.lineTo(px - w * 0.8 + sw + cx, -63 + len); ctx.stroke(); }
     ctx.beginPath(); ctx.moveTo(-wa - 0.8, -67); ctx.quadraticCurveTo(cx, -64.4, wa + 0.8, -67); ctx.lineTo(wa + 1.3, -60.4); ctx.quadraticCurveTo(cx, -57.6, -wa - 1.3, -60.4); ctx.closePath(); const g = ctx.createLinearGradient(-wa, 0, wa, 0); g.addColorStop(0, tone(c.accent, 0.2)); g.addColorStop(1, tone(c.accent, -0.4)); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = tone(c.accent, -0.6); ctx.lineWidth = 0.3; ctx.stroke();
-    if (val) { ctx.lineCap = 'round'; for (const [o, col, w] of [[0, '#5b3a21', 1.5], [-0.15, '#a9824e', 0.8]]) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(-wa - 1, -64.4 + o); ctx.quadraticCurveTo(cx, -61.8 + o, wa + 1, -64.4 + o); ctx.stroke(); } } // a plain cord
+    if (val || noScarf) { ctx.lineCap = 'round'; for (const [o, col, w] of [[0, '#5b3a21', 1.5], [-0.15, '#a9824e', 0.8]]) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(-wa - 1, -64.4 + o); ctx.quadraticCurveTo(cx, -61.8 + o, wa + 1, -64.4 + o); ctx.stroke(); } } // a plain cord
     else { ctx.beginPath(); ctx.moveTo(-wa - 1, -64.8); ctx.quadraticCurveTo(cx, -62.2, wa + 1, -64.8); ctx.strokeStyle = gold(ctx, -wa, wa); ctx.lineWidth = 2.1; ctx.lineCap = 'butt'; ctx.stroke(); ctx.lineCap = 'round'; ctx.fillStyle = gold(ctx, cx - 2.4, cx + 2.4); ctx.beginPath(); ctx.arc(cx, -63.4, 2.4, 0, TAU); ctx.fill(); ctx.strokeStyle = EDGE; ctx.lineWidth = 0.3; ctx.stroke(); gem(ctx, cx, -63.4, 1.2, '#c0182a'); } }
 
   if (kr) beads(ctx, hang(-8.6, 9 + turn, SY - 0.6, 33, 42, turn * 1.6), 1.12, ['#ff9b21', '#fff4d8', '#ffb43a', '#4c9a3f', '#f36d1f']);
   if (ram) { beads(ctx, hang(-8.2, 8.6 + turn, SY - 0.6, 30, 40, turn * 1.6), 1.05, ['#fff6e6', '#e8313a', '#fff6e6', '#ffd24a']); beads(ctx, hang(-7, 7.6 + turn, SY - 1, 13, 20, turn), 0.6, ['#fffaf0', '#f2e6cc']); } // flower garland and a string of pearls
 
+  if (shiv) vasuki(ctx, turn, SY, t);
   // ----- arms -----
   const grab = Math.sin(t * 3.1), target = (s, arm) => {
     if (arm === 'pothi') return { x: s * 11.5 + turn * 3, y: -67 + Math.sin(t * 1.5) * 0.3 }; // both hands under the open palm-leaf book
     if (po.held === 'pothi' && s < 0) return { x: -11.5 + turn * 2, y: -68 }; // the tied bundle, held against the side
     if (arm === 'reach') return s > 0 ? { x: 29 + grab * 2, y: -97 + Math.sin(t * 2.3) * 3 } : { x: turn ? 17 - grab * 2 : -29, y: -90 + Math.cos(t * 2.3) * 2.6 };
     if (arm === 'lift') return { x: s * 12.5 + turn * 2, y: -121 + Math.sin(t * 2.4) * 0.6 }; // both hands up, holding the wheel over the head
+    if (arm === 'strike' && s > 0) return CANE(clamp(po.swing || 0, 0, 1)); // the king's cane (dk-10)
+    if (arm === 'carry') return s > 0 ? { x: 13.4 + turn, y: -119 } : { x: -(sh + 1.6) + turn, y: -50.6 + br * 0.3 }; // one hand steadies the basket on the head
+    if (po.held === 'trishul' && s > 0) return { x: 20.6 + turn * 2, y: -76 };
+    if (po.held === 'reins' && s < 0) return { x: 3, y: -65 };
     if (arm === 'aim') return s > 0 ? { x: 35, y: -92 } : { x: 6.4, y: -94.4 };
     if (arm === 'head') return { x: s * 11.5 + turn * (s > 0 ? 1.4 : 0), y: -101 };
     if (arm === 'abhay' && s < 0) return { x: -20.5, y: -87 + Math.sin(t * 1.6) * 0.4 };
@@ -198,15 +206,16 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
     ctx.strokeStyle = tone(cloth, -0.6); ctx.lineWidth = 0.28; ctx.stroke(Q); };
   const drawArm = (a) => {
     const w = a.h, fa = Math.atan2(w.y - a.e.y, w.x - a.e.x), s = a.s, fluteHand = po.held === 'flute' && s > 0 && T !== 'pranam', bow = T === 'aim';
-    const ha = T === 'pothi' || (po.held === 'pothi' && s < 0) ? (s < 0 ? -0.2 : Math.PI + 0.2) : T === 'pranam' ? -Math.PI / 2 - s * 0.06 : T === 'head' ? -Math.PI / 2 - s * 0.45 : T === 'abhay' && s < 0 ? -Math.PI / 2 : T === 'give' && s > 0 ? 0.05 : T === 'reach' ? fa * 0.7 - 0.15 : bow ? (s > 0 ? -0.1 : 0.15) : fluteHand ? -0.35 : Math.PI / 2 + (fa - Math.PI / 2) * 0.4;
-    const mode = T === 'pothi' || (po.held === 'pothi' && s < 0) ? 'hold' : T === 'lift' || po.held === 'wheel' || (j2 && po.held === 'bow' && T === 'down' && s < 0) ? 'hold' : T === 'pranam' || (T === 'give' && s > 0) || (T === 'abhay' && s < 0) ? 'flat' : bow || fluteHand || (T === 'reach' && grab * s > 0.1) ? 'hold' : 'soft';
+    const ha = (T === 'carry' && s > 0) || (T === 'lift' && po.held === 'basket') ? -Math.PI / 2 - s * 0.35 : T === 'strike' && s > 0 ? CANE(clamp(po.swing || 0, 0, 1)).a + 1.35 : po.held === 'trishul' && s > 0 ? -0.12 : po.held === 'reins' && s < 0 ? 0.25 : T === 'pothi' || (po.held === 'pothi' && s < 0) ? (s < 0 ? -0.2 : Math.PI + 0.2) : T === 'pranam' ? -Math.PI / 2 - s * 0.06 : T === 'head' ? -Math.PI / 2 - s * 0.45 : T === 'abhay' && s < 0 ? -Math.PI / 2 : T === 'give' && s > 0 ? 0.05 : T === 'reach' ? fa * 0.7 - 0.15 : bow ? (s > 0 ? -0.1 : 0.15) : fluteHand ? -0.35 : Math.PI / 2 + (fa - Math.PI / 2) * 0.4;
+    const grip = (T === 'strike' && s > 0) || (po.held === 'trishul' && s > 0) || (T === 'carry' && s > 0) || (po.held === 'reins' && s < 0);
+    const mode = grip ? 'hold' : T === 'pothi' || (po.held === 'pothi' && s < 0) ? 'hold' : T === 'lift' || po.held === 'wheel' || (j2 && po.held === 'bow' && T === 'down' && s < 0) ? 'hold' : T === 'pranam' || (T === 'give' && s > 0) || (T === 'abhay' && s < 0) ? 'flat' : bow || fluteHand || (T === 'reach' && grab * s > 0.1) ? 'hold' : 'soft';
     const sk = tone(skin, s > 0 ? -0.07 : 0.03);
     if (T === 'pranam') { if (!j2 && (s > 0 || !turn)) joined(a); } else if (!j2) { ctx.save(); ctx.translate(w.x, w.y); ctx.scale(1.18, 1.18); ctx.translate(-w.x, -w.y); hand(ctx, w.x, w.y, ha, s, sk, mode); ctx.restore(); }
     if (j2) { // one shape with the chest; ornaments follow the limb
       const P = drawLimb(ctx, a.S0, a.e, w, s, 9.6, skin, -sh, sh, T === 'down' || !front ? null : BODY);
       if (T !== 'pranam') { ctx.save(); ctx.translate(w.x, w.y); ctx.scale(1.3, 1.3); hand(ctx, 0, 0, ha, s, tone(skin, s > 0 ? -0.2 : 0.06), mode); ctx.restore(); }
-      if (rishi) for (const q of [0.3, 0.9]) ringOn(ctx, P, q, 9.6, 1, (r) => beadRing(ctx, r)); else { ringOn(ctx, P, 0.27, 9.6, 2.5, (r, h) => goldRing(ctx, r, h, true)); ringOn(ctx, P, 0.92, 9.6, 2.6, (r, h) => goldRing(ctx, r, h, false)); }
-      if (s < 0) drape(); return; }
+      if (plain) for (const q of shr ? [0.92] : [0.3, 0.9]) ringOn(ctx, P, q, 9.6, 1, (r) => beadRing(ctx, r)); else { ringOn(ctx, P, 0.27, 9.6, 2.5, (r, h) => goldRing(ctx, r, h, true)); ringOn(ctx, P, 0.92, 9.6, 2.6, (r, h) => goldRing(ctx, r, h, false)); }
+      if (s < 0 && !noScarf) drape(); return; }
     const q3 = (k2) => { const q = 1 - k2, ax = a.e.x * 1.7 - (a.S0.x + w.x) * 0.35, ay = a.e.y * 1.7 - (a.S0.y + w.y) * 0.35; return { x: q * q * a.S0.x + 2 * q * k2 * ax + k2 * k2 * w.x, y: q * q * a.S0.y + 2 * q * k2 * ay + k2 * k2 * w.y }; };
     ctx.fillStyle = tone(skin, s < 0 ? 0.06 : -0.17); ctx.beginPath(); ctx.arc(a.S0.x, a.S0.y, 4.3, 0, TAU); ctx.fill();
     limb(ctx, [a.S0, a.e, w], 8.4, 3.9, skin);
@@ -255,14 +264,18 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
   if (val) { ctx.fillStyle = '#e9c98a'; ctx.beginPath(); ctx.ellipse(fx * 1.02, -4.9, 1.05, 1.5, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#c0232c'; ctx.beginPath(); ctx.arc(fx * 1.03, -4.5, 0.5, 0, TAU); ctx.fill(); } // one drop of sandal paste
   else if (rishi) { ctx.strokeStyle = 'rgba(250,246,236,0.95)'; ctx.lineWidth = 0.55; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(fx - 4.4, -7.6 + i * 1.1); ctx.quadraticCurveTo(fx, -8.2 + i * 1.1, fx + 4.4, -7.6 + i * 1.1); ctx.stroke(); } ctx.fillStyle = '#c0232c'; ctx.beginPath(); ctx.arc(fx * 1.02, -6.5, 0.55, 0, TAU); ctx.fill(); } // tripundra
   else if (kr || ram) { ctx.strokeStyle = '#fff3d0'; ctx.lineWidth = 0.62; ctx.beginPath(); ctx.moveTo(fx * 1.02 - 0.9, -7); ctx.bezierCurveTo(fx * 1.02 - 0.8, -4, fx * 1.04 - 0.5, -2.2, fx * 1.05, -2); ctx.bezierCurveTo(fx * 1.04 + 0.5, -2.2, fx * 1.02 + 0.8, -4, fx * 1.02 + 0.9, -7); ctx.stroke(); ctx.strokeStyle = '#c8321e'; ctx.lineWidth = 0.5; ctx.beginPath(); ctx.moveTo(fx * 1.02, -6.8); ctx.lineTo(fx * 1.04, -3); ctx.stroke(); }
+  else if (shr) { ctx.strokeStyle = 'rgba(250,246,236,0.6)'; ctx.lineWidth = 0.5; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(fx - 3.6, -6.6 + i); ctx.quadraticCurveTo(fx, -7.1 + i, fx + 3.6, -6.6 + i); ctx.stroke(); } } // a trace of ash: the only hint
+  else if (shiv) { /* shivHead draws it */ }
   else { ctx.fillStyle = '#c0232c'; ctx.beginPath(); ctx.moveTo(fx * 1.02 - 0.42, -2.6); ctx.quadraticCurveTo(fx * 1.02 - 0.7, -4.4, fx * 1.02, -6.6); ctx.quadraticCurveTo(fx * 1.02 + 0.7, -4.4, fx * 1.02 + 0.42, -2.6); ctx.closePath(); ctx.fill(); }
   // hair at the temples, falling in front of the ear
   lock(ctx, [-6.6 + turn * 1.4, -8, -8 + turn * 1.2, -4, -7.6 + turn, 0, -8.6 + turn * 0.8, 5 + curl], [-10, -8, -11.4, -3, -10.8, 2, -11.2 + turn * 0.5, 6 + curl], c.hairColor, 12, 330);
   lock(ctx, [7.4 + turn * 0.6, -8, 8.4 + turn * 0.4, -4, 8 + turn * 0.5, 0, 8.6 + turn * 0.4, 3.6 + curl], [10, -8, 11, -3, 10.2, 1, 10.6 - turn * 0.3, 4.6 + curl], c.hairColor, 9, 350);
-  for (const sd of turn > 0.2 ? [-1] : [-1, 1]) { const ex = sd * 8.7 + turn * 1.5, dg = Math.sin(t * 2.1) * 0.25; if (rishi) { beads(ctx, [[ex + dg, 6.4]], 0.95, ['#6a2e14']); continue; } ctx.strokeStyle = gold(ctx, ex - 2, ex + 2); ctx.lineWidth = 0.9; ctx.beginPath(); ctx.arc(ex + dg, 5.9, 1.65, 0, TAU); ctx.stroke(); gem(ctx, ex + dg, 7.8, 0.65, '#c0182a'); }
+  for (const sd of turn > 0.2 ? [-1] : [-1, 1]) { const ex = sd * 8.7 + turn * 1.5, dg = Math.sin(t * 2.1) * 0.25; if (plain) { beads(ctx, [[ex + dg, 6.4]], 0.95, ['#6a2e14']); continue; } ctx.strokeStyle = gold(ctx, ex - 2, ex + 2); ctx.lineWidth = 0.9; ctx.beginPath(); ctx.arc(ex + dg, 5.9, 1.65, 0, TAU); ctx.stroke(); gem(ctx, ex + dg, 7.8, 0.65, '#c0182a'); }
   if (kr) feather(ctx, 2.6 + turn * 2.4, -11.5, 0.32 + Math.sin(t * 1.3) * 0.05 + wind * 0.02, 20);
-  if (val) jataLow(ctx, turn, c.hairColor, t); else if (rishi) jata(ctx, turn, c.hairColor, t); else crown(ctx, turn, kr ? 1.5 : bh ? 0.5 : ram ? 7.5 : c.crown ?? 6, t);
+  if (val) jataLow(ctx, turn, c.hairColor, t); else if (shr) headCloth(ctx, turn, c.cloth, t); else if (rishi || shiv) { jata(ctx, turn, c.hairColor, t); if (shiv) shivHead(ctx, turn, fx, t); } else crown(ctx, turn, kr ? 1.5 : bh ? 0.5 : ram ? 7.5 : c.crown ?? 6, t);
   ctx.restore();
+  if (po.held === 'basket') mudBasket(ctx, headX * 0.9 + turn * 0.6, -119 + br * 0.5, t, 1, po.full ?? 1);
+  if (T === 'strike') cane(ctx, { x: arms[1].h.x + 1, y: arms[1].h.y }, CANE(clamp(po.swing || 0, 0, 1)).a);
 
   if (T === 'aim') { // the bow, string and arrow, then the drawing arm
     const h = arms[1].h, d = arms[0].h, gx = h.x + 5, gy = h.y, R = 35, tx = gx - 13, pull = aT > 0.7; ctx.lineCap = 'round';

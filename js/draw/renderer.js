@@ -819,7 +819,7 @@ export function drawHud(ctx, p, t, minimal = false) {
     ctx.save(); ctx.translate(c.x || W / 2, c.y || 330); ctx.scale(k, k); ctx.globalAlpha = out;
     ctx.font = `900 ${c.size || 78}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     (c.lines || [c.text]).forEach((ln, i, arr) => {
-      const y = (i - (arr.length - 1) / 2) * (c.size || 78) * 1.1;
+      const y = (i - (arr.length - 1) / 2) * (c.size || 78) * (c.lead || 1.1);
       ctx.lineWidth = 20; ctx.strokeStyle = c.stroke || '#000'; ctx.strokeText(ln, 0, y);
       if (c.glow) { ctx.save(); ctx.shadowColor = c.glowColor || '#ffe27a'; ctx.shadowBlur = 40 + 14 * Math.sin(t * 4 + i); ctx.fillStyle = '#fff3b0'; ctx.fillText(ln, 0, y); ctx.fillText(ln, 0, y); ctx.restore(); }
       ctx.fillStyle = i === arr.length - 1 && c.accent ? c.accent : (c.glow ? '#fff3b0' : '#fff'); ctx.fillText(ln, 0, y);

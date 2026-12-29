@@ -1,0 +1,267 @@
+{
+ "id": "p_dk10",
+ "name": "dk-10 frame 0",
+ "script": {
+  "title": "dk-10",
+  "limit": 60,
+  "wps": 2.5,
+  "lines": [
+   {
+    "speaker": "SUTRADHAR",
+    "text": "राजा ने मज़दूर की पीठ पर छड़ी मारी… और चोट ख़ुद राजा को लगी!",
+    "voiceText": "राजा ने मज़दूर की पीठ पर छड़ी मारी… और चोट ख़ुद राजा को लगी!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ]
+ },
+ "voice": {
+  "source": "placeholder",
+  "clock": [
+   {
+    "t": 0.1,
+    "end": 0.4
+   },
+   {
+    "t": 0.44999999999999996,
+    "end": 0.75
+   },
+   {
+    "t": 0.7999999999999999,
+    "end": 1.1
+   },
+   {
+    "t": 1.15,
+    "end": 1.4499999999999997
+   },
+   {
+    "t": 1.5,
+    "end": 1.7999999999999998
+   },
+   {
+    "t": 1.85,
+    "end": 2.15
+   },
+   {
+    "t": 2.1999999999999997,
+    "end": 2.4999999999999996
+   },
+   {
+    "t": 2.55,
+    "end": 2.8499999999999996
+   },
+   {
+    "t": 2.9,
+    "end": 3.1999999999999997
+   },
+   {
+    "t": 3.25,
+    "end": 3.55
+   },
+   {
+    "t": 3.6,
+    "end": 3.9
+   },
+   {
+    "t": 3.9499999999999997,
+    "end": 4.25
+   },
+   {
+    "t": 4.299999999999999,
+    "end": 4.6
+   },
+   {
+    "t": 4.6499999999999995,
+    "end": 4.95
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "world3d",
+   "angle": "low",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_shramik",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": 0,
+   "action": "",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  }
+ ],
+ "series": {
+  "name": "dharam.gita.gyan",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "SUTRADHAR": "#ffffff",
+   "SHRAMIK": "#ffe08a"
+  },
+  "shake": 0.16,
+  "grade": {
+   "warm": "#ffd9a0",
+   "cool": "#29456e",
+   "coolAmt": 0.04,
+   "warmAmt": 0.12,
+   "bloom": 0.14,
+   "shafts": 0.05,
+   "dust": 10,
+   "vignette": 0.3
+  },
+  "world3d": "projects/dk-10-vanthi-mazdoor/scene.js"
+ },
+ "characters": [
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "joints": 2,
+   "id": "c_shramik",
+   "name": "Mazdoor (Mahadev)",
+   "brief": "Mahadev as a young labourer: lean, strong, warm brown skin, calm smile, cotton head cloth with a pad, wavy black hair, one rudraksha string, trace of ash on the forehead, knee-length cotton wrap with mud splashes, bamboo basket",
+   "body": "tall",
+   "height": 0.92,
+   "hair": "bun",
+   "skin": "#a8704a",
+   "hairColor": "#16100f",
+   "shirt": "#efe2c4",
+   "pants": "#e9dcbd",
+   "accent": "#b5561f",
+   "cloth": "#d8652a",
+   "accessory": "shramik",
+   "lip": "#94503f"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "joints": 2,
+   "id": "c_shiv",
+   "name": "Mahadev",
+   "brief": "Mahadev: ash-pale blue skin, tall jata with crescent moon and Ganga, tripundra, third eye closed, Vasuki, rudraksha, tiger skin, trishul with damru; serene",
+   "body": "tall",
+   "height": 0.97,
+   "hair": "bun",
+   "skin": "#9fb6cf",
+   "hairColor": "#3a2620",
+   "shirt": "#9fb6cf",
+   "pants": "#d98a34",
+   "accent": "#8a4a1c",
+   "cloth": "#d98a34",
+   "accessory": "shiv",
+   "lip": "#8f5f78"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "joints": 2,
+   "id": "c_raja",
+   "name": "Raja Arimardana Pandya",
+   "brief": "King of Madurai: middle-aged, proud, moustache, gold crown and ornaments, deep maroon silk with gold border, green uttariya; thin golden cane; white horse",
+   "body": "warrior",
+   "height": 0.92,
+   "hair": "bun",
+   "skin": "#b27a4e",
+   "hairColor": "#1b1210",
+   "shirt": "#7c1622",
+   "pants": "#8c1c2a",
+   "accent": "#d9a02c",
+   "cloth": "#2f7a4f",
+   "crown": 4,
+   "accessory": "king+mustache",
+   "lip": "#8d4a3a"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "captionColor": "#ffffff",
+   "style": "real",
+   "id": "c_vanthi",
+   "name": "Vanthi Amma",
+   "brief": "Vanthi amma: very old, small, lives alone; white hair in a low bun, kind wrinkled face, ash on the forehead, no bindi or sindoor, faded cream cotton saree with a rust border",
+   "body": "round",
+   "height": 0.78,
+   "hair": "bun",
+   "skin": "#a06a46",
+   "hairColor": "#d6d0c8",
+   "shirt": "#e6d3ae",
+   "pants": "#e6d3ae",
+   "accent": "#a14f2a",
+   "accessory": "saree+amma",
+   "lip": "#8f5144"
+  }
+ ],
+ "hud": {
+  "cards": [
+   {
+    "lines": [
+     "मज़दूर को छड़ी मारी,",
+     "दर्द पूरे शहर को हुआ!"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 92, "lead": 1.36,
+    "y": 235,
+    "from": -0.5,
+    "to": 4
+   }
+  ]
+ },
+ "sounds": [],
+ "checks": {},
+ "approvals": {}
+}

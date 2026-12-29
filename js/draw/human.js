@@ -1,6 +1,7 @@
 // Semi-realistic illustrated people (character.style === 'real'): natural proportions, shaded skin, drawn eyes/nose/lips,
 // hair made of strands, cloth with folds. Same call as drawCharacter; the cartoon style of other series is not touched.
 // Units: 1 = 1/100 of the drawing height; feet at y = 0, up is negative, +x is where the person faces.
+import { ammaFace, pittuLeaf } from './madurai.js';
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const mix = (a, b, k) => a + (b - a) * k;
 const TAU = Math.PI * 2;
@@ -201,7 +202,7 @@ function frontHair(ctx, c, turn, mature) {
   // two swept halves from the parting: over the temple and behind the ear
   lock(ctx, [p, -8.1, p + 3.6, -7.7, 7.6 * R + turn, -5, 8.2 * R + turn * 0.6, mature ? 0.4 : 2.8], [p, -12.9, p + 6.4, -15.2, 11.6 * R, -9.6, 9.9 * R, mature ? 0.8 : 4], h, 30, 11, g);
   lock(ctx, [p, -8.1, p - 4.4, -7.9, -7.1 + turn * 1.6, -4.6, -7.7 + turn * 1.4, mature ? 0.3 : 2.6], [p, -12.9, p - 7.8, -15.4, -12.2, -9.4, -10, mature ? 1.2 : 4.4], h, 38, 41, g);
-  ctx.strokeStyle = mature ? '#b3131b' : tone(c.skin, -0.25); ctx.lineWidth = mature ? 0.55 : 0.32; ctx.lineCap = 'round'; // parting (sindoor for Maa)
+  const single = !mature || has(c, 'amma'); ctx.strokeStyle = single ? tone(c.skin, -0.25) : '#b3131b'; ctx.lineWidth = single ? 0.32 : 0.55; ctx.lineCap = 'round'; // parting (sindoor for Maa)
   ctx.beginPath(); ctx.moveTo(p, -8.2); ctx.quadraticCurveTo(p - 0.1, -10.4, p - 0.3, -12.3); ctx.stroke();
 }
 
@@ -287,12 +288,13 @@ export function drawHuman(ctx, c, po, { x = 0, y = 0, height = 720, shadow = tru
     pl.quadraticCurveTo(0, -60, -B.waist * k - 0.6, WAIST_Y - 1); pl.bezierCurveTo(-B.bust - 1, -72, -sh - 0.8, -78, -sh - 0.6, SHOULDER_Y + 5); pl.closePath(); cloth(pl, c.shirt, -B.sh, B.sh);
     ctx.save(); ctx.clip(pl); for (let i = 0; i < 6; i++) { ctx.strokeStyle = i % 2 ? tone(c.shirt, 0.25) : tone(c.shirt, -0.34); ctx.lineWidth = 0.45; ctx.beginPath(); ctx.moveTo(-sh + i * 1.5, SHOULDER_Y); ctx.bezierCurveTo(-8 + i * 1.4, -78, -2, -72 + i * 1.6, 15, -69 + i * 1.8); ctx.stroke(); } ctx.restore();
     for (const [o2, wd, col] of [[0, 1.5, c.accent], [-0.75, 0.35, gold], [0.75, 0.35, gold]]) { ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.beginPath(); ctx.moveTo(-5.4, SHOULDER_Y - 0.8 + o2); ctx.bezierCurveTo(-1, -79.3 + o2, 6, -74.3 + o2, B.bust * k + turn, -71.3 + o2); ctx.stroke(); }
-    ctx.strokeStyle = '#1b1210'; ctx.lineWidth = 0.4; ctx.beginPath(); ctx.moveTo(-4.4, -88.5); ctx.quadraticCurveTo(turn, -80, 5, -88.5); ctx.stroke(); ctx.fillStyle = gold; ctx.beginPath(); ctx.arc(turn * 1.1, -83.9, 0.8, 0, TAU); ctx.fill();
+    if (has(c, 'amma')) { for (let i = 0; i < 13; i++) { const q = i / 12 * 2 - 1; ctx.fillStyle = i % 2 ? '#5a2410' : '#7d3a1a'; ctx.beginPath(); ctx.arc(q * 4.8 + turn * 0.4, -88.2 + (1 - q * q) * 5, 0.55, 0, TAU); ctx.fill(); } } // rudraksha, not a mangalsutra
+    else { ctx.strokeStyle = '#1b1210'; ctx.lineWidth = 0.4; ctx.beginPath(); ctx.moveTo(-4.4, -88.5); ctx.quadraticCurveTo(turn, -80, 5, -88.5); ctx.stroke(); ctx.fillStyle = gold; ctx.beginPath(); ctx.arc(turn * 1.1, -83.9, 0.8, 0, TAU); ctx.fill(); }
   }
 
   // ----- head -----
   ctx.save(); ctx.translate(headX, headY); ctx.rotate(tilt); ctx.translate(0, 10); ctx.scale(1.12, 1.12); ctx.translate(0, -10);
-  drawFace(ctx, c, po, f, turn, mature); frontHair(ctx, c, turn, mature);
+  drawFace(ctx, c, po, f, turn, mature); if (has(c, 'amma')) ammaFace(ctx, c, turn, f); frontHair(ctx, c, turn, mature);
   if (has(c, 'earrings')) for (const sd of turn > 0.2 ? [-1] : [-1, 1]) { const ex = sd * 8.7 + turn * 1.5, dg = Math.sin(t * 2.2) * 0.15; ctx.fillStyle = gold; ctx.beginPath(); ctx.arc(ex, 4.3, 0.55, 0, TAU); ctx.fill(); if (mature) { ctx.beginPath(); ctx.moveTo(ex + dg - 1, 6.6); ctx.quadraticCurveTo(ex + dg, 4.2, ex + dg + 1, 6.6); ctx.closePath(); ctx.fill(); } else { ctx.strokeStyle = gold; ctx.lineWidth = 0.3; ctx.beginPath(); ctx.arc(ex + dg, 5.7, 1, 0, TAU); ctx.stroke(); } }
   if (!mature) { // one lock falls forward over the near shoulder
     lock(ctx, [-7.7 + turn * 1.4, 2, -7.4, 9, -8.6, 18, -7 + sway, 31], [-10, 1, -12.4, 10, -13.4, 19, -8.8 + sway, 32], c.hairColor, 24, 131);
@@ -302,6 +304,7 @@ export function drawHuman(ctx, c, po, { x = 0, y = 0, height = 720, shadow = tru
   // ----- phone and arms in front -----
   if (over) {
     if (T === 'pranam') { [...arms].reverse().forEach(drawArm); if (turn) namaste(ctx, arms[0].h.x, arms[0].h.y, -1, clamp(aT, 0, 1), skin, turn); } else arms.forEach(drawArm);
+    if (po.held === 'pittu' && T === 'give') pittuLeaf(ctx, arms[1].h.x + 3, arms[1].h.y - 2.4, t, 1, po.left ?? 1);
     if (po.held === 'phone') { // she looks at the screen, we see the back and its light on her
       ctx.save(); ctx.translate(8.2, -78.5); ctx.rotate(0.16);
       ctx.fillStyle = '#1b1e2b'; ctx.beginPath(); ctx.roundRect(-3.3, -6.6, 6.6, 13.2, 1); ctx.fill(); ctx.strokeStyle = 'rgba(170,205,255,0.9)'; ctx.lineWidth = 0.4; ctx.stroke();
