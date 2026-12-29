@@ -10,7 +10,7 @@ export function cutout(mat, exposure = { value: 1 }) {
 }
 const VS = 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }';
 export class CinematicPost {
-  constructor(r, W, H, { mood = 'night', exposure = 1, bloom = 0.7, threshold = 2, vignette, curve = 0.22, grain = 0, fog = null, samples = 4 } = {}) {
+  constructor(r, W, H, { mood = 'night', exposure = 1, bloom = 0.7, threshold = 2, vignette, curve = 0.22, grain = 0, fog = null, samples = 4, dof = null } = {}) {
     const L = lightingOf(mood); this.r = r; this.W = W; this.H = H; this.exposure = { value: exposure }; const rt = (w, h, o = {}) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false, ...o });
     this.hdr = rt(W, H, { depthBuffer: true, samples }); this.hdr.depthTexture = new THREE.DepthTexture(W, H); this.steam = null; this.mips = [2, 4, 8, 16, 32, 64].map((k) => rt(Math.ceil(W / k), Math.ceil(H / k)));
     this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); this.quad.frustumCulled = false; this.S = new THREE.Scene(); this.S.add(this.quad); const mk = (uniforms, fragmentShader, o = {}) => new THREE.ShaderMaterial({ uniforms, vertexShader: VS, fragmentShader, depthTest: false, depthWrite: false, ...o });
@@ -22,15 +22,27 @@ export class CinematicPost {
       float h(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
       void main(){ vec3 c = texture2D(tex, v).rgb; if (fogD > 0.) { vec4 w = iPV * vec4(v * 2. - 1., texture2D(dep, v).x * 2. - 1., 1.); vec3 p = w.xyz / w.w, d = p - eye; float dy = abs(d.y) < .001 ? .001 : d.y, a = fogD * length(d) * fogH / dy * (exp(-max(eye.y, 0.) / fogH) - exp(-max(p.y, 0.) / fogH)); c = mix(c, fogC, 1. - exp(-max(a, 0.))); }
         if (hasS > .5) { vec4 s = texture2D(stm, v); c = c * (1. - s.a) + s.rgb; } c = aces(c * ex + texture2D(blm, v).rgb * bloom * .22); c = pow(c, vec3(1. / 2.2)); c = mix(c, c * c * (3. - 2. * c), curve); c = 1. - (1. - c) * (1. - sh); c *= hi;
-        float r = length((v - vec2(.5, .52)) * vec2(.72, 1.)); c = mix(c, vec3(.04, .024, .11), vig * smoothstep(.28, .78, r)); c += (h(gl_FragCoord.xy + seed) + h(gl_FragCoord.xy + seed + 71.) - 1.) * grain; gl_FragColor = vec4(c, 1.); }`); this.setT = (t) => { this.u.seed.value = Math.round(t * 30) % 997 * 13.7; };
+        float r = length((v - vec2(.5, .52)) * vec2(.72, 1.)); c = mix(c, vec3(.04, .024, .11), vig * smoothstep(.28, .78, r)); c += (h(gl_FragCoord.xy + seed) + h(gl_FragCoord.xy + seed + 71.) - 1.) * grain; gl_FragColor = vec4(c, 1.); }`); this.setT = (t) => { this.u.seed.value = Math.round(t * 30) % 997 * 13.7; }; if (dof) this.initDof(dof);
   }
+  // lens blur from the real depth (series.cinema.dof = { aperture, max }; off by default). focus = metres to the sharp plane, set every frame by the camera rig.
+  // Worked out at half size; only pixels away from the sharp plane take the blurred picture, so faces stay as crisp as before.
+  initDof({ aperture = 0.5, max = 20, near = 1.3 } = {}) {
+    this.focus = 3; const W = Math.ceil(this.W / 2), H = Math.ceil(this.H / 2), rt = (w, h) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false }); this.dofHalf = rt(W, H); this.dofOut = rt(this.W, this.H);
+    const COC = 'uniform sampler2D tex, dep; uniform vec2 nf; uniform float focus, ap, nr; varying vec2 v; float near(vec2 q){ float z = texture2D(dep, q).x, d = nf.x * nf.y / (nf.y - z * (nf.y - nf.x)); return clamp((focus - d) / d * ap * nr, 0., 1.); } float coc(vec2 q){ float z = texture2D(dep, q).x, d = nf.x * nf.y / (nf.y - z * (nf.y - nf.x)); return clamp(d > focus ? (d - focus) / d * ap : (focus - d) / d * ap * nr, 0., 1.); }';
+    const u = () => ({ tex: { value: this.hdr.texture }, dep: { value: this.hdr.depthTexture }, nf: { value: new THREE.Vector2() }, focus: { value: 3 }, ap: { value: aperture }, nr: { value: near }, blr: { value: this.dofHalf.texture }, R: { value: new THREE.Vector2(max / this.W, max / this.H) } });
+    const mk = (fragmentShader) => new THREE.ShaderMaterial({ uniforms: u(), vertexShader: VS, fragmentShader, depthTest: false, depthWrite: false });
+    this.dofA = mk(`${COC} uniform vec2 R; void main(){ float c0 = coc(v); vec4 s0 = min(texture2D(tex, v), vec4(5.)), sum = s0; float w = 1., fore = near(v); for (int i = 0; i < 26; i++) { float r = sqrt((float(i) + .5) / 26.), a = float(i) * 2.39996; vec2 q = v + vec2(cos(a), sin(a)) * r * R; float c = coc(q), k = smoothstep(r - .12, r + .12, max(c, c0 * .4)); sum += min(texture2D(tex, q), vec4(5.)) * k; w += k; fore += near(q); } gl_FragColor = vec4(sum.rgb / w, fore / 27.); }`);
+    this.dofB = mk(`${COC} uniform sampler2D blr; void main(){ vec4 s = texture2D(tex, v), b = texture2D(blr, v); float k = smoothstep(.06, .3, max(coc(v), b.a * 1.3)); gl_FragColor = vec4(mix(s.rgb, b.rgb, k), s.a); }`);
+  }
+  lens(cam) { for (const m of [this.dofA, this.dofB]) { m.uniforms.nf.value.set(cam.near, cam.far); m.uniforms.focus.value = this.focus; } this.pass(this.dofA, this.dofHalf); this.pass(this.dofB, this.dofOut); return this.dofOut.texture; }
   pass(mat, target) { this.quad.material = mat; this.r.setRenderTarget(target); this.r.render(this.S, this.cam); }
   render(scene, cam, t = 0, world = {}) {
     const r = this.r, ac = r.autoClear;
     // extra = 2nd, 3rd ... exposure of a motion-blurred frame: the mirror picture is kept
     if (!world.extra) for (const m of world.mirrors || []) m.update(r, scene, cam); r.setRenderTarget(this.hdr); r.clear(); r.render(scene, cam);
     const steams = (world.steams || []).filter((s) => s.group.visible && s.density > 0); this.u.hasS.value = steams.length ? 1 : 0; if (steams.length) { this.steam ||= new THREE.WebGLRenderTarget(Math.ceil(this.W / 2), Math.ceil(this.H / 2), { type: THREE.HalfFloatType, depthBuffer: false }); steams.forEach((s) => s.prepare(cam, this.hdr.depthTexture, this.steam.width, this.steam.height)); const mask = cam.layers.mask, bg = scene.background, a = r.getClearAlpha(); cam.layers.set(STEAM_LAYER); scene.background = null; r.setClearAlpha(0); r.setRenderTarget(this.steam); r.clear(); const su = r.shadowMap.autoUpdate; r.render(scene, cam); r.shadowMap.autoUpdate = su; cam.layers.mask = mask; scene.background = bg; r.setClearAlpha(a); this.u.stm.value = this.steam.texture; }
-    this.bright.uniforms.tex.value = this.hdr.texture; this.pass(this.bright, this.mips[0]); const M = this.mips; for (let i = 1; i < M.length; i++) { this.down.uniforms.tex.value = M[i - 1].texture; this.down.uniforms.px.value.set(1 / M[i - 1].width, 1 / M[i - 1].height); this.pass(this.down, M[i]); }
+    const pic = this.dofA ? this.lens(cam) : this.hdr.texture; this.u.tex.value = pic;
+    this.bright.uniforms.tex.value = pic; this.pass(this.bright, this.mips[0]); const M = this.mips; for (let i = 1; i < M.length; i++) { this.down.uniforms.tex.value = M[i - 1].texture; this.down.uniforms.px.value.set(1 / M[i - 1].width, 1 / M[i - 1].height); this.pass(this.down, M[i]); }
     r.autoClear = false; for (let i = M.length - 1; i > 0; i--) { this.up.uniforms.tex.value = M[i].texture; this.up.uniforms.px.value.set(1 / M[i].width, 1 / M[i].height); this.pass(this.up, M[i - 1]); } r.autoClear = ac;
     this.u.iPV.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse).invert(); this.u.eye.value.setFromMatrixPosition(cam.matrixWorld); this.setT(t); this.pass(this.final, null);
   }

@@ -314,6 +314,17 @@ have weight: they settle after stopping.
 - Safe zone: x 40-960, y 140-1640. Held phones in close-ups use `js/draw/grip.js`.
 - Run `node render/check_v2.mjs projects/<name>/<name>.json` before showing the sheets. Copy `projects/gyan-10-part2` for the next Part 2.
 
+### 8.0c Flying camera (from the camera study of the "Aadha sach" reel, first used in the hook of Gyan #14)
+- One place = one unbroken camera flight. Do not cut inside a scene; fly from thing to thing and cut only when the place changes.
+- Pattern: **fast travel (0.3-0.5 s), arrive on the spoken word, slow push while the word is explained**. Never a full stop, never two fast moves in a row.
+- Start low and close with something near the lens; keep the face in the picture behind the object. End a sequence with a pull-back that shows the whole place.
+- The event drives the camera: a steam jet throws it back, a falling thing pulls it down (`follow`).
+- Calm for asks and jokes: slow push only, so text can be read.
+- Frame 0 stays sharp (no motion blur). Aim keys so that captions (y about 1390) do not cover the thing being named: look-at y 830-900 for close-ups.
+- Tools: `js/world3d/camera.js` `Rig` (keys, `follow`, `orbit`, shake, motion blur; `smooth: 2` for close whips), `js/world3d/kitchen.js` `kitchen3d` / `cooker3d` (stove, cooker with moving lid, whistle, swelling rubber ring, knob, flames, steam jets),
+  lens blur: `new World(W, H, { dof: { aperture: 0.62, max: 24 } })`, sharp plane = the key's `focus` in metres. Example: `projects/gyan-14/scene.js`, plan: `projects/gyan-14/camera_plan.md`.
+- Measured target for action scenes: middle zoom speed about 35 %/s (the locked 2D version had 5). Mask the fixed texts before measuring, a tracker locks onto them.
+
 ### 8.1 Hands off the "AI look"
 Avoid: identical faces, floating limbs, mismatched line weights, one character a different art style from another, text
 with spelling errors, extra fingers. Always look at frames.
