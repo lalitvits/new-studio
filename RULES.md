@@ -297,6 +297,16 @@ have weight: they settle after stopping.
 - Aim every key at a face or the action and give its screen height; keep faces at y 350-1050, above captions and options.
 - Lying: `act` returns `lie` (turn on the floor) and `rise` (0.22 on the back, about 1.2 on the side). `crouch` 0-1 for kneeling down.
 
+### 8.0c Engine v2 (asked for by the creator, first used in Gyan #10 Part 2)
+- `series.engine = "v2"` in the project. Without it a project renders exactly as before (all finished videos, every `dk-*` video).
+- In a v2 project these replace 4.7 (dissolves), 11 (underline sweep, fixed 62% height) and the loop back to frame 0:
+  scenes never blend (`shot.trans`: `zoom` hard cut by default, `slide-left/right/up`, `wipe-left/right`, 200 ms); the spoken word gets colour + a 1.08 pop,
+  no underline; captions sit at y 1190 with the quiz cards up and 1400 without; the video ends on the end card.
+- `hud.phases` (HOOK, QUIZ_EVAL, REVEAL_CORRECT, EXTRA_TIP, SHOUTOUT, CTA, OUTRO) decides which overlays are mounted (`MOUNTED_IN` in `js/draw/motion.js`).
+  `hud.meter.targets = [{at, to}]` instead of `keys`; `hud.followCta = {y, tapAt}` draws the arrow and the Follow button (keep faces below it).
+- Safe zone: x 40-960, y 140-1640. Held phones in close-ups use `js/draw/grip.js`.
+- Run `node render/check_v2.mjs projects/<name>/<name>.json` before showing the sheets. Copy `projects/gyan-10-part2` for the next Part 2.
+
 ### 8.1 Hands off the "AI look"
 Avoid: identical faces, floating limbs, mismatched line weights, one character a different art style from another, text
 with spelling errors, extra fingers. Always look at frames.

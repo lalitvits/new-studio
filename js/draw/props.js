@@ -13,6 +13,18 @@ export function roundRect(ctx, x, y, w, hgt, r) {
   ctx.closePath();
 }
 
+// rounded label with an optional drawn icon; returns its width
+export function pill(ctx, x, y, text, { bg = 'rgba(15,12,30,0.78)', fg = '#fff', size = 34, align = 'left', icon = null } = {}) {
+  ctx.font = `900 ${size}px ${FONT}`;
+  const w = ctx.measureText(text).width + size * 1.1 + (icon ? size * 1.2 : 0), hh = size * 1.55;
+  const x0 = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
+  roundRect(ctx, x0, y - hh / 2, w, hh, hh / 2); ctx.fillStyle = bg; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.stroke();
+  let tx = x0 + size * 0.55;
+  if (icon) { icon(tx + size * 0.45, y, size * 0.45); tx += size * 1.2; }
+  ctx.fillStyle = fg; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(text, tx, y + 2);
+  return w;
+}
+
 function inkFill(ctx, fill, ink, lw) {
   ctx.fillStyle = fill; ctx.fill();
   ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke();

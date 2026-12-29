@@ -28,7 +28,8 @@
    "TUM": "#9fd8ff"
   },
   "shake": 0.2,
-  "look": "real"
+  "look": "real",
+  "engine": "v2"
  },
  "ideas": [
   {
@@ -50,7 +51,7 @@
   "frame0": "Bathroom: Tum holds the dripping phone, its screen blinking; the family behind, three answers",
   "feeling": "panic then relief",
   "hookText": "",
-  "ending": "Family happy, SHOUTOUT, follow + share, end card, loop to frame 0.",
+  "ending": "Family happy, SHOUTOUT, follow + share, end card with the tap on Follow.",
   "drift": "Script approved by the creator. No charger until dry and the service centre warning added to the Part 1 answer; shoutout line added in the voice (creator's ask).",
   "lines": [
    {
@@ -1537,16 +1538,9 @@
    "noKadhai": true,
    "path": [
     {
-     "x": 40,
-     "y": -560,
-     "z": 1.55
-    },
-    {
-     "at": 0.1,
      "x": 60,
      "y": -545,
-     "z": 1.72,
-     "dur": 2.6
+     "z": 1.66
     }
    ]
   },
@@ -1626,15 +1620,8 @@
    "path": [
     {
      "x": 14,
-     "y": -422,
-     "z": 1.1
-    },
-    {
-     "at": 0.05,
-     "x": 14,
      "y": -437,
-     "z": 1.18,
-     "dur": 3
+     "z": 1.18
     }
    ]
   },
@@ -1661,7 +1648,8 @@
    "fg": "",
    "bg": "",
    "light": "day",
-   "noKadhai": true
+   "noKadhai": true,
+   "trans": "slide-left"
   },
   {
    "id": "s4",
@@ -1702,15 +1690,8 @@
    "path": [
     {
      "x": -20,
-     "y": -546,
-     "z": 2.2
-    },
-    {
-     "at": 0.05,
-     "x": -20,
      "y": -556,
-     "z": 2.45,
-     "dur": 2.2
+     "z": 2.45
     }
    ]
   },
@@ -1778,17 +1759,11 @@
    "path": [
     {
      "x": 40,
-     "y": -400,
-     "z": 2.2
-    },
-    {
-     "at": 0.05,
-     "x": 40,
      "y": -409,
-     "z": 2.45,
-     "dur": 2.2
+     "z": 2.45
     }
-   ]
+   ],
+   "trans": "slide-left"
   },
   {
    "id": "s7",
@@ -1894,17 +1869,11 @@
    "path": [
     {
      "x": -30,
-     "y": -522,
-     "z": 1.95
-    },
-    {
-     "at": 0.05,
-     "x": -30,
-     "y": -534,
-     "z": 2.2,
-     "dur": 2.2
+     "y": -504,
+     "z": 2.15
     }
-   ]
+   ],
+   "trans": "wipe-left"
   },
   {
    "id": "s10",
@@ -2037,17 +2006,11 @@
    "path": [
     {
      "x": 20,
-     "y": -537,
-     "z": 1.75
-    },
-    {
-     "at": 0.05,
-     "x": 20,
      "y": -548,
-     "z": 1.95,
-     "dur": 2.2
+     "z": 1.95
     }
-   ]
+   ],
+   "trans": "wipe-left"
   },
   {
    "id": "s14",
@@ -2072,7 +2035,8 @@
    "fg": "",
    "bg": "",
    "light": "day",
-   "noKadhai": true
+   "noKadhai": true,
+   "trans": "slide-left"
   },
   {
    "id": "s15",
@@ -2150,17 +2114,11 @@
    "path": [
     {
      "x": 14,
-     "y": -584,
-     "z": 1.08
-    },
-    {
-     "at": 0.05,
-     "x": 14,
      "y": -588,
-     "z": 1.16,
-     "dur": 4
+     "z": 1.16
     }
-   ]
+   ],
+   "trans": "slide-left"
   },
   {
    "id": "s16",
@@ -2206,17 +2164,11 @@
    "path": [
     {
      "x": 10,
-     "y": -602,
-     "z": 1.8
-    },
-    {
-     "at": 0.05,
-     "x": 10,
-     "y": -606,
-     "z": 2.0,
-     "dur": 2.2
+     "y": -640,
+     "z": 1.75
     }
-   ]
+   ],
+   "trans": "slide-up"
   },
   {
    "id": "s17",
@@ -2272,15 +2224,8 @@
    "path": [
     {
      "x": 0,
-     "y": -478,
-     "z": 1.7
-    },
-    {
-     "at": 0.05,
-     "x": 0,
-     "y": -484,
-     "z": 1.85,
-     "dur": 2.2
+     "y": -628,
+     "z": 1.66
     }
    ]
   },
@@ -2306,86 +2251,8 @@
    "fg": "",
    "bg": "",
    "light": "day",
-   "noKadhai": true
-  },
-  {
-   "id": "s19",
-   "trigger": {
-    "line": 8,
-    "word": 17
-   },
-   "offset": 1.94,
-   "place": "bathroom",
-   "angle": "closeup",
-   "move": "drift",
-   "chars": [
-    {
-     "id": "c_didi",
-     "x": -0.42,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "shocked",
-     "arm": "point",
-     "held": "none",
-     "look": 0,
-     "facing": 1,
-     "armNow": true
-    },
-    {
-     "id": "c_tum",
-     "x": 0.02,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "scared",
-     "arm": "reach",
-     "held": "wetphone",
-     "look": 0,
-     "facing": 1,
-     "armNow": true,
-     "reach": {
-      "x": 165,
-      "y": -640
-     }
-    },
-    {
-     "id": "c_bunty",
-     "x": 0.52,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "shocked",
-     "arm": "head",
-     "held": "none",
-     "look": 0,
-     "facing": -1,
-     "armNow": true
-    }
-   ],
-   "prop": {
-    "kind": "none",
-    "text": ""
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "loop back to frame 0",
-   "visual": "phone paani gira screen blink",
-   "fg": "",
-   "bg": "",
-   "light": "day",
    "noKadhai": true,
-   "path": [
-    {
-     "x": 40,
-     "y": -560,
-     "z": 1.55
-    },
-    {
-     "at": 0.1,
-     "x": 60,
-     "y": -545,
-     "z": 1.72,
-     "dur": 2.6
-    }
-   ]
+   "trans": "wipe-left"
   }
  ],
  "sounds": [
@@ -2611,61 +2478,78 @@
   "handle": "@gyan.chordas",
   "endcard": "v2",
   "ask": "KAL NAYI PAHELI!",
-  "loopAt": 43.08,
+  "phases": [
+   {
+    "phase": "HOOK",
+    "from": 0
+   },
+   {
+    "phase": "QUIZ_EVAL",
+    "from": 5.31
+   },
+   {
+    "phase": "REVEAL_CORRECT",
+    "from": 18.9
+   },
+   {
+    "phase": "EXTRA_TIP",
+    "from": 29.87
+   },
+   {
+    "phase": "SHOUTOUT",
+    "from": 32.66
+   },
+   {
+    "phase": "CTA",
+    "from": 36.57
+   },
+   {
+    "phase": "OUTRO",
+    "from": 41.58
+   }
+  ],
   "objective": {
-   "text": "SAHI JAWAAB KYA HAI?",
-   "from": -1
+   "text": "SAHI JAWAAB KYA HAI?"
   },
   "meter": {
    "label": "SHORT CIRCUIT",
-   "keys": [
-    [
-     0,
-     90
-    ],
-    [
-     6.949,
-     90
-    ],
-    [
-     13.261,
-     95
-    ],
-    [
-     19.732,
-     80
-    ],
-    [
-     20.447,
-     55
-    ],
-    [
-     25.06,
-     35
-    ],
-    [
-     28.45,
-     10
-    ],
-    [
-     43.07,
-     10
-    ],
-    [
-     43.08,
-     90
-    ],
-    [
-     48.08,
-     90
-    ]
+   "targets": [
+    {
+     "at": 0,
+     "to": 90
+    },
+    {
+     "at": 6.95,
+     "to": 95
+    },
+    {
+     "at": 13.26,
+     "to": 99
+    },
+    {
+     "at": 20.45,
+     "to": 60
+    },
+    {
+     "at": 22.96,
+     "to": 35
+    },
+    {
+     "at": 25.06,
+     "to": 10
+    }
    ]
   },
   "options": [
    {
     "n": 1,
     "text": "CHAWAL MEIN DAAL DO",
-    "at": 5.31,
+    "hi": [
+     [
+      5.71,
+      6.95
+     ]
+    ],
     "mark": {
      "at": 6.95,
      "ok": false
@@ -2674,11 +2558,10 @@
    {
     "n": 2,
     "text": "SWITCH OFF + PORT NEECHE",
-    "at": 18.9,
     "hi": [
      [
-      19.732,
-      20.932
+      19.73,
+      20.45
      ]
     ],
     "mark": {
@@ -2689,7 +2572,12 @@
    {
     "n": 3,
     "text": "HAIR DRYER SE SUKHAO",
-    "at": 11.79,
+    "hi": [
+     [
+      11.79,
+      13.26
+     ]
+    ],
     "mark": {
      "at": 13.26,
      "ok": false
@@ -2705,7 +2593,7 @@
     "accent": "#ff4d4d",
     "from": -1,
     "to": 5.31,
-    "y": 330,
+    "y": 400,
     "size": 88
    },
    {
@@ -2715,7 +2603,7 @@
     "accent": "#ff4d4d",
     "from": 6.95,
     "to": 11.79,
-    "y": 340,
+    "y": 365,
     "size": 96
    },
    {
@@ -2726,7 +2614,7 @@
     "accent": "#ff4d4d",
     "from": 13.26,
     "to": 16.74,
-    "y": 330,
+    "y": 400,
     "size": 92
    },
    {
@@ -2736,7 +2624,7 @@
     "accent": "#7ee08a",
     "from": 19.73,
     "to": 20.45,
-    "y": 340,
+    "y": 365,
     "size": 100
    },
    {
@@ -2746,7 +2634,7 @@
     "accent": "#7ee08a",
     "from": 20.45,
     "to": 22.63,
-    "y": 300,
+    "y": 345,
     "size": 76
    },
    {
@@ -2756,8 +2644,8 @@
     "accent": "#7ee08a",
     "from": 22.63,
     "to": 25.06,
-    "y": 300,
-    "size": 72
+    "y": 335,
+    "size": 68
    },
    {
     "lines": [
@@ -2767,7 +2655,7 @@
     "accent": "#ff4d4d",
     "from": 25.06,
     "to": 27.95,
-    "y": 330,
+    "y": 400,
     "size": 84
    },
    {
@@ -2777,7 +2665,7 @@
     "accent": "#7ee08a",
     "from": 27.95,
     "to": 30.17,
-    "y": 340,
+    "y": 365,
     "size": 96
    },
    {
@@ -2788,7 +2676,7 @@
     ],
     "accent": "#ffd23f",
     "from": 32.66,
-    "to": 38.22,
+    "to": 36.57,
     "y": 480,
     "size": 108
    },
@@ -2797,12 +2685,15 @@
      "FOLLOW KARO!"
     ],
     "accent": "#7ee08a",
-    "arrow": true,
-    "from": 38.22,
+    "from": 36.57,
     "to": 41.58,
-    "y": 340,
-    "size": 110
+    "y": 335,
+    "size": 106
    }
-  ]
+  ],
+  "followCta": {
+   "y": 615,
+   "tapAt": 37.79
+  }
  }
 }

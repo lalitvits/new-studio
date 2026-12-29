@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Stills and 1 s contact sheets (RULES 12): node render/stills.mjs --project p.json --out dir [--times 0,1.5,3] [--sheet 1] [--scale 0.5]
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { execFileSync } from 'node:child_process';
+import { projectEnvelope } from './envelope.mjs';
 const require = createRequire(import.meta.url); const { chromium } = require('playwright');
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const a = Object.fromEntries(process.argv.slice(2).reduce((acc, x, i, arr) => { if (x.startsWith('--')) acc.push([x.slice(2), arr[i + 1]]); return acc; }, []));
@@ -11,7 +12,7 @@ await new Promise((r) => srv.on('listening', r));
 const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 const errs = []; pg.on('pageerror', (e) => errs.push(String(e))); pg.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
 await pg.goto(`http://127.0.0.1:${srv.address().port}/render/frame.html`); await pg.waitForFunction(() => window.ready === true, null, { timeout: 30000 });
-const info = await pg.evaluate(([p]) => window.setup(p, null, 60), [project]);
+const info = await pg.evaluate(([p, e]) => window.setup(p, e, p.voice?.envRate || 60), [project, project.voice?.env || projectEnvelope(a.project)]);
 const times = a.times ? a.times.split(',').map(Number) : Array.from({ length: Math.floor(info.duration / (+a.sheet || 1)) + 1 }, (_, i) => Math.min(info.duration - 0.05, i * (+a.sheet || 1)));
 const scale = +a.scale || 1; const files = [];
 for (const t of times) { const r = await pg.evaluate((tt) => window.renderAt(tt), t); const f = path.join(out, `f_${t.toFixed(2).padStart(6, '0')}.jpg`);

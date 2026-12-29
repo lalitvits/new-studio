@@ -11,7 +11,6 @@ Run:  python3 projects/gyan-10-part2/make_project.py               (Gemini voice
       python3 projects/gyan-10-part2/make_project.py --voice-only  (voice + clock only)
       python3 projects/gyan-10-part2/make_project.py --no-voice    (keep the voice, apply words.json, rebuild shots)
 """
-import copy
 import json
 import os
 import re
@@ -64,14 +63,14 @@ CAPTION = ("Phone paani mein gir jaaye toh kya karein? Sahi jawaab: 2 ✅\n\n"
 def main():
     p = {
         "id": "p_gyan10p2", "name": "Gyan #10 Part 2 · Sahi Jawaab", "created": "2026-12-27T00:00:00Z",
-        "series": dict(G3["series"], look="real", captionColors=dict(COLORS, TUM="#9fd8ff")),
+        "series": dict(G3["series"], look="real", engine="v2", captionColors=dict(COLORS, TUM="#9fd8ff")),
         "ideas": [{"title": "Wet phone: the answer", "feeling": "panic then relief", "structure": "wrong 1, wrong 3, right 2, warning, shoutout",
                    "pain": "everyone has dropped a phone in water", "sendTo": "the friend who always drops his phone", "hero": "Didi",
                    "twist": "the famous rice trick is wrong", "experiment": False}],
         "chosenIdea": 0,
         "script": {"title": "Gyan #10 Part 2 · Phone Paani Mein Gir Gaya: Sahi Jawaab", "limit": 45, "wps": 3.0,
                    "frame0": "Bathroom: Tum holds the dripping phone, its screen blinking; the family behind, three answers",
-                   "feeling": "panic then relief", "hookText": "", "ending": "Family happy, SHOUTOUT, follow + share, end card, loop to frame 0.",
+                   "feeling": "panic then relief", "hookText": "", "ending": "Family happy, SHOUTOUT, follow + share, end card with the tap on Follow.",
                    "drift": "Script approved by the creator. No charger until dry and the service centre warning added to the Part 1 answer; "
                             "shoutout line added in the voice (creator's ask).",
                    "lines": [{"speaker": sp, "text": tx, "voiceText": vt, "punch": False, "beatAfter": 0, "gap": ""} for sp, tx, vt in LINES],
@@ -165,9 +164,9 @@ def build(p, tmp):
         shots.append(s)
 
     # real look: adult faces at world y about -646, Bunty's at -491, Didi's at -625; F() puts that face in the picture
-    def F(x, face, z, screen=740, to=None, dur=2.2):
-        z2 = to or z * 1.08
-        return [dict(x=x, y=round(face + (960 - screen) / z), z=z), dict(at=0.05, x=x, y=round(face + (960 - screen) / z2), z=round(z2, 2), dur=dur)]
+    def F(x, face, z, screen=740, to=None):
+        z2 = to or z * 1.08  # engine v2: the framing holds still here, the camera wrapper adds the slow 3.5 % push-in
+        return [dict(x=x, y=round(face + (960 - screen) / z2), z=round(z2, 2))]
 
     who = lambda cid: lambda e, x, f=1, **kw: sc(cid, **dict(dict(x=x, view="three", facing=f, expr=e), **kw))  # noqa: E731
     BU, MU, DI, TU = (who(c) for c in ("c_bunty", "c_mummy", "c_didi", "c_tum"))
@@ -178,10 +177,10 @@ def build(p, tmp):
 
     # 1 frame 0: Tum holds the dripping, blinking phone; Didi and Bunty lean in
     shot(0, 0, "closeup", "drift", [DI("shocked", -0.42, 1, arm="point", armNow=True), TU("scared", 0.02, 1, armNow=True, **wet), BU("shocked", 0.52, -1, arm="head", armNow=True)],
-         path=[dict(x=40, y=-560, z=1.55), dict(at=0.1, x=60, y=-545, z=1.72, dur=2.6)], action="Tum holds the wet, blinking phone", visual="phone paani gira screen blink")
+         path=[dict(x=60, y=-545, z=1.66)], action="Tum holds the wet, blinking phone", visual="phone paani gira screen blink")
     # 2 wide: the whole family, three answers
     shot(0, W(0, "Dekho"), "wide", "drift", [MU("smug", -0.68, 1, arm="point"), DI("angry", -0.27, 1), TU("scared", 0.2, 1, armNow=True, **wet), BU("smug", 0.72, -1, arm="point")],
-         path=F(14, -640, 1.1, 720, 1.18, 3), action="whose advice was right", visual="kiski salah sahi")
+         path=F(14, -640, 1.1, 720, 1.18), action="whose advice was right", visual="kiski salah sahi")
     # 3-5 rice: wrong
     shot(1, 0, "macro", "push-in", action="option 1: the rice box", visual="number 1 chawal dabba", **mac("realrice"))
     shot(1, W(1, "Galat"), "closeup", "drift", [MU("shocked", 0, 1, arm="head")], tilt=3, path=F(-20, -646, 2.2, 740, 2.45), action="Mummy is shocked", visual="galat")
@@ -191,7 +190,7 @@ def build(p, tmp):
     shot(2, W(2, "Galat"), "macro", "push-in", action="the dryer blows into the port", visual="galat garam hawa", **mac("realdryer"))
     shot(2, W(2, "aur", 1), "macro", "drift", action="water pushed inside, the seal fails", visual="paani andar dhakelti seal kharab", **mac("realheat"))
     # 9-12 the answer
-    shot(3, 0, "closeup", "drift", [DI("happy", -0.32, 1, arm="point"), TU("scared", 0.34, -1, armNow=True, **wet)], path=F(-30, -625, 1.95, 760, 2.2), action="Didi: sahi jawaab 2", visual="didi sahi jawaab number 2")
+    shot(3, 0, "closeup", "drift", [DI("happy", -0.32, 1, arm="point"), TU("scared", 0.34, -1, armNow=True, **wet)], path=F(-30, -625, 1.95, 700, 2.15), action="Didi: sahi jawaab 2", visual="didi sahi jawaab number 2")
     shot(3, W(3, "Turant"), "macro", "push-in", action="switch off, SIM tray out", visual="turant switch off sim tray bahar",
          **mac("realoff", simAt=rel(3, W(3, "SIM"), 3, W(3, "Turant"))))
     shot(3, W(3, "aur"), "macro", "drift", action="port down, open air", visual="port neeche khuli hawa", **mac("realport"))
@@ -203,44 +202,50 @@ def build(p, tmp):
     shot(6, 0, "macro", "drift", action="still dead: service centre", visual="phone on na service centre", **mac("realservice"))
     # 16 shoutout over the happy family
     shot(7, 0, "wide", "drift", [MU("happy", -0.68, 1), DI("happy", -0.27, 1, arm="wave"), TU("happy", 0.2, 1, armNow=True, **dry), BU("happy", 0.72, -1, arm="wave")],
-         path=F(14, -640, 1.08, 900, 1.16, 4), action="shoutout", visual="shoutout gungun aryan")
+         path=F(14, -640, 1.08, 900, 1.16), action="shoutout", visual="shoutout gungun aryan")
     # 17 follow + share, Tum close
-    shot(8, 0, "closeup", "drift", [TU("happy", 0, 1, armNow=True, **dry)], tilt=-3, path=F(10, -646, 1.8, 880, 2.0), action="follow, share", visual="agli paheli follow dost bhejo")
-    shot(8, W(8, "Aur"), "medium", "drift", [BU("shocked", -0.38, 1, armNow=True, **wet), TU("happy", 0.4, -1, arm="point")], path=F(0, -560, 1.7, 820, 1.85), action="the friend who always drops his phone", visual="dost phone hamesha girta")
+    shot(8, 0, "closeup", "drift", [TU("happy", 0, 1, armNow=True, **dry)], tilt=-3, path=F(10, -646, 1.7, 950, 1.75), action="follow, share", visual="agli paheli follow dost bhejo")
+    shot(8, W(8, "Aur"), "medium", "drift", [BU("shocked", -0.38, 1, armNow=True, **wet), TU("happy", 0.4, -1, arm="point")], path=F(0, -646, 1.6, 930, 1.66), action="the friend who always drops his phone", visual="dost phone hamesha girta")
     last = len(words[L]) - 1
     card_off = round(end_t - at(L, last) + 0.35, 2)
     shot(L, last, "medium", "drift", [], place="mascot", offset=card_off, action="end card", visual="")
-    loop = copy.deepcopy(shots[0]); loop.update(id=f"s{len(shots) + 1}", trigger=dict(line=L, word=last), offset=round(card_off + 1.5, 2), action="loop back to frame 0")
-    shots.append(loop)
+    # how each scene comes in (js/draw/motion.js): a new topic slides or wipes in 200 ms, the rest are hard cuts with a spring settle
+    for sid, kind in dict(s3="slide-left", s6="slide-left", s9="wipe-left", s13="wipe-left", s14="slide-left", s15="slide-left", s16="slide-up", s18="wipe-left").items():
+        shots[int(sid[1:]) - 1]["trans"] = kind
 
     p["shots"] = shots
     card_t = at(L, last) + card_off
-    loop_at = round(card_t + 1.5, 2)
-    p["voice"]["audioDuration"] = round(loop_at + 0.3, 2)
+    total = round(round(card_t + 1.5, 2) + 0.3, 2)  # same length as the first version
+    p["voice"]["audioDuration"] = total
     R2 = lambda x: round(x, 2)  # noqa: E731
     g1, g3, two = at(1, W(1, "Galat")), at(2, W(2, "Galat")), at(3, W(3, "number"))
     tu, ch, phew, sv, so, fo = at(3, W(3, "Turant")), at(4, 0), at(5, 0), at(6, 0), at(7, 0), at(8, 0)
+    saved = clock[tokens.index((5, len(words[5]) - 1))]["end"]  # "Phone bach gaya!" is over
     p["hud"] = dict(
-        series="Gyan ChorDas", tag="Gyan #10 · Part 2", tagIcon="bulb", mascot="bulb", handle="@gyan.chordas", endcard="v2", ask="KAL NAYI PAHELI!", loopAt=loop_at,
-        objective=dict(text="SAHI JAWAAB KYA HAI?", **{"from": -1}),
-        meter=dict(label="SHORT CIRCUIT", keys=[[0, 90], [g1, 90], [g3, 95], [two, 80], [tu, 55], [ch, 35], [phew + 0.5, 10], [loop_at - 0.01, 10], [loop_at, 90], [loop_at + 5, 90]]),
-        options=[dict(n=1, text="CHAWAL MEIN DAAL DO", at=R2(at(1, 0)), mark=dict(at=R2(g1), ok=False)),
-                 dict(n=2, text="SWITCH OFF + PORT NEECHE", at=R2(at(3, 0)), hi=[[two, two + 1.2]], mark=dict(at=R2(two), ok=True)),
-                 dict(n=3, text="HAIR DRYER SE SUKHAO", at=R2(at(2, 0)), mark=dict(at=R2(g3), ok=False))],
-        cards=[dict(lines=["PHONE PAANI MEIN", "GIRA!"], accent="#ff4d4d", **{"from": -1}, to=R2(at(1, 0)), y=330, size=88),
-               dict(lines=["CHAWAL? GALAT!"], accent="#ff4d4d", **{"from": R2(g1)}, to=R2(at(2, 0)), y=340, size=96),
-               dict(lines=["HAIR DRYER?", "GALAT!"], accent="#ff4d4d", **{"from": R2(g3)}, to=R2(at(2, W(2, "aur", 1))), y=330, size=92),
-               dict(lines=["SAHI JAWAAB: 2"], accent="#7ee08a", **{"from": R2(two)}, to=R2(tu), y=340, size=100),
-               dict(lines=["OFF + SIM TRAY BAHAR"], accent="#7ee08a", **{"from": R2(tu)}, to=R2(at(3, W(3, "aur"))), y=300, size=76),
-               dict(lines=["PORT NEECHE, KHULI HAWA"], accent="#7ee08a", **{"from": R2(at(3, W(3, "aur")))}, to=R2(ch), y=300, size=72),
-               dict(lines=["SOOKHNE TAK", "CHARGER MAT!"], accent="#ff4d4d", **{"from": R2(ch)}, to=R2(phew), y=330, size=84),
-               dict(lines=["PHONE BACH GAYA!"], accent="#7ee08a", **{"from": R2(phew)}, to=R2(sv), y=340, size=96),
-               dict(lines=["SHOUTOUT!"] + WINNERS, accent="#ffd23f", **{"from": R2(so)}, to=R2(at(8, W(8, "Aur"))), y=480, size=108),
-               dict(lines=["FOLLOW KARO!"], accent="#7ee08a", arrow=True, **{"from": R2(at(8, W(8, "Aur")))}, to=R2(card_t), y=340, size=110)],
+        series="Gyan ChorDas", tag="Gyan #10 · Part 2", tagIcon="bulb", mascot="bulb", handle="@gyan.chordas", endcard="v2", ask="KAL NAYI PAHELI!",
+        # scenePhase: decides which overlays are mounted (MOUNTED_IN in js/draw/motion.js)
+        phases=[dict(phase="HOOK", **{"from": 0}), dict(phase="QUIZ_EVAL", **{"from": R2(at(1, 0))}), dict(phase="REVEAL_CORRECT", **{"from": R2(at(3, 0))}),
+                dict(phase="EXTRA_TIP", **{"from": R2(saved)}), dict(phase="SHOUTOUT", **{"from": R2(so)}), dict(phase="CTA", **{"from": R2(fo)}), dict(phase="OUTRO", **{"from": R2(card_t)})],
+        objective=dict(text="SAHI JAWAAB KYA HAI?"),
+        meter=dict(label="SHORT CIRCUIT", targets=[dict(at=0, to=90), dict(at=R2(g1), to=95), dict(at=R2(g3), to=99), dict(at=R2(tu), to=60), dict(at=R2(at(3, W(3, "port"))), to=35), dict(at=R2(ch), to=10)]),
+        options=[dict(n=1, text="CHAWAL MEIN DAAL DO", hi=[[R2(at(1, 0) + 0.4), R2(g1)]], mark=dict(at=R2(g1), ok=False)),
+                 dict(n=2, text="SWITCH OFF + PORT NEECHE", hi=[[R2(two), R2(tu)]], mark=dict(at=R2(two), ok=True)),
+                 dict(n=3, text="HAIR DRYER SE SUKHAO", hi=[[R2(at(2, 0)), R2(g3)]], mark=dict(at=R2(g3), ok=False))],
+        cards=[dict(lines=["PHONE PAANI MEIN", "GIRA!"], accent="#ff4d4d", **{"from": -1}, to=R2(at(1, 0)), y=400, size=88),
+               dict(lines=["CHAWAL? GALAT!"], accent="#ff4d4d", **{"from": R2(g1)}, to=R2(at(2, 0)), y=365, size=96),
+               dict(lines=["HAIR DRYER?", "GALAT!"], accent="#ff4d4d", **{"from": R2(g3)}, to=R2(at(2, W(2, "aur", 1))), y=400, size=92),
+               dict(lines=["SAHI JAWAAB: 2"], accent="#7ee08a", **{"from": R2(two)}, to=R2(tu), y=365, size=100),
+               dict(lines=["OFF + SIM TRAY BAHAR"], accent="#7ee08a", **{"from": R2(tu)}, to=R2(at(3, W(3, "aur"))), y=345, size=76),
+               dict(lines=["PORT NEECHE, KHULI HAWA"], accent="#7ee08a", **{"from": R2(at(3, W(3, "aur")))}, to=R2(ch), y=335, size=68),
+               dict(lines=["SOOKHNE TAK", "CHARGER MAT!"], accent="#ff4d4d", **{"from": R2(ch)}, to=R2(phew), y=400, size=84),
+               dict(lines=["PHONE BACH GAYA!"], accent="#7ee08a", **{"from": R2(phew)}, to=R2(sv), y=365, size=96),
+               dict(lines=["SHOUTOUT!"] + WINNERS, accent="#ffd23f", **{"from": R2(so)}, to=R2(fo), y=480, size=108),
+               dict(lines=["FOLLOW KARO!"], accent="#7ee08a", **{"from": R2(fo)}, to=R2(card_t), y=335, size=106)],
+        followCta=dict(y=615, tapAt=R2(at(8, W(8, "karo")))),
     )
     p["sounds"] = sounds(at, W, end_t, card_t)
     json.dump(p, open(tmp, "w"), indent=1, ensure_ascii=False)
-    print(f"{len(clock)} words, {len(shots)} shots, voice {end_t:.1f}s, total {loop_at:.1f}s, {len(p['sounds'])} sounds")
+    print(f"{len(clock)} words, {len(shots)} shots, voice {end_t:.1f}s, total {total:.2f}s, {len(p['sounds'])} sounds")
 
 
 def sounds(at, W, end_t, card_t):

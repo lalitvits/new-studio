@@ -12,6 +12,7 @@ import path from 'node:path';
 import { spawn, execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { envelopeFromAudio } from './envelope.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,21 +46,6 @@ function run(cmd, a, opts = {}) {
   });
 }
 
-// Loudness envelope from the voice (mouth opens by real loudness), if the project has none.
-function envelopeFromAudio(file, rate = 60) {
-  const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], { maxBuffer: 1 << 30 });
-  const data = new Float32Array(raw.buffer, raw.byteOffset, raw.byteLength / 4);
-  const hop = Math.floor(16000 / rate);
-  const env = [];
-  let peak = 1e-6;
-  for (let i = 0; i < data.length; i += hop) {
-    let s = 0;
-    for (let k = i; k < Math.min(i + hop, data.length); k++) s += data[k] * data[k];
-    const v = Math.sqrt(s / hop); env.push(v); if (v > peak) peak = v;
-  }
-  return env.map((v) => Math.min(1, v / (peak * 0.7)));
-}
-
 function serve() {
   const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.md': 'text/plain' };
   const srv = http.createServer((req, res) => {
@@ -90,6 +76,7 @@ async function renderFrames(fromT, toT, file) {
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(FPS), file], { stdio: ['pipe', 'inherit', 'inherit'] });
   const done = new Promise((r, j) => ff.on('close', (c) => (c === 0 ? r() : j(new Error('ffmpeg encode failed')))));
   const firstThree = [];
+  await page.evaluate((tt) => window.renderAt(tt), n0 / FPS); // warm-up: the first text drawn with a font can still use the fallback
   for (let f = n0; f < n1; f++) {
     const t = f / FPS;
     const r = await page.evaluate((tt) => window.renderAt(tt), t);

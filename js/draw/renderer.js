@@ -4,7 +4,9 @@ import { drawCharacter, pose, lifeFor, proportions } from './character.js';
 import { drawRealCharacter } from './real.js';
 import { REAL_MACROS } from './realmacro.js';
 import { drawPlace, drawDog, waterY, hasFar } from './places.js';
-import { drawProp, setFont, roundRect, FONT } from './props.js';
+import { drawProp, setFont, roundRect, pill, FONT } from './props.js';
+import { isV2, transitionAt, cameraWrap, idleRig, mouthState, mouthClock, meterValue } from './motion.js';
+import { drawHudV2, drawCaptionsV2, endBackdrop, endButton } from './hud2.js';
 import { shotAt, wordAt } from '../analysis.js';
 import { clamp, ease, noise1, lerp, hash } from '../util.js';
 
@@ -14,6 +16,11 @@ const DISSOLVE = 0.5;
 const WHIP = 0.42; // seconds of a whip-pan transition, centred on the cut
 
 function camFor(p, entry, lt) {
+  const c = shotCam(p, entry, lt);
+  if (isV2(p)) c.z *= cameraWrap(p, entry, entry.start + lt).zoom;
+  return c;
+}
+function shotCam(p, entry, lt) {
   const s = entry.shot;
   const dur = Math.max(0.5, entry.dur);
   const sm = (x) => x * x * x * (x * (x * 6 - 15) + 10); // smootherstep: no visible start/stop of the move
@@ -100,6 +107,7 @@ function isMoving(sc, lt) {
 
 // HUD smoke meter value (0-100) at time t
 export function meterAt(p, t) {
+  if (p.hud?.meter?.targets) return meterValue(p.hud.meter, t);
   const keys = p.hud?.meter?.keys || [];
   if (!keys.length || t < keys[0][0]) return 0;
   for (let i = 0; i < keys.length - 1; i++) if (t < keys[i + 1][0]) return lerp(keys[i][1], keys[i + 1][1], (t - keys[i][0]) / (keys[i + 1][0] - keys[i][0]));
@@ -145,11 +153,12 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
     if (!inFg && (which === 'front') !== !!sc.front) return;
     const ch = p.characters.find((c) => c.id === sc.id);
     if (!ch) return;
-    const life = lifeFor(ch, t);
+    const v2 = isV2(p), rig = v2 ? idleRig(ch, t) : null;
+    const life = v2 ? { ...lifeFor(ch, t), blink: rig.blink } : lifeFor(ch, t);
     const x = charX(sc, lt, s) + (sc.electro ? Math.sin(t * 70) * 7 + Math.sin(t * 43) * 4 : 0) + (sc.choke ? Math.sin(t * 24) * 4 * Math.min(1, sc.choke) : 0); // electrocuted: fast shake
     const moving = isMoving(sc, lt);
     const gestT = sc.armNow ? 1 : clamp(lt / 0.36, 0, 1); // armNow: the pose is already there when the shot starts (frame 0)
-    const talk = speakingAmount(p, tl, sc, t, opts);
+    const talk = v2 ? mouthState(speakingAmount(p, tl, sc, mouthClock(t), opts)) : speakingAmount(p, tl, sc, t, opts);
     let squash = 0, browPop = 0;
     if (sc.expr === 'shocked' || sc.expr === 'scared') {
       // take: freeze ~6 frames, then stretch up and settle
@@ -174,7 +183,7 @@ function drawChars(ctx, p, tl, entry, lt, t, which, opts, info) {
       heldText, talk, blink: sc.expr === 'shocked' && lt < 1 ? 0 : life.blink, lookX: sc.lookUpAt !== undefined && lt >= sc.lookUpAt ? lookX * 0.3 : lookX,
       lookY: sc.lookUpAt !== undefined && lt >= sc.lookUpAt ? -1.8 : life.lookY,
       tilt: life.sway * 0.4 + talk * 0.15, lean: moving ? 0.3 : 0,
-      walk: moving ? 1 : 0, walkPhase: lt * (sc.runTo ? 14 : 9), squash, browPop, t, cool: !!sc.cool, ...(sc.reach && { reach: sc.reach }), ...(sc.reachL && { reachL: sc.reachL }), ...(sc.handMode && { handMode: sc.handMode }),
+      walk: moving ? 1 : 0, walkPhase: lt * (sc.runTo ? 14 : 9), squash, browPop, t, rig, cool: !!sc.cool, ...(sc.reach && { reach: sc.reach }), ...(sc.reachL && { reachL: sc.reachL }), ...(sc.handMode && { handMode: sc.handMode }),
     });
     po.fx = sc.fx; po.lt = lt; // timed acts of a seated figure (ganesh.js)
     ctx.save();
@@ -222,16 +231,17 @@ const flush = (hex, k) => '#' + [0, 1, 2].map((i) => Math.round(parseInt(hex.sub
 function drawMacro(ctx, p, entry, lt, t, S) {
   const s = entry.shot;
   const holder = p.characters.find((c) => c.id === s.chars[0]?.id) || p.characters[0] || { skin: '#e8b88f', shirt: '#e07a5f' };
-  const z = 1 + (s.move === 'push-in' ? 0.12 : s.move === 'pull-out' ? -0.08 : 0.04) * ease.inOut(clamp(lt / Math.max(1, entry.dur), 0, 1));
+  const v2 = isV2(p), wrap = v2 ? cameraWrap(p, entry, t) : { x: 0, y: 0 };
+  const z = v2 ? wrap.zoom : 1 + (s.move === 'push-in' ? 0.12 : s.move === 'pull-out' ? -0.08 : 0.04) * ease.inOut(clamp(lt / Math.max(1, entry.dur), 0, 1));
   const bob = Math.sin(t * 2.1) * 10, sway = Math.sin(t * 1.3) * 0.03;
   ctx.setTransform(S, 0, 0, S, 0, 0);
-  ctx.translate(W / 2 + noise1(t * 1.2, 4) * 8, H * 0.43 + bob);
+  ctx.translate(W / 2 + noise1(t * 1.2, 4) * 8 + wrap.x, H * 0.43 + bob + wrap.y);
   ctx.scale(z, z); ctx.rotate(sway);
   const ink = p.series.ink;
   const kind = s.prop.kind !== 'none' ? s.prop.kind : 'phone';
   const G = { thali: [-330, -60, 700], bucket: [-260, -80, 700], gasknob: null, cloth: null, phone: [-205, 60, 760], battery: [-430, -120, 760], lock: [-300, 20, 620], buckle: [-150, 300, 700], hammer: [-75, 170, 760],
     sack: [-320, -60, 700], paper: [-300, -100, 760], key: [-180, -20, 600], cup: [-240, -60, 700], vent: null }[kind] ?? [-205, 60, 760];
-  if (REAL_MACROS[kind]) { REAL_MACROS[kind](ctx, Math.max(0, lt), { cast: (id) => p.characters.find((c) => c.id === id), t, prop: s.prop }); return; }
+  if (REAL_MACROS[kind]) { REAL_MACROS[kind](ctx, Math.max(0, lt), { cast: (id) => p.characters.find((c) => c.id === id), t, prop: s.prop, v2 }); return; }
   if (!G || s.prop.noHand) { drawProp(ctx, kind, { size: kind === 'sign' ? 520 : kind === 'birdeye' ? 400 : s.prop.size || 760, text: s.prop.text, t: ['cornerhit', 'laminated', 'gasknob', 'engine', 'spill', 'oilwater', 'spark', 'regulator', 'liftdisplay', 'doorgap', 'timer5', 'waterplug', 'gapfall', 'shaftroof', 'glass', 'fingermouth', 'heimlich', 'chaispill', 'toothpaste', 'tapwater', 'icerub', 'soilwater', 'seedpalm', 'birdeye'].includes(kind) ? lt : t, ink, lw: 9 }); return; }
   // arm from the bottom: one jointed drawing (forearm + cuff over the wrist), fist closes over the prop
   ctx.lineCap = 'round';
@@ -270,6 +280,7 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
     y: hand * (9 * noise1(t * 0.37, 2) + 3 * noise1(t * 2.3, 4)) + (amp - (p.series.shake ?? 0.2) * 22) * noise1(t * 8, 6),
     r: hand * 0.006 * noise1(t * 0.33, 7),               // slight roll, like a hand-held phone
   };
+  if (isV2(p)) { const w = cameraWrap(p, entry, t); shake.x += w.x; shake.y += w.y; }
   info.cam = cam;
   const fireD = since('fire');
   const po = { light: s.light, sign: s.sign, signX: s.signX, noSofa: false, doorBreak: since('doorbreak'),
@@ -304,7 +315,7 @@ function drawShot(ctx, p, tl, entry, t, opts, info) {
     const rk = s.rack ? ease.inOut(clamp((lt - (s.rack.at || 0)) / (s.rack.dur || 0.9), 0, 1)) : 1;
     const k = s.rack && s.rack.from === 'prop' ? 1 - rk : rk;     // 1 = focus on the prop (bg blurred)
     const bgDraw = (b, s2, zz) => {
-      layerTransform(b, s2, { z: zz, cx: Math.sin(t * 0.4) * 60, cy: -900 }, 0.6, shake);
+      layerTransform(b, s2, { z: zz * (isV2(p) ? cameraWrap(p, entry, t).zoom : 1), cx: Math.sin(t * 0.4) * 60, cy: -900 }, 0.6, shake);
       drawPlace(b, s.place, 'far', t, po); drawPlace(b, s.place, 'bg', t, po); drawPlace(b, s.place, 'mid', t, po);
     };
     blurLayer(ctx, 10, (b, s2) => bgDraw(b, s2, 1.6));
@@ -631,8 +642,9 @@ function drawVerseCard(ctx, p, lt, t, S) {
 function drawEndCard2(ctx, p, lt, t, S) {
   const hud = p.hud || {}, ink = p.series.ink;
   ctx.setTransform(S, 0, 0, S, 0, 0);
-  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1d1640'); g.addColorStop(1, '#4a3591');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const v2 = isV2(p);
+  if (v2) endBackdrop(ctx, W, H);
+  else { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1d1640'); g.addColorStop(1, '#4a3591'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
   for (let i = 0; i < 30; i++) { ctx.globalAlpha = 0.3 + 0.5 * Math.abs(Math.sin(t * 2 + i)); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc((i * 211) % W, (i * 397) % 1500, 3, 0, 7); ctx.fill(); }
   ctx.globalAlpha = 1;
   const onAt = 0.32, on = clamp((lt - onAt) / 0.08, 0, 1);
@@ -664,12 +676,13 @@ function drawEndCard2(ctx, p, lt, t, S) {
   if (on > 0.5) { ctx.fillStyle = 'rgba(255,120,120,0.45)'; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sd * 150, -30, 34, 20, 0, 0, 7); ctx.fill(); } }
   ctx.restore();
   // the click flash
-  if (lt > onAt && lt < onAt + 0.25) { ctx.globalAlpha = 0.7 * (1 - (lt - onAt) / 0.25); ctx.fillStyle = '#fffbe0'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+  if (!v2 && lt > onAt && lt < onAt + 0.25) { ctx.globalAlpha = 0.7 * (1 - (lt - onAt) / 0.25); ctx.fillStyle = '#fffbe0'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   // name, one ask, follow pill (all above 75% of the height)
   const txt = (s, y, size, fill, a) => { ctx.globalAlpha = a; ctx.font = `900 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = size * 0.2; ctx.strokeStyle = '#000'; ctx.strokeText(s, W / 2, y); ctx.fillStyle = fill; ctx.fillText(s, W / 2, y); ctx.globalAlpha = 1; };
   txt(hud.series || 'Gyan ChorDas', 1085, 96, '#ffd23f', clamp((lt - 0.38) / 0.2, 0, 1));
   if (hud.ask) txt(hud.ask, 1195, 60, '#ffffff', clamp((lt - 0.5) / 0.2, 0, 1));
-  if (hud.handle) {
+  if (hud.handle && v2) endButton(ctx, hud, lt, 1330);
+  else if (hud.handle) {
     const a = clamp((lt - 0.6) / 0.2, 0, 1), tapped = lt > 1.0;
     ctx.globalAlpha = a; ctx.font = `900 58px ${FONT}`;
     const label = tapped ? `✓ Following ${hud.handle}` : `+ Follow ${hud.handle}`;
@@ -746,17 +759,6 @@ function drawMascot(ctx, p, lt, t, S) {
 }
 
 // ---------- series HUD: tag, goal, smoke meter, answer options, big cards ----------
-function pill(ctx, x, y, text, { bg = 'rgba(15,12,30,0.78)', fg = '#fff', size = 34, align = 'left', icon = null } = {}) {
-  ctx.font = `900 ${size}px ${FONT}`;
-  const w = ctx.measureText(text).width + size * 1.1 + (icon ? size * 1.2 : 0), hh = size * 1.55;
-  const x0 = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
-  roundRect(ctx, x0, y - hh / 2, w, hh, hh / 2); ctx.fillStyle = bg; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.stroke();
-  let tx = x0 + size * 0.55;
-  if (icon) { icon(tx + size * 0.45, y, size * 0.45); tx += size * 1.2; }
-  ctx.fillStyle = fg; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(text, tx, y + 2);
-  return w;
-}
-
 export function drawHud(ctx, p, t, minimal = false) {
   const hud = p.hud;
   if (!hud) return;
@@ -939,6 +941,28 @@ function scratchCanvas(w, h) {
   return scratch;
 }
 
+function drawSceneV2(ctx, p, tl, cur, t, opts, info) {
+  const tr = transitionAt(tl, t);
+  if (!tr) return drawShot(ctx, p, tl, cur, t, opts, info);
+  const cw = ctx.canvas.width, ch = ctx.canvas.height, S = cw / W, out = { heads: [] }, inn = { heads: [] };
+  const sc = scratchCanvas(cw, ch);
+  drawShot(ctx, p, tl, tl.shots[tr.j - 1], t, opts, out);
+  drawShot(sc.getContext('2d'), p, tl, tl.shots[tr.j], t, opts, inn);
+  const sx = tr.dir === 'left' ? -1 : tr.dir === 'right' ? 1 : 0, sy = tr.dir === 'up' ? -1 : 0;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  if (tr.kind === 'slide') { // push: the new picture shoves the old one out, edge against edge
+    const dx = Math.round(sx * tr.k * cw), dy = Math.round(sy * tr.k * ch);
+    if (dx || dy) ctx.drawImage(ctx.canvas, dx, dy);
+    ctx.drawImage(sc, dx - sx * cw, dy - sy * ch);
+  } else { // wipe: a slanted edge uncovers the new picture, with a thin bright line on the seam
+    const slant = cw * 0.16, e = sx < 0 ? cw + slant - tr.k * (cw + 2 * slant) : -slant + tr.k * (cw + 2 * slant), far = sx < 0 ? cw + slant * 2 : -slant * 2;
+    ctx.save(); ctx.beginPath(); ctx.moveTo(e + slant, 0); ctx.lineTo(far, 0); ctx.lineTo(far, ch); ctx.lineTo(e - slant, ch); ctx.closePath(); ctx.clip(); ctx.drawImage(sc, 0, 0); ctx.restore();
+    ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 16 * S; ctx.beginPath(); ctx.moveTo(e + slant, 0); ctx.lineTo(e - slant, ch); ctx.stroke();
+  }
+  ctx.restore();
+  info.heads = (t < tl.shots[tr.j].start ? out : inn).heads;
+}
+
 export function renderFrame(ctx, p, tl, t, opts = {}) {
   setFont(p.series.font);
   const S = ctx.canvas.width / W;
@@ -967,6 +991,8 @@ export function renderFrame(ctx, p, tl, t, opts = {}) {
     drawShot(sctx, p, tl, u < 0.5 ? tl.shots[wj - 1] : wsh, t, opts, inf2);
     whipSmear(ctx, src, Math.pow(Math.sin(Math.PI * u), 1.3), wsh.shot.whipDir === 'right' ? -1 : 1, t);
     info.heads = inf2.heads;
+  } else if (isV2(p)) { // one scene per pixel: hard cut, or two opaque pictures side by side while a slide / wipe runs
+    drawSceneV2(ctx, p, tl, cur, t, opts, info);
   } else if (prev && t - cur.start < DISSOLVE / 2) {
     drawShot(ctx, p, tl, prev, t, opts, { heads: [] });
     const sc = scratchCanvas(ctx.canvas.width, ctx.canvas.height);
@@ -996,8 +1022,8 @@ export function renderFrame(ctx, p, tl, t, opts = {}) {
   ctx.setTransform(S, 0, 0, S, 0, 0);
   // loop: from hud.loopAt the top bar replays from 0, so the last frame matches frame 0 (seamless replay)
   const hudT = p.hud?.loopAt !== undefined && t >= p.hud.loopAt ? t - p.hud.loopAt : t;
-  drawHud(ctx, p, hudT, ['product', 'mascot', 'verse'].includes(curPlace));
-  if (opts.captions !== false) drawCaptions(ctx, p, tl, t);
+  if (isV2(p)) drawHudV2(ctx, p, t); else drawHud(ctx, p, hudT, ['product', 'mascot', 'verse'].includes(curPlace));
+  if (opts.captions !== false) { if (isV2(p)) drawCaptionsV2(ctx, p, tl, t, (s) => captionColor(p, s)); else drawCaptions(ctx, p, tl, t); }
   if (p.script.hookText && t < 3.2) drawHook(ctx, p, t);
   if (opts.safe) drawSafe(ctx);
   info.personVisible = info.heads.some((hd) => hd.x > -hd.r * 0.5 && hd.x < W + hd.r * 0.5 && hd.y > -hd.r * 0.5 && hd.y < H + hd.r * 0.5);

@@ -161,7 +161,7 @@ export function drawRealCharacter(ctx, ch, po, { x = 0, y = 0, height = 720, sha
   const saree = has(c, 'sash'), stocky = c.body === 'stocky' || c.body === 'round', t = po.t || 0, e = { ...(EX[po.expr] || EX.neutral) };
   const u = (height * (c.height || 1) * (c.child ? 0.74 : 1)) / 1000, turn = po.view === 'three' ? 0.6 : po.view === 'side' ? 1 : 0;
   const hs = c.child ? 1.62 : 1.34, chinY = -778, hy = chinY - 54 * hs, shY = -738, waist = -505, hip = -440;
-  const tw = c.child ? 74 : c.fem ? 80 : stocky ? 108 : 95, breath = Math.sin(t * 2.2) * 2.4, wp = po.walkPhase || 0, wk = po.walk || 0;
+  const tw = c.child ? 74 : c.fem ? 80 : stocky ? 108 : 95, breath = po.rig ? 0 : Math.sin(t * 2.2) * 2.4, wp = po.walkPhase || 0, wk = po.walk || 0;
   const cloth = c.shirt, blouse = c.blouse || (saree ? sh(c.shirt, -0.42) : c.shirt), trim = c.accent || '#ffd23f';
   ctx.save(); ctx.translate(x, y); ctx.scale(u, u);
   if (shadow) { ctx.save(); ctx.scale(1, 0.14); ctx.fillStyle = rad(ctx, 0, 0, 190, 'rgba(20,8,30,0.5)', 'rgba(20,8,30,0)'); ctx.beginPath(); ctx.arc(0, 0, 190, 0, 7); ctx.fill(); ctx.restore(); }
@@ -188,7 +188,8 @@ export function drawRealCharacter(ctx, ch, po, { x = 0, y = 0, height = 720, sha
     ctx.fillStyle = vol(ctx, hx, w * 0.55, c.pants); ctx.fill(Lg); ctx.strokeStyle = LINE; ctx.lineWidth = 2.6; ctx.stroke(Lg);
     ctx.strokeStyle = 'rgba(10,6,20,0.22)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(kn.x - w * 0.3, kn.y - 6); ctx.quadraticCurveTo(kn.x, kn.y + 8, kn.x + w * 0.22, kn.y); ctx.moveTo(fx - w * 0.25, -52 + ly); ctx.quadraticCurveTo(fx, -42 + ly, fx + w * 0.22, -54 + ly); ctx.stroke();
   }
-  // torso
+  // torso, head and arms breathe together over planted legs (engine v2: po.rig, see idleRig in motion.js)
+  ctx.save(); if (po.rig) { ctx.translate(0, waist + po.rig.bodyY / u); ctx.scale(1, po.rig.bodyScaleY); ctx.translate(0, -waist); }
   const T = new Path2D(), bot = saree ? waist : c.fem ? -300 : hip + 26, bw = saree ? 70 : c.fem ? 98 : stocky ? 106 : 80, wst = c.fem ? 60 : stocky ? 116 : 80;
   T.moveTo(-30, shY - 22); T.quadraticCurveTo(-tw + 12, shY - 12, -tw, shY + 34); T.bezierCurveTo(-tw + 6, shY + 120, -wst, waist - 60, -wst, waist); if (bot > waist) T.quadraticCurveTo(-bw, bot - 60, -bw, bot);
   T.quadraticCurveTo(0, bot + 12, bot > waist ? bw : wst, bot); if (bot > waist) T.quadraticCurveTo(bw, bot - 60, wst, waist); T.bezierCurveTo(wst, waist - 60, tw - 6, shY + 120, tw, shY + 34); T.quadraticCurveTo(tw - 12, shY - 12, 30, shY - 22); T.closePath();
@@ -248,6 +249,7 @@ export function drawRealCharacter(ctx, ch, po, { x = 0, y = 0, height = 720, sha
     ctx.save(); ctx.translate(px + (big ? 60 : 12), py - (big ? 40 : 26)); ctx.scale((big ? 9 : 6.2) / (po.facing || 1), big ? 9 : 6.2); drawProp(ctx, po.held, { size: big ? 26 : 15, text: po.heldText, t, ink: '#2a1a1e', lw: 0.5 }); ctx.restore();
     for (let i = 0; i < 4; i++) limb(ctx, { x: px - 26, y: py - 16 + i * 10 }, { x: px - 4, y: py - 18 + i * 10 }, 11, 9, sh(c.skin, -0.02));
   }
+  ctx.restore();
   ctx.restore();
   return { u: u * 10, top: y + (hy - 158 * hs) * u, headY: y + hcY * u, headR: R * u };
 }
