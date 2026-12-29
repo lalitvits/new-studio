@@ -286,7 +286,7 @@ have weight: they settle after stopping.
   burn `realburn, realtap, realice, realpaste, realwatch, realcloth, realwrap` · choking `realdrink, realfinger, realback, realthrust, realpop`.
   A new topic gets its own macros in the same file.
 - **Topics done** (do not repeat): #2 car in flood water, #3 oil fire, #4 gas leak, #5 stuck lift, #6 cooler shock, #7 choking, #8 hot-oil burn,
-  #9 seizure (3D), #10 wet phone, #11 night highway in fog, #12 "Happy New Year" APK scam, #13 street dogs at night (11-13 are on other branches), #14 jammed pressure cooker (Part 1 only so far, `projects/gyan-14`). All other Part 2s are made up to #10 (#9 Part 2 is `projects/gyan-09-part2`, 3D; #10 Part 2 is `projects/gyan-10-part2`). Update this line with every new video.
+  #9 seizure (3D), #10 wet phone, #11 night highway in fog, #12 "Happy New Year" APK scam, #13 street dogs at night (11-13 are on other branches), #14 jammed pressure cooker (Part 1 only so far, `projects/gyan-14`), #15 broken beehive in the park (Part 1 only so far, `projects/gyan-15`). All other Part 2s are made up to #10 (#9 Part 2 is `projects/gyan-09-part2`, 3D; #10 Part 2 is `projects/gyan-10-part2`). Update this line with every new video.
 - The gods and epic characters (`epic.js`, `ganesh.js`, `hanuman.js`, `human.js`) belong to @dharam.gita.gyan (`RULES-DHARMA.md`), never to a Gyan video.
 
 - **Neta ji** (`c_neta`: cream kurta, teal sleeveless jacket, twirled moustache) is in the locked cast since #14. Seen from behind (`view: 'back'`) every
@@ -323,6 +323,9 @@ have weight: they settle after stopping.
 - Look at every fast flight at 4+ stills a second: the lens may not go through a person or a wall (hide the ones it passes), and no head may sit behind a title. Each flight gets its own soft whoosh, about 20 LU under the voice. (Gyan #13)
 - An arc round a person or a drone arc turns at most about 60 degrees a second; faster is only blur.
 - Frame 0 stays sharp (no motion blur). Aim keys so that captions (y about 1390) do not cover the thing being named: look-at y 830-900 for close-ups.
+- Advisers who DO their advice in the same 3D place (Gyan #15): Dadi turns to stone, Bunty jumps into the pool, Neta ji runs to the guard room. In the "1, 2 ya 3?" wide shot all three are still doing it and Tum's eyes go from one to the other. Show no result and keep the danger over Tum only, so nothing is given away.
+- Park and bees: `js/world3d/park.js` `park3d` (lawn, cricket strip, tree with moving leaves, fountain pool with `rings`, guard room, flats) and `js/world3d/bees.js` (`Swarm`, `comb3d`, `ball3d`, `chunks3d`). Keep bees off faces with the `faces` list in `projects/gyan-15/scene.js`. New pose fields: `dy` lifts or sinks a standing person, `collarUp` 0-1 pulls the collar over nose and mouth, `nape: 'short'` gives men and boys a short haircut from behind, held prop `bat`.
+- `render/motion_check.mjs` on a 3D flight is slow (several exposures per frame): run it in 12 parts, 4 at a time (`1/12` ... `12/12`).
 - Tools: `js/world3d/camera.js` `Rig` (keys, `follow`, `orbit`, shake, motion blur; `smooth: 2` for close whips), `js/world3d/kitchen.js` `kitchen3d` / `cooker3d` (stove, cooker with moving lid, whistle, swelling rubber ring, knob, flames, steam jets),
   lens blur: `new World(W, H, { dof: { aperture: 0.62, max: 24 } })`, sharp plane = the key's `focus` in metres. Example: `projects/gyan-14/scene.js`, plan: `projects/gyan-14/camera_plan.md`.
 - Measured target for action scenes: middle zoom speed about 35 %/s (the locked 2D version had 5). Mask the fixed texts before measuring, a tracker locks onto them.

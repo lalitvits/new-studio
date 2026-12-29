@@ -62,7 +62,7 @@ export class World {
     for (const p of this.people) { const a = p.act(t); p.m.visible = p.sh.visible = !a.hide; if (a.hide) continue; const g = p.c.getContext('2d'); g.clearRect(0, 0, 760, 1120); const body = (c) => drawRealCharacter(c, p.ch, pose({ t, view: 'three', ...a }), { x: 380, y: 1090, height: 1000, shadow: false }); if (this.cine) litSubject(g, body, { size: 1000, mood: this.cine.mood, rim: 0.6 }); else body(g); p.tex.needsUpdate = true;
       const x = p.x + (a.dx || 0), z = p.z + (a.dz || 0); if (a.lie) { // on the floor: the card lies nearly flat, (x, z) is the middle of the body, lie = turn on the floor (radians)
         p.m.rotation.set(-Math.PI / 2 + (a.rise ?? 0.22), 0, a.lie, 'XYZ'); p.m.position.set(x, p.y + 0.17 + (a.dy || 0), z); p.sh.position.set(x, p.y + 0.03, z); p.sh.rotation.set(-Math.PI / 2, 0, a.lie); p.sh.scale.set(0.62, 2.2, 1);
-      } else { p.m.rotation.set(0, Math.atan2(this.cam.position.x - x, this.cam.position.z - z), a.roll || 0, 'YXZ'); p.m.position.set(x, p.y + (p.chh / 2 - 30) * p.k, z); p.sh.rotation.set(-Math.PI / 2, 0, 0); p.sh.scale.set(1, 0.6, 1); p.sh.position.set(x, p.y + 0.012, z); } }
+      } else { p.m.rotation.set(0, Math.atan2(this.cam.position.x - x, this.cam.position.z - z), a.roll || 0, 'YXZ'); p.m.position.set(x, p.y + (p.chh / 2 - 30) * p.k + (a.dy || 0), z); p.sh.rotation.set(-Math.PI / 2, 0, 0); p.sh.scale.set(1, 0.6, 1); p.sh.position.set(x, p.y + 0.012, z); } }
     this.shoot();
   }
 }
