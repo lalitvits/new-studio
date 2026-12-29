@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Gyan #11 · Cooker Ki Seeti Jam Ho Gayi! (Survival Paheli, real look, engine v2, front-counter cooker)
+"""Gyan #14 · Cooker Ki Seeti Jam Ho Gayi! (Survival Paheli, real look, engine v2, front-counter cooker)
 
 Answer (for Part 2): 2, Dadi. The gas is already off, so nothing heats it any more: leave the kitchen, do not touch it, let it cool and
 lose its pressure on its own. Lifting the whistle (1) puts hand and face over the vent; carrying it to the sink (3) brings a cooker that
 may burst to the chest, and cold water shocks the stressed lid. Creator's script and answer key, words unchanged.
 
-Run:  python3 projects/gyan-11/make_project.py --voice-only   (Gemini voice: ONE request, cached)
-      python3 projects/gyan-11/make_project.py --no-voice     (rebuild shots, HUD and sounds on the saved voice)
+Run:  python3 projects/gyan-14/make_project.py --voice-only   (Gemini voice: ONE request, cached)
+      python3 projects/gyan-14/make_project.py --no-voice     (rebuild shots, HUD and sounds on the saved voice)
 """
 import json
 import os
@@ -16,7 +16,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-NAME = "gyan-11"
+NAME = "gyan-14"
 G3 = json.load(open(os.path.join(ROOT, "projects", "gyan-03", "gyan-03.json")))
 REAL = json.load(open(os.path.join(ROOT, "projects", "real-style", "cast.json")))["characters"]  # locked cast, real look
 COLORS = json.load(open(os.path.join(ROOT, "projects", "gyan-08", "cast.json")))["series"]["captionColors"]
@@ -48,13 +48,13 @@ CAPTION = ("Comment karo 1, 2 ya 3 👇\n"
 
 def project():
     return {
-        "id": "p_gyan11", "name": "Gyan #11 · Cooker Ki Seeti Jam Ho Gayi!", "created": "2026-12-29T00:00:00Z",
+        "id": "p_gyan14", "name": "Gyan #14 · Cooker Ki Seeti Jam Ho Gayi!", "created": "2026-12-29T00:00:00Z",
         "series": dict(G3["series"], look="real", engine="v2", captionColors=dict(COLORS, BUNTY="#d9e86a", NETA="#f0c86a", DADI="#ffb3c1")),
         "ideas": [{"title": "Jammed cooker: lift the whistle, get out, or cold water", "feeling": "panic", "structure": "situation, 3 advisers, viewer picks",
                    "pain": "every Indian kitchen has a cooker that scares someone", "sendTo": "the friend who cooks for himself", "hero": "Tum",
                    "twist": "answer in Part 2", "experiment": False}],
         "chosenIdea": 0,
-        "script": {"title": "Gyan #11 · Cooker Ki Seeti Jam Ho Gayi!", "limit": 42, "wps": 3.0,
+        "script": {"title": "Gyan #14 · Cooker Ki Seeti Jam Ho Gayi!", "limit": 42, "wps": 3.0,
                    "frame0": "Kitchen: Tum screams, hands on his head; the cooker in front of him shakes, whistle stuck, steam from the bulging rubber",
                    "feeling": "panic", "hookText": "", "ending": "Tum frozen, 1-2-3, share, follow, COMMENT KARO 1, 2 YA 3, end card.",
                    "drift": "Creator's words unchanged. Frame 0 shows Tum with the cooker instead of the cooker alone.",
@@ -82,7 +82,7 @@ def voice(tmp):
     subprocess.run([sys.executable, os.path.join(ROOT, "render", engine), tmp, HERE], check=True, env=env)
 
 
-# where each line's clip starts and ends in gyan-11.wav (from the voice step, exact)
+# where each line's clip starts and ends in gyan-14.wav (from the voice step, exact)
 CLIPS = [(0.27, 3.61), (3.99, 9.82), (10.38, 13.79), (14.37, 18.65), (19.19, 21.94), (22.54, 25.41), (25.90, 28.37), (28.83, 32.75)]
 
 

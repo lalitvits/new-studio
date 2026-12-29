@@ -1,6 +1,6 @@
 {
- "id": "p_gyan11",
- "name": "Gyan #11 · Cooker Ki Seeti Jam Ho Gayi!",
+ "id": "p_gyan14",
+ "name": "Gyan #14 · Cooker Ki Seeti Jam Ho Gayi!",
  "created": "2026-12-29T00:00:00Z",
  "series": {
   "name": "Gyan ChorDas",
@@ -47,7 +47,7 @@
  ],
  "chosenIdea": 0,
  "script": {
-  "title": "Gyan #11 · Cooker Ki Seeti Jam Ho Gayi!",
+  "title": "Gyan #14 · Cooker Ki Seeti Jam Ho Gayi!",
   "limit": 42,
   "wps": 3.0,
   "frame0": "Kitchen: Tum screams, hands on his head; the cooker in front of him shakes, whistle stuck, steam from the bulging rubber",
@@ -1213,7 +1213,7 @@
     "end": 32.68
    }
   ],
-  "audioName": "gyan-11.wav",
+  "audioName": "gyan-14.wav",
   "offset": 0,
   "geminiVoices": {
    "NARRATOR": [
@@ -1953,9 +1953,9 @@
    "noKadhai": true,
    "fgClear": true,
    "cooker": {
-    "x": -110,
+    "x": -135,
     "y": -262,
-    "s": 0.66,
+    "s": 0.6,
     "liftAt": 0.4,
     "steam": 0.8,
     "steamPre": 0.3,
@@ -2545,7 +2545,7 @@
  },
  "hud": {
   "series": "Gyan ChorDas",
-  "tag": "Gyan #11",
+  "tag": "Gyan #14",
   "tagIcon": "bulb",
   "mascot": "bulb",
   "handle": "@gyan.chordas",

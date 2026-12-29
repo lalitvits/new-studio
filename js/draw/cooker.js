@@ -1,4 +1,4 @@
-// Pressure cooker on a gas stove in the "real" look (Gyan #11), drawn with CinematicFX and WaterFX. cooker(): x, y = middle of its bottom.
+// Pressure cooker on a gas stove in the "real" look (Gyan #14), drawn with CinematicFX and WaterFX. cooker(): x, y = middle of its bottom.
 // cookerFront(): the stove standing in front of the people (shot.cooker = {x, y, s, lift, steam}); COOKER_MACROS: the close-ups.
 import { WaterDrip, WaterDropletCluster, WaterSplash, WaterStream, contactShadow, emitSpot, fillMaterial, puff, smoothPath, softRect } from '../fx/index.js';
 import { across, drawRealCharacter, hand, limb, lin, rad, sh } from './real.js';

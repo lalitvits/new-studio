@@ -1,4 +1,4 @@
-"""Gyan #11: shots, HUD and sounds on the word clock (called by make_project.py)."""
+"""Gyan #14: shots, HUD and sounds on the word clock (called by make_project.py)."""
 import json
 import os
 import re
@@ -63,7 +63,7 @@ def build(p, tmp, HERE, NAME):
     shot(4, W(4, "Sink"), "macro", "push-in", action="option 3: into the sink, cold water", visual="sink thanda paani", **mac("realsinkcooker"))
     shot(4, W(4, "paani"), "closeup", "drift", [BU("smug", 0.0, 1, arm="point")], cooker=pot(240, 0.42, sides=[1]), path=F(20, -491, 2.6, 760), action="Bunty is sure", visual="chala do")
     # 16-18 pressure 98 %, TUM, 1 2 3
-    shot(5, 0, "medium", "drift", offset=-0.48, chars=[TU("scream", 0.42, -1, arm="head")], cooker=pot(-110, 0.66, liftAt=0.4, steam=0.8, steamPre=0.3, sides=[-1]), path=[dict(x=20, y=-420, z=1.34)], fx={"shake": 0.08},
+    shot(5, 0, "medium", "drift", offset=-0.48, chars=[TU("scream", 0.42, -1, arm="head")], cooker=pot(-135, 0.6, liftAt=0.4, steam=0.8, steamPre=0.3, sides=[-1]), path=[dict(x=20, y=-420, z=1.34)], fx={"shake": 0.08},
          action="steam fills the kitchen, the cooker lifts off the burner", visual="pressure badh raha")
     shot(5, W(5, "tum"), "closeup", "drift", [TU("scared", 0, 1, arm="throat")], cooker=pot(0, 0.54, steam=0.45, steamPre=2), path=F(0, -646, 1.9, 830), action="TUM, frozen at the stove", visual="tum kiski sunoge")
     shot(5, W(5, "1"), "wide", "drift", [NE("smug", -0.62, 1, **dict(tong, reach=dict(x=150, y=-700))), DA("angry", -0.24, 1, arm="point"), TU("scared", 0.2, -1, arm="throat"), BU("angry", 0.6, -1, arm="point")],
@@ -87,7 +87,7 @@ def build(p, tmp, HERE, NAME):
     tum, q123, share, fo, cm = at(5, W(5, "tum")), at(5, W(5, "1")), at(6, 0), at(7, 0), at(7, W(7, "Aur"))
     q2, q3 = at(5, W(5, "2")), at(5, W(5, "3"))
     p["hud"] = dict(
-        series="Gyan ChorDas", tag="Gyan #11", tagIcon="bulb", mascot="bulb", handle="@gyan.chordas", endcard="v2", ask="COMMENT KARO: 1, 2 YA 3!",
+        series="Gyan ChorDas", tag="Gyan #14", tagIcon="bulb", mascot="bulb", handle="@gyan.chordas", endcard="v2", ask="COMMENT KARO: 1, 2 YA 3!",
         phases=[dict(phase="HOOK", **{"from": 0}), dict(phase="QUIZ_EVAL", **{"from": R2(o1)}), dict(phase="CTA", **{"from": R2(fo)}), dict(phase="OUTRO", **{"from": R2(card_t)})],
         objective=dict(text="BLAST HONE SE BACHO"),
         meter=dict(label="PRESSURE", targets=[dict(at=0, to=60), dict(at=R2(at(1, W(1, "par"))), to=66), dict(at=R2(at(1, W(1, "aur"))), to=71), dict(at=R2(o1), to=75),
@@ -149,7 +149,7 @@ def sounds(HERE, NAME, at, W, card_t):
         snd("a_sting", "End-card ding", "gag", card_t + 0.36, "sting", under=3),
     ]
     del fo
-    credits = ["# CREDITS · Gyan #11 · Cooker Ki Seeti Jam Ho Gayi!", "", "Sound effects (all CC0 1.0, public domain), from Freesound:", ""]
+    credits = ["# CREDITS · Gyan #14 · Cooker Ki Seeti Jam Ho Gayi!", "", "Sound effects (all CC0 1.0, public domain), from Freesound:", ""]
     credits += [f"- {k}: {m['name']} by {m['username']}: {m['url']}" for k, m in src.items()]
     credits += ["", "Voice: Gemini text-to-speech, one request for the whole track (render/gemini_voice_batch.py)."]
     open(os.path.join(HERE, "CREDITS.md"), "w").write("\n".join(credits) + "\n")

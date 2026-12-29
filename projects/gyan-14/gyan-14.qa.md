@@ -1,4 +1,4 @@
-# QA · Gyan #11 · Cooker Ki Seeti Jam Ho Gayi!
+# QA · Gyan #14 · Cooker Ki Seeti Jam Ho Gayi!
 
 | Check | Result | Value |
 |---|---|---|
@@ -17,4 +17,4 @@
 | Person in frames of 0-3 s | ok | 12/12 checked frames |
 
 All listed sounds were mixed.
-Voice: gyan-11.wav
+Voice: gyan-14.wav

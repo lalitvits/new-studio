@@ -1,4 +1,4 @@
-# CREDITS · Gyan #11 · Cooker Ki Seeti Jam Ho Gayi!
+# CREDITS · Gyan #14 · Cooker Ki Seeti Jam Ho Gayi!
 
 Sound effects (all CC0 1.0, public domain), from Freesound:
 
