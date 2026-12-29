@@ -1,5 +1,5 @@
-**महादेव मज़दूर क्यों बने? (मदुरै की कथा)** (dharam.gita.gyan #10) · 133 words · voice ~50 s, ~55 s with the source card (limit 60, creator asked ~55)
-Status: waiting for the creator's OK on script, frame 0, characters and camera plan. No voice made yet.
+**महादेव मज़दूर क्यों बने? (मदुरै की कथा)** (dharam.gita.gyan #10) · 133 words · voice 51.4 s, 56.8 s with the source card (limit 60, creator asked ~55)
+Status: script, frame 0, characters and camera plan approved by the creator. Voice made and checked, all scenes built. Waiting for the OK on the contact sheets; not rendered yet.
 *Frame 0: on the mud embankment of the flooded Vaigai, the king on his white horse raises a cane over a gently smiling labourer with a basket of mud on his head; hook text: मज़दूर को छड़ी मारी, दर्द पूरे शहर को हुआ!* · share test 3/3 · feeling: shock → tenderness → awe → tears
 Source: हालास्य माहात्म्य / तिरुविळैयाडल पुराणम्, लीला 61 (पिट्टुक्कु मण् सुमन्द पडलम्). Not in the Shiva Purana.
 Imagined: no (the king on horseback and the labourer's small dance are staging, not from the pages checked)
