@@ -34,26 +34,26 @@
   "engine": "v2",
   "world3d": "projects/gyan-15/scene.js",
   "cues": {
-   "ball": 2.9,
-   "chhatte": 4.49,
-   "l2": 6.03,
-   "baadal": 8.91,
-   "jhapat": 10.53,
-   "l3": 12.07,
-   "l4": 16.47,
-   "kood": 17.54,
-   "l5": 20.62,
-   "seedhi": 21.68,
-   "kamre": 23.09,
-   "l6": 24.62,
-   "jhund": 24.97,
-   "tum": 26.64,
-   "n1": 27.85,
-   "l7": 29.38,
-   "l8": 34.09,
-   "aur": 36.66,
-   "card": 39.73,
-   "end": 39.73
+   "ball": 0.95,
+   "chhatte": 2.54,
+   "l2": 4.07,
+   "baadal": 6.96,
+   "jhapat": 8.58,
+   "l3": 10.12,
+   "l4": 14.52,
+   "kood": 15.59,
+   "l5": 18.66,
+   "seedhi": 19.73,
+   "kamre": 21.13,
+   "l6": 22.67,
+   "jhund": 23.02,
+   "tum": 24.69,
+   "n1": 25.9,
+   "l7": 27.43,
+   "l8": 32.13,
+   "aur": 34.71,
+   "card": 37.78,
+   "end": 37.78
   }
  },
  "ideas": [
@@ -81,10 +81,10 @@
   "lines": [
    {
     "speaker": "NARRATOR",
-    "text": "Shaam ko colony ke park mein cricket ki ball seedha madhumakkhi ke chhatte par lagi!",
-    "voiceText": "शाम को कॉलोनी के पार्क में क्रिकेट की बॉल सीधा मधुमक्खी के छत्ते पर लगी!",
+    "text": "Cricket ki ball seedha madhumakkhi ke chhatte par lagi!",
+    "voiceText": "क्रिकेट की बॉल सीधा मधुमक्खी के छत्ते पर लगी!",
     "punch": false,
-    "beatAfter": 0,
+    "beatAfter": 0.1,
     "gap": ""
    },
    {
@@ -92,7 +92,7 @@
     "text": "Ek second mein sainkdon gussail madhumakkhiyan kaala baadal bankar tumhari taraf jhapat padi hain!",
     "voiceText": "एक सेकंड में सैंकड़ों गुस्सैल मधुमक्खियाँ काला बादल बनकर तुम्हारी तरफ़ झपट पड़ी हैं!",
     "punch": false,
-    "beatAfter": 0,
+    "beatAfter": 0.3,
     "gap": ""
    },
    {
@@ -100,7 +100,7 @@
     "text": "Zara mat hilo, patthar bankar khade raho, khud chali jayengi!",
     "voiceText": "ज़रा मत हिलो, पत्थर बनकर खड़े रहो, ख़ुद चली जाएँगी!",
     "punch": false,
-    "beatAfter": 0,
+    "beatAfter": 0.3,
     "gap": ""
    },
    {
@@ -108,7 +108,7 @@
     "text": "Saamne pool mein kood kar dubki maaro, dangk nahi lagega!",
     "voiceText": "सामने पूल में कूद कर डुबकी मारो, डंक नहीं लगेगा!",
     "punch": false,
-    "beatAfter": 0,
+    "beatAfter": 0.3,
     "gap": ""
    },
    {
@@ -116,7 +116,7 @@
     "text": "Chehra dhako aur seedhi line mein band kamre tak bhaago!",
     "voiceText": "चेहरा ढको और सीधी लाइन में बंद कमरे तक भागो!",
     "punch": false,
-    "beatAfter": 0,
+    "beatAfter": 0.35,
     "gap": ""
    },
    {
@@ -124,7 +124,7 @@
     "text": "Jhund sar par aa chuka hai, tum kiski sunoge: 1, 2 ya 3?",
     "voiceText": "झुंड सर पर आ चुका है, तुम किसकी सुनोगे: एक, दो या तीन?",
     "punch": false,
-    "beatAfter": 0,
+    "beatAfter": 0.3,
     "gap": ""
    },
    {
@@ -132,7 +132,7 @@
     "text": "Yeh un doston ko bhejo jinki batting hamesha galat jagah jaati hai!",
     "voiceText": "ये उन दोस्तों को भेजो जिनकी बैटिंग हमेशा ग़लत जगह जाती है!",
     "punch": false,
-    "beatAfter": 0,
+    "beatAfter": 0.2,
     "gap": ""
    },
    {
@@ -266,11 +266,895 @@
   }
  ],
  "voice": {
-  "source": "estimate",
-  "clock": [],
-  "heard": [],
-  "audioName": "",
-  "offset": 0
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.27,
+    "end": 0.609
+   },
+   {
+    "t": 0.627,
+    "end": 0.778
+   },
+   {
+    "t": 0.786,
+    "end": 1.012
+   },
+   {
+    "t": 1.024,
+    "end": 1.326
+   },
+   {
+    "t": 1.342,
+    "end": 1.832
+   },
+   {
+    "t": 1.857,
+    "end": 2.008
+   },
+   {
+    "t": 2.016,
+    "end": 2.356
+   },
+   {
+    "t": 2.373,
+    "end": 2.562
+   },
+   {
+    "t": 2.572,
+    "end": 2.798
+   },
+   {
+    "t": 3.16,
+    "end": 3.325
+   },
+   {
+    "t": 3.333,
+    "end": 3.663
+   },
+   {
+    "t": 3.68,
+    "end": 3.928
+   },
+   {
+    "t": 3.941,
+    "end": 4.353
+   },
+   {
+    "t": 4.375,
+    "end": 4.746
+   },
+   {
+    "t": 4.765,
+    "end": 5.425
+   },
+   {
+    "t": 5.46,
+    "end": 5.748
+   },
+   {
+    "t": 5.763,
+    "end": 6.093
+   },
+   {
+    "t": 6.11,
+    "end": 6.44
+   },
+   {
+    "t": 6.458,
+    "end": 6.829
+   },
+   {
+    "t": 6.848,
+    "end": 7.137
+   },
+   {
+    "t": 7.152,
+    "end": 7.482
+   },
+   {
+    "t": 7.499,
+    "end": 7.746
+   },
+   {
+    "t": 7.759,
+    "end": 8.007
+   },
+   {
+    "t": 8.563,
+    "end": 8.885
+   },
+   {
+    "t": 8.902,
+    "end": 9.171
+   },
+   {
+    "t": 9.185,
+    "end": 9.507
+   },
+   {
+    "t": 9.933,
+    "end": 10.295
+   },
+   {
+    "t": 10.314,
+    "end": 10.636
+   },
+   {
+    "t": 10.653,
+    "end": 10.935
+   },
+   {
+    "t": 10.949,
+    "end": 11.191
+   },
+   {
+    "t": 11.573,
+    "end": 11.814
+   },
+   {
+    "t": 11.827,
+    "end": 12.108
+   },
+   {
+    "t": 12.123,
+    "end": 12.484
+   },
+   {
+    "t": 13.029,
+    "end": 13.401
+   },
+   {
+    "t": 13.42,
+    "end": 13.7
+   },
+   {
+    "t": 13.714,
+    "end": 13.993
+   },
+   {
+    "t": 14.008,
+    "end": 14.287
+   },
+   {
+    "t": 14.302,
+    "end": 14.535
+   },
+   {
+    "t": 14.547,
+    "end": 14.873
+   },
+   {
+    "t": 14.89,
+    "end": 15.215
+   },
+   {
+    "t": 15.233,
+    "end": 15.558
+   },
+   {
+    "t": 15.575,
+    "end": 15.855
+   },
+   {
+    "t": 15.869,
+    "end": 16.242
+   },
+   {
+    "t": 16.811,
+    "end": 17.134
+   },
+   {
+    "t": 17.151,
+    "end": 17.433
+   },
+   {
+    "t": 17.447,
+    "end": 17.649
+   },
+   {
+    "t": 17.66,
+    "end": 17.982
+   },
+   {
+    "t": 17.999,
+    "end": 18.241
+   },
+   {
+    "t": 18.254,
+    "end": 18.495
+   },
+   {
+    "t": 18.508,
+    "end": 18.75
+   },
+   {
+    "t": 18.763,
+    "end": 19.045
+   },
+   {
+    "t": 19.06,
+    "end": 19.261
+   },
+   {
+    "t": 19.272,
+    "end": 19.594
+   },
+   {
+    "t": 20.208,
+    "end": 20.688
+   },
+   {
+    "t": 20.713,
+    "end": 21.056
+   },
+   {
+    "t": 21.074,
+    "end": 21.416
+   },
+   {
+    "t": 21.434,
+    "end": 21.708
+   },
+   {
+    "t": 21.723,
+    "end": 22.202
+   },
+   {
+    "t": 22.228,
+    "end": 22.57
+   },
+   {
+    "t": 22.858,
+    "end": 22.925
+   },
+   {
+    "t": 22.928,
+    "end": 23.021
+   },
+   {
+    "t": 23.026,
+    "end": 23.133
+   },
+   {
+    "t": 23.288,
+    "end": 23.573
+   },
+   {
+    "t": 23.728,
+    "end": 23.854
+   },
+   {
+    "t": 23.86,
+    "end": 24.028
+   },
+   {
+    "t": 24.036,
+    "end": 24.162
+   },
+   {
+    "t": 24.717,
+    "end": 24.907
+   },
+   {
+    "t": 24.917,
+    "end": 25.069
+   },
+   {
+    "t": 25.077,
+    "end": 25.381
+   },
+   {
+    "t": 25.397,
+    "end": 25.549
+   },
+   {
+    "t": 25.557,
+    "end": 25.823
+   },
+   {
+    "t": 25.837,
+    "end": 26.103
+   },
+   {
+    "t": 26.117,
+    "end": 26.459
+   },
+   {
+    "t": 26.477,
+    "end": 26.819
+   },
+   {
+    "t": 26.837,
+    "end": 27.103
+   },
+   {
+    "t": 27.117,
+    "end": 27.383
+   },
+   {
+    "t": 27.397,
+    "end": 27.663
+   },
+   {
+    "t": 27.677,
+    "end": 27.867
+   },
+   {
+    "t": 28.303,
+    "end": 28.575
+   },
+   {
+    "t": 28.59,
+    "end": 28.808
+   },
+   {
+    "t": 28.819,
+    "end": 29.256
+   },
+   {
+    "t": 29.279,
+    "end": 29.77
+   },
+   {
+    "t": 29.795,
+    "end": 30.232
+   },
+   {
+    "t": 30.255,
+    "end": 30.582
+   },
+   {
+    "t": 30.599,
+    "end": 30.872
+   },
+   {
+    "t": 30.886,
+    "end": 31.268
+   },
+   {
+    "t": 31.288,
+    "end": 31.779
+   },
+   {
+    "t": 31.805,
+    "end": 32.132
+   },
+   {
+    "t": 32.149,
+    "end": 32.313
+   },
+   {
+    "t": 32.322,
+    "end": 32.485
+   },
+   {
+    "t": 32.494,
+    "end": 32.712
+   },
+   {
+    "t": 32.724,
+    "end": 32.887
+   }
+  ],
+  "heard": [
+   {
+    "w": "Cricket",
+    "start": 0.27,
+    "end": 0.609
+   },
+   {
+    "w": "ki",
+    "start": 0.627,
+    "end": 0.778
+   },
+   {
+    "w": "ball",
+    "start": 0.786,
+    "end": 1.012
+   },
+   {
+    "w": "seedha",
+    "start": 1.024,
+    "end": 1.326
+   },
+   {
+    "w": "madhumakkhi",
+    "start": 1.342,
+    "end": 1.832
+   },
+   {
+    "w": "ke",
+    "start": 1.857,
+    "end": 2.008
+   },
+   {
+    "w": "chhatte",
+    "start": 2.016,
+    "end": 2.356
+   },
+   {
+    "w": "par",
+    "start": 2.373,
+    "end": 2.562
+   },
+   {
+    "w": "lagi",
+    "start": 2.572,
+    "end": 2.798
+   },
+   {
+    "w": "Ek",
+    "start": 3.16,
+    "end": 3.325
+   },
+   {
+    "w": "second",
+    "start": 3.333,
+    "end": 3.663
+   },
+   {
+    "w": "mein",
+    "start": 3.68,
+    "end": 3.928
+   },
+   {
+    "w": "sainkdon",
+    "start": 3.941,
+    "end": 4.353
+   },
+   {
+    "w": "gussail",
+    "start": 4.375,
+    "end": 4.746
+   },
+   {
+    "w": "madhumakkhiyan",
+    "start": 4.765,
+    "end": 5.425
+   },
+   {
+    "w": "kaala",
+    "start": 5.46,
+    "end": 5.748
+   },
+   {
+    "w": "baadal",
+    "start": 5.763,
+    "end": 6.093
+   },
+   {
+    "w": "bankar",
+    "start": 6.11,
+    "end": 6.44
+   },
+   {
+    "w": "tumhari",
+    "start": 6.458,
+    "end": 6.829
+   },
+   {
+    "w": "taraf",
+    "start": 6.848,
+    "end": 7.137
+   },
+   {
+    "w": "jhapat",
+    "start": 7.152,
+    "end": 7.482
+   },
+   {
+    "w": "padi",
+    "start": 7.499,
+    "end": 7.746
+   },
+   {
+    "w": "hain",
+    "start": 7.759,
+    "end": 8.007
+   },
+   {
+    "w": "Zara",
+    "start": 8.563,
+    "end": 8.885
+   },
+   {
+    "w": "mat",
+    "start": 8.902,
+    "end": 9.171
+   },
+   {
+    "w": "hilo",
+    "start": 9.185,
+    "end": 9.507
+   },
+   {
+    "w": "patthar",
+    "start": 9.933,
+    "end": 10.295
+   },
+   {
+    "w": "bankar",
+    "start": 10.314,
+    "end": 10.636
+   },
+   {
+    "w": "khade",
+    "start": 10.653,
+    "end": 10.935
+   },
+   {
+    "w": "raho",
+    "start": 10.949,
+    "end": 11.191
+   },
+   {
+    "w": "khud",
+    "start": 11.573,
+    "end": 11.814
+   },
+   {
+    "w": "chali",
+    "start": 11.827,
+    "end": 12.108
+   },
+   {
+    "w": "jayengi",
+    "start": 12.123,
+    "end": 12.484
+   },
+   {
+    "w": "Saamne",
+    "start": 13.029,
+    "end": 13.401
+   },
+   {
+    "w": "pool",
+    "start": 13.42,
+    "end": 13.7
+   },
+   {
+    "w": "mein",
+    "start": 13.714,
+    "end": 13.993
+   },
+   {
+    "w": "kood",
+    "start": 14.008,
+    "end": 14.287
+   },
+   {
+    "w": "kar",
+    "start": 14.302,
+    "end": 14.535
+   },
+   {
+    "w": "dubki",
+    "start": 14.547,
+    "end": 14.873
+   },
+   {
+    "w": "maaro",
+    "start": 14.89,
+    "end": 15.215
+   },
+   {
+    "w": "dangk",
+    "start": 15.233,
+    "end": 15.558
+   },
+   {
+    "w": "nahi",
+    "start": 15.575,
+    "end": 15.855
+   },
+   {
+    "w": "lagega",
+    "start": 15.869,
+    "end": 16.242
+   },
+   {
+    "w": "Chehra",
+    "start": 16.811,
+    "end": 17.134
+   },
+   {
+    "w": "dhako",
+    "start": 17.151,
+    "end": 17.433
+   },
+   {
+    "w": "aur",
+    "start": 17.447,
+    "end": 17.649
+   },
+   {
+    "w": "seedhi",
+    "start": 17.66,
+    "end": 17.982
+   },
+   {
+    "w": "line",
+    "start": 17.999,
+    "end": 18.241
+   },
+   {
+    "w": "mein",
+    "start": 18.254,
+    "end": 18.495
+   },
+   {
+    "w": "band",
+    "start": 18.508,
+    "end": 18.75
+   },
+   {
+    "w": "kamre",
+    "start": 18.763,
+    "end": 19.045
+   },
+   {
+    "w": "tak",
+    "start": 19.06,
+    "end": 19.261
+   },
+   {
+    "w": "bhaago",
+    "start": 19.272,
+    "end": 19.594
+   },
+   {
+    "w": "Jhund",
+    "start": 20.208,
+    "end": 20.688
+   },
+   {
+    "w": "sar",
+    "start": 20.713,
+    "end": 21.056
+   },
+   {
+    "w": "par",
+    "start": 21.074,
+    "end": 21.416
+   },
+   {
+    "w": "aa",
+    "start": 21.434,
+    "end": 21.708
+   },
+   {
+    "w": "chuka",
+    "start": 21.723,
+    "end": 22.202
+   },
+   {
+    "w": "hai",
+    "start": 22.228,
+    "end": 22.57
+   },
+   {
+    "w": "tum",
+    "start": 22.858,
+    "end": 22.925
+   },
+   {
+    "w": "kiski",
+    "start": 22.928,
+    "end": 23.021
+   },
+   {
+    "w": "sunoge",
+    "start": 23.026,
+    "end": 23.133
+   },
+   {
+    "w": "1",
+    "start": 23.288,
+    "end": 23.573
+   },
+   {
+    "w": "2",
+    "start": 23.728,
+    "end": 23.854
+   },
+   {
+    "w": "ya",
+    "start": 23.86,
+    "end": 24.028
+   },
+   {
+    "w": "3",
+    "start": 24.036,
+    "end": 24.162
+   },
+   {
+    "w": "Yeh",
+    "start": 24.717,
+    "end": 24.907
+   },
+   {
+    "w": "un",
+    "start": 24.917,
+    "end": 25.069
+   },
+   {
+    "w": "doston",
+    "start": 25.077,
+    "end": 25.381
+   },
+   {
+    "w": "ko",
+    "start": 25.397,
+    "end": 25.549
+   },
+   {
+    "w": "bhejo",
+    "start": 25.557,
+    "end": 25.823
+   },
+   {
+    "w": "jinki",
+    "start": 25.837,
+    "end": 26.103
+   },
+   {
+    "w": "batting",
+    "start": 26.117,
+    "end": 26.459
+   },
+   {
+    "w": "hamesha",
+    "start": 26.477,
+    "end": 26.819
+   },
+   {
+    "w": "galat",
+    "start": 26.837,
+    "end": 27.103
+   },
+   {
+    "w": "jagah",
+    "start": 27.117,
+    "end": 27.383
+   },
+   {
+    "w": "jaati",
+    "start": 27.397,
+    "end": 27.663
+   },
+   {
+    "w": "hai",
+    "start": 27.677,
+    "end": 27.867
+   },
+   {
+    "w": "Kal",
+    "start": 28.303,
+    "end": 28.575
+   },
+   {
+    "w": "ka",
+    "start": 28.59,
+    "end": 28.808
+   },
+   {
+    "w": "jawaab",
+    "start": 28.819,
+    "end": 29.256
+   },
+   {
+    "w": "chahiye",
+    "start": 29.279,
+    "end": 29.77
+   },
+   {
+    "w": "Follow",
+    "start": 29.795,
+    "end": 30.232
+   },
+   {
+    "w": "karo",
+    "start": 30.255,
+    "end": 30.582
+   },
+   {
+    "w": "Aur",
+    "start": 30.599,
+    "end": 30.872
+   },
+   {
+    "w": "jaldi",
+    "start": 30.886,
+    "end": 31.268
+   },
+   {
+    "w": "comment",
+    "start": 31.288,
+    "end": 31.779
+   },
+   {
+    "w": "karo",
+    "start": 31.805,
+    "end": 32.132
+   },
+   {
+    "w": "1",
+    "start": 32.149,
+    "end": 32.313
+   },
+   {
+    "w": "2",
+    "start": 32.322,
+    "end": 32.485
+   },
+   {
+    "w": "ya",
+    "start": 32.494,
+    "end": 32.712
+   },
+   {
+    "w": "3",
+    "start": 32.724,
+    "end": 32.887
+   }
+  ],
+  "audioName": "gyan-15.wav",
+  "offset": 0,
+  "geminiVoices": {
+   "NARRATOR": [
+    "Puck",
+    ""
+   ],
+   "NETA": [
+    "Puck",
+    ""
+   ],
+   "DADI": [
+    "Kore",
+    ""
+   ],
+   "BUNTY": [
+    "Puck",
+    ""
+   ]
+  },
+  "batch": {
+   "speakers": {
+    "A": {
+     "name": "Aman",
+     "voice": "Puck"
+    },
+    "B": {
+     "name": "Riya",
+     "voice": "Kore"
+    }
+   },
+   "cast": {
+    "NARRATOR": {
+     "speaker": "A",
+     "pitch": 0,
+     "tempo": 0.86
+    },
+    "NETA": {
+     "speaker": "A",
+     "pitch": -3,
+     "tempo": 0.86
+    },
+    "DADI": {
+     "speaker": "B",
+     "pitch": -2,
+     "tempo": 0.86
+    },
+    "BUNTY": {
+     "speaker": "A",
+     "pitch": 4,
+     "tempo": 0.86
+    }
+   },
+   "style": "Aman narrates fast and panicked, like an emergency happening right now. His line that starts with Saamne is a shouting, over-confident boy. His line that starts with Chehra is a loud, very sure local politician giving orders. Riya's line is a strict grandmother in a tense, hushed warning."
+  },
+  "engine": "gemini-batch:1-request"
  },
  "shots": [
   {
@@ -350,15 +1234,15 @@
    },
    {
     "phase": "QUIZ_EVAL",
-    "from": 12.07
+    "from": 10.12
    },
    {
     "phase": "CTA",
-    "from": 34.09
+    "from": 32.13
    },
    {
     "phase": "OUTRO",
-    "from": 39.73
+    "from": 37.78
    }
   ],
   "objective": {
@@ -372,23 +1256,23 @@
      "to": 55
     },
     {
-     "at": 8.91,
+     "at": 6.96,
      "to": 64
     },
     {
-     "at": 12.07,
+     "at": 10.12,
      "to": 70
     },
     {
-     "at": 16.47,
+     "at": 14.52,
      "to": 81
     },
     {
-     "at": 20.62,
+     "at": 18.66,
      "to": 92
     },
     {
-     "at": 24.62,
+     "at": 22.67,
      "to": 98
     }
    ]
@@ -397,17 +1281,17 @@
    {
     "n": 1,
     "text": "BILKUL MAT HILO",
-    "at": 12.17
+    "at": 10.22
    },
    {
     "n": 2,
     "text": "PAANI MEIN KOOD JAO",
-    "at": 16.57
+    "at": 14.62
    },
    {
     "n": 3,
     "text": "CHEHRA DHAK KAR BHAAGO",
-    "at": 20.72
+    "at": 18.76
    }
   ],
   "cards": [
@@ -416,7 +1300,7 @@
      "CHHATTA TOOT GAYA!"
     ],
     "from": -1,
-    "to": 11.97,
+    "to": 10.02,
     "accent": "#ff4d4d",
     "y": 350,
     "size": 96
@@ -426,7 +1310,7 @@
      "SAINKDON MADHUMAKKHIYAN!"
     ],
     "from": -1,
-    "to": 11.97,
+    "to": 10.02,
     "y": 438,
     "size": 62
    },
@@ -434,8 +1318,8 @@
     "lines": [
      "TUM"
     ],
-    "from": 26.64,
-    "to": 27.85,
+    "from": 24.69,
+    "to": 25.9,
     "accent": "#ffd23f",
     "arrow": true,
     "y": 360,
@@ -445,8 +1329,8 @@
     "lines": [
      "1, 2 YA 3?"
     ],
-    "from": 27.85,
-    "to": 29.38,
+    "from": 25.9,
+    "to": 27.43,
     "accent": "#ffd23f",
     "pulse": true,
     "y": 400,
@@ -456,8 +1340,8 @@
     "lines": [
      "FOLLOW KARO!"
     ],
-    "from": 34.09,
-    "to": 36.66,
+    "from": 32.13,
+    "to": 34.71,
     "accent": "#7ee08a",
     "y": 335,
     "size": 106
@@ -467,8 +1351,8 @@
      "COMMENT KARO",
      "1, 2 YA 3"
     ],
-    "from": 36.66,
-    "to": 39.73,
+    "from": 34.71,
+    "to": 37.78,
     "accent": "#7ee08a",
     "arrow": true,
     "pulse": true,
@@ -478,8 +1362,8 @@
   ],
   "followCta": {
    "y": 615,
-   "tapAt": 36.11,
-   "to": 36.66
+   "tapAt": 34.16,
+   "to": 34.71
   }
  }
 }

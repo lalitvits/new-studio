@@ -3,24 +3,27 @@
 
 Answer (for Part 2): 3, Neta ji. Run in a straight line into a closed room, face and neck covered, no swatting (a crushed bee gives off
 an alarm smell that calls more). Wrong 1: standing still helps with one curious bee, not next to a broken hive. Wrong 2: the swarm waits
-over the water and stings when you come up for air. Creator's script and answer key, words unchanged.
+over the water and stings when you come up for air. Creator's script and answer key; line 1 shortened with the creator's OK (2026-12-29).
 
-Run:  python3 projects/gyan-15/make_project.py --draft        (no voice: estimated word times, for frame 0 and the camera plan)
+Run:  python3 projects/gyan-15/make_project.py --voice-only   (Gemini voice: ONE request, cached)
+      python3 projects/gyan-15/make_project.py --no-voice     (rebuild cues, HUD and sounds on the saved voice; word times from words.json when present)
 """
 import json
 import os
 import re
+import subprocess
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 NAME = "gyan-15"
+TMP = os.path.join(HERE, NAME + ".json")
 G3 = json.load(open(os.path.join(ROOT, "projects", "gyan-03", "gyan-03.json")))
 CAST = {c["id"]: c for c in json.load(open(os.path.join(ROOT, "projects", "real-style", "cast.json")))["characters"]}
 COLORS = json.load(open(os.path.join(ROOT, "projects", "gyan-08", "cast.json")))["series"]["captionColors"]
 
 LINES = [
-    ("NARRATOR", "Shaam ko colony ke park mein cricket ki ball seedha madhumakkhi ke chhatte par lagi!",
-     "शाम को कॉलोनी के पार्क में क्रिकेट की बॉल सीधा मधुमक्खी के छत्ते पर लगी!"),
+    ("NARRATOR", "Cricket ki ball seedha madhumakkhi ke chhatte par lagi!", "क्रिकेट की बॉल सीधा मधुमक्खी के छत्ते पर लगी!"),
     ("NARRATOR", "Ek second mein sainkdon gussail madhumakkhiyan kaala baadal bankar tumhari taraf jhapat padi hain!",
      "एक सेकंड में सैंकड़ों गुस्सैल मधुमक्खियाँ काला बादल बनकर तुम्हारी तरफ़ झपट पड़ी हैं!"),
     ("DADI", "Zara mat hilo, patthar bankar khade raho, khud chali jayengi!", "ज़रा मत हिलो, पत्थर बनकर खड़े रहो, ख़ुद चली जाएँगी!"),
@@ -30,8 +33,27 @@ LINES = [
     ("NARRATOR", "Yeh un doston ko bhejo jinki batting hamesha galat jagah jaati hai!", "ये उन दोस्तों को भेजो जिनकी बैटिंग हमेशा ग़लत जगह जाती है!"),
     ("NARRATOR", "Kal ka jawaab chahiye? Follow karo! Aur jaldi comment karo, 1, 2 ya 3!", "कल का जवाब चाहिए? फ़ॉलो करो! और जल्दी कमेंट करो, एक, दो या तीन!"),
 ]
+BEATS = [0.1, 0.3, 0.3, 0.3, 0.35, 0.3, 0.2, 0]  # extra pause after each line (seconds)
 CAPTION = ("Comment karo 1, 2 ya 3 👇\n"
            "Park ya chhat par khelne wale dost ko zaroor bhejo! Part 2 kal aayega—follow kar lo taaki miss na ho.")
+
+
+GEMINI_VOICES = {"NARRATOR": ["Puck", ""], "NETA": ["Puck", ""], "DADI": ["Kore", ""], "BUNTY": ["Puck", ""]}
+BATCH = {
+    "speakers": {"A": {"name": "Aman", "voice": "Puck"}, "B": {"name": "Riya", "voice": "Kore"}},
+    "cast": {"NARRATOR": {"speaker": "A", "pitch": 0, "tempo": 0.86}, "NETA": {"speaker": "A", "pitch": -3, "tempo": 0.86},
+             "DADI": {"speaker": "B", "pitch": -2, "tempo": 0.86}, "BUNTY": {"speaker": "A", "pitch": 4, "tempo": 0.86}},
+    "style": "Aman narrates fast and panicked, like an emergency happening right now. His line that starts with Saamne is a shouting, over-confident boy. "
+             "His line that starts with Chehra is a loud, very sure local politician giving orders. Riya's line is a strict grandmother in a tense, hushed warning.",
+}
+
+
+def voice(tmp):
+    env = dict(os.environ)
+    env.setdefault("GEMINI_TTS_BATCH_MODELS", "gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts")
+    env.setdefault("GEMINI_TTS_MODEL", "gemini-3.8-flash-lite-tts")
+    env.setdefault("GEMINI_TTS_FALLBACKS", "gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts,gemini-3.8-flash-tts")
+    subprocess.run([sys.executable, os.path.join(ROOT, "render", "gemini_voice_batch.py"), tmp, HERE], check=True, env=env)
 
 
 def estimate(wps=3.0):  # same rule as js/analysis.js estimateClock
@@ -70,10 +92,10 @@ def main():
         "chosenIdea": 0,
         "script": {"title": "Gyan #15 · Park Mein Chhatta Toot Gaya!", "limit": 42, "wps": 3.0, "frame0": "Tum with the bat, hand on his head; the ball sits in the broken honeycomb above him, bees pour out",
                    "feeling": "panic", "hookText": "", "ending": "Cloud over Tum, 1-2-3, share, follow, COMMENT KARO 1, 2 YA 3, end card.", "drift": "Creator's words unchanged.",
-                   "lines": [{"speaker": sp, "text": tx, "voiceText": vt, "punch": False, "beatAfter": 0, "gap": ""} for sp, tx, vt in LINES], "versions": []},
+                   "lines": [{"speaker": sp, "text": tx, "voiceText": vt, "punch": False, "beatAfter": BEATS[i], "gap": ""} for i, (sp, tx, vt) in enumerate(LINES)], "versions": []},
         "score": {k: {"v": 0, "r": ""} for k in ["hook", "open", "escalation", "specific", "twist", "reaction", "ending", "length"]},
         "characters": [CAST[k] for k in ("c_tum", "c_dadi", "c_bunty", "c_neta")],
-        "voice": {"source": "estimate", "clock": [], "heard": [], "audioName": "", "offset": 0},
+        "voice": {"source": "estimate", "clock": [], "heard": [], "audioName": "", "offset": 0, "geminiVoices": GEMINI_VOICES, "batch": BATCH},
         "shots": [shot(1, 0, "world3d", "one continuous 3D scene, see scene.js"), shot(2, card, "mascot", "end card")], "sounds": [],
         "post": {"title": "Park mein chhatta toot gaya! Tum kiski sunoge?", "caption": CAPTION, "description": "1, 2 ya 3? Comment karo. #survival #paheli #hindireels",
                  "hashtags": "#survival #paheli #relatable #hindireels", "ask": "", "pinned": "Kal ka jawaab chahiye? Follow karo! 👇 Apna answer (1, 2 ya 3) yahan likho!", "coverTime": 0},
@@ -89,7 +111,9 @@ def main():
                    c(["FOLLOW KARO!"], a["l8"], a["aur"], accent="#7ee08a", y=335, size=106), c(["COMMENT KARO", "1, 2 YA 3"], a["aur"], card, accent="#7ee08a", arrow=True, pulse=True, y=520, size=116)],
             followCta=dict(y=615, tapAt=R2(W(7, "karo")), to=a["aur"])),
     }
-    json.dump(p, open(os.path.join(HERE, NAME + ".json"), "w"), indent=1, ensure_ascii=False)
+    json.dump(p, open(TMP, "w"), indent=1, ensure_ascii=False)
+    if "--voice-only" in sys.argv:
+        voice(TMP)
     print(sum(map(len, words)), "words, estimated", round(card + 1.9, 1), "s", a)
 
 
