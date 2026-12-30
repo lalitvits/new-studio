@@ -12,7 +12,9 @@ const R = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x 
 export async function build(p) {
   const c = p.series.cues, Q = p.series.previewScale || 1, E = c.end, who = (id) => p.characters.find((x) => x.id === id);
   const w = new World(W * Q, H * Q, { env: 'night', exposure: 1.15, ...(p.series.cinema || {}) }), S = w.scene; w.r.shadowMap.enabled = false;
-  let env = null, rate = 60, tl = null; const talk = (n, t) => { const L = tl?.lines.find((l) => l.speaker === n && t >= l.start - 0.05 && t < l.end + 0.1); return L && env ? cl((env[Math.round(t * rate)] || 0) * 1.7) : 0; };
+  let real0 = 0, env = null, rate = 60, tl = null; const top = {};
+  // mouth = loudness of that speaker's own line, against how loud that speaker gets (quiet voices open the mouth too); shut in every pause
+  const talk = (n, t) => { const L = tl?.lines.find((l) => l.speaker === n && t >= l.start - 0.03 && t < l.end + 0.03); if (!L || !env) return 0; const q = (top[n] ||= Array.from(env.slice(Math.round(L.start * rate), Math.round(L.end * rate))).sort((a, b) => a - b)); const hi = q[Math.floor(q.length * 0.88)] || 1, tt = Math.floor(t * 15 + 1e-6) / 15, k = Math.round(tt * rate), v = Math.max(env[k] || 0, env[k + 1] || 0, env[k + 2] || 0) / hi; return v < 0.16 ? 0 : 0.5 + 0.95 * sm((v - 0.16) / 0.6); };
   // sky: a painted dome of purple storm clouds
   const sky = TEX.paint(2048, 1024, (g) => { const q = g.createLinearGradient(0, 0, 0, 1024); q.addColorStop(0, '#1b1238'); q.addColorStop(0.33, '#3a2468'); q.addColorStop(0.48, '#8a4f86'); q.addColorStop(0.52, '#d98a6a'); g.fillStyle = q; g.fillRect(0, 0, 2048, 1024);
     for (let i = 0; i < 420; i++) { const y = 30 + R(i) * 420, r = 40 + R(i + 9) * 95, up = i % 2; for (const X of [R(i + 50) * 2048, R(i + 50) * 2048 - 2048]) { const b = g.createRadialGradient(X, y, 0, X, y, r); b.addColorStop(0, up ? 'rgba(112,84,158,0.30)' : 'rgba(20,12,44,0.42)'); b.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = b; g.save(); g.translate(0, y * 0.45); g.scale(1, 0.55); g.fillRect(X - r, y - r, r * 2, r * 2); g.restore(); } } });
@@ -43,7 +45,7 @@ export async function build(p) {
   // people
   const tense = (t) => ({ hairUp: 0.8 + 0.25 * ramp(t, c.khade - 0.1, 0.3), blink: (t * 0.31 + 0.6) % 1 < 0.035 ? 1 : 0, dx: Math.sin(t * 23) * 0.004 });
   const lets = (t) => t > c.let_ - 0.1 && t < c.tum - 0.2; // Dadi is down on the grass
-  w.person(who('c_tum'), 0, 0, 0, (t) => ({ ...tense(t), expr: t < c.agle ? (t > c.sar && t < c.khade ? 'shocked' : 'scream') : t >= c.ruko && t < c.b ? 'shocked' : t > c.cm ? 'scream' : 'scared', arm: t > c.kaale && t < c.sar ? 'shrug' : t < c.agle || t > c.tum ? 'head' : 'throat', facing: 1, lookX: t > c.q1 && t < c.cm ? (t < c.q2 ? -1 : 1) : Math.sin(t * 1.9) * 0.6, lookY: t > c.kaale && t < c.sar ? -1 : 0, tilt: Math.sin(t * 2.1) * 0.6 }));
+  w.person(who('c_tum'), 0, 0, 0, (t) => ({ ...tense(t), expr: t < 0.9 || (t > c.khade && t < c.zzz) || real0 > c.kyunki ? 'scream' : 'scared', arm: t > c.kaale && t < c.sar ? 'shrug' : t < c.agle || t > c.tum ? 'head' : 'throat', facing: 1, lookX: t > c.q1 && t < c.cm ? (t < c.q2 ? -1 : 1) : Math.sin(t * 1.9) * 0.6, lookY: t > c.kaale && t < c.sar ? -1 : 0, tilt: Math.sin(t * 2.1) * 0.6 }));
   w.person(who('c_bunty'), -3.6, 0, -5, (t) => ({ expr: 'angry', arm: 'point', facing: t > c.saamne - 0.2 && t < c.bach ? -1 : -1, talk: talk('BUNTY', t), lean: Math.sin(t * 5) * 0.5, dx: -1.5 * ramp(t, c.saamne + 0.5, c.pakki - c.saamne - 0.3), dz: -2.4 * ramp(t, c.saamne + 0.5, c.pakki - c.saamne - 0.3) }));
   w.person(who('c_neta'), 3.7, 0, -4.4, (t) => ({ expr: 'smug', arm: 'reach', reach: { x: 230 + Math.sin(t * 19) * 8, y: -760 }, held: 'key', facing: 1, talk: talk('NETA', t), tilt: Math.sin(t * 2.3) * 0.7 }));
   w.person(who('c_dadi'), 1.7, 0, -1.7, (t) => (lets(t) ? { lie: 1.35, rise: 0.75, expr: 'shocked', arm: 'reach', reach: { x: 150, y: -900 }, reachL: { x: -150, y: -900 }, talk: talk('DADI', t), dy: 0.12 } : { expr: 'angry', arm: t > c.car && t < c.seedhe ? 'point' : 'shrug', facing: 1, talk: talk('DADI', t), lean: ramp(t, c.seedhe, 0.5) * 2 }));
@@ -66,8 +68,8 @@ export async function build(p) {
     { t: c.saamne - 0.1, p: [-2.95, 1.12, -3.65], l: [-3.6, 1.12, -5], fov: 50, roll: 0.02, y: 860 },
     { t: c.saamne + 0.5, p: [-1.9, 1.5, -2.4], l: [-5.2, 1.9, -8], fov: 62, roll: -0.03, y: 820 },                      // flies out: the open chhatri
     { t: c.pakki - 0.1, p: [-2.2, 1.35, -3.0], l: [-5.3, 1.9, -8], fov: 60, y: 820 },
-    { t: c.pakki + 0.45, p: [-4.4, 0.85, -4.7], l: [-5.1, 1.5, -7.4], fov: 56, roll: 0.05, y: 760 },                       // low under the roof
-    { t: c.n - 0.2, p: [-4.55, 0.95, -5.1], l: [-5.1, 1.45, -7.4], fov: 50, y: 760 },
+    { t: c.pakki + 0.45, p: [-4.5, 1.0, -5.5], l: [-5.1, 1.45, -7.4], fov: 56, roll: 0.05, y: 760 },                       // low under the roof
+    { t: c.n - 0.2, p: [-4.7, 1.05, -5.8], l: [-5.1, 1.42, -7.4], fov: 50, y: 760 },
     { t: c.n + 0.2, p: [3.2, 1.45, -2.9], l: [3.75, 1.5, -4.4], fov: 54, roll: -0.05, y: 860, ease: 'out' },             // 2 Neta ji
     { t: c.band - 0.1, p: [3.3, 1.46, -3.05], l: [3.75, 1.5, -4.4], fov: 52, y: 860 },
     { t: c.band + 0.5, p: [2.0, 1.35, -3.4], l: [5.9, 1.05, -7.4], fov: 52, roll: 0.04, y: 840 },                        // over to the closed car
@@ -97,7 +99,7 @@ export async function build(p) {
   const stage = (t, real) => { const f = flashAt(real); dome.material.color.setScalar(0.9 + f * 1.6); dome.rotation.y = t * 0.012; hemi.intensity = 2.6 + f * 3; bolt.intensity = f * 5; trees.forEach((g, i) => { g.rotation.z = Math.sin(t * 2.2 + i) * 0.035 + 0.03; }); bolts.forEach(({ G, a }) => { const d = real - a; G.visible = d >= 0 && d < 0.3 && !(d > 0.09 && d < 0.13); }); return f; };
   const at = (P) => { v.set(...P); const d = v.distanceTo(w.cam.position); v.project(w.cam); return v.z < 1 ? { x: (v.x + 1) * W / 2, y: (1 - v.y) * H / 2, r: 200 / d } : null; };
   return (ctx, real, opts = {}, timeline = null) => {
-    env = opts.env || null; rate = opts.envRate || 60; tl = timeline; const t = real >= E - 0.3 ? real - E : real; // the last 0.3 s run up to t = 0
+    real0 = real; env = opts.env || null; rate = opts.envRate || 60; tl = timeline; const t = real >= E - 0.3 ? real - E : real; // the last 0.3 s run up to t = 0
     if (last !== real) { last = real; rig.expose(t, (tt) => { stage(tt, real); w.draw(tt); }, g2); }
     ctx.drawImage(cv, 0, 0, ctx.canvas.width, ctx.canvas.height); const K = ctx.canvas.width / W, f = flashAt(real), heads = [[0, 1.5, 0], [-3.6, 1.14, -5], [3.7, 1.5, -4.4], [1.7, 1.38, -1.7]].map(at).filter(Boolean);
     ctx.save(); ctx.setTransform(K, 0, 0, K, 0, 0); WaterRain(ctx, { w: W, h: H, k: 0.35, slant: 0.22, t: t + 20 });

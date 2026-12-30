@@ -65,8 +65,8 @@
    "q3": 33.64,
    "cm": 34.32,
    "aur": 35.22,
-   "kyunki": 39.4,
-   "end": 39.82
+   "kyunki": 39.46,
+   "end": 40.42
   }
  },
  "ideas": [
@@ -783,11 +783,11 @@
    },
    {
     "t": 38.94,
-    "end": 39.39
+    "end": 39.45
    },
    {
-    "t": 39.4,
-    "end": 39.78
+    "t": 39.46,
+    "end": 40.38
    }
   ],
   "heard": [
@@ -1505,7 +1505,7 @@
    ]
   },
   "engine": "gemini-batch:1-request",
-  "audioDuration": 39.82
+  "audioDuration": 40.42
  },
  "shots": [
   {
@@ -1542,7 +1542,7 @@
    "source": "Freesound: Electricity by FlashTrauma",
    "licence": "CC0",
    "url": "https://freesound.org/people/FlashTrauma/sounds/398274/",
-   "until": 41.82,
+   "until": 42.42,
    "file": "sfx/spark.mp3",
    "gain": -29.8
   },
@@ -1555,7 +1555,7 @@
    "source": "Freesound: Rain very heavy with thunder.wav by Danjocross",
    "licence": "CC0",
    "url": "https://freesound.org/people/Danjocross/sounds/164206/",
-   "until": 41.82,
+   "until": 42.42,
    "file": "sfx/rain.mp3",
    "gain": -22.0
   },
@@ -1568,7 +1568,7 @@
    "source": "Freesound: Dark Tension Drone by HarmonicMess",
    "licence": "CC0",
    "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
-   "until": 41.82,
+   "until": 42.42,
    "file": "sfx/drone.mp3",
    "gain": -26.8
   },
@@ -1669,11 +1669,11 @@
    "name": "Bolt at the end, into the start",
    "kind": "cue",
    "shot": 0,
-   "offset": 39.5,
+   "offset": 40.1,
    "source": "Freesound: R30-29-Classic Thunder Clap.wav by craigsmith",
    "licence": "CC0",
    "url": "https://freesound.org/people/craigsmith/sounds/486274/",
-   "until": 41.82,
+   "until": 42.42,
    "file": "sfx/thunder.mp3",
    "gain": 2.7
   },
@@ -1895,7 +1895,7 @@
   "handle": "@gyan.chordas",
   "ask": "COMMENT KARO: 1, 2 YA 3!",
   "seamless": true,
-  "loopAt": 39.52,
+  "loopAt": 40.12,
   "phases": [
    {
     "phase": "HOOK",
@@ -2033,7 +2033,7 @@
      "1, 2 YA 3"
     ],
     "from": 34.32,
-    "to": 39.52,
+    "to": 40.12,
     "accent": "#7ee08a",
     "arrow": true,
     "pulse": true,
@@ -2045,7 +2045,7 @@
    "from": 10.53,
    "y": 560,
    "tapAt": 11.93,
-   "to": 12.53
+   "to": 12.28
   }
  }
 }

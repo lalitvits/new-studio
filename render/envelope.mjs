@@ -5,10 +5,10 @@ import fs from 'node:fs';
 export function envelopeFromAudio(file, rate = 60) {
   const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], { maxBuffer: 1 << 30 });
   const data = new Float32Array(raw.buffer, raw.byteOffset, raw.byteLength / 4);
-  const hop = Math.floor(16000 / rate);
   const env = [];
   let peak = 1e-6;
-  for (let i = 0; i < data.length; i += hop) {
+  for (let n = 0; n * 16000 / rate < data.length; n++) { // exact window starts: a rounded step drifts 0.1 s in 40 s
+    const i = Math.round(n * 16000 / rate), hop = Math.round((n + 1) * 16000 / rate) - i;
     let s = 0;
     for (let k = i; k < Math.min(i + hop, data.length); k++) s += data[k] * data[k];
     const v = Math.sqrt(s / hop); env.push(v); if (v > peak) peak = v;

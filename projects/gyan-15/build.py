@@ -6,8 +6,8 @@ import subprocess
 import sys
 
 # start and end of each line in gyan-15.wav (from the voice step)
-CLIPS = [(0.27, 5.57), (5.83, 9.96), (10.28, 12.28), (12.53, 17.77), (18.08, 23.11), (23.44, 30.09), (30.5, 33.97), (34.32, 39.78)]  # the last clip has 0.6 s of breath after "kyunki": cut, or the replay has a gap
-HEARD = {(5, 7): 27.1, (5, 8): 27.55, (5, 9): 27.85, (5, 10): 28.1, (5, 11): 28.45, (5, 12): 28.75, (7, 18): 39.4}  # by loudness, where Whisper skipped words
+CLIPS = [(0.27, 5.57), (5.83, 9.96), (10.28, 12.28), (12.53, 17.77), (18.08, 23.11), (23.44, 30.09), (30.5, 33.97), (34.32, 40.38)]
+HEARD = {(5, 7): 27.1, (5, 8): 27.55, (5, 9): 27.85, (5, 10): 28.1, (5, 11): 28.45, (5, 12): 28.75, (7, 18): 39.46}  # by loudness, where Whisper skipped words
 
 
 def build(p, tmp, HERE, NAME):
@@ -62,7 +62,7 @@ def build(p, tmp, HERE, NAME):
                card(["TUM"], c["tum"], c["q1"], accent="#ffd23f", arrow=True, y=350, size=120),
                card(["1, 2 YA 3?"], c["q1"], c["cm"], accent="#ffd23f", pulse=True, y=380, size=140),
                card(["COMMENT KARO", "1, 2 YA 3"], c["cm"], c["end"] - 0.3, accent="#7ee08a", arrow=True, pulse=True, y=400, size=112)],
-        followCta={"from": c["ruko"] + 0.25, "y": 560, "tapAt": c["follow"] + 0.25, "to": c["b"]},
+        followCta={"from": c["ruko"] + 0.25, "y": 560, "tapAt": c["follow"] + 0.25, "to": c["b"] - 0.25},
     )
     p["sounds"] = sounds(HERE, NAME, c)
     json.dump(p, open(tmp, "w"), indent=1, ensure_ascii=False)
