@@ -6,7 +6,8 @@ import subprocess
 import sys
 
 # start and end of each line in gyan-15.wav (from the voice step)
-CLIPS = [(0.27, 5.57), (5.83, 9.96), (10.28, 12.28), (12.53, 17.77), (18.08, 23.11), (23.44, 30.09), (30.5, 33.97), (34.32, 40.41)]
+CLIPS = [(0.27, 5.57), (5.83, 9.96), (10.28, 12.28), (12.53, 17.77), (18.08, 23.11), (23.44, 30.09), (30.5, 33.97), (34.32, 39.78)]  # the last clip has 0.6 s of breath after "kyunki": cut, or the replay has a gap
+HEARD = {(5, 7): 27.1, (5, 8): 27.55, (5, 9): 27.85, (5, 10): 28.1, (5, 11): 28.45, (5, 12): 28.75, (7, 18): 39.4}  # by loudness, where Whisper skipped words
 
 
 def build(p, tmp, HERE, NAME):
@@ -17,8 +18,11 @@ def build(p, tmp, HERE, NAME):
         p["voice"]["clock"], p["voice"]["heard"] = align_words.align(p, json.load(open(path)))
         p["voice"]["source"] = "whisper"
         i = 0  # Whisper pulls a line's first word into the pause before it: hold every line inside its own clip
-        for l, (x, y) in zip(p["script"]["lines"], CLIPS):
+        for li, (l, (x, y)) in enumerate(zip(p["script"]["lines"], CLIPS)):
             n = len(l["text"].split()); q = p["voice"]["clock"][i:i + n]; q[0]["t"] = x; i += n
+            for (a, b), t in HEARD.items():
+                if a == li:
+                    q[b]["t"] = t
             for k in range(1, n):
                 q[k]["t"] = round(min(max(q[k]["t"], q[k - 1]["t"] + 0.09), y - 0.09 * (n - k)), 3)
             for k in range(n):
@@ -31,7 +35,7 @@ def build(p, tmp, HERE, NAME):
     def W(li, w, nth=0):
         return at(li, [i for i, x in enumerate(words[li]) if re.sub(r"\W", "", x).lower().startswith(w.lower())][nth])
 
-    end = clock[-1]["end"] + 0.12
+    end = clock[-1]["end"] + 0.04
     a = dict(kaale=W(0, "kaale"), sar=W(0, "sar"), khade=W(0, "khade"), zzz=at(1, 0), agle=W(1, "agle"), bijli=W(1, "bijli"),
              ruko=at(2, 0), follow=W(2, "follow"),
              b=at(3, 0), saamne=W(3, "Saamne"), pakki=W(3, "pakki"), bach=W(3, "bach"),
