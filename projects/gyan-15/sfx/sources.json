@@ -1,0 +1,66 @@
+{
+ "thunder": {
+  "id": 486274,
+  "name": "R30-29-Classic Thunder Clap.wav",
+  "username": "craigsmith",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/craigsmith/sounds/486274/",
+  "duration": 8.33031
+ },
+ "rain": {
+  "id": 164206,
+  "name": "Rain very heavy with thunder.wav",
+  "username": "Danjocross",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Danjocross/sounds/164206/",
+  "duration": 122.849
+ },
+ "spark": {
+  "id": 398274,
+  "name": "Electricity",
+  "username": "FlashTrauma",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/FlashTrauma/sounds/398274/",
+  "duration": 3.28499
+ },
+ "drone": {
+  "id": 826597,
+  "name": "Dark Tension Drone",
+  "username": "HarmonicMess",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
+  "duration": 19.2
+ },
+ "whoosh": {
+  "id": 244926,
+  "name": "fire-whoosh.wav",
+  "username": "hnhnh",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+  "duration": 3.85712
+ },
+ "thud": {
+  "id": 640204,
+  "name": "Heavy Metal Thud on Ground",
+  "username": "7of9Designs",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/7of9Designs/sounds/640204/",
+  "duration": 0.748798
+ },
+ "tick": {
+  "id": 450509,
+  "name": "ClockTickSound_01.wav",
+  "username": "abyeditsound",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/abyeditsound/sounds/450509/",
+  "duration": 7.97977
+ },
+ "click": {
+  "id": 278204,
+  "name": "Switch Flip #2",
+  "username": "IanStarGem",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+  "duration": 0.477823
+ }
+}

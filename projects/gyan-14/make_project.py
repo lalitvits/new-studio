@@ -25,21 +25,21 @@ LINES = [
     ("NARRATOR", "Dopahar ko daal banate waqt achanak cooker ki seeti bilkul jaam ho gayi!", "दोपहर को दाल बनाते वक़्त अचानक कुकर की सीटी बिल्कुल जाम हो गई!"),
     ("NARRATOR", "Tumne turant gas band kar di, par rubber side se phoolne laga hai, tez phuss-phuss ki awaaz aa rahi hai aur dhakkan kaamp raha hai!",
      "तुमने तुरंत गैस बंद कर दी, पर रबर साइड से फूलने लगा है, तेज़ फुस्स-फुस्स की आवाज़ आ रही है और ढक्कन काँप रहा है!"),
-    ("NETA", "Chimte se seeti halke se uthao, bhap nikalte hi sab shaant!", "चिमटे से सीटी हल्के से उठाओ, भाप निकलते ही सब शांत!"),
-    ("DADI", "Khabardaar kisi ne chhua! Kitchen se seedha baahar bhaago!", "ख़बरदार किसी ने छुआ! किचन से सीधा बाहर भागो!"),
-    ("BUNTY", "Rukne se phatega! Sink mein le jaakar thanda paani chala do!", "रुकने से फटेगा! सिंक में ले जाकर ठंडा पानी चला दो!"),
+    ("NETA", "Option 1: Chimte se seeti halke se uthao, bhap nikalte hi sab shaant!", "ऑप्शन एक! चिमटे से सीटी हल्के से उठाओ, भाप निकलते ही सब शांत!"),
+    ("DADI", "Option 2: Khabardaar kisi ne chhua! Kitchen se seedha baahar bhaago!", "ऑप्शन दो! ख़बरदार किसी ने छुआ! किचन से सीधा बाहर भागो!"),
+    ("NARRATOR", "Ruko! Sahi jawaab kal milega, abhi follow karo!", "रुको! सही जवाब कल मिलेगा, अभी फ़ॉलो करो!"),
+    ("BUNTY", "Rukne se phatega! Option 3: Sink mein le jaakar thanda paani chala do!", "रुकने से फटेगा! ऑप्शन तीन! सिंक में ले जाकर ठंडा पानी चला दो!"),
     ("NARRATOR", "Pressure badh raha hai, tum kiski sunoge: 1, 2 ya 3?", "प्रेशर बढ़ रहा है, तुम किसकी सुनोगे: एक, दो या तीन?"),
-    ("NARRATOR", "Yeh us dost ko bhejo jo roz khud khana banata hai!", "ये उस दोस्त को भेजो जो रोज़ ख़ुद खाना बनाता है!"),
-    ("NARRATOR", "Kal ka jawaab chahiye? Follow karo! Aur jaldi comment karo, 1, 2 ya 3!", "कल का जवाब चाहिए? फ़ॉलो करो! और जल्दी कमेंट करो, एक, दो या तीन!"),
+    ("NARRATOR", "Jaldi comment karo, kyunki yeh kisi ke bhi saath ho sakta hai, jaise...", "जल्दी कमेंट करो, क्योंकि ये किसी के भी साथ हो सकता है, जैसे..."),
 ]
-BEATS = [0.15, 0.3, 0.3, 0.3, 0.35, 0.25, 0.2, 0]  # extra pause after each line (seconds)
+BEATS = [0.15, 0.3, 0.3, 0.1, 0.05, 0.35, 0.25, 0]  # extra pause after each line (seconds)
 GEMINI_VOICES = {"NARRATOR": ["Puck", ""], "NETA": ["Puck", ""], "DADI": ["Kore", ""], "BUNTY": ["Puck", ""]}
 BATCH = {
     "speakers": {"A": {"name": "Aman", "voice": "Puck"}, "B": {"name": "Riya", "voice": "Kore"}},
     "cast": {"NARRATOR": {"speaker": "A", "pitch": 0, "tempo": 0.83}, "NETA": {"speaker": "A", "pitch": -3, "tempo": 0.83},
              "DADI": {"speaker": "B", "pitch": -2, "tempo": 0.83}, "BUNTY": {"speaker": "A", "pitch": 4, "tempo": 0.83}},
-    "style": "Aman narrates fast and panicked, like an emergency happening right now. His line that starts with Chimte is a loud, smug, very sure "
-             "local politician. His line that starts with Rukne is a shouting, over-confident boy. Riya's line is a panicked grandmother shouting a warning.",
+    "style": "Aman narrates fast and panicked, like an emergency happening right now. His line that starts with Option ek is a loud, smug, very sure "
+             "local politician. His line that starts with Rukne is a shouting, over-confident boy. Riya's line is a panicked grandmother shouting a warning. Aman's line that starts with Ruko is a sudden loud STOP. His very last line ends unfinished on the word jaise, voice held up as if the sentence goes on.",
 }
 ESPEAK = {"NARRATOR": ["hi+m3", 178, 45], "NETA": ["hi+m1", 165, 30], "DADI": ["hi+f2", 172, 40], "BUNTY": ["hi+m3", 190, 80]}
 CAPTION = ("Comment karo 1, 2 ya 3 👇\n"

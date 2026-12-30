@@ -74,24 +74,32 @@
    },
    {
     "speaker": "NETA",
-    "text": "Chimte se seeti halke se uthao, bhap nikalte hi sab shaant!",
-    "voiceText": "चिमटे से सीटी हल्के से उठाओ, भाप निकलते ही सब शांत!",
+    "text": "Option 1: Chimte se seeti halke se uthao, bhap nikalte hi sab shaant!",
+    "voiceText": "ऑप्शन एक! चिमटे से सीटी हल्के से उठाओ, भाप निकलते ही सब शांत!",
     "punch": false,
     "beatAfter": 0.3,
     "gap": ""
    },
    {
     "speaker": "DADI",
-    "text": "Khabardaar kisi ne chhua! Kitchen se seedha baahar bhaago!",
-    "voiceText": "ख़बरदार किसी ने छुआ! किचन से सीधा बाहर भागो!",
+    "text": "Option 2: Khabardaar kisi ne chhua! Kitchen se seedha baahar bhaago!",
+    "voiceText": "ऑप्शन दो! ख़बरदार किसी ने छुआ! किचन से सीधा बाहर भागो!",
     "punch": false,
-    "beatAfter": 0.3,
+    "beatAfter": 0.1,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Ruko! Sahi jawaab kal milega, abhi follow karo!",
+    "voiceText": "रुको! सही जवाब कल मिलेगा, अभी फ़ॉलो करो!",
+    "punch": false,
+    "beatAfter": 0.05,
     "gap": ""
    },
    {
     "speaker": "BUNTY",
-    "text": "Rukne se phatega! Sink mein le jaakar thanda paani chala do!",
-    "voiceText": "रुकने से फटेगा! सिंक में ले जाकर ठंडा पानी चला दो!",
+    "text": "Rukne se phatega! Option 3: Sink mein le jaakar thanda paani chala do!",
+    "voiceText": "रुकने से फटेगा! ऑप्शन तीन! सिंक में ले जाकर ठंडा पानी चला दो!",
     "punch": false,
     "beatAfter": 0.35,
     "gap": ""
@@ -106,16 +114,8 @@
    },
    {
     "speaker": "NARRATOR",
-    "text": "Yeh us dost ko bhejo jo roz khud khana banata hai!",
-    "voiceText": "ये उस दोस्त को भेजो जो रोज़ ख़ुद खाना बनाता है!",
-    "punch": false,
-    "beatAfter": 0.2,
-    "gap": ""
-   },
-   {
-    "speaker": "NARRATOR",
-    "text": "Kal ka jawaab chahiye? Follow karo! Aur jaldi comment karo, 1, 2 ya 3!",
-    "voiceText": "कल का जवाब चाहिए? फ़ॉलो करो! और जल्दी कमेंट करो, एक, दो या तीन!",
+    "text": "Jaldi comment karo, kyunki yeh kisi ke bhi saath ho sakta hai, jaise...",
+    "voiceText": "जल्दी कमेंट करो, क्योंकि ये किसी के भी साथ हो सकता है, जैसे...",
     "punch": false,
     "beatAfter": 0,
     "gap": ""
@@ -267,950 +267,968 @@
   "clock": [
    {
     "t": 0.27,
-    "end": 0.67
+    "end": 0.616
    },
    {
-    "t": 0.68,
-    "end": 0.83
+    "t": 0.634,
+    "end": 0.788
    },
    {
-    "t": 0.84,
-    "end": 1.09
+    "t": 0.796,
+    "end": 1.027
    },
    {
-    "t": 1.1,
-    "end": 1.45
+    "t": 1.039,
+    "end": 1.347
    },
    {
-    "t": 1.46,
-    "end": 1.55
+    "t": 1.363,
+    "end": 1.593
    },
    {
-    "t": 1.56,
-    "end": 1.99
+    "t": 1.606,
+    "end": 1.952
    },
    {
-    "t": 2.0,
-    "end": 2.29
+    "t": 1.97,
+    "end": 2.277
    },
    {
-    "t": 2.3,
-    "end": 2.43
+    "t": 2.294,
+    "end": 2.447
    },
    {
-    "t": 2.44,
-    "end": 2.69
+    "t": 2.455,
+    "end": 2.725
    },
    {
-    "t": 2.7,
-    "end": 3.01
+    "t": 2.739,
+    "end": 3.046
    },
    {
-    "t": 3.02,
-    "end": 3.27
+    "t": 3.062,
+    "end": 3.293
    },
    {
-    "t": 3.28,
-    "end": 3.43
+    "t": 3.305,
+    "end": 3.459
    },
    {
-    "t": 3.44,
-    "end": 3.61
+    "t": 3.467,
+    "end": 3.698
    },
    {
-    "t": 3.99,
-    "end": 4.23
+    "t": 4.09,
+    "end": 4.339
    },
    {
-    "t": 4.24,
-    "end": 4.53
+    "t": 4.352,
+    "end": 4.636
    },
    {
-    "t": 4.54,
-    "end": 4.81
+    "t": 4.651,
+    "end": 4.829
    },
    {
-    "t": 4.82,
-    "end": 4.93
+    "t": 4.838,
+    "end": 5.051
    },
    {
-    "t": 4.94,
-    "end": 5.11
+    "t": 5.062,
+    "end": 5.24
    },
    {
-    "t": 5.12,
-    "end": 5.29
+    "t": 5.249,
+    "end": 5.392
    },
    {
-    "t": 5.3,
-    "end": 5.39
+    "t": 5.399,
+    "end": 5.577
    },
    {
-    "t": 5.4,
-    "end": 5.65
+    "t": 5.586,
+    "end": 5.87
    },
    {
-    "t": 5.66,
-    "end": 6.03
+    "t": 5.885,
+    "end": 6.098
    },
    {
-    "t": 6.04,
-    "end": 6.17
+    "t": 6.11,
+    "end": 6.252
    },
    {
-    "t": 6.18,
-    "end": 6.55
+    "t": 6.259,
+    "end": 6.579
    },
    {
-    "t": 6.56,
-    "end": 6.7
+    "t": 6.596,
+    "end": 6.809
    },
    {
-    "t": 6.71,
-    "end": 6.85
+    "t": 6.82,
+    "end": 6.998
    },
    {
-    "t": 6.86,
-    "end": 7.19
+    "t": 7.007,
+    "end": 7.185
    },
    {
-    "t": 7.2,
-    "end": 7.79
+    "t": 7.194,
+    "end": 7.621
    },
    {
-    "t": 7.8,
-    "end": 7.91
+    "t": 7.643,
+    "end": 7.785
    },
    {
-    "t": 7.92,
-    "end": 8.035
+    "t": 7.793,
+    "end": 8.042
    },
    {
-    "t": 8.045,
-    "end": 8.16
+    "t": 8.055,
+    "end": 8.197
    },
    {
-    "t": 8.17,
-    "end": 8.285
+    "t": 8.204,
+    "end": 8.418
    },
    {
-    "t": 8.295,
-    "end": 8.41
+    "t": 8.429,
+    "end": 8.606
    },
    {
-    "t": 8.42,
-    "end": 8.59
+    "t": 8.616,
+    "end": 8.793
    },
    {
-    "t": 8.6,
-    "end": 8.97
+    "t": 8.803,
+    "end": 9.123
    },
    {
-    "t": 8.98,
-    "end": 9.27
+    "t": 9.139,
+    "end": 9.388
    },
    {
-    "t": 9.28,
-    "end": 9.49
+    "t": 9.401,
+    "end": 9.615
    },
    {
-    "t": 9.5,
-    "end": 9.82
+    "t": 9.626,
+    "end": 9.803
    },
    {
-    "t": 10.38,
-    "end": 10.77
+    "t": 10.333,
+    "end": 10.745
    },
    {
-    "t": 10.78,
-    "end": 10.97
+    "t": 10.766,
+    "end": 10.921
    },
    {
-    "t": 10.98,
-    "end": 11.27
+    "t": 10.929,
+    "end": 11.341
    },
    {
-    "t": 11.28,
-    "end": 11.63
+    "t": 11.363,
+    "end": 11.569
    },
    {
-    "t": 11.64,
-    "end": 11.72
+    "t": 11.58,
+    "end": 11.94
    },
    {
-    "t": 11.73,
-    "end": 11.95
+    "t": 11.959,
+    "end": 12.32
    },
    {
-    "t": 11.96,
-    "end": 12.39
+    "t": 12.339,
+    "end": 12.545
    },
    {
-    "t": 12.4,
-    "end": 12.77
+    "t": 12.556,
+    "end": 12.916
    },
    {
-    "t": 12.78,
-    "end": 12.87
+    "t": 12.935,
+    "end": 13.244
    },
    {
-    "t": 12.88,
-    "end": 13.15
+    "t": 13.26,
+    "end": 13.724
    },
    {
-    "t": 13.16,
-    "end": 13.79
+    "t": 13.748,
+    "end": 13.954
    },
    {
-    "t": 14.37,
-    "end": 15.33
+    "t": 13.965,
+    "end": 14.223
    },
    {
-    "t": 15.34,
-    "end": 15.77
+    "t": 14.236,
+    "end": 14.648
    },
    {
-    "t": 15.78,
-    "end": 15.95
+    "t": 15.19,
+    "end": 15.646
    },
    {
-    "t": 15.96,
-    "end": 16.81
+    "t": 15.67,
+    "end": 15.84
    },
    {
-    "t": 16.82,
-    "end": 17.13
+    "t": 15.849,
+    "end": 16.532
    },
    {
-    "t": 17.14,
-    "end": 17.33
+    "t": 16.568,
+    "end": 16.91
    },
    {
-    "t": 17.34,
-    "end": 17.89
+    "t": 16.928,
+    "end": 17.156
    },
    {
-    "t": 17.9,
-    "end": 18.23
+    "t": 17.168,
+    "end": 17.566
    },
    {
-    "t": 18.24,
-    "end": 18.65
+    "t": 17.587,
+    "end": 18.1
    },
    {
-    "t": 19.19,
-    "end": 19.53
+    "t": 18.127,
+    "end": 18.354
    },
    {
-    "t": 19.54,
-    "end": 19.65
+    "t": 18.366,
+    "end": 18.822
    },
    {
-    "t": 19.66,
-    "end": 20.01
+    "t": 18.846,
+    "end": 19.301
    },
    {
-    "t": 20.02,
-    "end": 20.47
+    "t": 19.325,
+    "end": 19.781
    },
    {
-    "t": 20.48,
-    "end": 20.59
+    "t": 20.125,
+    "end": 20.42
    },
    {
-    "t": 20.6,
-    "end": 20.77
+    "t": 20.436,
+    "end": 20.731
    },
    {
-    "t": 20.78,
-    "end": 20.95
+    "t": 20.747,
+    "end": 21.14
    },
    {
-    "t": 20.96,
-    "end": 21.25
+    "t": 21.161,
+    "end": 21.407
    },
    {
-    "t": 21.26,
-    "end": 21.51
+    "t": 21.42,
+    "end": 21.814
    },
    {
-    "t": 21.52,
-    "end": 21.7
+    "t": 21.835,
+    "end": 22.13
    },
    {
-    "t": 21.71,
-    "end": 21.94
+    "t": 22.146,
+    "end": 22.54
    },
    {
-    "t": 22.54,
-    "end": 22.83
+    "t": 22.561,
+    "end": 22.856
    },
    {
-    "t": 22.84,
-    "end": 22.95
+    "t": 23.142,
+    "end": 23.497
    },
    {
-    "t": 22.96,
-    "end": 23.07
+    "t": 23.515,
+    "end": 23.718
    },
    {
-    "t": 23.08,
-    "end": 23.33
+    "t": 23.729,
+    "end": 24.185
    },
    {
-    "t": 23.34,
-    "end": 23.43
+    "t": 24.21,
+    "end": 24.615
    },
    {
-    "t": 23.44,
-    "end": 23.67
+    "t": 24.637,
+    "end": 24.789
    },
    {
-    "t": 23.68,
-    "end": 24.21
+    "t": 24.797,
+    "end": 25.101
    },
    {
-    "t": 24.22,
-    "end": 24.67
+    "t": 25.117,
+    "end": 25.422
    },
    {
-    "t": 24.68,
-    "end": 24.77
+    "t": 25.438,
+    "end": 25.641
    },
    {
-    "t": 24.78,
-    "end": 25.09
+    "t": 25.651,
+    "end": 26.057
    },
    {
-    "t": 25.1,
-    "end": 25.41
+    "t": 26.078,
+    "end": 26.484
    },
    {
-    "t": 25.9,
-    "end": 26.05
+    "t": 26.506,
+    "end": 26.861
    },
    {
-    "t": 26.06,
-    "end": 26.25
+    "t": 26.879,
+    "end": 27.235
    },
    {
-    "t": 26.26,
-    "end": 26.55
+    "t": 27.253,
+    "end": 27.456
    },
    {
-    "t": 26.56,
-    "end": 26.64
+    "t": 28.037,
+    "end": 28.523
    },
    {
-    "t": 26.65,
-    "end": 26.87
+    "t": 28.549,
+    "end": 28.841
    },
    {
-    "t": 26.88,
-    "end": 27.03
+    "t": 28.856,
+    "end": 29.148
    },
    {
-    "t": 27.04,
-    "end": 27.33
+    "t": 29.163,
+    "end": 29.407
    },
    {
-    "t": 27.34,
-    "end": 27.61
+    "t": 29.419,
+    "end": 29.663
    },
    {
-    "t": 27.62,
-    "end": 27.93
+    "t": 29.675,
+    "end": 30.016
    },
    {
-    "t": 27.94,
-    "end": 28.25
+    "t": 30.034,
+    "end": 30.423
    },
    {
-    "t": 28.26,
-    "end": 28.37
+    "t": 30.443,
+    "end": 30.589
    },
    {
-    "t": 28.83,
-    "end": 28.97
+    "t": 30.597,
+    "end": 30.743
    },
    {
-    "t": 28.98,
-    "end": 29.09
+    "t": 30.751,
+    "end": 30.945
    },
    {
-    "t": 29.1,
-    "end": 29.33
+    "t": 30.956,
+    "end": 31.101
    },
    {
-    "t": 29.34,
-    "end": 29.73
+    "t": 31.579,
+    "end": 31.827
    },
    {
-    "t": 29.74,
-    "end": 30.13
+    "t": 31.841,
+    "end": 32.16
    },
    {
-    "t": 30.14,
-    "end": 30.37
+    "t": 32.177,
+    "end": 32.39
    },
    {
-    "t": 30.38,
-    "end": 30.51
+    "t": 32.401,
+    "end": 32.685
    },
    {
-    "t": 30.52,
-    "end": 30.85
+    "t": 32.7,
+    "end": 32.877
    },
    {
-    "t": 30.86,
-    "end": 31.09
+    "t": 32.886,
+    "end": 33.099
    },
    {
-    "t": 31.1,
-    "end": 31.29
+    "t": 33.11,
+    "end": 33.252
    },
    {
-    "t": 31.3,
-    "end": 31.85
+    "t": 33.26,
+    "end": 33.437
    },
    {
-    "t": 31.86,
-    "end": 32.25
+    "t": 33.447,
+    "end": 33.695
    },
    {
-    "t": 32.26,
-    "end": 32.43
+    "t": 33.708,
+    "end": 33.85
    },
    {
-    "t": 32.44,
-    "end": 32.75
+    "t": 33.857,
+    "end": 34.106
+   },
+   {
+    "t": 34.119,
+    "end": 34.296
+   },
+   {
+    "t": 34.306,
+    "end": 34.554
    }
   ],
   "heard": [
    {
     "w": "Dopahar",
-    "start": 0.28,
-    "end": 0.68
+    "start": 0.27,
+    "end": 0.616
    },
    {
     "w": "ko",
-    "start": 0.68,
-    "end": 0.84
+    "start": 0.634,
+    "end": 0.788
    },
    {
     "w": "daal",
-    "start": 0.84,
-    "end": 1.1
+    "start": 0.796,
+    "end": 1.027
    },
    {
     "w": "banate",
-    "start": 1.1,
-    "end": 1.46
+    "start": 1.039,
+    "end": 1.347
    },
    {
     "w": "waqt",
-    "start": 1.46,
-    "end": 1.56
+    "start": 1.363,
+    "end": 1.593
    },
    {
     "w": "achanak",
-    "start": 1.56,
-    "end": 2.0
+    "start": 1.606,
+    "end": 1.952
    },
    {
     "w": "cooker",
-    "start": 2.0,
-    "end": 2.3
+    "start": 1.97,
+    "end": 2.277
    },
    {
     "w": "ki",
-    "start": 2.3,
-    "end": 2.44
+    "start": 2.294,
+    "end": 2.447
    },
    {
     "w": "seeti",
-    "start": 2.44,
-    "end": 2.7
+    "start": 2.455,
+    "end": 2.725
    },
    {
     "w": "bilkul",
-    "start": 2.7,
-    "end": 3.02
+    "start": 2.739,
+    "end": 3.046
    },
    {
     "w": "jaam",
-    "start": 3.02,
-    "end": 3.28
+    "start": 3.062,
+    "end": 3.293
    },
    {
     "w": "ho",
-    "start": 3.28,
-    "end": 3.6
+    "start": 3.305,
+    "end": 3.459
    },
    {
     "w": "gayi",
-    "start": 3.44,
-    "end": 3.57
+    "start": 3.467,
+    "end": 3.698
    },
    {
     "w": "Tumne",
-    "start": 3.6,
-    "end": 4.24
+    "start": 4.09,
+    "end": 4.339
    },
    {
     "w": "turant",
-    "start": 4.24,
-    "end": 4.54
+    "start": 4.352,
+    "end": 4.636
    },
    {
     "w": "gas",
-    "start": 4.54,
-    "end": 4.82
+    "start": 4.651,
+    "end": 4.829
    },
    {
     "w": "band",
-    "start": 4.82,
-    "end": 4.94
+    "start": 4.838,
+    "end": 5.051
    },
    {
     "w": "kar",
-    "start": 4.94,
-    "end": 5.12
+    "start": 5.062,
+    "end": 5.24
    },
    {
     "w": "di",
-    "start": 5.12,
-    "end": 5.22
+    "start": 5.249,
+    "end": 5.392
    },
    {
     "w": "par",
-    "start": 5.3,
-    "end": 5.4
+    "start": 5.399,
+    "end": 5.577
    },
    {
     "w": "rubber",
-    "start": 5.4,
-    "end": 5.66
+    "start": 5.586,
+    "end": 5.87
    },
    {
     "w": "side",
-    "start": 5.66,
-    "end": 6.04
+    "start": 5.885,
+    "end": 6.098
    },
    {
     "w": "se",
-    "start": 6.04,
-    "end": 6.18
+    "start": 6.11,
+    "end": 6.252
    },
    {
     "w": "phoolne",
-    "start": 6.18,
-    "end": 6.56
+    "start": 6.259,
+    "end": 6.579
    },
    {
     "w": "laga",
-    "start": 6.56,
-    "end": 6.86
+    "start": 6.596,
+    "end": 6.809
    },
    {
     "w": "hai",
-    "start": 6.71,
-    "end": 6.83
+    "start": 6.82,
+    "end": 6.998
    },
    {
     "w": "tez",
-    "start": 6.86,
-    "end": 7.2
+    "start": 7.007,
+    "end": 7.185
    },
    {
     "w": "phuss-phuss",
-    "start": 7.2,
-    "end": 7.48
+    "start": 7.194,
+    "end": 7.621
    },
    {
     "w": "ki",
-    "start": 7.8,
-    "end": 7.92
+    "start": 7.643,
+    "end": 7.785
    },
    {
     "w": "awaaz",
-    "start": 7.92,
-    "end": 8.42
+    "start": 7.793,
+    "end": 8.042
    },
    {
     "w": "aa",
-    "start": 8.045,
-    "end": 8.14
+    "start": 8.055,
+    "end": 8.197
    },
    {
     "w": "rahi",
-    "start": 8.17,
-    "end": 8.265
+    "start": 8.204,
+    "end": 8.418
    },
    {
     "w": "hai",
-    "start": 8.295,
-    "end": 8.39
+    "start": 8.429,
+    "end": 8.606
    },
    {
     "w": "aur",
-    "start": 8.42,
-    "end": 8.6
+    "start": 8.616,
+    "end": 8.793
    },
    {
     "w": "dhakkan",
-    "start": 8.6,
-    "end": 8.98
+    "start": 8.803,
+    "end": 9.123
    },
    {
     "w": "kaamp",
-    "start": 8.98,
-    "end": 9.28
+    "start": 9.139,
+    "end": 9.388
    },
    {
     "w": "raha",
-    "start": 9.28,
-    "end": 9.72
+    "start": 9.401,
+    "end": 9.615
    },
    {
     "w": "hai",
-    "start": 9.5,
-    "end": 9.69
+    "start": 9.626,
+    "end": 9.803
+   },
+   {
+    "w": "Option",
+    "start": 10.333,
+    "end": 10.745
+   },
+   {
+    "w": "1",
+    "start": 10.766,
+    "end": 10.921
    },
    {
     "w": "Chimte",
-    "start": 9.72,
-    "end": 10.78
+    "start": 10.929,
+    "end": 11.341
    },
    {
     "w": "se",
-    "start": 10.78,
-    "end": 10.98
+    "start": 11.363,
+    "end": 11.569
    },
    {
     "w": "seeti",
-    "start": 10.98,
-    "end": 11.28
+    "start": 11.58,
+    "end": 11.94
    },
    {
     "w": "halke",
-    "start": 11.28,
-    "end": 11.64
+    "start": 11.959,
+    "end": 12.32
    },
    {
     "w": "se",
-    "start": 11.64,
-    "end": 11.72
+    "start": 12.339,
+    "end": 12.545
    },
    {
     "w": "uthao",
-    "start": 11.72,
-    "end": 11.96
+    "start": 12.556,
+    "end": 12.916
    },
    {
     "w": "bhap",
-    "start": 11.96,
-    "end": 12.4
+    "start": 12.935,
+    "end": 13.244
    },
    {
     "w": "nikalte",
-    "start": 12.4,
-    "end": 12.78
+    "start": 13.26,
+    "end": 13.724
    },
    {
     "w": "hi",
-    "start": 12.78,
-    "end": 12.88
+    "start": 13.748,
+    "end": 13.954
    },
    {
     "w": "sab",
-    "start": 12.88,
-    "end": 13.16
+    "start": 13.965,
+    "end": 14.223
    },
    {
     "w": "shaant",
-    "start": 13.16,
-    "end": 13.76
+    "start": 14.236,
+    "end": 14.648
+   },
+   {
+    "w": "Option",
+    "start": 15.19,
+    "end": 15.646
+   },
+   {
+    "w": "2",
+    "start": 15.67,
+    "end": 15.84
    },
    {
     "w": "Khabardaar",
-    "start": 14.58,
-    "end": 14.86
+    "start": 15.849,
+    "end": 16.532
    },
    {
     "w": "kisi",
-    "start": 15.34,
-    "end": 15.78
+    "start": 16.568,
+    "end": 16.91
    },
    {
     "w": "ne",
-    "start": 15.78,
-    "end": 15.96
+    "start": 16.928,
+    "end": 17.156
    },
    {
     "w": "chhua",
-    "start": 15.96,
-    "end": 16.42
+    "start": 17.168,
+    "end": 17.566
    },
    {
     "w": "Kitchen",
-    "start": 16.82,
-    "end": 17.14
+    "start": 17.587,
+    "end": 18.1
    },
    {
     "w": "se",
-    "start": 17.14,
-    "end": 17.34
+    "start": 18.127,
+    "end": 18.354
    },
    {
     "w": "seedha",
-    "start": 17.34,
-    "end": 17.9
+    "start": 18.366,
+    "end": 18.822
    },
    {
     "w": "baahar",
-    "start": 17.9,
-    "end": 18.24
+    "start": 18.846,
+    "end": 19.301
    },
    {
     "w": "bhaago",
-    "start": 18.24,
-    "end": 18.64
+    "start": 19.325,
+    "end": 19.781
    },
    {
-    "w": "Rukne",
-    "start": 18.64,
-    "end": 19.54
+    "w": "Ruko",
+    "start": 20.125,
+    "end": 20.42
    },
    {
-    "w": "se",
-    "start": 19.54,
-    "end": 19.66
-   },
-   {
-    "w": "phatega",
-    "start": 19.66,
-    "end": 20.02
-   },
-   {
-    "w": "Sink",
-    "start": 20.02,
-    "end": 20.48
-   },
-   {
-    "w": "mein",
-    "start": 20.48,
-    "end": 20.6
-   },
-   {
-    "w": "le",
-    "start": 20.6,
-    "end": 20.78
-   },
-   {
-    "w": "jaakar",
-    "start": 20.78,
-    "end": 20.96
-   },
-   {
-    "w": "thanda",
-    "start": 20.96,
-    "end": 21.26
-   },
-   {
-    "w": "paani",
-    "start": 21.26,
-    "end": 21.52
-   },
-   {
-    "w": "chala",
-    "start": 21.52,
-    "end": 21.9
-   },
-   {
-    "w": "do",
-    "start": 21.71,
-    "end": 21.87
-   },
-   {
-    "w": "Pressure",
-    "start": 21.9,
-    "end": 22.84
-   },
-   {
-    "w": "badh",
-    "start": 22.84,
-    "end": 23.08
-   },
-   {
-    "w": "raha",
-    "start": 22.96,
-    "end": 23.05
-   },
-   {
-    "w": "hai",
-    "start": 23.08,
-    "end": 23.16
-   },
-   {
-    "w": "tum",
-    "start": 23.34,
-    "end": 23.44
-   },
-   {
-    "w": "kiski",
-    "start": 23.44,
-    "end": 23.58
-   },
-   {
-    "w": "sunoge",
-    "start": 23.68,
-    "end": 24.0
-   },
-   {
-    "w": "1",
-    "start": 24.22,
-    "end": 24.42
-   },
-   {
-    "w": "2",
-    "start": 24.68,
-    "end": 24.78
-   },
-   {
-    "w": "ya",
-    "start": 24.78,
-    "end": 25.1
-   },
-   {
-    "w": "3",
-    "start": 25.1,
-    "end": 25.38
-   },
-   {
-    "w": "Yeh",
-    "start": 25.38,
-    "end": 26.06
-   },
-   {
-    "w": "us",
-    "start": 26.06,
-    "end": 26.26
-   },
-   {
-    "w": "dost",
-    "start": 26.26,
-    "end": 26.56
-   },
-   {
-    "w": "ko",
-    "start": 26.56,
-    "end": 26.64
-   },
-   {
-    "w": "bhejo",
-    "start": 26.64,
-    "end": 26.88
-   },
-   {
-    "w": "jo",
-    "start": 26.88,
-    "end": 27.04
-   },
-   {
-    "w": "roz",
-    "start": 27.04,
-    "end": 27.34
-   },
-   {
-    "w": "khud",
-    "start": 27.34,
-    "end": 27.62
-   },
-   {
-    "w": "khana",
-    "start": 27.62,
-    "end": 27.94
-   },
-   {
-    "w": "banata",
-    "start": 27.94,
-    "end": 28.26
-   },
-   {
-    "w": "hai",
-    "start": 28.26,
-    "end": 28.38
-   },
-   {
-    "w": "Kal",
-    "start": 28.38,
-    "end": 28.98
-   },
-   {
-    "w": "ka",
-    "start": 28.98,
-    "end": 29.1
+    "w": "Sahi",
+    "start": 20.436,
+    "end": 20.731
    },
    {
     "w": "jawaab",
-    "start": 29.1,
-    "end": 29.34
+    "start": 20.747,
+    "end": 21.14
    },
    {
-    "w": "chahiye",
-    "start": 29.34,
-    "end": 29.54
+    "w": "kal",
+    "start": 21.161,
+    "end": 21.407
    },
    {
-    "w": "Follow",
-    "start": 29.74,
-    "end": 30.14
+    "w": "milega",
+    "start": 21.42,
+    "end": 21.814
    },
    {
-    "w": "karo",
-    "start": 30.14,
-    "end": 30.38
+    "w": "abhi",
+    "start": 21.835,
+    "end": 22.13
    },
    {
-    "w": "Aur",
-    "start": 30.38,
-    "end": 30.52
-   },
-   {
-    "w": "jaldi",
-    "start": 30.52,
-    "end": 30.86
-   },
-   {
-    "w": "comment",
-    "start": 30.86,
-    "end": 31.1
+    "w": "follow",
+    "start": 22.146,
+    "end": 22.54
    },
    {
     "w": "karo",
-    "start": 31.1,
-    "end": 31.3
+    "start": 22.561,
+    "end": 22.856
    },
    {
-    "w": "1",
-    "start": 31.3,
-    "end": 31.78
+    "w": "Rukne",
+    "start": 23.142,
+    "end": 23.497
    },
    {
-    "w": "2",
-    "start": 31.86,
-    "end": 32.14
+    "w": "se",
+    "start": 23.515,
+    "end": 23.718
    },
    {
-    "w": "ya",
-    "start": 32.26,
-    "end": 32.44
+    "w": "phatega",
+    "start": 23.729,
+    "end": 24.185
+   },
+   {
+    "w": "Option",
+    "start": 24.21,
+    "end": 24.615
    },
    {
     "w": "3",
-    "start": 32.44,
-    "end": 32.68
+    "start": 24.637,
+    "end": 24.789
+   },
+   {
+    "w": "Sink",
+    "start": 24.797,
+    "end": 25.101
+   },
+   {
+    "w": "mein",
+    "start": 25.117,
+    "end": 25.422
+   },
+   {
+    "w": "le",
+    "start": 25.438,
+    "end": 25.641
+   },
+   {
+    "w": "jaakar",
+    "start": 25.651,
+    "end": 26.057
+   },
+   {
+    "w": "thanda",
+    "start": 26.078,
+    "end": 26.484
+   },
+   {
+    "w": "paani",
+    "start": 26.506,
+    "end": 26.861
+   },
+   {
+    "w": "chala",
+    "start": 26.879,
+    "end": 27.235
+   },
+   {
+    "w": "do",
+    "start": 27.253,
+    "end": 27.456
+   },
+   {
+    "w": "Pressure",
+    "start": 28.037,
+    "end": 28.523
+   },
+   {
+    "w": "badh",
+    "start": 28.549,
+    "end": 28.841
+   },
+   {
+    "w": "raha",
+    "start": 28.856,
+    "end": 29.148
+   },
+   {
+    "w": "hai",
+    "start": 29.163,
+    "end": 29.407
+   },
+   {
+    "w": "tum",
+    "start": 29.419,
+    "end": 29.663
+   },
+   {
+    "w": "kiski",
+    "start": 29.675,
+    "end": 30.016
+   },
+   {
+    "w": "sunoge",
+    "start": 30.034,
+    "end": 30.423
+   },
+   {
+    "w": "1",
+    "start": 30.443,
+    "end": 30.589
+   },
+   {
+    "w": "2",
+    "start": 30.597,
+    "end": 30.743
+   },
+   {
+    "w": "ya",
+    "start": 30.751,
+    "end": 30.945
+   },
+   {
+    "w": "3",
+    "start": 30.956,
+    "end": 31.101
+   },
+   {
+    "w": "Jaldi",
+    "start": 31.579,
+    "end": 31.827
+   },
+   {
+    "w": "comment",
+    "start": 31.841,
+    "end": 32.16
+   },
+   {
+    "w": "karo",
+    "start": 32.177,
+    "end": 32.39
+   },
+   {
+    "w": "kyunki",
+    "start": 32.401,
+    "end": 32.685
+   },
+   {
+    "w": "yeh",
+    "start": 32.7,
+    "end": 32.877
+   },
+   {
+    "w": "kisi",
+    "start": 32.886,
+    "end": 33.099
+   },
+   {
+    "w": "ke",
+    "start": 33.11,
+    "end": 33.252
+   },
+   {
+    "w": "bhi",
+    "start": 33.26,
+    "end": 33.437
+   },
+   {
+    "w": "saath",
+    "start": 33.447,
+    "end": 33.695
+   },
+   {
+    "w": "ho",
+    "start": 33.708,
+    "end": 33.85
+   },
+   {
+    "w": "sakta",
+    "start": 33.857,
+    "end": 34.106
+   },
+   {
+    "w": "hai",
+    "start": 34.119,
+    "end": 34.296
+   },
+   {
+    "w": "jaise",
+    "start": 34.306,
+    "end": 34.554
    }
   ],
   "audioName": "gyan-14.wav",
@@ -1288,1247 +1306,12 @@
      "tempo": 0.83
     }
    },
-   "style": "Aman narrates fast and panicked, like an emergency happening right now. His line that starts with Chimte is a loud, smug, very sure local politician. His line that starts with Rukne is a shouting, over-confident boy. Riya's line is a panicked grandmother shouting a warning."
+   "style": "Aman narrates fast and panicked, like an emergency happening right now. His line that starts with Option ek is a loud, smug, very sure local politician. His line that starts with Rukne is a shouting, over-confident boy. Riya's line is a panicked grandmother shouting a warning. Aman's line that starts with Ruko is a sudden loud STOP. His very last line ends unfinished on the word jaise, voice held up as if the sentence goes on."
   },
-  "engine": "gemini-batch:1-request",
-  "audioDuration": 35.1
+  "engine": "gemini-batch:1-request"
  },
- "shots": [
-  {
-   "id": "s1",
-   "trigger": {
-    "line": 0,
-    "word": 0
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "closeup",
-   "move": "drift",
-   "chars": [
-    {
-     "id": "c_tum",
-     "x": -0.19,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "scream",
-     "arm": "head",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": 1
-    }
-   ],
-   "prop": {
-    "kind": "none",
-    "text": ""
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "Tum screams, the cooker shakes, steam from the rubber",
-   "visual": "daal cooker banate achanak",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": 0,
-    "y": -262,
-    "s": 0.54
-   },
-   "path": [
-    {
-     "x": 0,
-     "y": -550,
-     "z": 2.02
-    }
-   ],
-   "fx": {
-    "shake": 0.05
-   }
-  },
-  {
-   "id": "s2",
-   "trigger": {
-    "line": 0,
-    "word": 6
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "macro",
-   "move": "push-in",
-   "chars": [],
-   "prop": {
-    "kind": "realwhistle",
-    "text": "",
-    "noHand": true
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "the whistle is stuck",
-   "visual": "cooker seeti jaam",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true
-  },
-  {
-   "id": "s3",
-   "trigger": {
-    "line": 1,
-    "word": 0
-   },
-   "offset": -0.1,
-   "place": "kitchen",
-   "angle": "macro",
-   "move": "drift",
-   "chars": [],
-   "prop": {
-    "kind": "realknobcook",
-    "text": "",
-    "noHand": true
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "the knob turns to OFF, the flame dies",
-   "visual": "turant gas band",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true
-  },
-  {
-   "id": "s4",
-   "trigger": {
-    "line": 1,
-    "word": 6
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "macro",
-   "move": "push-in",
-   "chars": [],
-   "prop": {
-    "kind": "realgasket",
-    "text": "",
-    "noHand": true
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "the rubber ring is squeezed out sideways",
-   "visual": "rubber side phoolne",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true
-  },
-  {
-   "id": "s5",
-   "trigger": {
-    "line": 1,
-    "word": 13
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "low",
-   "move": "drift",
-   "chars": [
-    {
-     "id": "c_tum",
-     "x": 0.16,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "scared",
-     "arm": "throat",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": -1
-    }
-   ],
-   "prop": {
-    "kind": "none",
-    "text": ""
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "Tum backs away from the hissing cooker",
-   "visual": "phuss-phuss awaaz",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true,
-   "tilt": -5,
-   "cooker": {
-    "x": -90,
-    "y": -262,
-    "s": 0.62
-   },
-   "path": [
-    {
-     "x": -10,
-     "y": -543,
-     "z": 1.95
-    }
-   ],
-   "fx": {
-    "shake": 0.06
-   }
-  },
-  {
-   "id": "s6",
-   "trigger": {
-    "line": 1,
-    "word": 20
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "macro",
-   "move": "push-in",
-   "chars": [],
-   "prop": {
-    "kind": "reallid",
-    "text": "",
-    "noHand": true
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "the lid jumps on its rim",
-   "visual": "dhakkan kaamp",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true
-  },
-  {
-   "id": "s7",
-   "trigger": {
-    "line": 2,
-    "word": 0
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "closeup",
-   "move": "drift",
-   "chars": [
-    {
-     "id": "c_neta",
-     "x": -0.16,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "smug",
-     "arm": "reach",
-     "held": "chimta",
-     "look": 0,
-     "armNow": true,
-     "facing": 1,
-     "reach": {
-      "x": 190,
-      "y": -690
-     }
-    }
-   ],
-   "prop": {
-    "kind": "none",
-    "text": ""
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "Neta ji with the tongs",
-   "visual": "neta chimte seeti",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": 190,
-    "y": -262,
-    "s": 0.5,
-    "sides": [
-     1
-    ]
-   },
-   "path": [
-    {
-     "x": 0,
-     "y": -527,
-     "z": 1.8
-    }
-   ],
-   "trans": "slide-left"
-  },
-  {
-   "id": "s8",
-   "trigger": {
-    "line": 2,
-    "word": 2
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "macro",
-   "move": "push-in",
-   "chars": [],
-   "prop": {
-    "kind": "realchimta",
-    "text": "",
-    "noHand": true
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "option 1: tongs on the whistle",
-   "visual": "halke uthao chimta",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true
-  },
-  {
-   "id": "s9",
-   "trigger": {
-    "line": 2,
-    "word": 7
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "closeup",
-   "move": "drift",
-   "chars": [
-    {
-     "id": "c_neta",
-     "x": 0.0,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "smug",
-     "arm": "reach",
-     "held": "chimta",
-     "look": 0,
-     "armNow": true,
-     "facing": 1,
-     "reach": {
-      "x": 190,
-      "y": -690
-     }
-    }
-   ],
-   "prop": {
-    "kind": "none",
-    "text": ""
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "Neta ji is sure",
-   "visual": "bhap sab shaant",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": 260,
-    "y": -262,
-    "s": 0.5,
-    "sides": [
-     1
-    ]
-   },
-   "path": [
-    {
-     "x": 30,
-     "y": -573,
-     "z": 2.3
-    }
-   ],
-   "tilt": 3
-  },
-  {
-   "id": "s10",
-   "trigger": {
-    "line": 3,
-    "word": 0
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "closeup",
-   "move": "drift",
-   "chars": [
-    {
-     "id": "c_dadi",
-     "x": -0.12,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "shocked",
-     "arm": "point",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": 1
-    }
-   ],
-   "prop": {
-    "kind": "none",
-    "text": ""
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "Dadi points to the door",
-   "visual": "dadi khabardaar chhua",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": -230,
-    "y": -262,
-    "s": 0.5,
-    "sides": [
-     -1
-    ]
-   },
-   "path": [
-    {
-     "x": 20,
-     "y": -474,
-     "z": 1.9
-    }
-   ],
-   "trans": "slide-left"
-  },
-  {
-   "id": "s11",
-   "trigger": {
-    "line": 3,
-    "word": 4
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "macro",
-   "move": "drift",
-   "chars": [],
-   "prop": {
-    "kind": "realbahar",
-    "text": "",
-    "noHand": true
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "option 2: out through the door",
-   "visual": "kitchen seedha baahar",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true
-  },
-  {
-   "id": "s12",
-   "trigger": {
-    "line": 3,
-    "word": 8
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "closeup",
-   "move": "drift",
-   "chars": [
-    {
-     "id": "c_dadi",
-     "x": 0.0,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "angry",
-     "arm": "wave",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": 1
-    }
-   ],
-   "prop": {
-    "kind": "none",
-    "text": ""
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "Dadi is sure",
-   "visual": "bhaago",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": -270,
-    "y": -262,
-    "s": 0.5,
-    "sides": [
-     -1
-    ]
-   },
-   "path": [
-    {
-     "x": 20,
-     "y": -517,
-     "z": 2.4
-    }
-   ],
-   "tilt": -3
-  },
-  {
-   "id": "s13",
-   "trigger": {
-    "line": 4,
-    "word": 0
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "low",
-   "move": "drift",
-   "chars": [
-    {
-     "id": "c_bunty",
-     "x": -0.14,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "angry",
-     "arm": "shrug",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": 1
-    }
-   ],
-   "prop": {
-    "kind": "none",
-    "text": ""
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "Bunty: it will burst",
-   "visual": "bunty rukne phatega",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": 200,
-    "y": -262,
-    "s": 0.42,
-    "sides": [
-     1
-    ]
-   },
-   "path": [
-    {
-     "x": 10,
-     "y": -377,
-     "z": 2.1
-    }
-   ],
-   "tilt": 4,
-   "trans": "slide-left"
-  },
-  {
-   "id": "s14",
-   "trigger": {
-    "line": 4,
-    "word": 3
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "macro",
-   "move": "push-in",
-   "chars": [],
-   "prop": {
-    "kind": "realsinkcooker",
-    "text": "",
-    "noHand": true
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "option 3: into the sink, cold water",
-   "visual": "sink thanda paani",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true
-  },
-  {
-   "id": "s15",
-   "trigger": {
-    "line": 4,
-    "word": 8
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "closeup",
-   "move": "drift",
-   "chars": [
-    {
-     "id": "c_bunty",
-     "x": 0.0,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "smug",
-     "arm": "point",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": 1
-    }
-   ],
-   "prop": {
-    "kind": "none",
-    "text": ""
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "Bunty is sure",
-   "visual": "chala do",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": 240,
-    "y": -262,
-    "s": 0.42,
-    "sides": [
-     1
-    ]
-   },
-   "path": [
-    {
-     "x": 20,
-     "y": -414,
-     "z": 2.6
-    }
-   ]
-  },
-  {
-   "id": "s16",
-   "trigger": {
-    "line": 5,
-    "word": 0
-   },
-   "offset": -0.48,
-   "place": "kitchen",
-   "angle": "medium",
-   "move": "drift",
-   "chars": [
-    {
-     "id": "c_tum",
-     "x": 0.42,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "scream",
-     "arm": "head",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": -1
-    }
-   ],
-   "prop": {
-    "kind": "none",
-    "text": ""
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "steam fills the kitchen, the cooker lifts off the burner",
-   "visual": "pressure badh raha",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": -135,
-    "y": -262,
-    "s": 0.6,
-    "liftAt": 0.4,
-    "steam": 0.8,
-    "steamPre": 0.3,
-    "sides": [
-     -1
-    ]
-   },
-   "path": [
-    {
-     "x": 20,
-     "y": -420,
-     "z": 1.34
-    }
-   ],
-   "fx": {
-    "shake": 0.08
-   },
-   "trans": "slide-up"
-  },
-  {
-   "id": "s17",
-   "trigger": {
-    "line": 5,
-    "word": 4
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "closeup",
-   "move": "drift",
-   "chars": [
-    {
-     "id": "c_tum",
-     "x": 0,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "scared",
-     "arm": "throat",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": 1
-    }
-   ],
-   "prop": {
-    "kind": "none",
-    "text": ""
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "TUM, frozen at the stove",
-   "visual": "tum kiski sunoge",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": 0,
-    "y": -262,
-    "s": 0.54,
-    "steam": 0.45,
-    "steamPre": 2
-   },
-   "path": [
-    {
-     "x": 0,
-     "y": -578,
-     "z": 1.9
-    }
-   ]
-  },
-  {
-   "id": "s18",
-   "trigger": {
-    "line": 5,
-    "word": 7
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "wide",
-   "move": "drift",
-   "chars": [
-    {
-     "id": "c_neta",
-     "x": -0.62,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "smug",
-     "arm": "reach",
-     "held": "chimta",
-     "look": 0,
-     "armNow": true,
-     "facing": 1,
-     "reach": {
-      "x": 150,
-      "y": -700
-     }
-    },
-    {
-     "id": "c_dadi",
-     "x": -0.24,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "angry",
-     "arm": "point",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": 1
-    },
-    {
-     "id": "c_tum",
-     "x": 0.2,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "scared",
-     "arm": "throat",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": -1
-    },
-    {
-     "id": "c_bunty",
-     "x": 0.6,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "angry",
-     "arm": "point",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": -1
-    }
-   ],
-   "prop": {
-    "kind": "none",
-    "text": ""
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "everybody waits: 1, 2 or 3",
-   "visual": "1 2 ya 3",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": -10,
-    "y": -262,
-    "s": 0.5,
-    "steam": 0.35,
-    "steamPre": 2,
-    "sides": []
-   },
-   "path": [
-    {
-     "x": 0,
-     "y": -515,
-     "z": 1.22
-    }
-   ]
-  },
-  {
-   "id": "s19",
-   "trigger": {
-    "line": 6,
-    "word": 0
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "medium",
-   "move": "drift",
-   "chars": [
-    {
-     "id": "c_rohan",
-     "x": -0.3,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "happy",
-     "arm": "reach",
-     "held": "jhara",
-     "look": 0,
-     "armNow": true,
-     "facing": 1,
-     "reach": {
-      "x": 200,
-      "y": -600
-     }
-    }
-   ],
-   "prop": {
-    "kind": "none",
-    "text": ""
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "the friend who cooks for himself",
-   "visual": "dost bhejo khud khana banata",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": false,
-   "fgClear": true,
-   "path": [
-    {
-     "x": -40,
-     "y": -555,
-     "z": 1.75
-    }
-   ],
-   "trans": "wipe-left"
-  },
-  {
-   "id": "s20",
-   "trigger": {
-    "line": 7,
-    "word": 0
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "closeup",
-   "move": "drift",
-   "chars": [
-    {
-     "id": "c_tum",
-     "x": 0.0,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "scared",
-     "arm": "shrug",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": 1
-    }
-   ],
-   "prop": {
-    "kind": "none",
-    "text": ""
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "follow for the answer",
-   "visual": "kal jawaab follow",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": 0,
-    "y": -262,
-    "s": 0.44,
-    "steam": 0.4,
-    "steamPre": 2
-   },
-   "path": [
-    {
-     "x": 0,
-     "y": -646,
-     "z": 1.7
-    }
-   ],
-   "tilt": -3,
-   "trans": "wipe-left"
-  },
-  {
-   "id": "s21",
-   "trigger": {
-    "line": 7,
-    "word": 6
-   },
-   "offset": 0,
-   "place": "kitchen",
-   "angle": "medium",
-   "move": "drift",
-   "chars": [
-    {
-     "id": "c_tum",
-     "x": 0.0,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "scream",
-     "arm": "head",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": 1
-    }
-   ],
-   "prop": {
-    "kind": "none",
-    "text": ""
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "COMMENT KARO 1, 2 YA 3",
-   "visual": "comment karo 1 2 3",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": 0,
-    "y": -262,
-    "s": 0.42,
-    "liftAt": 0,
-    "steam": 0.85,
-    "steamPre": 2
-   },
-   "path": [
-    {
-     "x": 0,
-     "y": -675,
-     "z": 1.7
-    }
-   ],
-   "fx": {
-    "shake": 0.05
-   }
-  },
-  {
-   "id": "s22",
-   "trigger": {
-    "line": 7,
-    "word": 13
-   },
-   "offset": 0.76,
-   "place": "mascot",
-   "angle": "medium",
-   "move": "drift",
-   "chars": [],
-   "prop": {
-    "kind": "none",
-    "text": ""
-   },
-   "sign": "",
-   "signX": -0.48,
-   "action": "end card",
-   "visual": "",
-   "fg": "",
-   "bg": "",
-   "light": "day",
-   "noKadhai": true,
-   "fgClear": true
-  }
- ],
- "sounds": [
-  {
-   "id": "a_jet0",
-   "name": "Steam bursts from the cooker",
-   "kind": "cue",
-   "shot": 0,
-   "offset": 0,
-   "source": "Freesound: steam_safety_valve.wav by Engineer_815",
-   "licence": "CC0",
-   "url": "https://freesound.org/people/Engineer_815/sounds/493558/",
-   "until": 1.6,
-   "file": "sfx/jet.mp3",
-   "gain": -13.8
-  },
-  {
-   "id": "a_steam",
-   "name": "Cooker hissing all through",
-   "kind": "ambience",
-   "shot": 0,
-   "offset": 0,
-   "source": "Freesound: Pressure Cooker.wav by DaniloSFX",
-   "licence": "CC0",
-   "url": "https://freesound.org/people/DaniloSFX/sounds/391459/",
-   "until": 25.9,
-   "file": "sfx/steam.mp3",
-   "gain": -14.2
-  },
-  {
-   "id": "a_rattle0",
-   "name": "Lid rattling",
-   "kind": "cue",
-   "shot": 0,
-   "offset": 0,
-   "source": "Freesound: Hubcap1.wav by snardin42",
-   "licence": "CC0",
-   "url": "https://freesound.org/people/snardin42/sounds/73198/",
-   "until": 3.99,
-   "file": "sfx/rattle.mp3",
-   "gain": -2.1
-  },
-  {
-   "id": "a_drone",
-   "name": "Low tension drone",
-   "kind": "ambience",
-   "shot": 0,
-   "offset": 0.2,
-   "source": "Freesound: Dark Tension Drone by HarmonicMess",
-   "licence": "CC0",
-   "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
-   "until": 33.55,
-   "file": "sfx/drone.mp3",
-   "gain": -25.3
-  },
-  {
-   "id": "a_off",
-   "name": "Gas knob clicks to OFF",
-   "kind": "cue",
-   "shot": 0,
-   "offset": 4.34,
-   "source": "Freesound: Switch Flip #2 by IanStarGem",
-   "licence": "CC0",
-   "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
-   "until": "",
-   "file": "sfx/click.mp3",
-   "gain": -5
-  },
-  {
-   "id": "a_jet1",
-   "name": "Rubber gives way, steam jet",
-   "kind": "cue",
-   "shot": 0,
-   "offset": 5.3,
-   "source": "Freesound: steam_safety_valve.wav by Engineer_815",
-   "licence": "CC0",
-   "url": "https://freesound.org/people/Engineer_815/sounds/493558/",
-   "until": 8.42,
-   "file": "sfx/jet.mp3",
-   "gain": -15.8
-  },
-  {
-   "id": "a_rattle1",
-   "name": "Lid jumping on its rim",
-   "kind": "cue",
-   "shot": 0,
-   "offset": 8.42,
-   "source": "Freesound: Hubcap1.wav by snardin42",
-   "licence": "CC0",
-   "url": "https://freesound.org/people/snardin42/sounds/73198/",
-   "until": 10.38,
-   "file": "sfx/rattle.mp3",
-   "gain": 1.9
-  },
-  {
-   "id": "a_tong",
-   "name": "Tongs touch the whistle",
-   "kind": "cue",
-   "shot": 0,
-   "offset": 11.68,
-   "source": "Freesound: Metal Box Impacts 6 - Singles - Loose Lid - Lots of Vibration.wav by alexanderdanner",
-   "licence": "CC0",
-   "url": "https://freesound.org/people/alexanderdanner/sounds/625601/",
-   "until": "",
-   "file": "sfx/clank.mp3",
-   "gain": -14.1
-  },
-  {
-   "id": "a_whoosh",
-   "name": "Out through the door",
-   "kind": "cue",
-   "shot": 0,
-   "offset": 16.82,
-   "source": "Freesound: fire-whoosh.wav by hnhnh",
-   "licence": "CC0",
-   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
-   "until": "",
-   "file": "sfx/whoosh.mp3",
-   "gain": -21.9
-  },
-  {
-   "id": "a_tap",
-   "name": "Tap running on the cooker",
-   "kind": "cue",
-   "shot": 0,
-   "offset": 20.02,
-   "source": "Freesound: Tap_Running.wav by ken788",
-   "licence": "CC0",
-   "url": "https://freesound.org/people/ken788/sounds/386749/",
-   "until": 21.52,
-   "file": "sfx/tap.mp3",
-   "gain": 5.5
-  },
-  {
-   "id": "a_clank",
-   "name": "Cooker lifts off the burner",
-   "kind": "cue",
-   "shot": 0,
-   "offset": 22.46,
-   "source": "Freesound: Metal Box Impacts 6 - Singles - Loose Lid - Lots of Vibration.wav by alexanderdanner",
-   "licence": "CC0",
-   "url": "https://freesound.org/people/alexanderdanner/sounds/625601/",
-   "until": "",
-   "file": "sfx/clank.mp3",
-   "gain": -8.1
-  },
-  {
-   "id": "a_jet2",
-   "name": "Steam roars",
-   "kind": "cue",
-   "shot": 0,
-   "offset": 22.06,
-   "source": "Freesound: steam_safety_valve.wav by Engineer_815",
-   "licence": "CC0",
-   "url": "https://freesound.org/people/Engineer_815/sounds/493558/",
-   "until": 25.46,
-   "file": "sfx/jet.mp3",
-   "gain": -14.8
-  },
-  {
-   "id": "a_alarm",
-   "name": "Distant alarm, panic rising",
-   "kind": "ambience",
-   "shot": 0,
-   "offset": 23.34,
-   "source": "Freesound: Smoke detector alarm, distant neighboring room perspective.wav by SpliceSound",
-   "licence": "CC0",
-   "url": "https://freesound.org/people/SpliceSound/sounds/369847/",
-   "until": 25.9,
-   "file": "sfx/alarm.mp3",
-   "gain": -0.3
-  },
-  {
-   "id": "a_tick",
-   "name": "Countdown while you choose",
-   "kind": "cue",
-   "shot": 0,
-   "offset": 24.22,
-   "source": "Freesound: ClockTickSound_01.wav by abyeditsound",
-   "licence": "CC0",
-   "url": "https://freesound.org/people/abyeditsound/sounds/450509/",
-   "until": 25.9,
-   "file": "sfx/tick.mp3",
-   "gain": -5.1
-  },
-  {
-   "id": "a_jet3",
-   "name": "Steam roars again",
-   "kind": "cue",
-   "shot": 0,
-   "offset": 30.38,
-   "source": "Freesound: steam_safety_valve.wav by Engineer_815",
-   "licence": "CC0",
-   "url": "https://freesound.org/people/Engineer_815/sounds/493558/",
-   "until": 33.2,
-   "file": "sfx/jet.mp3",
-   "gain": -18.8
-  },
-  {
-   "id": "a_click",
-   "name": "Bulb clicks on",
-   "kind": "cue",
-   "shot": 0,
-   "offset": 33.5,
-   "source": "Freesound: Switch Flip #2 by IanStarGem",
-   "licence": "CC0",
-   "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
-   "until": "",
-   "file": "sfx/click.mp3",
-   "gain": -2
-  },
-  {
-   "id": "a_sting",
-   "name": "End-card ding",
-   "kind": "gag",
-   "shot": 0,
-   "offset": 33.56,
-   "source": "Freesound: bell ding 1.wav by 5ro4",
-   "licence": "CC0",
-   "url": "https://freesound.org/people/5ro4/sounds/611113/",
-   "until": "",
-   "file": "sfx/sting.mp3",
-   "gain": -5.9
-  }
- ],
+ "shots": [],
+ "sounds": [],
  "post": {
   "title": "Cooker ki seeti jaam ho gayi! Tum kiski sunoge?",
   "caption": "Comment karo 1, 2 ya 3 👇\nHostel ya flat mein khud khana banane wale dost ko bhejo! Part 2 kal aayega—follow kar lo taaki miss na ho.",
@@ -2542,193 +1325,5 @@
  "approvals": {
   "script": true,
   "sheets": false
- },
- "hud": {
-  "series": "Gyan ChorDas",
-  "tag": "Gyan #14",
-  "tagIcon": "bulb",
-  "mascot": "bulb",
-  "handle": "@gyan.chordas",
-  "endcard": "v2",
-  "ask": "COMMENT KARO: 1, 2 YA 3!",
-  "phases": [
-   {
-    "phase": "HOOK",
-    "from": 0
-   },
-   {
-    "phase": "QUIZ_EVAL",
-    "from": 10.38
-   },
-   {
-    "phase": "CTA",
-    "from": 28.83
-   },
-   {
-    "phase": "OUTRO",
-    "from": 33.2
-   }
-  ],
-  "objective": {
-   "text": "BLAST HONE SE BACHO"
-  },
-  "meter": {
-   "label": "PRESSURE",
-   "targets": [
-    {
-     "at": 0,
-     "to": 60
-    },
-    {
-     "at": 5.3,
-     "to": 66
-    },
-    {
-     "at": 8.42,
-     "to": 71
-    },
-    {
-     "at": 10.38,
-     "to": 75
-    },
-    {
-     "at": 14.37,
-     "to": 84
-    },
-    {
-     "at": 19.19,
-     "to": 92
-    },
-    {
-     "at": 22.06,
-     "to": 98
-    }
-   ]
-  },
-  "options": [
-   {
-    "n": 1,
-    "text": "CHIMTE SE SEETI UTHAO",
-    "at": 10.48,
-    "hi": [
-     [
-      24.22,
-      24.68
-     ]
-    ]
-   },
-   {
-    "n": 2,
-    "text": "CHHUO MAT, BAAHAR BHAAGO",
-    "at": 14.47,
-    "hi": [
-     [
-      24.68,
-      25.1
-     ]
-    ]
-   },
-   {
-    "n": 3,
-    "text": "SINK MEIN THANDA PAANI",
-    "at": 19.29,
-    "hi": [
-     [
-      25.1,
-      25.55
-     ]
-    ]
-   }
-  ],
-  "cards": [
-   {
-    "lines": [
-     "COOKER PHATNE WALA HAI!"
-    ],
-    "accent": "#ff4d4d",
-    "from": -1,
-    "to": 5.3,
-    "y": 350,
-    "size": 84
-   },
-   {
-    "lines": [
-     "GAS BAND, PHIR BHI KAAMP RAHA!"
-    ],
-    "from": -1,
-    "to": 5.3,
-    "y": 432,
-    "size": 56
-   },
-   {
-    "lines": [
-     "TUM"
-    ],
-    "accent": "#ffd23f",
-    "arrow": true,
-    "from": 23.34,
-    "to": 24.22,
-    "y": 360,
-    "size": 120
-   },
-   {
-    "lines": [
-     "1, 2 YA 3?"
-    ],
-    "accent": "#ffd23f",
-    "pulse": true,
-    "from": 24.22,
-    "to": 25.9,
-    "y": 400,
-    "size": 140
-   },
-   {
-    "lines": [
-     "US DOST KO BHEJO"
-    ],
-    "accent": "#ffd23f",
-    "from": 25.9,
-    "to": 28.83,
-    "y": 355,
-    "size": 98
-   },
-   {
-    "lines": [
-     "JO KHUD KHANA BANATA HAI"
-    ],
-    "from": 25.9,
-    "to": 28.83,
-    "y": 450,
-    "size": 62
-   },
-   {
-    "lines": [
-     "FOLLOW KARO!"
-    ],
-    "accent": "#7ee08a",
-    "from": 28.83,
-    "to": 30.38,
-    "y": 335,
-    "size": 106
-   },
-   {
-    "lines": [
-     "COMMENT KARO",
-     "1, 2 YA 3"
-    ],
-    "accent": "#7ee08a",
-    "arrow": true,
-    "pulse": true,
-    "from": 30.38,
-    "to": 33.2,
-    "y": 520,
-    "size": 116
-   }
-  ],
-  "followCta": {
-   "y": 615,
-   "tapAt": 30.14,
-   "to": 30.38
-  }
  }
 }

@@ -1030,7 +1030,7 @@ export function renderFrame(ctx, p, tl, t, opts = {}) {
   ctx.setTransform(S, 0, 0, S, 0, 0);
   // loop: from hud.loopAt the top bar replays from 0, so the last frame matches frame 0 (seamless replay)
   const hudT = p.hud?.loopAt !== undefined && t >= p.hud.loopAt ? t - p.hud.loopAt : t;
-  if (isV2(p)) drawHudV2(ctx, p, t); else drawHud(ctx, p, hudT, ['product', 'mascot', 'verse'].includes(curPlace));
+  if (isV2(p)) drawHudV2(ctx, p, hudT); else drawHud(ctx, p, hudT, ['product', 'mascot', 'verse'].includes(curPlace));
   if (opts.captions !== false) { if (isV2(p)) drawCaptionsV2(ctx, p, tl, t, (s) => captionColor(p, s)); else drawCaptions(ctx, p, tl, t); }
   if (p.script.hookText && t < 3.2) drawHook(ctx, p, t);
   if (opts.safe) drawSafe(ctx);
