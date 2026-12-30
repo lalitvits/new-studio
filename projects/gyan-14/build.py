@@ -76,8 +76,11 @@ def build(p, tmp, HERE, NAME):
     last = len(words[7]) - 1
     card_off = R2(end_t - at(7, last) + 0.45)
     shot(7, last, "medium", "drift", [], place="mascot", offset=card_off, action="end card", visual="")
-    for sid, kind in dict(s7="slide-left", s10="slide-left", s13="slide-left", s16="slide-up", s19="wipe-left", s20="wipe-left").items():
-        shots[int(sid[1:]) - 1]["trans"] = kind
+    # everything before the end card is one flight through the 3D kitchen (scene.js); the shots above only keep the beats and their words
+    for s in shots[:-1]:
+        s.update(place="world3d", chars=[], prop=dict(kind="none", text=""))
+        for k in ("cooker", "path", "tilt", "fx"):
+            s.pop(k, None)
 
     p["shots"] = shots
     card_t = at(7, last) + card_off
@@ -137,10 +140,12 @@ def sounds(HERE, NAME, at, W, card_t):
         snd("a_off", "Gas knob clicks to OFF", "cue", at(1, 0) + 0.35, "click", gain=-5),
         snd("a_jet1", "Rubber gives way, steam jet", "cue", at(1, W(1, "par")), "jet", until=at(1, W(1, "aur")), under=11),
         snd("a_rattle1", "Lid jumping on its rim", "cue", at(1, W(1, "aur")), "rattle", until=at(2, 0), under=9),
-        snd("a_tong", "Tongs touch the whistle", "cue", at(2, W(2, "seeti")) + 0.7, "clank", under=12),
-        snd("a_whoosh", "Out through the door", "cue", at(3, W(3, "Kitchen")), "whoosh", under=16),
-        snd("a_tap", "Tap running on the cooker", "cue", at(4, W(4, "Sink")), "tap", until=at(4, W(4, "chala")), under=13),
-        snd("a_clank", "Cooker lifts off the burner", "cue", pr + 0.4, "clank", under=6),
+        snd("a_tong", "Tongs touch the whistle", "cue", at(2, W(2, "halke")) + 0.15, "clank", under=12),
+        snd("a_whoosh", "Out through the door", "cue", at(3, W(3, "Kitchen")) - 0.32, "whoosh", under=16),
+        snd("a_tap", "Tap running on the cooker", "cue", at(4, W(4, "thanda")) - 0.04, "tap", until=pr + 0.14, under=13),
+        snd("a_sink", "Cooker lands in the sink", "cue", at(4, W(4, "jaakar")) + 0.16, "clank", under=12),
+        snd("a_fry", "Pakoras frying", "ambience", at(6, 0) - 0.1, "steam", until=fo - 0.25, under=19),
+        snd("a_clank", "Cooker lifts off the burner", "cue", at(5, 0) + 0.02, "clank", under=6),
         snd("a_jet2", "Steam roars", "cue", pr, "jet", until=pr + 3.4, under=10),
         snd("a_alarm", "Distant alarm, panic rising", "ambience", tum, "alarm", until=at(6, 0), under=21),
         snd("a_tick", "Countdown while you choose", "cue", at(5, W(5, "1")), "tick", until=at(6, 0), under=14),
@@ -148,7 +153,11 @@ def sounds(HERE, NAME, at, W, card_t):
         snd("a_click", "Bulb clicks on", "cue", card_t + 0.3, "click", gain=-2),
         snd("a_sting", "End-card ding", "gag", card_t + 0.36, "sting", under=3),
     ]
-    del fo
+    # every camera flight has its own soft whoosh, about 20 LU under the voice
+    fly = [(2.0, "Dive to the whistle"), (3.68, "Down to the knob"), (5.12, "Up to the rubber ring"), (8.3, "Into the lid"), (at(2, 0) + 0.02, "Whip to Neta ji"), (at(2, W(2, "seeti")) + 0.05, "Down the tongs"),
+           (at(2, W(2, "nikalte")) + 0.08, "Back up to his smile"), (at(3, 0) - 0.4, "Whip to Dadi"), (at(4, 0) - 0.42, "Whip to Bunty"), (at(4, W(4, "le")) - 0.2, "Along to the sink"), (pr + 0.0, "Under the cooker"),
+           (at(5, W(5, "1")) - 0.22, "To number 1"), (at(5, W(5, "2")) - 0.2, "To number 2"), (at(5, W(5, "3")) - 0.18, "To number 3"), (at(6, 0) - 0.36, "Over to the friend"), (fo - 0.36, "Back to Tum"), (cm - 0.2, "Back to the whole kitchen")]
+    out += [snd(f"a_fly{i + 1}", "Camera: " + n, "cue", t, "whoosh", under=20) for i, (t, n) in enumerate(fly)]
     credits = ["# CREDITS · Gyan #14 · Cooker Ki Seeti Jam Ho Gayi!", "", "Sound effects (all CC0 1.0, public domain), from Freesound:", ""]
     credits += [f"- {k}: {m['name']} by {m['username']}: {m['url']}" for k, m in src.items()]
     credits += ["", "Voice: Gemini text-to-speech, one request for the whole track (render/gemini_voice_batch.py)."]

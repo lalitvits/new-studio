@@ -17,16 +17,17 @@ About 16 cuts in 63 s. Our old video: 21 cuts in 35 s, with a camera that hardly
 ## Plan
 | Time | Words | Camera | State |
 |---|---|---|---|
-| 0-2.0 | Dopahar ko daal... | low at the stove, swings up round the shaking cooker to Tum's scream | in the preview |
-| 2.0-3.6 | seeti bilkul jaam | dives to the whistle, slow push, his face behind it | in the preview |
-| 3.6-5.1 | turant gas band | drops down the pot to the knob, hand turns it to OFF | in the preview |
-| 5.1-6.8 | rubber phoolne laga | up and round to the rubber ring, creeps in while it swells | in the preview |
-| 6.8-8.4 | phuss-phuss | the steam throws the camera back, it swings past the front | in the preview |
-| 8.4-10.4 | dhakkan kaamp raha | crash in on the lid, then pull-back to the whole kitchen | in the preview |
-| 10.4-14.4 | Neta ji, option 1 | whip to his face, rides down the tongs to the whistle, back up to the smile | to build |
-| 14.4-19.2 | Dadi, option 2 | whip to Dadi's finger, then flies past her to the open door and light outside | to build |
-| 19.2-22.1 | Bunty, option 3 | whip to Bunty, follows the lifted cooker to the sink and the tap | to build |
-| 22.1-23.3 | pressure badh raha hai | under the cooker as it lifts, steam fills the lens | to build |
-| 23.3-25.9 | tum kiski sunoge | out of the steam: half circle round all four, one stop each on 1, 2, 3 | to build |
-| 25.9-33.2 | dost ko bhejo, follow, comment | calm slow push only, texts easy to read | to build |
-| 33.2-35.1 | end card | as now | no change |
+| 0-2.0 | Dopahar ko daal... | low at the stove, swings up round the shaking cooker to Tum's scream | built |
+| 2.0-3.6 | seeti bilkul jaam | dives to the whistle, slow push, his face behind it | built |
+| 3.6-5.1 | turant gas band | drops down the pot to the knob, hand turns it to OFF | built |
+| 5.1-6.8 | rubber phoolne laga | up and round to the rubber ring, creeps in while it swells | built |
+| 6.8-8.4 | phuss-phuss | the steam throws the camera back, it swings past the front | built |
+| 8.4-10.4 | dhakkan kaamp raha | crash in on the lid, then pull-back to the whole kitchen | built |
+| 10.4-14.4 | Neta ji, option 1 | whip to his face, rides down the tongs to the whistle, back up to the smile | built |
+| 14.4-19.2 | Dadi, option 2 | whip to Dadi and her finger, then past her and through the open door after Tum | built |
+| 19.2-22.1 | Bunty, option 3 | whip to Bunty with the cooker in his hands, along to the sink, down to the tap | built |
+| 22.1-23.3 | pressure badh raha hai | under the cooker as it lifts, steam fills the lens | built |
+| 23.3-25.9 | tum kiski sunoge | out of the steam on Tum, then one stop each on 1, 2, 3 | built |
+| 25.9-30.4 | dost ko bhejo, follow | the friend at his kadhai, then Tum: slow push only | built |
+| 30.4-33.2 | comment karo 1, 2 ya 3 | back to the whole kitchen: all four and the shaking cooker | built |
+| 33.2-35.1 | end card | as before | no change |

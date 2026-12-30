@@ -49,7 +49,7 @@ CAPTION = ("Comment karo 1, 2 ya 3 👇\n"
 def project():
     return {
         "id": "p_gyan14", "name": "Gyan #14 · Cooker Ki Seeti Jam Ho Gayi!", "created": "2026-12-29T00:00:00Z",
-        "series": dict(G3["series"], look="real", engine="v2", captionColors=dict(COLORS, BUNTY="#d9e86a", NETA="#f0c86a", DADI="#ffb3c1")),
+        "series": dict(G3["series"], look="real", engine="v2", world3d="projects/gyan-14/scene.js", captionColors=dict(COLORS, BUNTY="#d9e86a", NETA="#f0c86a", DADI="#ffb3c1")),
         "ideas": [{"title": "Jammed cooker: lift the whistle, get out, or cold water", "feeling": "panic", "structure": "situation, 3 advisers, viewer picks",
                    "pain": "every Indian kitchen has a cooker that scares someone", "sendTo": "the friend who cooks for himself", "hero": "Tum",
                    "twist": "answer in Part 2", "experiment": False}],

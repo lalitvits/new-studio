@@ -323,7 +323,7 @@ have weight: they settle after stopping.
 - Look at every fast flight at 4+ stills a second: the lens may not go through a person or a wall (hide the ones it passes), and no head may sit behind a title. Each flight gets its own soft whoosh, about 20 LU under the voice. (Gyan #13)
 - An arc round a person or a drone arc turns at most about 60 degrees a second; faster is only blur.
 - Frame 0 stays sharp (no motion blur). Aim keys so that captions (y about 1390) do not cover the thing being named: look-at y 830-900 for close-ups.
-- Tools: `js/world3d/camera.js` `Rig` (keys, `follow`, `orbit`, shake, motion blur; `smooth: 2` for close whips), `js/world3d/kitchen.js` `kitchen3d` / `cooker3d` (stove, cooker with moving lid, whistle, swelling rubber ring, knob, flames, steam jets),
+- Tools: `js/world3d/camera.js` `Rig` (keys, `follow`, `orbit`, shake, motion blur; `smooth: 2` for close whips), `js/world3d/kitchen.js` `kitchen3d` / `cooker3d` (stove, cooker with moving lid, whistle, swelling rubber ring, knob, flames, steam jets; `{ sink: x, door: z }` adds a steel sink with a tap and an open door to a sunny yard),
   lens blur: `new World(W, H, { dof: { aperture: 0.62, max: 24 } })`, sharp plane = the key's `focus` in metres. Example: `projects/gyan-14/scene.js`, plan: `projects/gyan-14/camera_plan.md`.
 - Measured target for action scenes: middle zoom speed about 35 %/s (the locked 2D version had 5). Mask the fixed texts before measuring, a tracker locks onto them.
 

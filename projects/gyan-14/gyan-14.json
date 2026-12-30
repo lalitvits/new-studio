@@ -31,7 +31,8 @@
   },
   "shake": 0.2,
   "look": "real",
-  "engine": "v2"
+  "engine": "v2",
+  "world3d": "projects/gyan-14/scene.js"
  },
  "ideas": [
   {
@@ -1301,23 +1302,10 @@
     "word": 0
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "closeup",
    "move": "drift",
-   "chars": [
-    {
-     "id": "c_tum",
-     "x": -0.19,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "scream",
-     "arm": "head",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": 1
-    }
-   ],
+   "chars": [],
    "prop": {
     "kind": "none",
     "text": ""
@@ -1330,22 +1318,7 @@
    "bg": "",
    "light": "day",
    "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": 0,
-    "y": -262,
-    "s": 0.54
-   },
-   "path": [
-    {
-     "x": 0,
-     "y": -550,
-     "z": 2.02
-    }
-   ],
-   "fx": {
-    "shake": 0.05
-   }
+   "fgClear": true
   },
   {
    "id": "s2",
@@ -1354,14 +1327,13 @@
     "word": 6
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "macro",
    "move": "push-in",
    "chars": [],
    "prop": {
-    "kind": "realwhistle",
-    "text": "",
-    "noHand": true
+    "kind": "none",
+    "text": ""
    },
    "sign": "",
    "signX": -0.48,
@@ -1380,14 +1352,13 @@
     "word": 0
    },
    "offset": -0.1,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "macro",
    "move": "drift",
    "chars": [],
    "prop": {
-    "kind": "realknobcook",
-    "text": "",
-    "noHand": true
+    "kind": "none",
+    "text": ""
    },
    "sign": "",
    "signX": -0.48,
@@ -1406,14 +1377,13 @@
     "word": 6
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "macro",
    "move": "push-in",
    "chars": [],
    "prop": {
-    "kind": "realgasket",
-    "text": "",
-    "noHand": true
+    "kind": "none",
+    "text": ""
    },
    "sign": "",
    "signX": -0.48,
@@ -1432,23 +1402,10 @@
     "word": 13
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "low",
    "move": "drift",
-   "chars": [
-    {
-     "id": "c_tum",
-     "x": 0.16,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "scared",
-     "arm": "throat",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": -1
-    }
-   ],
+   "chars": [],
    "prop": {
     "kind": "none",
     "text": ""
@@ -1461,23 +1418,7 @@
    "bg": "",
    "light": "day",
    "noKadhai": true,
-   "fgClear": true,
-   "tilt": -5,
-   "cooker": {
-    "x": -90,
-    "y": -262,
-    "s": 0.62
-   },
-   "path": [
-    {
-     "x": -10,
-     "y": -543,
-     "z": 1.95
-    }
-   ],
-   "fx": {
-    "shake": 0.06
-   }
+   "fgClear": true
   },
   {
    "id": "s6",
@@ -1486,14 +1427,13 @@
     "word": 20
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "macro",
    "move": "push-in",
    "chars": [],
    "prop": {
-    "kind": "reallid",
-    "text": "",
-    "noHand": true
+    "kind": "none",
+    "text": ""
    },
    "sign": "",
    "signX": -0.48,
@@ -1512,27 +1452,10 @@
     "word": 0
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "closeup",
    "move": "drift",
-   "chars": [
-    {
-     "id": "c_neta",
-     "x": -0.16,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "smug",
-     "arm": "reach",
-     "held": "chimta",
-     "look": 0,
-     "armNow": true,
-     "facing": 1,
-     "reach": {
-      "x": 190,
-      "y": -690
-     }
-    }
-   ],
+   "chars": [],
    "prop": {
     "kind": "none",
     "text": ""
@@ -1545,23 +1468,7 @@
    "bg": "",
    "light": "day",
    "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": 190,
-    "y": -262,
-    "s": 0.5,
-    "sides": [
-     1
-    ]
-   },
-   "path": [
-    {
-     "x": 0,
-     "y": -527,
-     "z": 1.8
-    }
-   ],
-   "trans": "slide-left"
+   "fgClear": true
   },
   {
    "id": "s8",
@@ -1570,14 +1477,13 @@
     "word": 2
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "macro",
    "move": "push-in",
    "chars": [],
    "prop": {
-    "kind": "realchimta",
-    "text": "",
-    "noHand": true
+    "kind": "none",
+    "text": ""
    },
    "sign": "",
    "signX": -0.48,
@@ -1596,27 +1502,10 @@
     "word": 7
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "closeup",
    "move": "drift",
-   "chars": [
-    {
-     "id": "c_neta",
-     "x": 0.0,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "smug",
-     "arm": "reach",
-     "held": "chimta",
-     "look": 0,
-     "armNow": true,
-     "facing": 1,
-     "reach": {
-      "x": 190,
-      "y": -690
-     }
-    }
-   ],
+   "chars": [],
    "prop": {
     "kind": "none",
     "text": ""
@@ -1629,23 +1518,7 @@
    "bg": "",
    "light": "day",
    "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": 260,
-    "y": -262,
-    "s": 0.5,
-    "sides": [
-     1
-    ]
-   },
-   "path": [
-    {
-     "x": 30,
-     "y": -573,
-     "z": 2.3
-    }
-   ],
-   "tilt": 3
+   "fgClear": true
   },
   {
    "id": "s10",
@@ -1654,23 +1527,10 @@
     "word": 0
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "closeup",
    "move": "drift",
-   "chars": [
-    {
-     "id": "c_dadi",
-     "x": -0.12,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "shocked",
-     "arm": "point",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": 1
-    }
-   ],
+   "chars": [],
    "prop": {
     "kind": "none",
     "text": ""
@@ -1683,23 +1543,7 @@
    "bg": "",
    "light": "day",
    "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": -230,
-    "y": -262,
-    "s": 0.5,
-    "sides": [
-     -1
-    ]
-   },
-   "path": [
-    {
-     "x": 20,
-     "y": -474,
-     "z": 1.9
-    }
-   ],
-   "trans": "slide-left"
+   "fgClear": true
   },
   {
    "id": "s11",
@@ -1708,14 +1552,13 @@
     "word": 4
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "macro",
    "move": "drift",
    "chars": [],
    "prop": {
-    "kind": "realbahar",
-    "text": "",
-    "noHand": true
+    "kind": "none",
+    "text": ""
    },
    "sign": "",
    "signX": -0.48,
@@ -1734,23 +1577,10 @@
     "word": 8
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "closeup",
    "move": "drift",
-   "chars": [
-    {
-     "id": "c_dadi",
-     "x": 0.0,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "angry",
-     "arm": "wave",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": 1
-    }
-   ],
+   "chars": [],
    "prop": {
     "kind": "none",
     "text": ""
@@ -1763,23 +1593,7 @@
    "bg": "",
    "light": "day",
    "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": -270,
-    "y": -262,
-    "s": 0.5,
-    "sides": [
-     -1
-    ]
-   },
-   "path": [
-    {
-     "x": 20,
-     "y": -517,
-     "z": 2.4
-    }
-   ],
-   "tilt": -3
+   "fgClear": true
   },
   {
    "id": "s13",
@@ -1788,23 +1602,10 @@
     "word": 0
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "low",
    "move": "drift",
-   "chars": [
-    {
-     "id": "c_bunty",
-     "x": -0.14,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "angry",
-     "arm": "shrug",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": 1
-    }
-   ],
+   "chars": [],
    "prop": {
     "kind": "none",
     "text": ""
@@ -1817,24 +1618,7 @@
    "bg": "",
    "light": "day",
    "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": 200,
-    "y": -262,
-    "s": 0.42,
-    "sides": [
-     1
-    ]
-   },
-   "path": [
-    {
-     "x": 10,
-     "y": -377,
-     "z": 2.1
-    }
-   ],
-   "tilt": 4,
-   "trans": "slide-left"
+   "fgClear": true
   },
   {
    "id": "s14",
@@ -1843,14 +1627,13 @@
     "word": 3
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "macro",
    "move": "push-in",
    "chars": [],
    "prop": {
-    "kind": "realsinkcooker",
-    "text": "",
-    "noHand": true
+    "kind": "none",
+    "text": ""
    },
    "sign": "",
    "signX": -0.48,
@@ -1869,23 +1652,10 @@
     "word": 8
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "closeup",
    "move": "drift",
-   "chars": [
-    {
-     "id": "c_bunty",
-     "x": 0.0,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "smug",
-     "arm": "point",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": 1
-    }
-   ],
+   "chars": [],
    "prop": {
     "kind": "none",
     "text": ""
@@ -1898,22 +1668,7 @@
    "bg": "",
    "light": "day",
    "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": 240,
-    "y": -262,
-    "s": 0.42,
-    "sides": [
-     1
-    ]
-   },
-   "path": [
-    {
-     "x": 20,
-     "y": -414,
-     "z": 2.6
-    }
-   ]
+   "fgClear": true
   },
   {
    "id": "s16",
@@ -1922,23 +1677,10 @@
     "word": 0
    },
    "offset": -0.48,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "medium",
    "move": "drift",
-   "chars": [
-    {
-     "id": "c_tum",
-     "x": 0.42,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "scream",
-     "arm": "head",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": -1
-    }
-   ],
+   "chars": [],
    "prop": {
     "kind": "none",
     "text": ""
@@ -1951,29 +1693,7 @@
    "bg": "",
    "light": "day",
    "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": -135,
-    "y": -262,
-    "s": 0.6,
-    "liftAt": 0.4,
-    "steam": 0.8,
-    "steamPre": 0.3,
-    "sides": [
-     -1
-    ]
-   },
-   "path": [
-    {
-     "x": 20,
-     "y": -420,
-     "z": 1.34
-    }
-   ],
-   "fx": {
-    "shake": 0.08
-   },
-   "trans": "slide-up"
+   "fgClear": true
   },
   {
    "id": "s17",
@@ -1982,23 +1702,10 @@
     "word": 4
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "closeup",
    "move": "drift",
-   "chars": [
-    {
-     "id": "c_tum",
-     "x": 0,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "scared",
-     "arm": "throat",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": 1
-    }
-   ],
+   "chars": [],
    "prop": {
     "kind": "none",
     "text": ""
@@ -2011,21 +1718,7 @@
    "bg": "",
    "light": "day",
    "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": 0,
-    "y": -262,
-    "s": 0.54,
-    "steam": 0.45,
-    "steamPre": 2
-   },
-   "path": [
-    {
-     "x": 0,
-     "y": -578,
-     "z": 1.9
-    }
-   ]
+   "fgClear": true
   },
   {
    "id": "s18",
@@ -2034,63 +1727,10 @@
     "word": 7
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "wide",
    "move": "drift",
-   "chars": [
-    {
-     "id": "c_neta",
-     "x": -0.62,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "smug",
-     "arm": "reach",
-     "held": "chimta",
-     "look": 0,
-     "armNow": true,
-     "facing": 1,
-     "reach": {
-      "x": 150,
-      "y": -700
-     }
-    },
-    {
-     "id": "c_dadi",
-     "x": -0.24,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "angry",
-     "arm": "point",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": 1
-    },
-    {
-     "id": "c_tum",
-     "x": 0.2,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "scared",
-     "arm": "throat",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": -1
-    },
-    {
-     "id": "c_bunty",
-     "x": 0.6,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "angry",
-     "arm": "point",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": -1
-    }
-   ],
+   "chars": [],
    "prop": {
     "kind": "none",
     "text": ""
@@ -2103,22 +1743,7 @@
    "bg": "",
    "light": "day",
    "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": -10,
-    "y": -262,
-    "s": 0.5,
-    "steam": 0.35,
-    "steamPre": 2,
-    "sides": []
-   },
-   "path": [
-    {
-     "x": 0,
-     "y": -515,
-     "z": 1.22
-    }
-   ]
+   "fgClear": true
   },
   {
    "id": "s19",
@@ -2127,27 +1752,10 @@
     "word": 0
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "medium",
    "move": "drift",
-   "chars": [
-    {
-     "id": "c_rohan",
-     "x": -0.3,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "happy",
-     "arm": "reach",
-     "held": "jhara",
-     "look": 0,
-     "armNow": true,
-     "facing": 1,
-     "reach": {
-      "x": 200,
-      "y": -600
-     }
-    }
-   ],
+   "chars": [],
    "prop": {
     "kind": "none",
     "text": ""
@@ -2160,15 +1768,7 @@
    "bg": "",
    "light": "day",
    "noKadhai": false,
-   "fgClear": true,
-   "path": [
-    {
-     "x": -40,
-     "y": -555,
-     "z": 1.75
-    }
-   ],
-   "trans": "wipe-left"
+   "fgClear": true
   },
   {
    "id": "s20",
@@ -2177,23 +1777,10 @@
     "word": 0
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "closeup",
    "move": "drift",
-   "chars": [
-    {
-     "id": "c_tum",
-     "x": 0.0,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "scared",
-     "arm": "shrug",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": 1
-    }
-   ],
+   "chars": [],
    "prop": {
     "kind": "none",
     "text": ""
@@ -2206,23 +1793,7 @@
    "bg": "",
    "light": "day",
    "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": 0,
-    "y": -262,
-    "s": 0.44,
-    "steam": 0.4,
-    "steamPre": 2
-   },
-   "path": [
-    {
-     "x": 0,
-     "y": -646,
-     "z": 1.7
-    }
-   ],
-   "tilt": -3,
-   "trans": "wipe-left"
+   "fgClear": true
   },
   {
    "id": "s21",
@@ -2231,23 +1802,10 @@
     "word": 6
    },
    "offset": 0,
-   "place": "kitchen",
+   "place": "world3d",
    "angle": "medium",
    "move": "drift",
-   "chars": [
-    {
-     "id": "c_tum",
-     "x": 0.0,
-     "enterFrom": 0,
-     "view": "three",
-     "expr": "scream",
-     "arm": "head",
-     "held": "none",
-     "look": 0,
-     "armNow": true,
-     "facing": 1
-    }
-   ],
+   "chars": [],
    "prop": {
     "kind": "none",
     "text": ""
@@ -2260,25 +1818,7 @@
    "bg": "",
    "light": "day",
    "noKadhai": true,
-   "fgClear": true,
-   "cooker": {
-    "x": 0,
-    "y": -262,
-    "s": 0.42,
-    "liftAt": 0,
-    "steam": 0.85,
-    "steamPre": 2
-   },
-   "path": [
-    {
-     "x": 0,
-     "y": -675,
-     "z": 1.7
-    }
-   ],
-   "fx": {
-    "shake": 0.05
-   }
+   "fgClear": true
   },
   {
    "id": "s22",
@@ -2403,7 +1943,7 @@
    "name": "Tongs touch the whistle",
    "kind": "cue",
    "shot": 0,
-   "offset": 11.68,
+   "offset": 11.43,
    "source": "Freesound: Metal Box Impacts 6 - Singles - Loose Lid - Lots of Vibration.wav by alexanderdanner",
    "licence": "CC0",
    "url": "https://freesound.org/people/alexanderdanner/sounds/625601/",
@@ -2416,7 +1956,7 @@
    "name": "Out through the door",
    "kind": "cue",
    "shot": 0,
-   "offset": 16.82,
+   "offset": 16.5,
    "source": "Freesound: fire-whoosh.wav by hnhnh",
    "licence": "CC0",
    "url": "https://freesound.org/people/hnhnh/sounds/244926/",
@@ -2429,20 +1969,46 @@
    "name": "Tap running on the cooker",
    "kind": "cue",
    "shot": 0,
-   "offset": 20.02,
+   "offset": 20.92,
    "source": "Freesound: Tap_Running.wav by ken788",
    "licence": "CC0",
    "url": "https://freesound.org/people/ken788/sounds/386749/",
-   "until": 21.52,
+   "until": 22.2,
    "file": "sfx/tap.mp3",
    "gain": 5.5
+  },
+  {
+   "id": "a_sink",
+   "name": "Cooker lands in the sink",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 20.94,
+   "source": "Freesound: Metal Box Impacts 6 - Singles - Loose Lid - Lots of Vibration.wav by alexanderdanner",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/alexanderdanner/sounds/625601/",
+   "until": "",
+   "file": "sfx/clank.mp3",
+   "gain": -14.1
+  },
+  {
+   "id": "a_fry",
+   "name": "Pakoras frying",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 25.8,
+   "source": "Freesound: Pressure Cooker.wav by DaniloSFX",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/DaniloSFX/sounds/391459/",
+   "until": 28.58,
+   "file": "sfx/steam.mp3",
+   "gain": -16.2
   },
   {
    "id": "a_clank",
    "name": "Cooker lifts off the burner",
    "kind": "cue",
    "shot": 0,
-   "offset": 22.46,
+   "offset": 22.56,
    "source": "Freesound: Metal Box Impacts 6 - Singles - Loose Lid - Lots of Vibration.wav by alexanderdanner",
    "licence": "CC0",
    "url": "https://freesound.org/people/alexanderdanner/sounds/625601/",
@@ -2527,6 +2093,227 @@
    "until": "",
    "file": "sfx/sting.mp3",
    "gain": -5.9
+  },
+  {
+   "id": "a_fly1",
+   "name": "Camera: Dive to the whistle",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 2.0,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.9
+  },
+  {
+   "id": "a_fly2",
+   "name": "Camera: Down to the knob",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 3.68,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.9
+  },
+  {
+   "id": "a_fly3",
+   "name": "Camera: Up to the rubber ring",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 5.12,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.9
+  },
+  {
+   "id": "a_fly4",
+   "name": "Camera: Into the lid",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 8.3,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.9
+  },
+  {
+   "id": "a_fly5",
+   "name": "Camera: Whip to Neta ji",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 10.4,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.9
+  },
+  {
+   "id": "a_fly6",
+   "name": "Camera: Down the tongs",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 11.03,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.9
+  },
+  {
+   "id": "a_fly7",
+   "name": "Camera: Back up to his smile",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 12.48,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.9
+  },
+  {
+   "id": "a_fly8",
+   "name": "Camera: Whip to Dadi",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 13.97,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.9
+  },
+  {
+   "id": "a_fly9",
+   "name": "Camera: Whip to Bunty",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 18.77,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.9
+  },
+  {
+   "id": "a_fly10",
+   "name": "Camera: Along to the sink",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 20.4,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.9
+  },
+  {
+   "id": "a_fly11",
+   "name": "Camera: Under the cooker",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 22.06,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.9
+  },
+  {
+   "id": "a_fly12",
+   "name": "Camera: To number 1",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 24.0,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.9
+  },
+  {
+   "id": "a_fly13",
+   "name": "Camera: To number 2",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 24.48,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.9
+  },
+  {
+   "id": "a_fly14",
+   "name": "Camera: To number 3",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 24.92,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.9
+  },
+  {
+   "id": "a_fly15",
+   "name": "Camera: Over to the friend",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 25.54,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.9
+  },
+  {
+   "id": "a_fly16",
+   "name": "Camera: Back to Tum",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 28.47,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.9
+  },
+  {
+   "id": "a_fly17",
+   "name": "Camera: Back to the whole kitchen",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 30.18,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -25.9
   }
  ],
  "post": {
