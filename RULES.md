@@ -304,6 +304,10 @@ have weight: they settle after stopping.
 - Aim every key at a face or the action and give its screen height; keep faces at y 350-1050, above captions and options.
 - Lying: `act` returns `lie` (turn on the floor) and `rise` (0.22 on the back, about 1.2 on the side). `crouch` 0-1 for kneeling down.
 
+### 8.0b-2 Voiceless comedy (first used in `projects/gyan-mm-01`, "Me and my wife")
+- `series.silentFor` = length in seconds when there is no voice; the beats sit on the music (120 bpm, one beat 0.5 s), `make_sound.py` cuts the CC0 dholak and leaves silence before the hits.
+- New pose fields of the real look: `sit` and `hip` (saree), `bindi {x, y}`, `handMode: 'thumb'`, `elbowsOut`, `over(ctx, o)` (own drawing on the body); character fields `plain: 'vest' | 'back'` and `sleeve`. In 3D `act` may return `ch` (other clothes) and `lift`.
+
 ### 8.0c Engine v2 (asked for by the creator, first used in Gyan #10 Part 2)
 - `series.engine = "v2"` in the project. Without it a project renders exactly as before (all finished videos, every `dk-*` video).
 - In a v2 project these replace 4.7 (dissolves), 11 (underline sweep, fixed 62% height) and the loop back to frame 0:
