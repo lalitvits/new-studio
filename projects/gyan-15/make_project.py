@@ -24,18 +24,18 @@ LINES = [
      "शाम को ग्राउंड में मैच के बीच अचानक काले बादल घिर आए और तुम्हारे सर के सारे बाल अपने आप खड़े हो गए!"),
     ("NARRATOR", "Hawa mein zzzzt ki awaaz aa rahi hai, agle kuch second mein yahin bijli girne wali hai!",
      "हवा में ज़्ज़्ज़्ट की आवाज़ आ रही है, अगले कुछ सेकंड में यहीं बिजली गिरने वाली है!"),
+    ("NARRATOR", "Ruko! Option sunne se pehle follow karo!", "रुको! ऑप्शन सुनने से पहले फ़ॉलो करो!"),
     ("BUNTY", "Option 1: Maidan chhodo! Saamne park ki khuli cement chhatri mein aao, pakki chhat se bach jaoge!",
      "ऑप्शन एक! मैदान छोड़ो! सामने पार्क की खुली सीमेंट छतरी में आओ, पक्की छत से बच जाओगे!"),
     ("NETA", "Option 2: Chhatri chhodo! Band car mein baitho, sheeshe band karo aur andar koi metal mat chhuo!",
      "ऑप्शन दो! छतरी छोड़ो! बंद कार में बैठो, शीशे बंद करो और अंदर कोई मेटल मत छुओ!"),
-    ("NARRATOR", "Ruko! Sahi jawaab kal milega, abhi follow karo!", "रुको! सही जवाब कल मिलेगा, अभी फ़ॉलो करो!"),
     ("DADI", "Option 3: Car ka metal bijli kheenchega! Seedhe ghaas par flat let jao, height kam rahegi!",
      "ऑप्शन तीन! कार का मेटल बिजली खींचेगा! सीधे घास पर फ़्लैट लेट जाओ, हाइट कम रहेगी!"),
     ("NARRATOR", "Aasmaan phatne wala hai, tum kiski sunoge: 1, 2 ya 3?", "आसमान फटने वाला है, तुम किसकी सुनोगे: एक, दो या तीन?"),
     ("NARRATOR", "Jaldi comment karo! Aur us dost ko bhejo jo tez baarish mein bhi ground ka match nahi chhodta, kyunki...",
      "जल्दी कमेंट करो! और उस दोस्त को भेजो जो तेज़ बारिश में भी ग्राउंड का मैच नहीं छोड़ता, क्योंकि..."),
 ]
-BEATS = [0.05, 0.15, 0.1, 0.1, 0.05, 0.15, 0.15, 0]
+BEATS = [0.05, 0.1, 0.05, 0.1, 0.1, 0.15, 0.15, 0]
 BATCH = {
     "speakers": {"A": {"name": "Aman", "voice": "Puck"}, "B": {"name": "Riya", "voice": "Kore"}},
     "cast": {"NARRATOR": {"speaker": "A", "pitch": 0, "tempo": 0.88}, "NETA": {"speaker": "A", "pitch": -3, "tempo": 0.88},
@@ -60,7 +60,7 @@ def project():
         "script": {"title": "Gyan #15 · Toofan Mein Baal Khade Ho Gaye!", "limit": 45, "wps": 3.0,
                    "frame0": "Tum with a cricket bat in the dark ground, every hair standing up, sparks round his head", "feeling": "panic", "hookText": "",
                    "ending": "kyunki... flash, straight into frame 0. No end card.",
-                   "drift": "Creator's script. Option numbers spoken; follow ask moved to the middle; end asks joined into one unfinished line that loops.",
+                   "drift": "Creator's script. Option numbers spoken; follow ask moved in front of the options; end asks joined into one unfinished line that loops.",
                    "lines": [{"speaker": s, "text": t, "voiceText": v, "punch": False, "beatAfter": BEATS[i], "gap": ""} for i, (s, t, v) in enumerate(LINES)], "versions": []},
         "score": {k: {"v": 0, "r": ""} for k in ["hook", "open", "escalation", "specific", "twist", "reaction", "ending", "length"]},
         "characters": [CAST[k] for k in ("c_tum", "c_bunty", "c_neta", "c_dadi")],

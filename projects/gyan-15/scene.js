@@ -32,7 +32,7 @@ export async function build(p) {
   const PV = [-5.6, 0, -8]; w.box(PV[0], 0, PV[2], 4.6, 0.22, 4.6, '#9a96a8', { mat: 'plaster' }); for (const [x, z] of [[-1.8, -1.8], [1.8, -1.8], [-1.8, 1.8], [1.8, 1.8]]) w.box(PV[0] + x, 0.22, PV[2] + z, 0.34, 2.5, 0.34, '#cfc6bd', { mat: 'plaster' });
   w.box(PV[0], 2.72, PV[2], 4.7, 0.22, 4.7, '#bdb4ae', { mat: 'plaster' }); const roof = new THREE.Mesh(new THREE.ConeGeometry(3.5, 1.3, 4), material('plaster', { color: '#c4604e' })); roof.rotation.y = Math.PI / 4; roof.position.set(PV[0], 3.58, PV[2]); S.add(roof); w.ink(roof.geometry, roof, 2.2); w.box(PV[0], 0.22, PV[2] - 1.1, 2.6, 0.45, 0.5, '#8a8496', { mat: 'plaster' });
   // 2: the parked, closed car
-  const car = new THREE.Group(); car.position.set(6, 0.42, -7.4); car.rotation.y = 2.35; S.add(car); suvBody(w, car, {}); for (const s of [-1, 1]) { const gl = new THREE.Mesh(new THREE.PlaneGeometry(2.55, 0.74), new THREE.MeshBasicMaterial({ color: '#5a6fa0', transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false })); gl.rotation.y = Math.PI / 2; gl.position.set(s * 0.8, 1.2, 0.42); car.add(gl); }
+  const car = new THREE.Group(); car.position.set(6, 0.42, -7.4); car.rotation.y = -2.3; S.add(car); suvBody(w, car, {}); for (const s of [-1, 1]) { const gl = new THREE.Mesh(new THREE.PlaneGeometry(2.55, 0.74), new THREE.MeshBasicMaterial({ color: '#5a6fa0', transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false })); gl.rotation.y = Math.PI / 2; gl.position.set(s * 0.8, 1.2, 0.42); car.add(gl); }
   PracticalLight(w, { at: [4.4, 1.6, -4.4], k: 4200, power: 5, distance: 7, shape: null });
   // lightning: jagged bolts that live 0.3 s
   const strikes = [[c.bijli, 7, -30], [c.aas, -4, -26], [c.aas + 0.55, 9, -28], [c.cm + 0.2, -11, -28], [c.aur + 1.1, 5, -30], [E - 0.42, 2.5, -20]];
@@ -43,8 +43,8 @@ export async function build(p) {
   // people
   const tense = (t) => ({ hairUp: 0.8 + 0.25 * ramp(t, c.khade - 0.1, 0.3), blink: (t * 0.31 + 0.6) % 1 < 0.035 ? 1 : 0, dx: Math.sin(t * 23) * 0.004 });
   const lets = (t) => t > c.let_ - 0.1 && t < c.tum - 0.2; // Dadi is down on the grass
-  w.person(who('c_tum'), 0, 0, 0, (t) => ({ ...tense(t), expr: t < c.agle ? (t > c.sar && t < c.khade ? 'shocked' : 'scream') : t >= c.ruko && t < c.d ? 'shocked' : t > c.cm ? 'scream' : 'scared', arm: t > c.kaale && t < c.sar ? 'shrug' : t < c.agle || t > c.tum ? 'head' : 'throat', facing: 1, lookX: t > c.q1 && t < c.cm ? (t < c.q2 ? -1 : 1) : Math.sin(t * 1.9) * 0.6, lookY: t > c.kaale && t < c.sar ? -1 : 0, tilt: Math.sin(t * 2.1) * 0.6 }));
-  w.person(who('c_bunty'), -3.6, 0, -5, (t) => ({ expr: 'angry', arm: 'point', facing: t > c.saamne - 0.2 && t < c.bach ? -1 : -1, talk: talk('BUNTY', t), lean: Math.sin(t * 5) * 0.5 }));
+  w.person(who('c_tum'), 0, 0, 0, (t) => ({ ...tense(t), expr: t < c.agle ? (t > c.sar && t < c.khade ? 'shocked' : 'scream') : t >= c.ruko && t < c.b ? 'shocked' : t > c.cm ? 'scream' : 'scared', arm: t > c.kaale && t < c.sar ? 'shrug' : t < c.agle || t > c.tum ? 'head' : 'throat', facing: 1, lookX: t > c.q1 && t < c.cm ? (t < c.q2 ? -1 : 1) : Math.sin(t * 1.9) * 0.6, lookY: t > c.kaale && t < c.sar ? -1 : 0, tilt: Math.sin(t * 2.1) * 0.6 }));
+  w.person(who('c_bunty'), -3.6, 0, -5, (t) => ({ expr: 'angry', arm: 'point', facing: t > c.saamne - 0.2 && t < c.bach ? -1 : -1, talk: talk('BUNTY', t), lean: Math.sin(t * 5) * 0.5, dx: -1.5 * ramp(t, c.saamne + 0.5, c.pakki - c.saamne - 0.3), dz: -2.4 * ramp(t, c.saamne + 0.5, c.pakki - c.saamne - 0.3) }));
   w.person(who('c_neta'), 3.7, 0, -4.4, (t) => ({ expr: 'smug', arm: 'reach', reach: { x: 230 + Math.sin(t * 19) * 8, y: -760 }, held: 'key', facing: 1, talk: talk('NETA', t), tilt: Math.sin(t * 2.3) * 0.7 }));
   w.person(who('c_dadi'), 1.7, 0, -1.7, (t) => (lets(t) ? { lie: 1.35, rise: 0.75, expr: 'shocked', arm: 'reach', reach: { x: 150, y: -900 }, reachL: { x: -150, y: -900 }, talk: talk('DADI', t), dy: 0.12 } : { expr: 'angry', arm: t > c.car && t < c.seedhe ? 'point' : 'shrug', facing: 1, talk: talk('DADI', t), lean: ramp(t, c.seedhe, 0.5) * 2 }));
 
@@ -59,23 +59,23 @@ export async function build(p) {
     { t: c.zzz + 0.35, p: [-0.85, 1.35, 1.1], l: [0, 1.5, 0], fov: 58, roll: -0.08, y: 900 },
     { t: c.agle - 0.15, p: [-0.6, 1.3, 1.25], l: [0, 1.5, 0], fov: 56, roll: -0.03, y: 900 },
     { t: c.agle + 0.4, p: [0, 2.5, 4.6], l: [0, 1.6, -2], fov: 68, roll: 0, y: 960, ease: 'out' },                      // pull-back: chhatri, car, grass, him in the middle
-    { t: c.b - 0.2, p: [0.1, 2.3, 4.1], l: [0, 1.7, -2], fov: 66, y: 960 },
+    { t: c.ruko - 0.15, p: [0.1, 2.3, 4.1], l: [0, 1.7, -2], fov: 66, y: 960 },
+    { t: c.ruko + 0.15, p: [0.1, 1.5, 1.6], l: F, fov: 60, roll: 0, y: 1040, ease: 'out' },                               // RUKO: everything stops on TUM
+    { t: c.b - 0.2, p: [0.05, 1.5, 1.4], l: F, fov: 59, y: 1040 },
     { t: c.b + 0.15, p: [-2.75, 1.15, -3.5], l: [-3.6, 1.12, -5], fov: 52, roll: 0.05, y: 860, ease: 'out' },           // 1 Bunty
     { t: c.saamne - 0.1, p: [-2.95, 1.12, -3.65], l: [-3.6, 1.12, -5], fov: 50, roll: 0.02, y: 860 },
     { t: c.saamne + 0.5, p: [-1.9, 1.5, -2.4], l: [-5.2, 1.9, -8], fov: 62, roll: -0.03, y: 820 },                      // flies out: the open chhatri
     { t: c.pakki - 0.1, p: [-2.2, 1.35, -3.0], l: [-5.3, 1.9, -8], fov: 60, y: 820 },
-    { t: c.pakki + 0.45, p: [-4.5, 0.7, -5.0], l: [-5.6, 2.4, -8], fov: 72, roll: 0.05, y: 860 },                       // low under the roof
-    { t: c.n - 0.2, p: [-4.7, 0.7, -5.3], l: [-5.6, 2.35, -8], fov: 70, y: 860 },
+    { t: c.pakki + 0.45, p: [-4.4, 0.85, -4.7], l: [-5.1, 1.5, -7.4], fov: 56, roll: 0.05, y: 760 },                       // low under the roof
+    { t: c.n - 0.2, p: [-4.55, 0.95, -5.1], l: [-5.1, 1.45, -7.4], fov: 50, y: 760 },
     { t: c.n + 0.2, p: [3.2, 1.45, -2.9], l: [3.75, 1.5, -4.4], fov: 54, roll: -0.05, y: 860, ease: 'out' },             // 2 Neta ji
     { t: c.band - 0.1, p: [3.3, 1.46, -3.05], l: [3.75, 1.5, -4.4], fov: 52, y: 860 },
     { t: c.band + 0.5, p: [2.0, 1.35, -3.4], l: [5.9, 1.05, -7.4], fov: 52, roll: 0.04, y: 840 },                        // over to the closed car
     { t: c.sheeshe - 0.1, p: [2.4, 1.3, -3.8], l: [5.9, 1.05, -7.4], fov: 50, y: 840 },
-    { t: c.sheeshe + 0.4, p: [4.35, 1.65, -5.7], l: [5.75, 1.45, -7.0], fov: 56, roll: -0.04, y: 860 },                  // in on the shut windows
-    { t: c.andar, p: [4.5, 1.65, -5.85], l: [5.75, 1.45, -7.0], fov: 54, y: 860 },
+    { t: c.sheeshe + 0.4, p: [3.0, 1.75, -5.6], l: [5.9, 1.45, -7.5], fov: 50, roll: -0.04, y: 860 },                  // in on the shut windows
+    { t: c.andar, p: [3.3, 1.7, -5.8], l: [5.9, 1.45, -7.5], fov: 46, y: 860 },
     { t: c.andar + 0.45, p: [3.1, 1.5, -3.1], l: [3.75, 1.5, -4.4], fov: 52, roll: 0.03, y: 860 },
-    { t: c.ruko - 0.15, p: [3.2, 1.5, -3.2], l: [3.75, 1.5, -4.4], fov: 51, y: 860 },
-    { t: c.ruko + 0.15, p: [0.1, 1.5, 1.6], l: F, fov: 60, roll: 0, y: 960, ease: 'out' },                               // RUKO: everything stops on TUM
-    { t: c.d - 0.2, p: [0.05, 1.5, 1.4], l: F, fov: 59, y: 960 },
+    { t: c.d - 0.2, p: [3.2, 1.5, -3.2], l: [3.75, 1.5, -4.4], fov: 51, y: 860 },
     { t: c.d + 0.2, p: [1.35, 1.45, -0.25], l: [1.7, 1.38, -1.7], fov: 54, roll: 0.05, y: 860, ease: 'out' },            // 3 Dadi
     { t: c.seedhe - 0.1, p: [1.45, 1.42, -0.35], l: [1.7, 1.38, -1.7], fov: 52, y: 860 },
     { t: c.let_ + 0.1, p: [1.6, 0.95, 0.75], l: [1.7, 0.3, -1.7], fov: 58, roll: -0.04, y: 860, ease: 'in' },            // down with her onto the wet grass

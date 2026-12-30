@@ -138,8 +138,8 @@ function head(ctx, c, e, po, turn) {
     if (e.sweat) for (const [i, sx] of [[0, 52], [1, -50]]) { const q = (t * 0.55 + i * 0.47) % 1; WaterDrop(ctx, { x: sx + i * 4 - q * 3, y: -66 + q * q * 62, body: 0.75, r: (11 - i * 2) * Math.min(1, q * 6), seed: i + 2, stretch: 1 + q * 0.35, alpha: Math.min(1, (1 - q) * 5), shadow: true }); }
   }
   if (po.hairUp) { // static electricity: every hair stands straight up (0..1), drawn behind the hair mass
-    ctx.save(); ctx.lineCap = 'round'; for (let i = 0; i < 46; i++) { const k = (i % 23) / 22, q = (k - 0.5) * 2, a = -Math.PI / 2 + q * 1.15, r = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1, L = (62 + r * 58) * po.hairUp, w = Math.sin(t * 31 + i * 1.7) * 0.035, x = q * 60, y = -128 + q * q * 58, ex = x + Math.cos(a + w) * L, ey = y + Math.sin(a + w) * L, nx = -Math.sin(a) * 7, ny = Math.cos(a) * 7;
-      ctx.beginPath(); ctx.moveTo(x - nx, y - ny); ctx.quadraticCurveTo(x + Math.cos(a) * L * 0.5 - nx * 0.7, y + Math.sin(a) * L * 0.5 - ny * 0.7, ex, ey); ctx.quadraticCurveTo(x + Math.cos(a) * L * 0.5 + nx * 0.7, y + Math.sin(a) * L * 0.5 + ny * 0.7, x + nx, y + ny); ctx.closePath(); ctx.fillStyle = sh(hair, i > 22 ? 0.12 : -0.1); ctx.fill(); }
+    ctx.save(); ctx.lineCap = 'round'; for (let i = 0; i < 90; i++) { const k = (i % 45) / 44, q = (k - 0.5) * 2, a = -Math.PI / 2 + q * 1.15, r = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1, L = (62 + r * 58) * po.hairUp, w = Math.sin(t * 31 + i * 1.7) * 0.035, x = q * 60, y = -128 + q * q * 58, ex = x + Math.cos(a + w) * L, ey = y + Math.sin(a + w) * L, nx = -Math.sin(a) * 4, ny = Math.cos(a) * 4;
+      ctx.beginPath(); ctx.moveTo(x - nx, y - ny); ctx.quadraticCurveTo(x + Math.cos(a) * L * 0.5 - nx * 0.7, y + Math.sin(a) * L * 0.5 - ny * 0.7, ex, ey); ctx.quadraticCurveTo(x + Math.cos(a) * L * 0.5 + nx * 0.7, y + Math.sin(a) * L * 0.5 + ny * 0.7, x + nx, y + ny); ctx.closePath(); ctx.fillStyle = sh(hair, i > 44 ? 0.07 : -0.1); ctx.fill(); }
     ctx.restore(); }
   // hair over the forehead: one mass with a hairline, then strands clipped to it
   const H = new Path2D(), px = fx * 0.9, low = c.fem ? -14 : -34, back = po.view === 'back';
