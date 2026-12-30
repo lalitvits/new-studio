@@ -45,7 +45,7 @@ export async function build(p) {
   // people
   const tense = (t) => ({ hairUp: 0.8 + 0.25 * ramp(t, c.khade - 0.1, 0.3), blink: (t * 0.31 + 0.6) % 1 < 0.035 ? 1 : 0, dx: Math.sin(t * 23) * 0.004 });
   const lets = (t) => t > c.let_ - 0.1 && t < c.tum - 0.2; // Dadi is down on the grass
-  w.person(who('c_tum'), 0, 0, 0, (t) => ({ ...tense(t), expr: t < 0.9 || (t > c.khade && t < c.zzz) || real0 > c.kyunki ? 'scream' : 'scared', arm: t > c.kaale && t < c.sar ? 'shrug' : t < c.agle || t > c.tum ? 'head' : 'throat', facing: 1, lookX: t > c.q1 && t < c.cm ? (t < c.q2 ? -1 : 1) : Math.sin(t * 1.9) * 0.6, lookY: t > c.kaale && t < c.sar ? -1 : 0, tilt: Math.sin(t * 2.1) * 0.6 }));
+  w.person(who('c_tum'), 0, 0, 0, (t) => ({ ...tense(t), expr: t < 0.9 || (t > c.khade && t < c.zzz) || real0 > c.kyunki ? 'scream' : 'scared', arm: t > c.kaale && t < c.sar ? 'shrug' : t < c.agle || t > c.tum ? 'head' : 'throat', facing: 1, lookX: t > c.q1 && t < c.cm ? (t < c.q2 ? -1 : 1) : Math.sin(t * 1.9) * 0.6, lookY: t > c.kaale && t < c.sar ? -1 : 0, tilt: Math.sin(t * 2.1) * 0.6 }), 0xffffff, 170);
   w.person(who('c_bunty'), -3.6, 0, -5, (t) => ({ expr: 'angry', arm: 'point', facing: t > c.saamne - 0.2 && t < c.bach ? -1 : -1, talk: talk('BUNTY', t), lean: Math.sin(t * 5) * 0.5, dx: -1.5 * ramp(t, c.saamne + 0.5, c.pakki - c.saamne - 0.3), dz: -2.4 * ramp(t, c.saamne + 0.5, c.pakki - c.saamne - 0.3) }));
   w.person(who('c_neta'), 3.7, 0, -4.4, (t) => ({ expr: 'smug', arm: 'reach', reach: { x: 178 + Math.sin(t * 9) * 5, y: -790 }, held: 'fist', facing: 1, talk: talk('NETA', t), tilt: Math.sin(t * 2.3) * 0.7 }));
   w.person(who('c_dadi'), 1.7, 0, -1.7, (t) => (lets(t) ? { lie: 1.35, rise: 0.75, expr: 'shocked', arm: 'reach', reach: { x: 150, y: -900 }, reachL: { x: -150, y: -900 }, talk: talk('DADI', t), dy: 0.12 } : { expr: 'angry', arm: t > c.car && t < c.seedhe ? 'point' : 'shrug', facing: 1, talk: talk('DADI', t), lean: ramp(t, c.seedhe, 0.5) * 2 }));
@@ -71,8 +71,8 @@ export async function build(p) {
     { t: c.saamne - 0.1, p: [-2.95, 1.12, -3.65], l: [-3.6, 1.12, -5], fov: 50, roll: 0.02, y: 860 },
     { t: c.saamne + 0.5, p: [-1.9, 1.5, -2.4], l: [-5.2, 1.9, -8], fov: 62, roll: -0.03, y: 820 },                      // flies out: the open chhatri
     { t: c.pakki - 0.1, p: [-2.2, 1.35, -3.0], l: [-5.3, 1.9, -8], fov: 60, y: 820 },
-    { t: c.pakki + 0.45, p: [-4.5, 1.0, -5.5], l: [-5.1, 1.45, -7.4], fov: 56, roll: 0.05, y: 760 },                       // low under the roof
-    { t: c.n - 0.2, p: [-4.7, 1.05, -5.8], l: [-5.1, 1.42, -7.4], fov: 50, y: 760 },
+    { t: c.pakki + 0.45, p: [-4.5, 1.0, -5.5], l: [-5.1, 1.45, -7.4], fov: 56, roll: 0.05, y: 610 },                       // low under the roof
+    { t: c.n - 0.2, p: [-4.7, 1.05, -5.8], l: [-5.1, 1.42, -7.4], fov: 50, y: 610 },
     { t: c.n + 0.2, p: [3.2, 1.45, -2.9], l: [3.75, 1.5, -4.4], fov: 54, roll: -0.05, y: 860, ease: 'out' },             // 2 Neta ji
     { t: c.band - 0.1, p: [3.3, 1.46, -3.05], l: [3.75, 1.5, -4.4], fov: 52, y: 860 },
     { t: c.band + 0.5, p: [2.0, 1.35, -3.4], l: [5.9, 1.05, -7.4], fov: 52, roll: 0.04, y: 840 },                        // over to the closed car

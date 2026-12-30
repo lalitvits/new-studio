@@ -48,8 +48,8 @@ export class World {
   wire(a, b, sag = 0.5) { const p = []; for (let i = 0; i < 14; i++) for (const k of [i / 14, (i + 1) / 14]) p.push(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k - Math.sin(k * Math.PI) * sag, a[2] + (b[2] - a[2]) * k);
     this.scene.add(new LineSegments2(new LineSegmentsGeometry().setPositions(p), new LineMaterial({ color: 0x0c0a18, linewidth: 2.4, resolution: this.res }))); }
   // a 2D character on a card that always turns to the camera; act(t) returns its pose for that moment
-  person(ch, x, y, z, act, tint = 0xffffff) {
-    const cw = 760, chh = 1120, c = document.createElement('canvas'); c.width = cw; c.height = chh; const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;
+  person(ch, x, y, z, act, tint = 0xffffff, over = 0) { // over = extra room above the head in px (raised hair, a tall hat)
+    const cw = 760, chh = 1120 + over, c = document.createElement('canvas'); c.width = cw; c.height = chh; const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;
     const k = 1.72 / 1000, m = new THREE.Mesh(new THREE.PlaneGeometry(cw * k, chh * k), this.flat({ map: tex, transparent: true, alphaTest: 0.35, color: tint, side: THREE.DoubleSide }));
     m.castShadow = true; m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 }); this.scene.add(m);
     const b = this.glow(0, 0, 0, 1, 0xffffff, 0); b.visible = false; this.people.push({ ch, c, tex, m, act, x, y, z, k, chh });
@@ -59,7 +59,7 @@ export class World {
   card(cw, ch, size, paint) { const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size * ch / cw), this.flat({ map: canvasTex(cw, ch, paint), transparent: true, alphaTest: 0.3 })); m.userData.face = true; m.visible = false; this.scene.add(m); (this.cards ||= []).push(m); return m; }
   shoot(extra = false) { this.extra = extra; for (const m of this.cards || []) if (m.visible) { m.quaternion.copy(this.cam.quaternion); m.rotateZ(m.userData.roll || 0); } if (this.post) this.post.render(this.scene, this.cam, this.t, this); else this.r.render(this.scene, this.cam); }
   draw(t) { this.t = t; for (const f of this.fx) f.update(t);
-    for (const p of this.people) { const a = p.act(t); p.m.visible = p.sh.visible = !a.hide; if (a.hide) continue; const g = p.c.getContext('2d'); g.clearRect(0, 0, 760, 1120); const body = (c) => drawRealCharacter(c, p.ch, pose({ t, view: 'three', ...a }), { x: 380, y: 1090, height: 1000, shadow: false }); if (this.cine) litSubject(g, body, { size: 1000, mood: this.cine.mood, rim: 0.6 }); else body(g); p.tex.needsUpdate = true;
+    for (const p of this.people) { const a = p.act(t); p.m.visible = p.sh.visible = !a.hide; if (a.hide) continue; const g = p.c.getContext('2d'); g.clearRect(0, 0, 760, p.chh); const body = (c) => drawRealCharacter(c, p.ch, pose({ t, view: 'three', ...a }), { x: 380, y: p.chh - 30, height: 1000, shadow: false }); if (this.cine) litSubject(g, body, { size: 1000, mood: this.cine.mood, rim: 0.6 }); else body(g); p.tex.needsUpdate = true;
       const x = p.x + (a.dx || 0), z = p.z + (a.dz || 0); if (a.lie) { // on the floor: the card lies nearly flat, (x, z) is the middle of the body, lie = turn on the floor (radians)
         p.m.rotation.set(-Math.PI / 2 + (a.rise ?? 0.22), 0, a.lie, 'XYZ'); p.m.position.set(x, p.y + 0.17 + (a.dy || 0), z); p.sh.position.set(x, p.y + 0.03, z); p.sh.rotation.set(-Math.PI / 2, 0, a.lie); p.sh.scale.set(0.62, 2.2, 1);
       } else { p.m.rotation.set(0, Math.atan2(this.cam.position.x - x, this.cam.position.z - z), a.roll || 0, 'YXZ'); p.m.position.set(x, p.y + (p.chh / 2 - 30) * p.k, z); p.sh.rotation.set(-Math.PI / 2, 0, 0); p.sh.scale.set(1, 0.6, 1); p.sh.position.set(x, p.y + 0.012, z); } }
