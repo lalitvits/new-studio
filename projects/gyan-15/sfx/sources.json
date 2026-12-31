@@ -1,0 +1,130 @@
+{
+ "dial": {
+  "id": 76927,
+  "name": "cell phone dial 0-9_bip.wav",
+  "username": "iggy1345",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/iggy1345/sounds/76927/",
+  "duration": 10.24
+ },
+ "breath": {
+  "id": 163383,
+  "name": "Heavy Breathing",
+  "username": "Under7dude",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Under7dude/sounds/163383/",
+  "duration": 4.27
+ },
+ "skid": {
+  "id": 774265,
+  "url": "https://freesound.org/people/loganzsound/sounds/774265/",
+  "name": "tire_skid_02",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "duration": 1.50004,
+  "username": "loganzsound"
+ },
+ "scooty": {
+  "id": 448130,
+  "url": "https://freesound.org/people/derjuli/sounds/448130/",
+  "name": "Vespa Driving",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "duration": 17.7889,
+  "username": "derjuli"
+ },
+ "thud": {
+  "id": 640204,
+  "name": "Heavy Metal Thud on Ground",
+  "username": "7of9Designs",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/7of9Designs/sounds/640204/",
+  "duration": 0.748798
+ },
+ "horn": {
+  "id": 423990,
+  "url": "https://freesound.org/people/AmishRob/sounds/423990/",
+  "name": "Car horn beep beep two beeps honk honk",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "duration": 0.7,
+  "username": "AmishRob"
+ },
+ "drone": {
+  "id": 826597,
+  "name": "Dark Tension Drone",
+  "username": "HarmonicMess",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
+  "duration": 19.2
+ },
+ "tick": {
+  "id": 450509,
+  "name": "ClockTickSound_01.wav",
+  "username": "abyeditsound",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/abyeditsound/sounds/450509/",
+  "duration": 7.97977
+ },
+ "click": {
+  "id": 278204,
+  "name": "Switch Flip #2",
+  "username": "IanStarGem",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+  "duration": 0.477823
+ },
+ "sting": {
+  "id": 611113,
+  "name": "bell ding 1.wav",
+  "username": "5ro4",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/5ro4/sounds/611113/",
+  "duration": 2.51937
+ },
+ "whoosh": {
+  "id": 244926,
+  "name": "fire-whoosh.wav",
+  "username": "hnhnh",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+  "duration": 3.85712
+ },
+ "scrape": {
+  "id": 543625,
+  "url": "https://freesound.org/people/belanhud/sounds/543625/",
+  "name": "Metal Drag Short.mp3",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "duration": 4.03946,
+  "username": "belanhud"
+ },
+ "impact": {
+  "id": 530486,
+  "url": "https://freesound.org/people/Rickplayer/sounds/530486/",
+  "name": "Metal Impact",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "duration": 1.79045,
+  "username": "Rickplayer"
+ },
+ "carhorn": {
+  "id": 182474,
+  "url": "https://freesound.org/people/keweldog/sounds/182474/",
+  "name": "car horn.wav",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "duration": 4.32227,
+  "username": "keweldog"
+ },
+ "honks": {
+  "id": 451496,
+  "url": "https://freesound.org/people/kyles/sounds/451496/",
+  "name": "traffic heavy busy street deep tone throaty horn honks short India.flac",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "duration": 72.8966,
+  "username": "kyles"
+ },
+ "traffic": {
+  "id": 319360,
+  "url": "https://freesound.org/people/rohanpp786/sounds/319360/",
+  "name": "1.MUMBAI TRAFFIC.aif",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "duration": 15.0,
+  "username": "rohanpp786"
+ }
+}

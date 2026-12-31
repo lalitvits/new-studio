@@ -88,8 +88,8 @@ def voice(tmp):
     subprocess.run([sys.executable, os.path.join(ROOT, "render", engine), tmp, HERE], check=True, env=env)
 
 
-# where each line's clip starts and ends in gyan-14.wav (from the voice step, exact)
-CLIPS = [(0.27, 3.61), (3.99, 9.82), (10.38, 13.79), (14.37, 18.65), (19.19, 21.94), (22.54, 25.41), (25.90, 28.37), (28.83, 32.75)]
+# where each line's clip starts and ends in gyan-15.wav (from the voice step, exact)
+CLIPS = [(0.27, 2.13), (2.54, 8.72), (9.28, 12.5), (13.07, 16.99), (17.55, 23.43), (24.05, 30.25), (30.76, 33.5), (33.95, 38.81)]
 
 
 def clock_fix(p):
