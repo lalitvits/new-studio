@@ -109,7 +109,7 @@ def sounds(HERE, NAME, c):
     rw = c["l3"] - 0.28
     out = [
         snd("Night crickets", "ambience", 0, "crickets", past, 26),
-        snd("Pack barks, chasing", "cue", 0, "pack", c["full"], 13), snd("Scooty engine", "ambience", 0, "scooty", c["full"], 20),
+        snd("Pack barks, chasing", "cue", 0, "pack", c["full"], 13, start=0.9), snd("First bark", "cue", 0, "bark", 0.3, 13, start=0.09), snd("Scooty engine", "ambience", 0, "scooty", c["full"], 20, start=0.3),
         snd("Lead dog barks", "cue", c["pad"], "bark", under=12),
         snd("Full throttle", "cue", c["full"], "scooty", c["deewar"], 13), snd("Pack keeps up", "cue", c["utna"], "pack", c["deewar"], 14),
         snd("Wrong 2: thud", "cue", c["galat2"], "thud", under=11), snd("Tyres scream at the wall", "cue", c["deewar"] - 0.25, "skid", under=9), snd("Freeze", "cue", c["deewar"] + 0.12, "thud", under=8),
@@ -121,7 +121,7 @@ def sounds(HERE, NAME, c):
         snd("Breath out", "cue", c["shaant"] + 0.45, "breath", c["shaant"] + 1.5, 16), snd("Relief", "cue", c["l7"] - 0.7, "breath", c["l7"] - 0.02, 14),
         snd("Water runs", "ambience", c["l8"] - 0.1, "tap", c["turant"] - 0.1, 17), snd("Clinic ding", "cue", c["turant"] + 0.1, "sting", under=14),
         snd("Follow tap", "cue", c["follow"] + 0.35, "click", under=9),
-        snd("Scooty rides on", "ambience", c["jo"], "scooty", past, 20), snd("Dogs burst out", "cue", E - 0.85, "bark", past, 11), snd("The pack again", "cue", E - 0.5, "pack", past, 13),
+        snd("Scooty rides on", "ambience", c["jo"], "scooty", past, 20, start=0.3), snd("Dogs burst out", "cue", E - 0.85, "bark", past, 11), snd("The pack again", "cue", E - 0.5, "pack", past, 13, start=0.9), snd("Last bark", "cue", E - 0.13, "bark", past, 13, start=0.09),
     ]
     fl = dict(full=-0.3, jitna=-0.05, utna=-0.1, mod=-0.2, laat=-0.15, bhadk=-0.25, pair=-0.1, l4=0.0, race4=-0.15, l5=0.0, l6=-0.1, ghooro=-0.2, hatne=-0.3, l7=-0.4, l8=-0.15, turant=-0.15, l9=0.05, video=-0.15, jo=-0.3)
     out += [snd(f"Flight to {k}", "cue", c[k] + d, "whoosh", under=20) for k, d in fl.items()]
