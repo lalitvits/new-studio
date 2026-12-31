@@ -130,7 +130,7 @@ export function drawCaptionsV2(ctx, p, tl, t, base) {
   const size = 84, gap = 28, hi = base(chunk.speaker).toLowerCase() === '#ffffff' ? '#ffd23f' : '#ffffff';
   ctx.font = `900 ${size}px ${FONT}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
   const words = chunk.words.map((w) => w.text.replace(/["“”]/g, '')), widths = words.map((w) => ctx.measureText(w).width), total = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
-  const maxW = 2 * (SAFE.x1 - CX) - 30, s = Math.min(1, maxW / total) * (0.92 + 0.08 * snap((t - chunk.start) / 0.14));
+  const maxW = 2 * (SAFE.x1 - CX) - 50, s = Math.min(1, maxW / total) * (0.92 + 0.08 * snap((t - chunk.start) / 0.14));
   ctx.save(); ctx.translate(CX, captionY(p, chunk)); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = 'rgba(0,0,0,0.95)';
   let x = -total / 2; const items = chunk.words.map((w, i) => { const cx = x + widths[i] / 2; x += widths[i] + gap; return { i, cx, on: t >= w.t && (i === words.length - 1 || t < chunk.words[i + 1].t), said: t >= w.t, lt: t - w.t }; });
   for (const q of items.sort((a, b) => a.on - b.on)) { // the active word is drawn last, over its neighbours

@@ -46,14 +46,14 @@ export class Dog {
     this.legs = [[-0.07, 0.42, -0.17, 1, 0], [0.07, 0.42, -0.17, 1, 0.55], [-0.066, 0.45, 0.25, 0, 2.9], [0.066, 0.45, 0.25, 0, 3.5]].map(([x, y, z, f, ph]) => ({ x, y, z, f, ph, up: new Limb(g, f ? 0.05 : 0.066, f ? 0.032 : 0.036, c, ink), lo: new Limb(g, f ? 0.031 : 0.034, f ? 0.022 : 0.021, c, ink), ft: new Limb(g, 0.022, 0.021, sock, ink), paw: ball(g, 0.032, sock, [0, 0, 0], [1, 0.72, 1.35], ink) }));
     const sm = new THREE.Mesh(new THREE.CircleGeometry(0.3, 24), new THREE.MeshBasicMaterial({ color: 0x0c0618, transparent: true, opacity: 0.45, depthWrite: false })); sm.rotation.x = -Math.PI / 2; sm.scale.set(0.6, 1.35, 1); parent.add(sm); this.sh = sm; g.scale.setScalar(k.size);
   }
-  pose({ x = 0, z = 0, y = 0, yaw = 0, phase = 0, run = 1, bark = 0, crouch = 0, leap = 0, pitch = 0, look = 0, nod = 0, wag = 0 } = {}) {
+  pose({ x = 0, z = 0, y = 0, yaw = 0, phase = 0, run = 1, bark = 0, crouch = 0, leap = 0, pitch = 0, look = 0, nod = 0, wag = 0, sit = 0 } = {}) { // sit 0..1: rump on the ground, front legs straight
     const g = this.g, b = this.body, S = this.k.size; g.position.set(x, y + leap, z); g.rotation.y = yaw; this.sh.position.set(x, y + 0.015, z); this.sh.rotation.z = yaw; this.sh.material.opacity = 0.45 / (1 + leap * 2.5);
-    const bob = Math.sin(phase * 1 + 0.6) * 0.035 * run - crouch * 0.12, pt = pitch + Math.sin(phase + 2.2) * 0.11 * run; b.position.set(0, bob, 0); b.rotation.x = pt;
+    const bob = Math.sin(phase * 1 + 0.6) * 0.035 * run - crouch * 0.12 - sit * 0.055, pt = pitch + sit * 0.6 + Math.sin(phase + 2.2) * 0.11 * run; b.position.set(0, bob, 0); b.rotation.x = pt;
     this.head.rotation.copy(E3(-pt * 0.8 + nod + 0.12 * bark, look, 0)); this.jaw.rotation.x = -(0.05 + bark * 0.62); this.tail.rotation.set(-0.15 + Math.sin(phase) * 0.2 * run, 0, Math.sin(wag) * 0.35);
     for (const p of this.ears) p.rotation.set(p.userData.x - run * 0.35 - bark * 0.2, 0, p.userData.z);
     const R = new THREE.Euler(pt, 0, 0);
     for (const l of this.legs) { const a = phase + l.ph, ext = leap > 0.03 ? Math.min(1, leap * 4) : 0, hip = new THREE.Vector3(l.x, l.y, l.z).applyEuler(R); hip.y += bob;
-      let fz = l.z + (l.f ? -0.05 : 0.02) + Math.cos(a) * 0.23 * run, fy = 0.03 + Math.max(0, -Math.sin(a)) * 0.17 * run; if (ext) { fz += (l.z + (l.f ? -0.3 : 0.3) - fz) * ext; fy += ((l.f ? 0.2 : 0.12) - fy) * ext; }
+      let fz = l.z + (l.f ? -0.05 : 0.02) + Math.cos(a) * 0.23 * run + sit * (l.f ? 0.19 : 0.06), fy = 0.03 + Math.max(0, -Math.sin(a)) * 0.17 * run; if (ext) { fz += (l.z + (l.f ? -0.3 : 0.3) - fz) * ext; fy += ((l.f ? 0.2 : 0.12) - fy) * ext; }
       const H = hip.toArray();
       if (l.f) { const wrist = [l.x, fy + 0.075, fz + 0.02 + Math.max(0, -Math.sin(a)) * 0.05 * run], q = ik2(H, wrist, 0.19, 0.18, [0, 0, 1]); l.up.set(H, q.e); l.lo.set(q.e, q.h); l.ft.set(q.h, [l.x, fy, fz]); }
       else { const hock = [l.x, fy + 0.13, fz + 0.075], q = ik2(H, hock, 0.18, 0.19, [0, 0.2, -1]); l.up.set(H, q.e); l.lo.set(q.e, q.h); l.ft.set(q.h, [l.x, fy, fz]); }

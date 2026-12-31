@@ -118,5 +118,21 @@
   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
   "duration": 1.50004,
   "username": "loganzsound"
+ },
+ "tap": {
+  "id": 386749,
+  "name": "Tap_Running.wav",
+  "username": "ken788",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/ken788/sounds/386749/",
+  "duration": 9.44639
+ },
+ "breath": {
+  "id": 163383,
+  "name": "Heavy Breathing",
+  "username": "Under7dude",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Under7dude/sounds/163383/",
+  "duration": 4.27
  }
 }
