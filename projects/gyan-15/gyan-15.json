@@ -1,0 +1,1462 @@
+{
+ "id": "p_gyan15",
+ "name": "Gyan #15 · Bike Accident: Helmet Utaarein Ya Nahi?",
+ "created": "2026-12-31T00:00:00Z",
+ "series": {
+  "name": "Gyan ChorDas",
+  "outline": 5,
+  "ink": "#1f1a2e",
+  "font": "Baloo 2, Arial Rounded MT Bold, Arial Black, sans-serif",
+  "palette": [
+   "#1b1f5e",
+   "#3d4250",
+   "#e63946",
+   "#ffd23f",
+   "#34608c",
+   "#8d99ae",
+   "#2e8b57",
+   "#e5679a",
+   "#7ee08a",
+   "#f8f4e8"
+  ],
+  "captionColors": {
+   "NARRATOR": "#ffffff",
+   "PAPA": "#7ec8ff",
+   "MUMMY": "#ffa6c9",
+   "DIDI": "#ffe08a",
+   "CHHOTU": "#7ee08a",
+   "BUNTY": "#d9e86a",
+   "NETA": "#f0c86a",
+   "DADI": "#ffb3c1"
+  },
+  "shake": 0.2,
+  "look": "real",
+  "engine": "v2",
+  "world3d": "projects/gyan-15/scene.js"
+ },
+ "ideas": [
+  {
+   "title": "Crashed rider, helmet on: take it off, carry him, or leave him still",
+   "feeling": "panic",
+   "structure": "situation, 3 advisers, viewer picks",
+   "pain": "everyone has seen a bike slip and a crowd that lifts the rider",
+   "sendTo": "the friend who rides every day",
+   "hero": "Tum",
+   "twist": "answer in Part 2",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "script": {
+  "title": "Gyan #15 · Bike Accident: Helmet Utaarein Ya Nahi?",
+  "limit": 42,
+  "wps": 3.2,
+  "frame0": "Evening road: the bike slides past with sparks, the helmeted rider is on the asphalt, Tum screams and reaches out",
+  "feeling": "panic",
+  "hookText": "",
+  "ending": "Freeze on Tum, 1-2-3, share, follow, COMMENT KARO 1, 2 YA 3, end card.",
+  "drift": "Creator's words unchanged.",
+  "lines": [
+   {
+    "speaker": "NARRATOR",
+    "text": "Shaam ko tumhare saamne ek bike slip ho gayi!",
+    "voiceText": "शाम को तुम्हारे सामने एक बाइक स्लिप हो गई!",
+    "punch": false,
+    "beatAfter": 0.15,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Rider helmet pehne sadak par behosh pada hai, uski dheemi saans chal rahi hai, par peeche se traffic aa raha hai aur log chillane lage hain!",
+    "voiceText": "राइडर हेलमेट पहने सड़क पर बेहोश पड़ा है, उसकी धीमी साँस चल रही है, पर पीछे से ट्रैफ़िक आ रहा है और लोग चिल्लाने लगे हैं!",
+    "punch": false,
+    "beatAfter": 0.3,
+    "gap": ""
+   },
+   {
+    "speaker": "BUNTY",
+    "text": "Pehle helmet utaaro, ghutan se behosh ho gaya toh saans ruk jayegi!",
+    "voiceText": "पहले हेलमेट उतारो, घुटन से बेहोश हो गया तो साँस रुक जाएगी!",
+    "punch": false,
+    "beatAfter": 0.3,
+    "gap": ""
+   },
+   {
+    "speaker": "NETA",
+    "text": "Helmet mat chhedo, bas utha kar footpath par side mein lita do!",
+    "voiceText": "हेलमेट मत छेड़ो, बस उठा कर फ़ुटपाथ पर साइड में लिटा दो!",
+    "punch": false,
+    "beatAfter": 0.3,
+    "gap": ""
+   },
+   {
+    "speaker": "DADI",
+    "text": "Na helmet utaaro, na hilao! Visor kholo, traffic roko aur 108 bulao!",
+    "voiceText": "ना हेलमेट उतारो, ना हिलाओ! वाइज़र खोलो, ट्रैफ़िक रोको और एक सौ आठ बुलाओ!",
+    "punch": false,
+    "beatAfter": 0.35,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "90% log yahan bhalai ke chakkar mein badi galti karte hain, tum kiski sunoge: 1, 2 ya 3?",
+    "voiceText": "नब्बे परसेंट लोग यहाँ भलाई के चक्कर में बड़ी गलती करते हैं, तुम किसकी सुनोगे: एक, दो या तीन?",
+    "punch": false,
+    "beatAfter": 0.25,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Yeh us dost ko bhejo jo roz bike ya scooter chalata hai!",
+    "voiceText": "ये उस दोस्त को भेजो जो रोज़ बाइक या स्कूटर चलाता है!",
+    "punch": false,
+    "beatAfter": 0.2,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Kal ka jawaab chahiye? Follow karo! Aur jaldi comment karo, 1, 2 ya 3!",
+    "voiceText": "कल का जवाब चाहिए? फ़ॉलो करो! और जल्दी कमेंट करो, एक, दो या तीन!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ],
+  "versions": []
+ },
+ "score": {
+  "hook": {
+   "v": 2,
+   "r": ""
+  },
+  "open": {
+   "v": 2,
+   "r": ""
+  },
+  "escalation": {
+   "v": 1,
+   "r": ""
+  },
+  "specific": {
+   "v": 2,
+   "r": ""
+  },
+  "twist": {
+   "v": 1,
+   "r": ""
+  },
+  "reaction": {
+   "v": 1,
+   "r": ""
+  },
+  "ending": {
+   "v": 2,
+   "r": ""
+  },
+  "length": {
+   "v": 2,
+   "r": ""
+  }
+ },
+ "characters": [
+  {
+   "id": "c_tum",
+   "name": "Tum",
+   "brief": "you, at the stove with the jhara; hook: grey kurta",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d9a07a",
+   "hairColor": "#1c140f",
+   "shirt": "#8d99ae",
+   "pants": "#495057",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_papa",
+   "name": "Papa",
+   "brief": "50, flustered dad; wants water on it; hook: glasses + moustache, blue shirt",
+   "age": "adult",
+   "body": "stocky",
+   "height": 1,
+   "head": "square",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d49a72",
+   "hairColor": "#5c5c5c",
+   "shirt": "#3a6ea5",
+   "pants": "#2b2d42",
+   "accent": "#ffd23f",
+   "accessory": "glasses+mustache",
+   "captionColor": "#7ec8ff",
+   "direction": "loud, panicky",
+   "locked": true
+  },
+  {
+   "id": "c_dadi",
+   "name": "Dadi",
+   "brief": "68, sure of every gharelu nuskha; hook: silver bun, round gold spectacles, cream saree with maroon border",
+   "age": "old",
+   "body": "slim",
+   "height": 0.93,
+   "head": "round",
+   "hair": "bun",
+   "eyes": "round",
+   "skin": "#cf9a74",
+   "hairColor": "#b9b4b0",
+   "shirt": "#eadfc4",
+   "pants": "#eadfc4",
+   "accent": "#8e2f3c",
+   "accessory": "sash+bangles+roundglasses",
+   "captionColor": "#ffb0a0",
+   "direction": "bossy, certain",
+   "locked": true,
+   "blouse": "#7d2a38"
+  },
+  {
+   "id": "c_rohan",
+   "name": "Rohan",
+   "brief": "22, your best friend, mid-joke when it happens; hook: thick curls, bright orange shirt",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "curly",
+   "eyes": "round",
+   "skin": "#cf946c",
+   "hairColor": "#2a1a12",
+   "shirt": "#e8793a",
+   "pants": "#4a5b7a",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_chacha",
+   "name": "Chacha",
+   "brief": "48, loud, sure of every old remedy; hook: black moustache, maroon kurta, cream pyjama",
+   "age": "adult",
+   "body": "stocky",
+   "height": 1,
+   "head": "square",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#b97f58",
+   "hairColor": "#1c140f",
+   "shirt": "#8a2f3c",
+   "pants": "#d9cdb4",
+   "accent": "#ffd23f",
+   "accessory": "mustache",
+   "captionColor": "#ff9c8a",
+   "direction": "loud, bossy, panicky",
+   "locked": true
+  },
+  {
+   "id": "c_priya",
+   "name": "Priya",
+   "brief": "21, nursing student, stays calm; hook: long open hair, teal kurti",
+   "age": "adult",
+   "body": "slim",
+   "height": 0.97,
+   "head": "oval",
+   "hair": "long",
+   "eyes": "round",
+   "skin": "#dba47c",
+   "hairColor": "#1c140f",
+   "shirt": "#1f9a94",
+   "pants": "#f0e6d2",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#7fe6dc",
+   "direction": "firm, quick, clear",
+   "locked": true
+  },
+  {
+   "id": "c_bunty",
+   "name": "Bunty",
+   "brief": "13, strong opinions, no training; hook: blue cap, yellow-green tee",
+   "age": "child",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "cap",
+   "eyes": "round",
+   "skin": "#c98d68",
+   "hairColor": "#1c140f",
+   "shirt": "#a9b83a",
+   "pants": "#5a4a6a",
+   "accent": "#2f6fd0",
+   "accessory": "none",
+   "captionColor": "#d9e86a",
+   "direction": "fast, shouting",
+   "locked": true
+  },
+  {
+   "id": "c_neta",
+   "name": "Neta ji",
+   "brief": "52, mohalla ke neta, never touched a stove, always sure; hook: big curled moustache, cream kurta, dark teal sleeveless jacket",
+   "age": "adult",
+   "body": "stocky",
+   "height": 1.02,
+   "head": "square",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#c68a62",
+   "hairColor": "#1c140f",
+   "shirt": "#efe6d2",
+   "pants": "#e6dbc4",
+   "accent": "#d9b45a",
+   "vest": "#2b5a63",
+   "kurta": true,
+   "accessory": "twirl",
+   "captionColor": "#f0c86a",
+   "direction": "loud, slow, very sure of himself",
+   "locked": true
+  }
+ ],
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.27,
+    "end": 0.502
+   },
+   {
+    "t": 0.514,
+    "end": 0.646
+   },
+   {
+    "t": 0.653,
+    "end": 0.951
+   },
+   {
+    "t": 0.966,
+    "end": 1.231
+   },
+   {
+    "t": 1.245,
+    "end": 1.377
+   },
+   {
+    "t": 1.384,
+    "end": 1.583
+   },
+   {
+    "t": 1.593,
+    "end": 1.791
+   },
+   {
+    "t": 1.802,
+    "end": 1.934
+   },
+   {
+    "t": 1.941,
+    "end": 2.14
+   },
+   {
+    "t": 2.527,
+    "end": 2.779
+   },
+   {
+    "t": 2.792,
+    "end": 3.081
+   },
+   {
+    "t": 3.096,
+    "end": 3.348
+   },
+   {
+    "t": 3.361,
+    "end": 3.614
+   },
+   {
+    "t": 3.627,
+    "end": 3.807
+   },
+   {
+    "t": 3.817,
+    "end": 4.105
+   },
+   {
+    "t": 4.12,
+    "end": 4.336
+   },
+   {
+    "t": 4.348,
+    "end": 4.528
+   },
+   {
+    "t": 4.537,
+    "end": 4.754
+   },
+   {
+    "t": 4.765,
+    "end": 5.053
+   },
+   {
+    "t": 5.068,
+    "end": 5.321
+   },
+   {
+    "t": 5.334,
+    "end": 5.55
+   },
+   {
+    "t": 5.562,
+    "end": 5.778
+   },
+   {
+    "t": 5.789,
+    "end": 5.969
+   },
+   {
+    "t": 5.979,
+    "end": 6.159
+   },
+   {
+    "t": 6.168,
+    "end": 6.457
+   },
+   {
+    "t": 6.472,
+    "end": 6.616
+   },
+   {
+    "t": 6.624,
+    "end": 6.948
+   },
+   {
+    "t": 6.965,
+    "end": 7.109
+   },
+   {
+    "t": 7.117,
+    "end": 7.333
+   },
+   {
+    "t": 7.344,
+    "end": 7.525
+   },
+   {
+    "t": 7.534,
+    "end": 7.714
+   },
+   {
+    "t": 7.724,
+    "end": 7.904
+   },
+   {
+    "t": 7.913,
+    "end": 8.274
+   },
+   {
+    "t": 8.293,
+    "end": 8.509
+   },
+   {
+    "t": 8.52,
+    "end": 8.736
+   },
+   {
+    "t": 9.268,
+    "end": 9.545
+   },
+   {
+    "t": 9.56,
+    "end": 9.877
+   },
+   {
+    "t": 9.894,
+    "end": 10.211
+   },
+   {
+    "t": 10.228,
+    "end": 10.545
+   },
+   {
+    "t": 10.562,
+    "end": 10.72
+   },
+   {
+    "t": 10.729,
+    "end": 11.046
+   },
+   {
+    "t": 11.063,
+    "end": 11.221
+   },
+   {
+    "t": 11.23,
+    "end": 11.468
+   },
+   {
+    "t": 11.48,
+    "end": 11.678
+   },
+   {
+    "t": 11.689,
+    "end": 11.966
+   },
+   {
+    "t": 11.981,
+    "end": 12.179
+   },
+   {
+    "t": 12.19,
+    "end": 12.507
+   },
+   {
+    "t": 13.074,
+    "end": 13.526
+   },
+   {
+    "t": 13.55,
+    "end": 13.833
+   },
+   {
+    "t": 13.848,
+    "end": 14.3
+   },
+   {
+    "t": 14.704,
+    "end": 14.91
+   },
+   {
+    "t": 14.921,
+    "end": 15.168
+   },
+   {
+    "t": 15.181,
+    "end": 15.387
+   },
+   {
+    "t": 15.398,
+    "end": 15.81
+   },
+   {
+    "t": 15.832,
+    "end": 16.038
+   },
+   {
+    "t": 16.049,
+    "end": 16.296
+   },
+   {
+    "t": 16.309,
+    "end": 16.557
+   },
+   {
+    "t": 16.57,
+    "end": 16.817
+   },
+   {
+    "t": 16.83,
+    "end": 16.995
+   },
+   {
+    "t": 17.529,
+    "end": 17.821
+   },
+   {
+    "t": 17.837,
+    "end": 18.422
+   },
+   {
+    "t": 18.453,
+    "end": 19.038
+   },
+   {
+    "t": 19.069,
+    "end": 19.362
+   },
+   {
+    "t": 19.377,
+    "end": 19.889
+   },
+   {
+    "t": 19.916,
+    "end": 20.428
+   },
+   {
+    "t": 20.455,
+    "end": 20.968
+   },
+   {
+    "t": 20.995,
+    "end": 21.653
+   },
+   {
+    "t": 21.688,
+    "end": 22.127
+   },
+   {
+    "t": 22.15,
+    "end": 22.516
+   },
+   {
+    "t": 22.535,
+    "end": 22.901
+   },
+   {
+    "t": 22.92,
+    "end": 23.432
+   },
+   {
+    "t": 24.049,
+    "end": 24.223
+   },
+   {
+    "t": 24.232,
+    "end": 24.45
+   },
+   {
+    "t": 24.461,
+    "end": 24.766
+   },
+   {
+    "t": 24.782,
+    "end": 25.13
+   },
+   {
+    "t": 25.148,
+    "end": 25.322
+   },
+   {
+    "t": 25.331,
+    "end": 25.723
+   },
+   {
+    "t": 25.744,
+    "end": 26.005
+   },
+   {
+    "t": 26.018,
+    "end": 26.279
+   },
+   {
+    "t": 26.293,
+    "end": 26.598
+   },
+   {
+    "t": 26.614,
+    "end": 26.918
+   },
+   {
+    "t": 26.934,
+    "end": 27.195
+   },
+   {
+    "t": 27.769,
+    "end": 27.973
+   },
+   {
+    "t": 27.984,
+    "end": 28.27
+   },
+   {
+    "t": 28.285,
+    "end": 28.612
+   },
+   {
+    "t": 28.829,
+    "end": 29.105
+   },
+   {
+    "t": 29.309,
+    "end": 29.583
+   },
+   {
+    "t": 29.597,
+    "end": 29.962
+   },
+   {
+    "t": 29.981,
+    "end": 30.255
+   },
+   {
+    "t": 30.763,
+    "end": 30.955
+   },
+   {
+    "t": 30.965,
+    "end": 31.118
+   },
+   {
+    "t": 31.126,
+    "end": 31.356
+   },
+   {
+    "t": 31.368,
+    "end": 31.521
+   },
+   {
+    "t": 31.529,
+    "end": 31.797
+   },
+   {
+    "t": 31.811,
+    "end": 31.964
+   },
+   {
+    "t": 31.972,
+    "end": 32.163
+   },
+   {
+    "t": 32.174,
+    "end": 32.403
+   },
+   {
+    "t": 32.415,
+    "end": 32.568
+   },
+   {
+    "t": 32.576,
+    "end": 32.921
+   },
+   {
+    "t": 32.939,
+    "end": 33.284
+   },
+   {
+    "t": 33.302,
+    "end": 33.493
+   },
+   {
+    "t": 33.951,
+    "end": 34.122
+   },
+   {
+    "t": 34.131,
+    "end": 34.269
+   },
+   {
+    "t": 34.276,
+    "end": 34.551
+   },
+   {
+    "t": 34.565,
+    "end": 34.874
+   },
+   {
+    "t": 35.141,
+    "end": 35.532
+   },
+   {
+    "t": 35.552,
+    "end": 35.845
+   },
+   {
+    "t": 36.101,
+    "end": 36.377
+   },
+   {
+    "t": 36.391,
+    "end": 36.778
+   },
+   {
+    "t": 36.798,
+    "end": 37.296
+   },
+   {
+    "t": 37.322,
+    "end": 37.653
+   },
+   {
+    "t": 37.831,
+    "end": 38.078
+   },
+   {
+    "t": 38.241,
+    "end": 38.412
+   },
+   {
+    "t": 38.421,
+    "end": 38.649
+   },
+   {
+    "t": 38.661,
+    "end": 38.832
+   }
+  ],
+  "heard": [
+   {
+    "w": "Shaam",
+    "start": 0.27,
+    "end": 0.502
+   },
+   {
+    "w": "ko",
+    "start": 0.514,
+    "end": 0.646
+   },
+   {
+    "w": "tumhare",
+    "start": 0.653,
+    "end": 0.951
+   },
+   {
+    "w": "saamne",
+    "start": 0.966,
+    "end": 1.231
+   },
+   {
+    "w": "ek",
+    "start": 1.245,
+    "end": 1.377
+   },
+   {
+    "w": "bike",
+    "start": 1.384,
+    "end": 1.583
+   },
+   {
+    "w": "slip",
+    "start": 1.593,
+    "end": 1.791
+   },
+   {
+    "w": "ho",
+    "start": 1.802,
+    "end": 1.934
+   },
+   {
+    "w": "gayi",
+    "start": 1.941,
+    "end": 2.14
+   },
+   {
+    "w": "Rider",
+    "start": 2.527,
+    "end": 2.779
+   },
+   {
+    "w": "helmet",
+    "start": 2.792,
+    "end": 3.081
+   },
+   {
+    "w": "pehne",
+    "start": 3.096,
+    "end": 3.348
+   },
+   {
+    "w": "sadak",
+    "start": 3.361,
+    "end": 3.614
+   },
+   {
+    "w": "par",
+    "start": 3.627,
+    "end": 3.807
+   },
+   {
+    "w": "behosh",
+    "start": 3.817,
+    "end": 4.105
+   },
+   {
+    "w": "pada",
+    "start": 4.12,
+    "end": 4.336
+   },
+   {
+    "w": "hai",
+    "start": 4.348,
+    "end": 4.528
+   },
+   {
+    "w": "uski",
+    "start": 4.537,
+    "end": 4.754
+   },
+   {
+    "w": "dheemi",
+    "start": 4.765,
+    "end": 5.053
+   },
+   {
+    "w": "saans",
+    "start": 5.068,
+    "end": 5.321
+   },
+   {
+    "w": "chal",
+    "start": 5.334,
+    "end": 5.55
+   },
+   {
+    "w": "rahi",
+    "start": 5.562,
+    "end": 5.778
+   },
+   {
+    "w": "hai",
+    "start": 5.789,
+    "end": 5.969
+   },
+   {
+    "w": "par",
+    "start": 5.979,
+    "end": 6.159
+   },
+   {
+    "w": "peeche",
+    "start": 6.168,
+    "end": 6.457
+   },
+   {
+    "w": "se",
+    "start": 6.472,
+    "end": 6.616
+   },
+   {
+    "w": "traffic",
+    "start": 6.624,
+    "end": 6.948
+   },
+   {
+    "w": "aa",
+    "start": 6.965,
+    "end": 7.109
+   },
+   {
+    "w": "raha",
+    "start": 7.117,
+    "end": 7.333
+   },
+   {
+    "w": "hai",
+    "start": 7.344,
+    "end": 7.525
+   },
+   {
+    "w": "aur",
+    "start": 7.534,
+    "end": 7.714
+   },
+   {
+    "w": "log",
+    "start": 7.724,
+    "end": 7.904
+   },
+   {
+    "w": "chillane",
+    "start": 7.913,
+    "end": 8.274
+   },
+   {
+    "w": "lage",
+    "start": 8.293,
+    "end": 8.509
+   },
+   {
+    "w": "hain",
+    "start": 8.52,
+    "end": 8.736
+   },
+   {
+    "w": "Pehle",
+    "start": 9.268,
+    "end": 9.545
+   },
+   {
+    "w": "helmet",
+    "start": 9.56,
+    "end": 9.877
+   },
+   {
+    "w": "utaaro",
+    "start": 9.894,
+    "end": 10.211
+   },
+   {
+    "w": "ghutan",
+    "start": 10.228,
+    "end": 10.545
+   },
+   {
+    "w": "se",
+    "start": 10.562,
+    "end": 10.72
+   },
+   {
+    "w": "behosh",
+    "start": 10.729,
+    "end": 11.046
+   },
+   {
+    "w": "ho",
+    "start": 11.063,
+    "end": 11.221
+   },
+   {
+    "w": "gaya",
+    "start": 11.23,
+    "end": 11.468
+   },
+   {
+    "w": "toh",
+    "start": 11.48,
+    "end": 11.678
+   },
+   {
+    "w": "saans",
+    "start": 11.689,
+    "end": 11.966
+   },
+   {
+    "w": "ruk",
+    "start": 11.981,
+    "end": 12.179
+   },
+   {
+    "w": "jayegi",
+    "start": 12.19,
+    "end": 12.507
+   },
+   {
+    "w": "Helmet",
+    "start": 13.074,
+    "end": 13.526
+   },
+   {
+    "w": "mat",
+    "start": 13.55,
+    "end": 13.833
+   },
+   {
+    "w": "chhedo",
+    "start": 13.848,
+    "end": 14.3
+   },
+   {
+    "w": "bas",
+    "start": 14.704,
+    "end": 14.91
+   },
+   {
+    "w": "utha",
+    "start": 14.921,
+    "end": 15.168
+   },
+   {
+    "w": "kar",
+    "start": 15.181,
+    "end": 15.387
+   },
+   {
+    "w": "footpath",
+    "start": 15.398,
+    "end": 15.81
+   },
+   {
+    "w": "par",
+    "start": 15.832,
+    "end": 16.038
+   },
+   {
+    "w": "side",
+    "start": 16.049,
+    "end": 16.296
+   },
+   {
+    "w": "mein",
+    "start": 16.309,
+    "end": 16.557
+   },
+   {
+    "w": "lita",
+    "start": 16.57,
+    "end": 16.817
+   },
+   {
+    "w": "do",
+    "start": 16.83,
+    "end": 16.995
+   },
+   {
+    "w": "Na",
+    "start": 17.529,
+    "end": 17.821
+   },
+   {
+    "w": "helmet",
+    "start": 17.837,
+    "end": 18.422
+   },
+   {
+    "w": "utaaro",
+    "start": 18.453,
+    "end": 19.038
+   },
+   {
+    "w": "na",
+    "start": 19.069,
+    "end": 19.362
+   },
+   {
+    "w": "hilao",
+    "start": 19.377,
+    "end": 19.889
+   },
+   {
+    "w": "Visor",
+    "start": 19.916,
+    "end": 20.428
+   },
+   {
+    "w": "kholo",
+    "start": 20.455,
+    "end": 20.968
+   },
+   {
+    "w": "traffic",
+    "start": 20.995,
+    "end": 21.653
+   },
+   {
+    "w": "roko",
+    "start": 21.688,
+    "end": 22.127
+   },
+   {
+    "w": "aur",
+    "start": 22.15,
+    "end": 22.516
+   },
+   {
+    "w": "108",
+    "start": 22.535,
+    "end": 22.901
+   },
+   {
+    "w": "bulao",
+    "start": 22.92,
+    "end": 23.432
+   },
+   {
+    "w": "90%",
+    "start": 24.049,
+    "end": 24.223
+   },
+   {
+    "w": "log",
+    "start": 24.232,
+    "end": 24.45
+   },
+   {
+    "w": "yahan",
+    "start": 24.461,
+    "end": 24.766
+   },
+   {
+    "w": "bhalai",
+    "start": 24.782,
+    "end": 25.13
+   },
+   {
+    "w": "ke",
+    "start": 25.148,
+    "end": 25.322
+   },
+   {
+    "w": "chakkar",
+    "start": 25.331,
+    "end": 25.723
+   },
+   {
+    "w": "mein",
+    "start": 25.744,
+    "end": 26.005
+   },
+   {
+    "w": "badi",
+    "start": 26.018,
+    "end": 26.279
+   },
+   {
+    "w": "galti",
+    "start": 26.293,
+    "end": 26.598
+   },
+   {
+    "w": "karte",
+    "start": 26.614,
+    "end": 26.918
+   },
+   {
+    "w": "hain",
+    "start": 26.934,
+    "end": 27.195
+   },
+   {
+    "w": "tum",
+    "start": 27.769,
+    "end": 27.973
+   },
+   {
+    "w": "kiski",
+    "start": 27.984,
+    "end": 28.27
+   },
+   {
+    "w": "sunoge",
+    "start": 28.285,
+    "end": 28.612
+   },
+   {
+    "w": "1",
+    "start": 28.829,
+    "end": 29.105
+   },
+   {
+    "w": "2",
+    "start": 29.309,
+    "end": 29.583
+   },
+   {
+    "w": "ya",
+    "start": 29.597,
+    "end": 29.962
+   },
+   {
+    "w": "3",
+    "start": 29.981,
+    "end": 30.255
+   },
+   {
+    "w": "Yeh",
+    "start": 30.763,
+    "end": 30.955
+   },
+   {
+    "w": "us",
+    "start": 30.965,
+    "end": 31.118
+   },
+   {
+    "w": "dost",
+    "start": 31.126,
+    "end": 31.356
+   },
+   {
+    "w": "ko",
+    "start": 31.368,
+    "end": 31.521
+   },
+   {
+    "w": "bhejo",
+    "start": 31.529,
+    "end": 31.797
+   },
+   {
+    "w": "jo",
+    "start": 31.811,
+    "end": 31.964
+   },
+   {
+    "w": "roz",
+    "start": 31.972,
+    "end": 32.163
+   },
+   {
+    "w": "bike",
+    "start": 32.174,
+    "end": 32.403
+   },
+   {
+    "w": "ya",
+    "start": 32.415,
+    "end": 32.568
+   },
+   {
+    "w": "scooter",
+    "start": 32.576,
+    "end": 32.921
+   },
+   {
+    "w": "chalata",
+    "start": 32.939,
+    "end": 33.284
+   },
+   {
+    "w": "hai",
+    "start": 33.302,
+    "end": 33.493
+   },
+   {
+    "w": "Kal",
+    "start": 33.951,
+    "end": 34.122
+   },
+   {
+    "w": "ka",
+    "start": 34.131,
+    "end": 34.269
+   },
+   {
+    "w": "jawaab",
+    "start": 34.276,
+    "end": 34.551
+   },
+   {
+    "w": "chahiye",
+    "start": 34.565,
+    "end": 34.874
+   },
+   {
+    "w": "Follow",
+    "start": 35.141,
+    "end": 35.532
+   },
+   {
+    "w": "karo",
+    "start": 35.552,
+    "end": 35.845
+   },
+   {
+    "w": "Aur",
+    "start": 36.101,
+    "end": 36.377
+   },
+   {
+    "w": "jaldi",
+    "start": 36.391,
+    "end": 36.778
+   },
+   {
+    "w": "comment",
+    "start": 36.798,
+    "end": 37.296
+   },
+   {
+    "w": "karo",
+    "start": 37.322,
+    "end": 37.653
+   },
+   {
+    "w": "1",
+    "start": 37.831,
+    "end": 38.078
+   },
+   {
+    "w": "2",
+    "start": 38.241,
+    "end": 38.412
+   },
+   {
+    "w": "ya",
+    "start": 38.421,
+    "end": 38.649
+   },
+   {
+    "w": "3",
+    "start": 38.661,
+    "end": 38.832
+   }
+  ],
+  "audioName": "gyan-15.wav",
+  "offset": 0,
+  "geminiVoices": {
+   "NARRATOR": [
+    "Puck",
+    ""
+   ],
+   "NETA": [
+    "Puck",
+    ""
+   ],
+   "DADI": [
+    "Kore",
+    ""
+   ],
+   "BUNTY": [
+    "Puck",
+    ""
+   ]
+  },
+  "placeholderVoices": {
+   "NARRATOR": [
+    "hi+m3",
+    178,
+    45
+   ],
+   "NETA": [
+    "hi+m1",
+    165,
+    30
+   ],
+   "DADI": [
+    "hi+f2",
+    172,
+    40
+   ],
+   "BUNTY": [
+    "hi+m3",
+    190,
+    80
+   ]
+  },
+  "batch": {
+   "speakers": {
+    "A": {
+     "name": "Aman",
+     "voice": "Puck"
+    },
+    "B": {
+     "name": "Riya",
+     "voice": "Kore"
+    }
+   },
+   "cast": {
+    "NARRATOR": {
+     "speaker": "A",
+     "pitch": 0,
+     "tempo": 0.86
+    },
+    "NETA": {
+     "speaker": "A",
+     "pitch": -3,
+     "tempo": 0.86
+    },
+    "DADI": {
+     "speaker": "B",
+     "pitch": -2,
+     "tempo": 0.86
+    },
+    "BUNTY": {
+     "speaker": "A",
+     "pitch": 4,
+     "tempo": 0.86
+    }
+   },
+   "style": "Aman narrates fast and urgent, like an accident happening right now in front of him. His line that starts with Pehle is a shouting, panicked, over-confident boy. His line that starts with Helmet mat is a loud, bossy, very sure local politician. Riya's line is a firm grandmother shouting orders at a crowd."
+  },
+  "engine": "gemini-batch:1-request"
+ },
+ "shots": [],
+ "sounds": [],
+ "post": {
+  "title": "Bike accident: helmet utaarein ya nahi? Tum kiski sunoge?",
+  "caption": "Comment karo 1, 2 ya 3 👇 Bike accident: helmet utaarein ya nahi?\n\nBike ya scooter chalane wale har dost aur family member ko yeh zaroor bhejo! Part 2 kal aayega, follow kar lo taaki miss na ho.\n\n⚠️ Asli accident mein turant 112 par call karo.",
+  "description": "1, 2 ya 3? Comment karo. #roadsafety #paheli #hindireels",
+  "hashtags": "#roadsafety #survival #paheli #hindireels",
+  "ask": "",
+  "pinned": "Kal ka jawaab chahiye? Follow karo! 👇 Apna answer (1, 2 ya 3) yahan likho!",
+  "coverTime": 0
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ }
+}
