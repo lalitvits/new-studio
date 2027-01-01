@@ -1,0 +1,37 @@
+name: Render tools
+description: Node packages, Chromium, its fonts and libraries, and ffmpeg. Installed once, then restored from the cache.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+    - id: image
+      shell: bash
+      run: echo "v=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT" # the saved packages fit one version of the machine image
+    - id: cache
+      uses: actions/cache@v4
+      with:
+        path: |
+          node_modules
+          ~/.cache/ms-playwright
+          ~/render-debs
+        key: render-tools-1-${{ steps.image.outputs.v }}-${{ hashFiles('package.json') }}
+    - shell: bash
+      env:
+        HIT: ${{ steps.cache.outputs.cache-hit }}
+      run: |
+        full() {
+          mkdir -p ~/render-debs/partial
+          echo "Dir::Cache::Archives \"$HOME/render-debs\"; APT::Keep-Downloaded-Packages \"true\";" | sudo tee /etc/apt/apt.conf.d/99render > /dev/null
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+          sudo rm -rf ~/render-debs/partial ~/render-debs/lock
+          sudo chown -R "$USER" ~/render-debs
+        }
+        if [ "$HIT" = true ] && sudo dpkg -i ~/render-debs/*.deb > /tmp/dpkg.log 2>&1 && ffmpeg -version > /dev/null; then
+          echo "tools restored from the cache"
+        else
+          full
+        fi

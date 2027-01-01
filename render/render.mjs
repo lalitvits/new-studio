@@ -3,6 +3,8 @@
 //
 //   node render/render.mjs --project projects/bunty.json [--audio projects/bunty.mp3] --out out/bunty.mp4
 //   node render/render.mjs --project p.json --parts 4 --part 2 --out out/part2.mp4     (render one part only)
+//   node render/render.mjs --project p.json --plan 20 --out out/plan.json              (frames where to cut, so every part is the same work)
+//   node render/render.mjs --project p.json --cuts 0,90,120 --part 1 --out out/part1.mp4 (render one part of that plan)
 //   node render/render.mjs --project p.json --join out/part0.mp4,out/part1.mp4 --audio v.mp3 --out out/final.mp4
 //
 // Needs: Node 18+, ffmpeg/ffprobe on PATH, Playwright with Chromium.
@@ -93,7 +95,7 @@ async function renderFrames(fromT, toT, file) {
   return { duration: info.duration, frames: n1 - n0, firstThree };
 }
 
-async function timelineInfo() {
+async function timelineInfo(costs = false) {
   const { chromium } = require('playwright');
   const srv = await serve();
   const browser = await chromium.launch({ ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}), ...(project.series?.world3d ? { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } : {}) });
@@ -102,6 +104,8 @@ async function timelineInfo() {
   await page.waitForFunction(() => window.ready === true, null, { timeout: 30000 });
   await page.evaluate((p) => window.setup(p, null), project);
   const tl = await page.evaluate(() => window.timelineInfo());
+  if (costs) page.on('console', (m) => m.type() === 'warning' && m.text().startsWith('plan:') && console.warn(m.text()));
+  if (costs) tl.costs = await page.evaluate((fps) => window.frameCosts(fps), FPS);
   await browser.close(); srv.close();
   return tl;
 }
@@ -214,7 +218,22 @@ async function qa(file, tl, plan, extra = {}) {
   return { md, checks };
 }
 
+// Cut the frames into n runs of about equal work: the smallest "heaviest part" that still fits in n parts.
+function equalWork(costs, n) {
+  const fit = (max) => { const cuts = [0]; let sum = 0; costs.forEach((c, f) => { if (sum + c > max && f > cuts.at(-1)) { cuts.push(f); sum = 0; } sum += c; }); return [...cuts, costs.length]; };
+  let lo = Math.max(...costs), hi = costs.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (fit(mid).length - 1 <= n) hi = mid; else lo = mid; }
+  return fit(hi);
+}
+
 (async () => {
+  if (args.plan) {
+    const { costs } = await timelineInfo(true), n = Math.max(1, Math.min(20, parseInt(args.plan, 10) || 20)), cuts = equalWork(costs, n);
+    const work = cuts.slice(1).map((b, k) => +costs.slice(cuts[k], b).reduce((x, y) => x + y, 0).toFixed(1));
+    fs.writeFileSync(out, JSON.stringify({ cuts, work }));
+    console.log(`${costs.length} frames, ${work.length} parts\ncuts ${cuts}\nwork ${work}`);
+    return;
+  }
   if (args.join) {
     const parts = String(args.join).split(',').map((p) => path.resolve(p));
     const list = path.join(path.dirname(out), 'parts.txt');
@@ -234,8 +253,9 @@ async function qa(file, tl, plan, extra = {}) {
   if (args.part !== undefined) {
     const k = +args.part;
     // split on whole frames so parts join seamlessly
-    const total = Math.round(tl.duration * FPS);
-    const a = Math.round((total * k) / parts) / FPS, b = Math.round((total * (k + 1)) / parts) / FPS;
+    const total = Math.round(tl.duration * FPS), cuts = args.cuts && String(args.cuts).split(',').map(Number);
+    if (cuts && (cuts.at(-1) !== total || !(cuts[k + 1] > cuts[k]))) throw new Error(`--cuts does not fit this project (${total} frames)`);
+    const a = (cuts ? cuts[k] : Math.round((total * k) / parts)) / FPS, b = (cuts ? cuts[k + 1] : Math.round((total * (k + 1)) / parts)) / FPS;
     const r = await renderFrames(a, b, out);
     fs.writeFileSync(out.replace(/\.mp4$/, '.json'), JSON.stringify(r));
     console.log(`part ${k}: ${a.toFixed(2)}-${b.toFixed(2)} s, ${r.frames} frames`);

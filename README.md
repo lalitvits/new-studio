@@ -87,7 +87,7 @@ Example config: `projects/gyan-03/make_project.py` (`BATCH`).
 |---|---|
 | `index.html`, `css/`, `js/` | The app (plain ES modules, no build step) |
 | `render/frame.html` | Headless frame renderer used by the cloud render |
-| `render/render.mjs` | Frames → MP4, audio master, QA report; `--parts/--part/--join` for parallel machines |
+| `render/render.mjs` | Frames → MP4, audio master, QA report; `--plan/--cuts/--part/--join` for parallel machines (cut by work, not by length) |
 | `render/wordclock.py` | Whisper word timestamps |
 | `.github/workflows/` | `render.yml` (parallel render), `wordclock.yml` |
 | `projects/` | Exported projects (the demo is here) |

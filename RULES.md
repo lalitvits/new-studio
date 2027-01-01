@@ -444,6 +444,7 @@ Show the sheets and a 5-line summary of findings (what you fixed, what is still 
 ## 13. Render and QA
 
 - Render on cloud CI (GitHub Actions or similar) in parts on parallel machines, join with ffmpeg, so a laptop is never the bottleneck.
+- `render.yml` cuts the video into 20 parts of equal **work** (motion-blur exposures are counted first), so leave `parts` at 20. 3D scenes should move the camera with the `Rig` (`js/world3d/camera.js`): without it the cut cannot see which frames are heavy.
 - Master audio: voice + effects mixed, loudness normalised (-14 LUFS, TP -1.5), no clipping.
 - QA numbers to check automatically: duration vs target, resolution/fps, loudness, silence gaps > 0.8 s (outside planned beats),
   words per second, black frames, frozen frames (identical for > 0.5 s), audio/video length match.
