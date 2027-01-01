@@ -1,0 +1,138 @@
+{
+ "whoosh": {
+  "id": 244926,
+  "name": "fire-whoosh.wav",
+  "username": "hnhnh",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+  "duration": 3.85712
+ },
+ "drone": {
+  "id": 826597,
+  "name": "Dark Tension Drone",
+  "username": "HarmonicMess",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
+  "duration": 19.2
+ },
+ "alarm": {
+  "id": 369847,
+  "name": "Smoke detector alarm, distant neighboring room perspective.wav",
+  "username": "SpliceSound",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/SpliceSound/sounds/369847/",
+  "duration": 16.0579
+ },
+ "tick": {
+  "id": 450509,
+  "name": "ClockTickSound_01.wav",
+  "username": "abyeditsound",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/abyeditsound/sounds/450509/",
+  "duration": 7.97977
+ },
+ "click": {
+  "id": 278204,
+  "name": "Switch Flip #2",
+  "username": "IanStarGem",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+  "duration": 0.477823
+ },
+ "sting": {
+  "id": 611113,
+  "name": "bell ding 1.wav",
+  "username": "5ro4",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/5ro4/sounds/611113/",
+  "duration": 2.51937
+ },
+ "thud": {
+  "id": 640204,
+  "name": "Heavy Metal Thud on Ground",
+  "username": "7of9Designs",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/7of9Designs/sounds/640204/",
+  "duration": 0.748798
+ },
+ "pack": {
+  "id": 420451,
+  "url": "https://freesound.org/people/Mrthenoronha/sounds/420451/",
+  "name": "Dogs Barking.wav",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "duration": 13.0156,
+  "username": "Mrthenoronha"
+ },
+ "angry": {
+  "id": 439535,
+  "url": "https://freesound.org/people/CmdRobot/sounds/439535/",
+  "name": "Angry Dog",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "duration": 14.12,
+  "username": "CmdRobot"
+ },
+ "bark": {
+  "id": 332176,
+  "url": "https://freesound.org/people/ivolipa/sounds/332176/",
+  "name": "Dog_Bark_Agressive.wav",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "duration": 4.11655,
+  "username": "ivolipa"
+ },
+ "scooty": {
+  "id": 448130,
+  "url": "https://freesound.org/people/derjuli/sounds/448130/",
+  "name": "Vespa Driving",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "duration": 17.7889,
+  "username": "derjuli"
+ },
+ "crickets": {
+  "id": 129678,
+  "url": "https://freesound.org/people/FreethinkerAnon/sounds/129678/",
+  "name": "crickets",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "duration": 15.589,
+  "username": "FreethinkerAnon"
+ },
+ "horn": {
+  "id": 423990,
+  "url": "https://freesound.org/people/AmishRob/sounds/423990/",
+  "name": "Car horn beep beep two beeps honk honk",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "duration": 0.7,
+  "username": "AmishRob"
+ },
+ "horn2": {
+  "id": 94868,
+  "url": "https://freesound.org/people/tm1000/sounds/94868/",
+  "name": "small horn.wav",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "duration": 3.9434,
+  "username": "tm1000"
+ },
+ "skid": {
+  "id": 774265,
+  "url": "https://freesound.org/people/loganzsound/sounds/774265/",
+  "name": "tire_skid_02",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "duration": 1.50004,
+  "username": "loganzsound"
+ },
+ "tap": {
+  "id": 386749,
+  "name": "Tap_Running.wav",
+  "username": "ken788",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/ken788/sounds/386749/",
+  "duration": 9.44639
+ },
+ "breath": {
+  "id": 163383,
+  "name": "Heavy Breathing",
+  "username": "Under7dude",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Under7dude/sounds/163383/",
+  "duration": 4.27
+ }
+}

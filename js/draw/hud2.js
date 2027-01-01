@@ -82,9 +82,9 @@ function ripple(ctx, x, y, w, h, d) { // tap ring in the shape of the button, dr
 }
 
 function drawFollowCta(ctx, p, t) { // bouncing arrow whose tip lands on the real button right below it
-  const f = p.hud.followCta, win = mountWindow(p, 'follow');
-  if (!f || !win || (f.to !== undefined && t >= f.to)) return;
-  const k = mountK(p, 'follow', t) * (f.to === undefined ? 1 : snap(clamp((f.to - t) / 0.12, 0, 1)));
+  const f = p.hud.followCta, own = f?.from !== undefined, win = own ? [f.from, Infinity] : mountWindow(p, 'follow'); // from = its own start, e.g. a follow ask in the middle of the quiz
+  if (!f || !win || t < win[0] || (f.to !== undefined && t >= f.to)) return;
+  const k = (own ? spring(t - f.from) : mountK(p, 'follow', t)) * (f.to === undefined ? 1 : snap(clamp((f.to - t) / 0.12, 0, 1)));
   if (k <= 0) return;
   const lt = t - win[0], b = Math.abs(Math.sin(lt * 5.2)), y = f.y, press = f.tapAt !== undefined ? Math.max(0, 1 - Math.abs(t - f.tapAt - 0.09) / 0.09) : 0;
   ctx.save(); ctx.translate(CX, 0); ctx.translate(0, y); ctx.scale(k, k); ctx.translate(0, -y); // pops in place: never travels over the headline
@@ -130,7 +130,7 @@ export function drawCaptionsV2(ctx, p, tl, t, base) {
   const size = 84, gap = 28, hi = base(chunk.speaker).toLowerCase() === '#ffffff' ? '#ffd23f' : '#ffffff';
   ctx.font = `900 ${size}px ${FONT}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
   const words = chunk.words.map((w) => w.text.replace(/["“”]/g, '')), widths = words.map((w) => ctx.measureText(w).width), total = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
-  const maxW = 2 * (SAFE.x1 - CX) - 30, s = Math.min(1, maxW / total) * (0.92 + 0.08 * snap((t - chunk.start) / 0.14));
+  const maxW = 2 * (SAFE.x1 - CX) - 50, s = Math.min(1, maxW / total) * (0.92 + 0.08 * snap((t - chunk.start) / 0.14));
   ctx.save(); ctx.translate(CX, captionY(p, chunk)); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = 'rgba(0,0,0,0.95)';
   let x = -total / 2; const items = chunk.words.map((w, i) => { const cx = x + widths[i] / 2; x += widths[i] + gap; return { i, cx, on: t >= w.t && (i === words.length - 1 || t < chunk.words[i + 1].t), said: t >= w.t, lt: t - w.t }; });
   for (const q of items.sort((a, b) => a.on - b.on)) { // the active word is drawn last, over its neighbours
