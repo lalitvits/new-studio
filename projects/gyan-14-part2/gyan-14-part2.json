@@ -1,0 +1,1353 @@
+{
+ "id": "p_gyan14p2",
+ "name": "Gyan #14 Part 2 · Cooker Ki Seeti Jam: Sahi Jawaab",
+ "created": "2027-01-01T00:00:00Z",
+ "series": {
+  "name": "Gyan ChorDas",
+  "outline": 5,
+  "ink": "#1f1a2e",
+  "font": "Baloo 2, Arial Rounded MT Bold, Arial Black, sans-serif",
+  "palette": [
+   "#1b1f5e",
+   "#3d4250",
+   "#e63946",
+   "#ffd23f",
+   "#34608c",
+   "#8d99ae",
+   "#2e8b57",
+   "#e5679a",
+   "#7ee08a",
+   "#f8f4e8"
+  ],
+  "captionColors": {
+   "NARRATOR": "#ffffff",
+   "PAPA": "#7ec8ff",
+   "MUMMY": "#ffa6c9",
+   "DIDI": "#ffe08a",
+   "CHHOTU": "#7ee08a",
+   "BUNTY": "#d9e86a",
+   "NETA": "#f0c86a",
+   "DADI": "#ffb3c1",
+   "TUM": "#7ec8ff"
+  },
+  "shake": 0.2,
+  "look": "real",
+  "engine": "v2",
+  "world3d": "projects/gyan-14-part2/scene.js"
+ },
+ "ideas": [
+  {
+   "title": "Part 2: gas off, hands off, get out",
+   "feeling": "panic, then relief and a laugh",
+   "structure": "wrong, wrong, right, joke",
+   "pain": "every Indian kitchen has a cooker that scares someone",
+   "sendTo": "the friend who cooks for himself",
+   "hero": "Tum",
+   "twist": "he asks about the daal",
+   "experiment": false
+  }
+ ],
+ "chosenIdea": 0,
+ "script": {
+  "title": "Gyan #14 Part 2 · Cooker Ki Seeti Jam: Sahi Jawaab",
+  "limit": 42,
+  "wps": 3.0,
+  "frame0": "Tum screams, hands on his head, the jammed cooker shaking in front of him",
+  "feeling": "panic, then relief and a laugh",
+  "hookText": "",
+  "ending": "seeti ki nali check karo, warna... straight into line 1. No end card.",
+  "drift": "Same three answers as Part 1. New: why Dadi is right, when to open the lid, the daal joke, the nali tip, the loop.",
+  "lines": [
+   {
+    "speaker": "NARRATOR",
+    "text": "Cooker ki seeti jaam ho gayi! Dekho, kiski salah sahi thi!",
+    "voiceText": "कुकर की सीटी जाम हो गई! देखो, किसकी सलाह सही थी!",
+    "punch": false,
+    "beatAfter": 0.1,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Number 1, chimte se seeti uthao? Galat! Khaulti bhaap aur daal, seedha haath aur chehre par!",
+    "voiceText": "नंबर एक, चिमटे से सीटी उठाओ? गलत! खौलती भाप और दाल, सीधा हाथ और चेहरे पर!",
+    "punch": false,
+    "beatAfter": 0.1,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Number 3, sink mein thanda paani? Galat! Phatne wala cooker, aur tumne seene se laga liya!",
+    "voiceText": "नंबर तीन, सिंक में ठंडा पानी? गलत! फटने वाला कुकर, और तुमने सीने से लगा लिया!",
+    "punch": false,
+    "beatAfter": 0.15,
+    "gap": ""
+   },
+   {
+    "speaker": "DADI",
+    "text": "Sahi jawaab, number 2! Gas band hai na? Toh chhoona mat, seedha kitchen se baahar!",
+    "voiceText": "सही जवाब, नंबर दो! गैस बंद है ना? तो छूना मत, सीधा किचन से बाहर!",
+    "punch": false,
+    "beatAfter": 0.1,
+    "gap": ""
+   },
+   {
+    "speaker": "DADI",
+    "text": "Aanch band, toh cooker thanda hoga, aur pressure apne aap girega!",
+    "voiceText": "आँच बंद, तो कुकर ठंडा होगा, और प्रेशर अपने आप गिरेगा!",
+    "punch": false,
+    "beatAfter": 0.1,
+    "gap": ""
+   },
+   {
+    "speaker": "DADI",
+    "text": "Poora thanda hone tak dhakkan mat kholna!",
+    "voiceText": "पूरा ठंडा होने तक ढक्कन मत खोलना!",
+    "punch": false,
+    "beatAfter": 0.45,
+    "gap": ""
+   },
+   {
+    "speaker": "TUM",
+    "text": "Dadi... daal bach gayi?",
+    "voiceText": "दादी... दाल बच गई?",
+    "punch": false,
+    "beatAfter": 0.25,
+    "gap": ""
+   },
+   {
+    "speaker": "DADI",
+    "text": "Daal chhodo, tu bach gaya!",
+    "voiceText": "दाल छोड़ो, तू बच गया!",
+    "punch": false,
+    "beatAfter": 0.6,
+    "gap": ""
+   },
+   {
+    "speaker": "NARRATOR",
+    "text": "Agli paheli ke liye follow karo! Ye video khud khana banane wale dost ko bhejo. Aur pakaane se pehle seeti ki nali check karo, warna...",
+    "voiceText": "अगली पहेली के लिए फ़ॉलो करो! ये वीडियो ख़ुद खाना बनाने वाले दोस्त को भेजो। और पकाने से पहले सीटी की नली चेक करो, वरना...",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ],
+  "versions": []
+ },
+ "score": {
+  "hook": {
+   "v": 0,
+   "r": ""
+  },
+  "open": {
+   "v": 0,
+   "r": ""
+  },
+  "escalation": {
+   "v": 0,
+   "r": ""
+  },
+  "specific": {
+   "v": 0,
+   "r": ""
+  },
+  "twist": {
+   "v": 0,
+   "r": ""
+  },
+  "reaction": {
+   "v": 0,
+   "r": ""
+  },
+  "ending": {
+   "v": 0,
+   "r": ""
+  },
+  "length": {
+   "v": 0,
+   "r": ""
+  }
+ },
+ "characters": [
+  {
+   "id": "c_tum",
+   "name": "Tum",
+   "brief": "you, at the stove with the jhara; hook: grey kurta",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#d9a07a",
+   "hairColor": "#1c140f",
+   "shirt": "#8d99ae",
+   "pants": "#495057",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_dadi",
+   "name": "Dadi",
+   "brief": "68, sure of every gharelu nuskha; hook: silver bun, round gold spectacles, cream saree with maroon border",
+   "age": "old",
+   "body": "slim",
+   "height": 0.93,
+   "head": "round",
+   "hair": "bun",
+   "eyes": "round",
+   "skin": "#cf9a74",
+   "hairColor": "#b9b4b0",
+   "shirt": "#eadfc4",
+   "pants": "#eadfc4",
+   "accent": "#8e2f3c",
+   "accessory": "sash+bangles+roundglasses",
+   "captionColor": "#ffb0a0",
+   "direction": "bossy, certain",
+   "locked": true,
+   "blouse": "#7d2a38"
+  },
+  {
+   "id": "c_rohan",
+   "name": "Rohan",
+   "brief": "22, your best friend, mid-joke when it happens; hook: thick curls, bright orange shirt",
+   "age": "adult",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "curly",
+   "eyes": "round",
+   "skin": "#cf946c",
+   "hairColor": "#2a1a12",
+   "shirt": "#e8793a",
+   "pants": "#4a5b7a",
+   "accent": "#ffd23f",
+   "accessory": "none",
+   "captionColor": "#ffffff",
+   "direction": "",
+   "locked": true
+  },
+  {
+   "id": "c_bunty",
+   "name": "Bunty",
+   "brief": "13, strong opinions, no training; hook: blue cap, yellow-green tee",
+   "age": "child",
+   "body": "slim",
+   "height": 1,
+   "head": "round",
+   "hair": "cap",
+   "eyes": "round",
+   "skin": "#c98d68",
+   "hairColor": "#1c140f",
+   "shirt": "#a9b83a",
+   "pants": "#5a4a6a",
+   "accent": "#2f6fd0",
+   "accessory": "none",
+   "captionColor": "#d9e86a",
+   "direction": "fast, shouting",
+   "locked": true
+  },
+  {
+   "id": "c_neta",
+   "name": "Neta ji",
+   "brief": "52, mohalla ke neta, never touched a stove, always sure; hook: big curled moustache, cream kurta, dark teal sleeveless jacket",
+   "age": "adult",
+   "body": "stocky",
+   "height": 1.02,
+   "head": "square",
+   "hair": "short",
+   "eyes": "round",
+   "skin": "#c68a62",
+   "hairColor": "#1c140f",
+   "shirt": "#efe6d2",
+   "pants": "#e6dbc4",
+   "accent": "#d9b45a",
+   "vest": "#2b5a63",
+   "kurta": true,
+   "accessory": "twirl",
+   "captionColor": "#f0c86a",
+   "direction": "loud, slow, very sure of himself",
+   "locked": true
+  }
+ ],
+ "voice": {
+  "source": "whisper",
+  "clock": [
+   {
+    "t": 0.27,
+    "end": 0.518
+   },
+   {
+    "t": 0.531,
+    "end": 0.654
+   },
+   {
+    "t": 0.661,
+    "end": 0.877
+   },
+   {
+    "t": 0.889,
+    "end": 1.075
+   },
+   {
+    "t": 1.084,
+    "end": 1.208
+   },
+   {
+    "t": 1.215,
+    "end": 1.4
+   },
+   {
+    "t": 1.58,
+    "end": 1.846
+   },
+   {
+    "t": 1.99,
+    "end": 2.205
+   },
+   {
+    "t": 2.217,
+    "end": 2.432
+   },
+   {
+    "t": 2.444,
+    "end": 2.628
+   },
+   {
+    "t": 2.638,
+    "end": 2.792
+   },
+   {
+    "t": 3.128,
+    "end": 3.449
+   },
+   {
+    "t": 3.466,
+    "end": 3.586
+   },
+   {
+    "t": 3.592,
+    "end": 3.913
+   },
+   {
+    "t": 3.93,
+    "end": 4.09
+   },
+   {
+    "t": 4.099,
+    "end": 4.379
+   },
+   {
+    "t": 4.394,
+    "end": 4.675
+   },
+   {
+    "t": 4.69,
+    "end": 4.97
+   },
+   {
+    "t": 4.985,
+    "end": 5.346
+   },
+   {
+    "t": 5.365,
+    "end": 5.645
+   },
+   {
+    "t": 5.66,
+    "end": 5.861
+   },
+   {
+    "t": 5.871,
+    "end": 6.112
+   },
+   {
+    "t": 6.125,
+    "end": 6.445
+   },
+   {
+    "t": 6.462,
+    "end": 6.743
+   },
+   {
+    "t": 6.758,
+    "end": 6.958
+   },
+   {
+    "t": 6.969,
+    "end": 7.289
+   },
+   {
+    "t": 7.306,
+    "end": 7.507
+   },
+   {
+    "t": 7.837,
+    "end": 8.163
+   },
+   {
+    "t": 8.18,
+    "end": 8.302
+   },
+   {
+    "t": 8.308,
+    "end": 8.553
+   },
+   {
+    "t": 8.565,
+    "end": 8.81
+   },
+   {
+    "t": 8.822,
+    "end": 9.148
+   },
+   {
+    "t": 9.165,
+    "end": 9.45
+   },
+   {
+    "t": 9.465,
+    "end": 9.75
+   },
+   {
+    "t": 9.765,
+    "end": 10.09
+   },
+   {
+    "t": 10.107,
+    "end": 10.351
+   },
+   {
+    "t": 10.364,
+    "end": 10.69
+   },
+   {
+    "t": 10.707,
+    "end": 10.91
+   },
+   {
+    "t": 10.921,
+    "end": 11.206
+   },
+   {
+    "t": 11.221,
+    "end": 11.506
+   },
+   {
+    "t": 11.521,
+    "end": 11.683
+   },
+   {
+    "t": 11.692,
+    "end": 11.936
+   },
+   {
+    "t": 11.949,
+    "end": 12.193
+   },
+   {
+    "t": 12.596,
+    "end": 13.548
+   },
+   {
+    "t": 13.599,
+    "end": 14.869
+   },
+   {
+    "t": 15.266,
+    "end": 15.86
+   },
+   {
+    "t": 15.891,
+    "end": 16.114
+   },
+   {
+    "t": 16.466,
+    "end": 16.485
+   },
+   {
+    "t": 16.486,
+    "end": 16.509
+   },
+   {
+    "t": 16.51,
+    "end": 16.529
+   },
+   {
+    "t": 16.53,
+    "end": 16.545
+   },
+   {
+    "t": 16.686,
+    "end": 16.921
+   },
+   {
+    "t": 16.933,
+    "end": 17.356
+   },
+   {
+    "t": 17.378,
+    "end": 17.613
+   },
+   {
+    "t": 17.776,
+    "end": 18.075
+   },
+   {
+    "t": 18.09,
+    "end": 18.426
+   },
+   {
+    "t": 18.444,
+    "end": 18.593
+   },
+   {
+    "t": 18.601,
+    "end": 18.9
+   },
+   {
+    "t": 19.263,
+    "end": 19.688
+   },
+   {
+    "t": 19.71,
+    "end": 20.074
+   },
+   {
+    "t": 20.383,
+    "end": 20.582
+   },
+   {
+    "t": 20.592,
+    "end": 20.91
+   },
+   {
+    "t": 20.927,
+    "end": 21.245
+   },
+   {
+    "t": 21.262,
+    "end": 21.501
+   },
+   {
+    "t": 21.793,
+    "end": 22.038
+   },
+   {
+    "t": 22.05,
+    "end": 22.539
+   },
+   {
+    "t": 22.565,
+    "end": 22.859
+   },
+   {
+    "t": 22.874,
+    "end": 23.118
+   },
+   {
+    "t": 23.131,
+    "end": 23.523
+   },
+   {
+    "t": 23.888,
+    "end": 24.322
+   },
+   {
+    "t": 24.345,
+    "end": 24.84
+   },
+   {
+    "t": 24.867,
+    "end": 25.238
+   },
+   {
+    "t": 25.258,
+    "end": 25.567
+   },
+   {
+    "t": 25.584,
+    "end": 26.141
+   },
+   {
+    "t": 26.171,
+    "end": 26.48
+   },
+   {
+    "t": 26.497,
+    "end": 26.992
+   },
+   {
+    "t": 27.696,
+    "end": 27.984
+   },
+   {
+    "t": 27.999,
+    "end": 28.286
+   },
+   {
+    "t": 28.302,
+    "end": 28.589
+   },
+   {
+    "t": 28.604,
+    "end": 28.892
+   },
+   {
+    "t": 29.407,
+    "end": 29.757
+   },
+   {
+    "t": 29.775,
+    "end": 30.242
+   },
+   {
+    "t": 30.457,
+    "end": 30.587
+   },
+   {
+    "t": 30.594,
+    "end": 30.79
+   },
+   {
+    "t": 30.801,
+    "end": 30.996
+   },
+   {
+    "t": 31.828,
+    "end": 32.055
+   },
+   {
+    "t": 32.067,
+    "end": 32.369
+   },
+   {
+    "t": 32.385,
+    "end": 32.536
+   },
+   {
+    "t": 32.543,
+    "end": 32.77
+   },
+   {
+    "t": 32.782,
+    "end": 33.084
+   },
+   {
+    "t": 33.1,
+    "end": 33.326
+   },
+   {
+    "t": 33.338,
+    "end": 33.489
+   },
+   {
+    "t": 33.497,
+    "end": 33.761
+   },
+   {
+    "t": 33.775,
+    "end": 34.002
+   },
+   {
+    "t": 34.013,
+    "end": 34.278
+   },
+   {
+    "t": 34.292,
+    "end": 34.593
+   },
+   {
+    "t": 34.609,
+    "end": 34.836
+   },
+   {
+    "t": 34.848,
+    "end": 35.074
+   },
+   {
+    "t": 35.086,
+    "end": 35.237
+   },
+   {
+    "t": 35.245,
+    "end": 35.509
+   },
+   {
+    "t": 35.523,
+    "end": 35.712
+   },
+   {
+    "t": 35.722,
+    "end": 36.061
+   },
+   {
+    "t": 36.079,
+    "end": 36.23
+   },
+   {
+    "t": 36.238,
+    "end": 36.502
+   },
+   {
+    "t": 36.516,
+    "end": 36.78
+   },
+   {
+    "t": 36.794,
+    "end": 36.945
+   },
+   {
+    "t": 36.953,
+    "end": 37.18
+   },
+   {
+    "t": 37.192,
+    "end": 37.456
+   },
+   {
+    "t": 37.47,
+    "end": 37.696
+   },
+   {
+    "t": 37.708,
+    "end": 37.972
+   }
+  ],
+  "heard": [
+   {
+    "w": "Cooker",
+    "start": 0.27,
+    "end": 0.518
+   },
+   {
+    "w": "ki",
+    "start": 0.531,
+    "end": 0.654
+   },
+   {
+    "w": "seeti",
+    "start": 0.661,
+    "end": 0.877
+   },
+   {
+    "w": "jaam",
+    "start": 0.889,
+    "end": 1.075
+   },
+   {
+    "w": "ho",
+    "start": 1.084,
+    "end": 1.208
+   },
+   {
+    "w": "gayi",
+    "start": 1.215,
+    "end": 1.4
+   },
+   {
+    "w": "Dekho",
+    "start": 1.58,
+    "end": 1.846
+   },
+   {
+    "w": "kiski",
+    "start": 1.99,
+    "end": 2.205
+   },
+   {
+    "w": "salah",
+    "start": 2.217,
+    "end": 2.432
+   },
+   {
+    "w": "sahi",
+    "start": 2.444,
+    "end": 2.628
+   },
+   {
+    "w": "thi",
+    "start": 2.638,
+    "end": 2.792
+   },
+   {
+    "w": "Number",
+    "start": 3.128,
+    "end": 3.449
+   },
+   {
+    "w": "1",
+    "start": 3.466,
+    "end": 3.586
+   },
+   {
+    "w": "chimte",
+    "start": 3.592,
+    "end": 3.913
+   },
+   {
+    "w": "se",
+    "start": 3.93,
+    "end": 4.09
+   },
+   {
+    "w": "seeti",
+    "start": 4.099,
+    "end": 4.379
+   },
+   {
+    "w": "uthao",
+    "start": 4.394,
+    "end": 4.675
+   },
+   {
+    "w": "Galat",
+    "start": 4.69,
+    "end": 4.97
+   },
+   {
+    "w": "Khaulti",
+    "start": 4.985,
+    "end": 5.346
+   },
+   {
+    "w": "bhaap",
+    "start": 5.365,
+    "end": 5.645
+   },
+   {
+    "w": "aur",
+    "start": 5.66,
+    "end": 5.861
+   },
+   {
+    "w": "daal",
+    "start": 5.871,
+    "end": 6.112
+   },
+   {
+    "w": "seedha",
+    "start": 6.125,
+    "end": 6.445
+   },
+   {
+    "w": "haath",
+    "start": 6.462,
+    "end": 6.743
+   },
+   {
+    "w": "aur",
+    "start": 6.758,
+    "end": 6.958
+   },
+   {
+    "w": "chehre",
+    "start": 6.969,
+    "end": 7.289
+   },
+   {
+    "w": "par",
+    "start": 7.306,
+    "end": 7.507
+   },
+   {
+    "w": "Number",
+    "start": 7.837,
+    "end": 8.163
+   },
+   {
+    "w": "3",
+    "start": 8.18,
+    "end": 8.302
+   },
+   {
+    "w": "sink",
+    "start": 8.308,
+    "end": 8.553
+   },
+   {
+    "w": "mein",
+    "start": 8.565,
+    "end": 8.81
+   },
+   {
+    "w": "thanda",
+    "start": 8.822,
+    "end": 9.148
+   },
+   {
+    "w": "paani",
+    "start": 9.165,
+    "end": 9.45
+   },
+   {
+    "w": "Galat",
+    "start": 9.465,
+    "end": 9.75
+   },
+   {
+    "w": "Phatne",
+    "start": 9.765,
+    "end": 10.09
+   },
+   {
+    "w": "wala",
+    "start": 10.107,
+    "end": 10.351
+   },
+   {
+    "w": "cooker",
+    "start": 10.364,
+    "end": 10.69
+   },
+   {
+    "w": "aur",
+    "start": 10.707,
+    "end": 10.91
+   },
+   {
+    "w": "tumne",
+    "start": 10.921,
+    "end": 11.206
+   },
+   {
+    "w": "seene",
+    "start": 11.221,
+    "end": 11.506
+   },
+   {
+    "w": "se",
+    "start": 11.521,
+    "end": 11.683
+   },
+   {
+    "w": "laga",
+    "start": 11.692,
+    "end": 11.936
+   },
+   {
+    "w": "liya",
+    "start": 11.949,
+    "end": 12.193
+   },
+   {
+    "w": "Sahi",
+    "start": 12.596,
+    "end": 13.548
+   },
+   {
+    "w": "jawaab",
+    "start": 13.599,
+    "end": 14.869
+   },
+   {
+    "w": "number",
+    "start": 15.266,
+    "end": 15.86
+   },
+   {
+    "w": "2",
+    "start": 15.891,
+    "end": 16.114
+   },
+   {
+    "w": "Gas",
+    "start": 16.466,
+    "end": 16.485
+   },
+   {
+    "w": "band",
+    "start": 16.486,
+    "end": 16.509
+   },
+   {
+    "w": "hai",
+    "start": 16.51,
+    "end": 16.529
+   },
+   {
+    "w": "na",
+    "start": 16.53,
+    "end": 16.545
+   },
+   {
+    "w": "Toh",
+    "start": 16.686,
+    "end": 16.921
+   },
+   {
+    "w": "chhoona",
+    "start": 16.933,
+    "end": 17.356
+   },
+   {
+    "w": "mat",
+    "start": 17.378,
+    "end": 17.613
+   },
+   {
+    "w": "seedha",
+    "start": 17.776,
+    "end": 18.075
+   },
+   {
+    "w": "kitchen",
+    "start": 18.09,
+    "end": 18.426
+   },
+   {
+    "w": "se",
+    "start": 18.444,
+    "end": 18.593
+   },
+   {
+    "w": "baahar",
+    "start": 18.601,
+    "end": 18.9
+   },
+   {
+    "w": "Aanch",
+    "start": 19.263,
+    "end": 19.688
+   },
+   {
+    "w": "band",
+    "start": 19.71,
+    "end": 20.074
+   },
+   {
+    "w": "toh",
+    "start": 20.383,
+    "end": 20.582
+   },
+   {
+    "w": "cooker",
+    "start": 20.592,
+    "end": 20.91
+   },
+   {
+    "w": "thanda",
+    "start": 20.927,
+    "end": 21.245
+   },
+   {
+    "w": "hoga",
+    "start": 21.262,
+    "end": 21.501
+   },
+   {
+    "w": "aur",
+    "start": 21.793,
+    "end": 22.038
+   },
+   {
+    "w": "pressure",
+    "start": 22.05,
+    "end": 22.539
+   },
+   {
+    "w": "apne",
+    "start": 22.565,
+    "end": 22.859
+   },
+   {
+    "w": "aap",
+    "start": 22.874,
+    "end": 23.118
+   },
+   {
+    "w": "girega",
+    "start": 23.131,
+    "end": 23.523
+   },
+   {
+    "w": "Poora",
+    "start": 23.888,
+    "end": 24.322
+   },
+   {
+    "w": "thanda",
+    "start": 24.345,
+    "end": 24.84
+   },
+   {
+    "w": "hone",
+    "start": 24.867,
+    "end": 25.238
+   },
+   {
+    "w": "tak",
+    "start": 25.258,
+    "end": 25.567
+   },
+   {
+    "w": "dhakkan",
+    "start": 25.584,
+    "end": 26.141
+   },
+   {
+    "w": "mat",
+    "start": 26.171,
+    "end": 26.48
+   },
+   {
+    "w": "kholna",
+    "start": 26.497,
+    "end": 26.992
+   },
+   {
+    "w": "Dadi",
+    "start": 27.696,
+    "end": 27.984
+   },
+   {
+    "w": "daal",
+    "start": 27.999,
+    "end": 28.286
+   },
+   {
+    "w": "bach",
+    "start": 28.302,
+    "end": 28.589
+   },
+   {
+    "w": "gayi",
+    "start": 28.604,
+    "end": 28.892
+   },
+   {
+    "w": "Daal",
+    "start": 29.407,
+    "end": 29.757
+   },
+   {
+    "w": "chhodo",
+    "start": 29.775,
+    "end": 30.242
+   },
+   {
+    "w": "tu",
+    "start": 30.457,
+    "end": 30.587
+   },
+   {
+    "w": "bach",
+    "start": 30.594,
+    "end": 30.79
+   },
+   {
+    "w": "gaya",
+    "start": 30.801,
+    "end": 30.996
+   },
+   {
+    "w": "Agli",
+    "start": 31.828,
+    "end": 32.055
+   },
+   {
+    "w": "paheli",
+    "start": 32.067,
+    "end": 32.369
+   },
+   {
+    "w": "ke",
+    "start": 32.385,
+    "end": 32.536
+   },
+   {
+    "w": "liye",
+    "start": 32.543,
+    "end": 32.77
+   },
+   {
+    "w": "follow",
+    "start": 32.782,
+    "end": 33.084
+   },
+   {
+    "w": "karo",
+    "start": 33.1,
+    "end": 33.326
+   },
+   {
+    "w": "Ye",
+    "start": 33.338,
+    "end": 33.489
+   },
+   {
+    "w": "video",
+    "start": 33.497,
+    "end": 33.761
+   },
+   {
+    "w": "khud",
+    "start": 33.775,
+    "end": 34.002
+   },
+   {
+    "w": "khana",
+    "start": 34.013,
+    "end": 34.278
+   },
+   {
+    "w": "banane",
+    "start": 34.292,
+    "end": 34.593
+   },
+   {
+    "w": "wale",
+    "start": 34.609,
+    "end": 34.836
+   },
+   {
+    "w": "dost",
+    "start": 34.848,
+    "end": 35.074
+   },
+   {
+    "w": "ko",
+    "start": 35.086,
+    "end": 35.237
+   },
+   {
+    "w": "bhejo",
+    "start": 35.245,
+    "end": 35.509
+   },
+   {
+    "w": "Aur",
+    "start": 35.523,
+    "end": 35.712
+   },
+   {
+    "w": "pakaane",
+    "start": 35.722,
+    "end": 36.061
+   },
+   {
+    "w": "se",
+    "start": 36.079,
+    "end": 36.23
+   },
+   {
+    "w": "pehle",
+    "start": 36.238,
+    "end": 36.502
+   },
+   {
+    "w": "seeti",
+    "start": 36.516,
+    "end": 36.78
+   },
+   {
+    "w": "ki",
+    "start": 36.794,
+    "end": 36.945
+   },
+   {
+    "w": "nali",
+    "start": 36.953,
+    "end": 37.18
+   },
+   {
+    "w": "check",
+    "start": 37.192,
+    "end": 37.456
+   },
+   {
+    "w": "karo",
+    "start": 37.47,
+    "end": 37.696
+   },
+   {
+    "w": "warna",
+    "start": 37.708,
+    "end": 37.972
+   }
+  ],
+  "audioName": "gyan-14-part2.wav",
+  "offset": 0,
+  "placeholderVoices": {
+   "NARRATOR": [
+    "hi+m3",
+    178,
+    45
+   ],
+   "DADI": [
+    "hi+f2",
+    172,
+    40
+   ],
+   "TUM": [
+    "hi+m1",
+    165,
+    45
+   ]
+  },
+  "batch": {
+   "speakers": {
+    "A": {
+     "name": "Aman",
+     "voice": "Puck"
+    },
+    "B": {
+     "name": "Riya",
+     "voice": "Kore"
+    }
+   },
+   "cast": {
+    "NARRATOR": {
+     "speaker": "A",
+     "pitch": 0,
+     "tempo": 0.95
+    },
+    "DADI": {
+     "speaker": "B",
+     "pitch": -2,
+     "tempo": 0.95
+    },
+    "TUM": {
+     "speaker": "A",
+     "pitch": 1.5,
+     "tempo": 0.95
+    }
+   },
+   "style": "Aman narrates fast and urgent, like a live emergency. Riya is a bossy, loving, quick-witted grandmother who knows exactly what to do. Aman's line that starts with Dadi is a timid, hungry young man asking in a small voice. Riya answers it dry and funny. Aman's very last line ends unfinished on varna, the voice held up as if the sentence goes straight on."
+  },
+  "geminiVoices": {
+   "NARRATOR": [
+    "Puck",
+    ""
+   ],
+   "DADI": [
+    "Kore",
+    ""
+   ],
+   "TUM": [
+    "Puck",
+    ""
+   ]
+  },
+  "engine": "gemini-batch:1-request"
+ },
+ "shots": [],
+ "sounds": [],
+ "winners": [],
+ "post": {
+  "title": "Cooker ki seeti jaam ho jaaye toh kya karein? Sahi jawaab",
+  "caption": "Cooker ki seeti jaam ho jaaye toh kya karein? Sahi jawaab: 2 ✅\n\n✅ 2. Gas band karo, cooker ko chhuo mat, kitchen se baahar jao. Thanda hone par pressure apne aap girta hai.\n❌ 1. Chimte se seeti uthana: khaulti bhaap aur daal seedha haath aur chehre par.\n❌ 3. Sink mein thanda paani: phatne wala cooker seene se lagakar chalna sabse khatarnak hai.\n\n⚠️ Poora thanda hone tak dhakkan mat kholo. Har baar pakaane se pehle seeti ki nali saaf hai ya nahi, check karo.",
+  "description": "Part 2: sahi jawaab number 2. #gyan #cooker #survival",
+  "hashtags": "#kitchenhacks #cooker #survival #paheli #hindireels",
+  "ask": "Ye video us dost ko bhejo jo khud khana banata hai! 🍲",
+  "pinned": "Kal nayi paheli aayegi! Follow karo 👇 Kya tumhare ghar ka cooker kabhi jaam hua hai?",
+  "coverTime": 0
+ },
+ "checks": {},
+ "approvals": {
+  "script": true,
+  "sheets": false
+ }
+}
