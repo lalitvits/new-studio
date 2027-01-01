@@ -53,6 +53,7 @@ export class Rig {
     return Math.max(1, Math.min(10 * this.smooth, Math.round((turn + move) * 60 * this.smooth * (30 / fps)))); } // smooth 2 = twice the exposures: no steps on hard edges in close whips
   expose(t, draw, g2, fps = 30) {
     const n = this.blur(t, fps), shutter = 0.6 / fps, P = this.w.post;
+    if (Rig.dry) { const w = this.w; Rig.seen = n; this.place(t); w.draw = w.shoot = () => {}; draw(t); delete w.draw; delete w.shoot; return n; } // planning a render: the scene moves, nothing is drawn, only the exposures are counted
     if (P?.begin && n > 1) { // with the finishing pass: add the exposures up in float on the GPU, finish once (faster, and no 8-bit banding)
       P.begin(n); for (let i = n - 1; i >= 0; i--) { const tt = t + (i / n) * shutter; this.place(tt); draw(tt); } // the frame's own time last
       P.time = t; P.end(); g2.globalAlpha = 1; g2.drawImage(this.w.r.domElement, 0, 0, g2.canvas.width, g2.canvas.height); return n;

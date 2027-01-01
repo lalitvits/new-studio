@@ -14,43 +14,61 @@ on:
         required: false
         default: ''
       parts:
-        description: 'Parallel parts'
+        description: 'Parallel parts (1-20; each part is its own machine, 20 is the most GitHub runs at once)'
         required: true
-        default: '4'
+        default: '20'
 
 permissions:
   contents: read
 
 jobs:
-  plan:
+  plan: # cuts the video so that every part is the same amount of work, and saves the tools for the other machines
     runs-on: ubuntu-latest
     outputs:
       parts: ${{ steps.p.outputs.parts }}
+      cuts: ${{ steps.p.outputs.cuts }}
     steps:
+      - uses: actions/checkout@v4
+        with: # finished videos are not needed to render a new one
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/publish/
+            !*.mp4
+      - uses: ./.github/actions/render-tools
       - id: p
         env:
+          PROJECT: ${{ inputs.project }}
           PARTS: ${{ inputs.parts }}
-        run: echo "parts=$(python3 -c "import json,os; print(json.dumps(list(range(max(1,min(12,int(os.environ['PARTS'])))))))")" >> "$GITHUB_OUTPUT"
+        run: |
+          node render/render.mjs --project "$PROJECT" --plan "$PARTS" --out out/plan.json
+          echo "cuts=$(jq -r '.cuts | join(",")' out/plan.json)" >> "$GITHUB_OUTPUT"
+          echo "parts=$(jq -c '[range(.cuts | length - 1)]' out/plan.json)" >> "$GITHUB_OUTPUT"
 
   part:
     needs: plan
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false # one failed part can be run again alone
       matrix:
         part: ${{ fromJson(needs.plan.outputs.parts) }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+        with: # finished videos are not needed to render a new one
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/publish/
+            !*.mp4
+      - uses: ./.github/actions/render-tools
       - name: Render part
         env:
           PROJECT: ${{ inputs.project }}
-          PARTS: ${{ inputs.parts }}
+          CUTS: ${{ needs.plan.outputs.cuts }}
           PART: ${{ matrix.part }}
-        run: node render/render.mjs --project "$PROJECT" --parts "$PARTS" --part "$PART" --out "out/part$PART.mp4"
+        run: node render/render.mjs --project "$PROJECT" --cuts "$CUTS" --part "$PART" --out "out/part$PART.mp4"
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.part }}
@@ -61,11 +79,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+        with: # finished videos are not needed to render a new one
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/publish/
+            !*.mp4
+      - uses: ./.github/actions/render-tools
       - uses: actions/download-artifact@v4
         with:
           pattern: part-*
