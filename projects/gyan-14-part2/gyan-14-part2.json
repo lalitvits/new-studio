@@ -33,7 +33,60 @@
   "shake": 0.2,
   "look": "real",
   "engine": "v2",
-  "world3d": "projects/gyan-14-part2/scene.js"
+  "world3d": "projects/gyan-14-part2/scene.js",
+  "cues": {
+   "jaam": 0.96,
+   "dekho": 1.62,
+   "l2": 3.15,
+   "chimte": 3.74,
+   "seeti2": 4.21,
+   "uthao": 4.46,
+   "galat2": 4.82,
+   "daal2": 6.06,
+   "seedha2": 6.4,
+   "haath": 6.78,
+   "chehre": 7.08,
+   "l3": 7.85,
+   "sink": 8.58,
+   "thanda3": 8.94,
+   "galat3": 9.64,
+   "phatne": 10.16,
+   "aur3": 11.02,
+   "seene": 11.4,
+   "l4": 12.59,
+   "number4": 14.0,
+   "gas": 15.4,
+   "chhoona": 16.62,
+   "mat": 17.4,
+   "seedha4": 17.9,
+   "baahar": 18.7,
+   "l5": 19.27,
+   "band5": 19.72,
+   "thanda5": 20.9,
+   "pressure": 22.04,
+   "girega": 23.22,
+   "l6": 23.89,
+   "tak": 25.24,
+   "dhakkan": 25.38,
+   "mat6": 25.78,
+   "l7": 27.71,
+   "bach7": 28.5,
+   "l8": 29.4,
+   "chhodo": 29.92,
+   "tu": 30.46,
+   "gaya": 30.88,
+   "l9": 31.85,
+   "follow": 32.81,
+   "video": 33.46,
+   "khud": 34.32,
+   "dost": 35.5,
+   "aur9": 36.38,
+   "seeti9": 37.45,
+   "nali": 37.86,
+   "check": 38.14,
+   "warna": 38.63,
+   "end": 39.0
+  }
  },
  "ideas": [
   {
@@ -128,7 +181,8 @@
     "voiceText": "अगली पहेली के लिए फ़ॉलो करो! ये वीडियो ख़ुद खाना बनाने वाले दोस्त को भेजो। और पकाने से पहले सीटी की नली चेक करो, वरना...",
     "punch": false,
     "beatAfter": 0,
-    "gap": ""
+    "gap": "",
+    "tempo": 0.82
    }
   ],
   "versions": []
@@ -277,995 +331,995 @@
   "clock": [
    {
     "t": 0.27,
-    "end": 0.518
+    "end": 0.59
    },
    {
-    "t": 0.531,
-    "end": 0.654
+    "t": 0.6,
+    "end": 0.69
    },
    {
-    "t": 0.661,
-    "end": 0.877
+    "t": 0.7,
+    "end": 0.95
    },
    {
-    "t": 0.889,
-    "end": 1.075
+    "t": 0.96,
+    "end": 1.17
    },
    {
-    "t": 1.084,
-    "end": 1.208
+    "t": 1.18,
+    "end": 1.39
    },
    {
-    "t": 1.215,
-    "end": 1.4
+    "t": 1.4,
+    "end": 1.61
    },
    {
-    "t": 1.58,
-    "end": 1.846
+    "t": 1.62,
+    "end": 1.99
    },
    {
-    "t": 1.99,
-    "end": 2.205
+    "t": 2.0,
+    "end": 2.27
    },
    {
-    "t": 2.217,
-    "end": 2.432
+    "t": 2.28,
+    "end": 2.47
    },
    {
-    "t": 2.444,
-    "end": 2.628
+    "t": 2.48,
+    "end": 2.7
    },
    {
-    "t": 2.638,
-    "end": 2.792
+    "t": 2.71,
+    "end": 2.8
    },
    {
-    "t": 3.128,
-    "end": 3.449
+    "t": 3.15,
+    "end": 3.43
    },
    {
-    "t": 3.466,
-    "end": 3.586
+    "t": 3.44,
+    "end": 3.73
    },
    {
-    "t": 3.592,
-    "end": 3.913
+    "t": 3.74,
+    "end": 4.11
    },
    {
-    "t": 3.93,
-    "end": 4.09
+    "t": 4.12,
+    "end": 4.2
    },
    {
-    "t": 4.099,
-    "end": 4.379
+    "t": 4.21,
+    "end": 4.45
    },
    {
-    "t": 4.394,
-    "end": 4.675
+    "t": 4.46,
+    "end": 4.81
    },
    {
-    "t": 4.69,
-    "end": 4.97
+    "t": 4.82,
+    "end": 5.27
    },
    {
-    "t": 4.985,
-    "end": 5.346
+    "t": 5.28,
+    "end": 5.69
    },
    {
-    "t": 5.365,
-    "end": 5.645
+    "t": 5.7,
+    "end": 5.91
    },
    {
-    "t": 5.66,
-    "end": 5.861
+    "t": 5.92,
+    "end": 6.05
    },
    {
-    "t": 5.871,
-    "end": 6.112
+    "t": 6.06,
+    "end": 6.39
    },
    {
-    "t": 6.125,
-    "end": 6.445
+    "t": 6.4,
+    "end": 6.77
    },
    {
-    "t": 6.462,
-    "end": 6.743
+    "t": 6.78,
+    "end": 6.97
    },
    {
-    "t": 6.758,
-    "end": 6.958
+    "t": 6.98,
+    "end": 7.07
    },
    {
-    "t": 6.969,
-    "end": 7.289
+    "t": 7.08,
+    "end": 7.4
    },
    {
-    "t": 7.306,
-    "end": 7.507
+    "t": 7.41,
+    "end": 7.5
    },
    {
-    "t": 7.837,
-    "end": 8.163
+    "t": 7.85,
+    "end": 8.31
    },
    {
-    "t": 8.18,
-    "end": 8.302
+    "t": 8.32,
+    "end": 8.57
    },
    {
-    "t": 8.308,
-    "end": 8.553
+    "t": 8.58,
+    "end": 8.83
    },
    {
-    "t": 8.565,
-    "end": 8.81
+    "t": 8.84,
+    "end": 8.93
    },
    {
-    "t": 8.822,
-    "end": 9.148
+    "t": 8.94,
+    "end": 9.27
    },
    {
-    "t": 9.165,
-    "end": 9.45
+    "t": 9.28,
+    "end": 9.63
    },
    {
-    "t": 9.465,
-    "end": 9.75
+    "t": 9.64,
+    "end": 10.15
    },
    {
-    "t": 9.765,
-    "end": 10.09
+    "t": 10.16,
+    "end": 10.47
    },
    {
-    "t": 10.107,
-    "end": 10.351
+    "t": 10.48,
+    "end": 10.65
    },
    {
-    "t": 10.364,
-    "end": 10.69
+    "t": 10.66,
+    "end": 11.01
    },
    {
-    "t": 10.707,
-    "end": 10.91
+    "t": 11.02,
+    "end": 11.13
    },
    {
-    "t": 10.921,
-    "end": 11.206
+    "t": 11.14,
+    "end": 11.39
    },
    {
-    "t": 11.221,
-    "end": 11.506
+    "t": 11.4,
+    "end": 11.73
    },
    {
-    "t": 11.521,
-    "end": 11.683
+    "t": 11.74,
+    "end": 11.82
    },
    {
-    "t": 11.692,
-    "end": 11.936
+    "t": 11.83,
+    "end": 12.05
    },
    {
-    "t": 11.949,
-    "end": 12.193
+    "t": 12.06,
+    "end": 12.18
    },
    {
-    "t": 12.596,
-    "end": 13.548
+    "t": 12.59,
+    "end": 13.23
    },
    {
-    "t": 13.599,
-    "end": 14.869
+    "t": 13.24,
+    "end": 13.99
    },
    {
-    "t": 15.266,
-    "end": 15.86
+    "t": 14.0,
+    "end": 14.69
    },
    {
-    "t": 15.891,
-    "end": 16.114
+    "t": 14.7,
+    "end": 15.39
    },
    {
-    "t": 16.466,
-    "end": 16.485
+    "t": 15.4,
+    "end": 15.69
    },
    {
-    "t": 16.486,
-    "end": 16.509
+    "t": 15.7,
+    "end": 15.87
    },
    {
-    "t": 16.51,
-    "end": 16.529
+    "t": 15.88,
+    "end": 16.03
    },
    {
-    "t": 16.53,
-    "end": 16.545
+    "t": 16.04,
+    "end": 16.45
    },
    {
-    "t": 16.686,
-    "end": 16.921
+    "t": 16.46,
+    "end": 16.61
    },
    {
-    "t": 16.933,
-    "end": 17.356
+    "t": 16.62,
+    "end": 17.39
    },
    {
-    "t": 17.378,
-    "end": 17.613
+    "t": 17.4,
+    "end": 17.89
    },
    {
-    "t": 17.776,
-    "end": 18.075
+    "t": 17.9,
+    "end": 18.31
    },
    {
-    "t": 18.09,
-    "end": 18.426
+    "t": 18.32,
+    "end": 18.57
    },
    {
-    "t": 18.444,
-    "end": 18.593
+    "t": 18.58,
+    "end": 18.69
    },
    {
-    "t": 18.601,
-    "end": 18.9
+    "t": 18.7,
+    "end": 18.92
    },
    {
-    "t": 19.263,
-    "end": 19.688
+    "t": 19.27,
+    "end": 19.71
    },
    {
-    "t": 19.71,
-    "end": 20.074
+    "t": 19.72,
+    "end": 20.35
    },
    {
-    "t": 20.383,
-    "end": 20.582
+    "t": 20.36,
+    "end": 20.55
    },
    {
-    "t": 20.592,
-    "end": 20.91
+    "t": 20.56,
+    "end": 20.89
    },
    {
-    "t": 20.927,
-    "end": 21.245
+    "t": 20.9,
+    "end": 21.29
    },
    {
-    "t": 21.262,
-    "end": 21.501
+    "t": 21.3,
+    "end": 21.67
    },
    {
-    "t": 21.793,
-    "end": 22.038
+    "t": 21.68,
+    "end": 22.03
    },
    {
-    "t": 22.05,
-    "end": 22.539
+    "t": 22.04,
+    "end": 22.61
    },
    {
-    "t": 22.565,
-    "end": 22.859
+    "t": 22.62,
+    "end": 23.03
    },
    {
-    "t": 22.874,
-    "end": 23.118
+    "t": 23.04,
+    "end": 23.21
    },
    {
-    "t": 23.131,
-    "end": 23.523
+    "t": 23.22,
+    "end": 23.52
    },
    {
-    "t": 23.888,
-    "end": 24.322
+    "t": 23.89,
+    "end": 24.49
    },
    {
-    "t": 24.345,
-    "end": 24.84
+    "t": 24.5,
+    "end": 24.97
    },
    {
-    "t": 24.867,
-    "end": 25.238
+    "t": 24.98,
+    "end": 25.23
    },
    {
-    "t": 25.258,
-    "end": 25.567
+    "t": 25.24,
+    "end": 25.37
    },
    {
-    "t": 25.584,
-    "end": 26.141
+    "t": 25.38,
+    "end": 25.77
    },
    {
-    "t": 26.171,
-    "end": 26.48
+    "t": 25.78,
+    "end": 25.95
    },
    {
-    "t": 26.497,
-    "end": 26.992
+    "t": 25.96,
+    "end": 27.02
    },
    {
-    "t": 27.696,
-    "end": 27.984
+    "t": 27.71,
+    "end": 28.11
    },
    {
-    "t": 27.999,
-    "end": 28.286
+    "t": 28.12,
+    "end": 28.49
    },
    {
-    "t": 28.302,
-    "end": 28.589
+    "t": 28.5,
+    "end": 28.67
    },
    {
-    "t": 28.604,
-    "end": 28.892
+    "t": 28.68,
+    "end": 28.89
    },
    {
-    "t": 29.407,
-    "end": 29.757
+    "t": 29.4,
+    "end": 29.91
    },
    {
-    "t": 29.775,
-    "end": 30.242
+    "t": 29.92,
+    "end": 30.45
    },
    {
-    "t": 30.457,
-    "end": 30.587
+    "t": 30.46,
+    "end": 30.63
    },
    {
-    "t": 30.594,
-    "end": 30.79
+    "t": 30.64,
+    "end": 30.87
    },
    {
-    "t": 30.801,
-    "end": 30.996
+    "t": 30.88,
+    "end": 31.01
    },
    {
-    "t": 31.828,
-    "end": 32.055
+    "t": 31.85,
+    "end": 32.199
    },
    {
-    "t": 32.067,
-    "end": 32.369
+    "t": 32.209,
+    "end": 32.547
    },
    {
-    "t": 32.385,
-    "end": 32.536
+    "t": 32.557,
+    "end": 32.663
    },
    {
-    "t": 32.543,
-    "end": 32.77
+    "t": 32.673,
+    "end": 32.802
    },
    {
-    "t": 32.782,
-    "end": 33.084
+    "t": 32.812,
+    "end": 33.103
    },
    {
-    "t": 33.1,
-    "end": 33.326
+    "t": 33.113,
+    "end": 33.45
    },
    {
-    "t": 33.338,
-    "end": 33.489
+    "t": 33.46,
+    "end": 33.844
    },
    {
-    "t": 33.497,
-    "end": 33.761
+    "t": 33.854,
+    "end": 34.308
    },
    {
-    "t": 33.775,
-    "end": 34.002
+    "t": 34.318,
+    "end": 34.586
    },
    {
-    "t": 34.013,
-    "end": 34.278
+    "t": 34.596,
+    "end": 34.91
    },
    {
-    "t": 34.292,
-    "end": 34.593
+    "t": 34.92,
+    "end": 35.304
    },
    {
-    "t": 34.609,
-    "end": 34.836
+    "t": 35.314,
+    "end": 35.489
    },
    {
-    "t": 34.848,
-    "end": 35.074
+    "t": 35.499,
+    "end": 35.721
    },
    {
-    "t": 35.086,
-    "end": 35.237
+    "t": 35.731,
+    "end": 35.814
    },
    {
-    "t": 35.245,
-    "end": 35.509
+    "t": 35.824,
+    "end": 36.37
    },
    {
-    "t": 35.523,
-    "end": 35.712
+    "t": 36.38,
+    "end": 36.509
    },
    {
-    "t": 35.722,
-    "end": 36.061
+    "t": 36.519,
+    "end": 37.042
    },
    {
-    "t": 36.079,
-    "end": 36.23
+    "t": 37.052,
+    "end": 37.135
    },
    {
-    "t": 36.238,
-    "end": 36.502
+    "t": 37.145,
+    "end": 37.436
    },
    {
-    "t": 36.516,
-    "end": 36.78
+    "t": 37.446,
+    "end": 37.76
    },
    {
-    "t": 36.794,
-    "end": 36.945
+    "t": 37.77,
+    "end": 37.85
    },
    {
-    "t": 36.953,
-    "end": 37.18
+    "t": 37.86,
+    "end": 38.131
    },
    {
-    "t": 37.192,
-    "end": 37.456
+    "t": 38.141,
+    "end": 38.386
    },
    {
-    "t": 37.47,
-    "end": 37.696
+    "t": 38.396,
+    "end": 38.617
    },
    {
-    "t": 37.708,
-    "end": 37.972
+    "t": 38.627,
+    "end": 38.94
    }
   ],
   "heard": [
    {
     "w": "Cooker",
-    "start": 0.27,
-    "end": 0.518
+    "start": 0.2,
+    "end": 0.6
    },
    {
     "w": "ki",
-    "start": 0.531,
-    "end": 0.654
+    "start": 0.6,
+    "end": 0.7
    },
    {
     "w": "seeti",
-    "start": 0.661,
-    "end": 0.877
+    "start": 0.7,
+    "end": 0.96
    },
    {
     "w": "jaam",
-    "start": 0.889,
-    "end": 1.075
+    "start": 0.96,
+    "end": 1.18
    },
    {
     "w": "ho",
-    "start": 1.084,
-    "end": 1.208
+    "start": 1.18,
+    "end": 1.54
    },
    {
     "w": "gayi",
-    "start": 1.215,
-    "end": 1.4
+    "start": 1.4,
+    "end": 1.59
    },
    {
     "w": "Dekho",
-    "start": 1.58,
-    "end": 1.846
+    "start": 1.62,
+    "end": 1.94
    },
    {
     "w": "kiski",
-    "start": 1.99,
-    "end": 2.205
+    "start": 2.0,
+    "end": 2.28
    },
    {
     "w": "salah",
-    "start": 2.217,
-    "end": 2.432
+    "start": 2.28,
+    "end": 2.48
    },
    {
     "w": "sahi",
-    "start": 2.444,
-    "end": 2.628
+    "start": 2.48,
+    "end": 2.74
    },
    {
     "w": "thi",
-    "start": 2.638,
-    "end": 2.792
+    "start": 2.74,
+    "end": 3.1
    },
    {
     "w": "Number",
-    "start": 3.128,
-    "end": 3.449
+    "start": 3.16,
+    "end": 3.44
    },
    {
     "w": "1",
-    "start": 3.466,
-    "end": 3.586
+    "start": 3.44,
+    "end": 3.62
    },
    {
     "w": "chimte",
-    "start": 3.592,
-    "end": 3.913
+    "start": 3.74,
+    "end": 4.12
    },
    {
     "w": "se",
-    "start": 3.93,
-    "end": 4.09
+    "start": 4.12,
+    "end": 4.2
    },
    {
     "w": "seeti",
-    "start": 4.099,
-    "end": 4.379
+    "start": 4.2,
+    "end": 4.46
    },
    {
     "w": "uthao",
-    "start": 4.394,
-    "end": 4.675
+    "start": 4.46,
+    "end": 4.78
    },
    {
     "w": "Galat",
-    "start": 4.69,
-    "end": 4.97
+    "start": 4.82,
+    "end": 5.16
    },
    {
     "w": "Khaulti",
-    "start": 4.985,
-    "end": 5.346
+    "start": 5.28,
+    "end": 5.7
    },
    {
     "w": "bhaap",
-    "start": 5.365,
-    "end": 5.645
+    "start": 5.7,
+    "end": 5.92
    },
    {
     "w": "aur",
-    "start": 5.66,
-    "end": 5.861
+    "start": 5.92,
+    "end": 6.06
    },
    {
     "w": "daal",
-    "start": 5.871,
-    "end": 6.112
+    "start": 6.06,
+    "end": 6.32
    },
    {
     "w": "seedha",
-    "start": 6.125,
-    "end": 6.445
+    "start": 6.4,
+    "end": 6.78
    },
    {
     "w": "haath",
-    "start": 6.462,
-    "end": 6.743
+    "start": 6.78,
+    "end": 6.98
    },
    {
     "w": "aur",
-    "start": 6.758,
-    "end": 6.958
+    "start": 6.98,
+    "end": 7.08
    },
    {
     "w": "chehre",
-    "start": 6.969,
-    "end": 7.289
+    "start": 7.08,
+    "end": 7.78
    },
    {
     "w": "par",
-    "start": 7.306,
-    "end": 7.507
+    "start": 7.78,
+    "end": 7.86
    },
    {
     "w": "Number",
-    "start": 7.837,
-    "end": 8.163
+    "start": 7.96,
+    "end": 8.32
    },
    {
     "w": "3",
-    "start": 8.18,
-    "end": 8.302
+    "start": 8.32,
+    "end": 8.44
    },
    {
     "w": "sink",
-    "start": 8.308,
-    "end": 8.553
+    "start": 8.58,
+    "end": 8.84
    },
    {
     "w": "mein",
-    "start": 8.565,
-    "end": 8.81
+    "start": 8.84,
+    "end": 8.94
    },
    {
     "w": "thanda",
-    "start": 8.822,
-    "end": 9.148
+    "start": 8.94,
+    "end": 9.28
    },
    {
     "w": "paani",
-    "start": 9.165,
-    "end": 9.45
+    "start": 9.28,
+    "end": 9.5
    },
    {
     "w": "Galat",
-    "start": 9.465,
-    "end": 9.75
+    "start": 9.64,
+    "end": 10.1
    },
    {
     "w": "Phatne",
-    "start": 9.765,
-    "end": 10.09
+    "start": 10.16,
+    "end": 10.48
    },
    {
     "w": "wala",
-    "start": 10.107,
-    "end": 10.351
+    "start": 10.48,
+    "end": 10.66
    },
    {
     "w": "cooker",
-    "start": 10.364,
-    "end": 10.69
+    "start": 10.66,
+    "end": 11.02
    },
    {
     "w": "aur",
-    "start": 10.707,
-    "end": 10.91
+    "start": 11.02,
+    "end": 11.14
    },
    {
     "w": "tumne",
-    "start": 10.921,
-    "end": 11.206
+    "start": 11.14,
+    "end": 11.4
    },
    {
     "w": "seene",
-    "start": 11.221,
-    "end": 11.506
+    "start": 11.4,
+    "end": 11.74
    },
    {
     "w": "se",
-    "start": 11.521,
-    "end": 11.683
+    "start": 11.74,
+    "end": 11.82
    },
    {
     "w": "laga",
-    "start": 11.692,
-    "end": 11.936
+    "start": 11.8,
+    "end": 12.06
    },
    {
     "w": "liya",
-    "start": 11.949,
-    "end": 12.193
+    "start": 12.06,
+    "end": 12.58
    },
    {
     "w": "Sahi",
-    "start": 12.596,
-    "end": 13.548
+    "start": 12.58,
+    "end": 13.24
    },
    {
     "w": "jawaab",
-    "start": 13.599,
-    "end": 14.869
+    "start": 13.24,
+    "end": 14.0
    },
    {
     "w": "number",
-    "start": 15.266,
-    "end": 15.86
+    "start": 14.0,
+    "end": 14.7
    },
    {
     "w": "2",
-    "start": 15.891,
-    "end": 16.114
+    "start": 14.7,
+    "end": 15.18
    },
    {
     "w": "Gas",
-    "start": 16.466,
-    "end": 16.485
+    "start": 15.4,
+    "end": 15.7
    },
    {
     "w": "band",
-    "start": 16.486,
-    "end": 16.509
+    "start": 15.7,
+    "end": 15.88
    },
    {
     "w": "hai",
-    "start": 16.51,
-    "end": 16.529
+    "start": 15.88,
+    "end": 16.04
    },
    {
     "w": "na",
-    "start": 16.53,
-    "end": 16.545
+    "start": 16.04,
+    "end": 16.34
    },
    {
     "w": "Toh",
-    "start": 16.686,
-    "end": 16.921
+    "start": 16.46,
+    "end": 16.62
    },
    {
     "w": "chhoona",
-    "start": 16.933,
-    "end": 17.356
+    "start": 16.62,
+    "end": 17.4
    },
    {
     "w": "mat",
-    "start": 17.378,
-    "end": 17.613
+    "start": 17.4,
+    "end": 17.68
    },
    {
     "w": "seedha",
-    "start": 17.776,
-    "end": 18.075
+    "start": 17.9,
+    "end": 18.32
    },
    {
     "w": "kitchen",
-    "start": 18.09,
-    "end": 18.426
+    "start": 18.32,
+    "end": 18.58
    },
    {
     "w": "se",
-    "start": 18.444,
-    "end": 18.593
+    "start": 18.58,
+    "end": 18.7
    },
    {
     "w": "baahar",
-    "start": 18.601,
-    "end": 18.9
+    "start": 18.7,
+    "end": 19.06
    },
    {
     "w": "Aanch",
-    "start": 19.263,
-    "end": 19.688
+    "start": 19.3,
+    "end": 19.72
    },
    {
     "w": "band",
-    "start": 19.71,
-    "end": 20.074
+    "start": 19.72,
+    "end": 20.32
    },
    {
     "w": "toh",
-    "start": 20.383,
-    "end": 20.582
+    "start": 20.36,
+    "end": 20.56
    },
    {
     "w": "cooker",
-    "start": 20.592,
-    "end": 20.91
+    "start": 20.56,
+    "end": 20.9
    },
    {
     "w": "thanda",
-    "start": 20.927,
-    "end": 21.245
+    "start": 20.9,
+    "end": 21.3
    },
    {
     "w": "hoga",
-    "start": 21.262,
-    "end": 21.501
+    "start": 21.3,
+    "end": 21.68
    },
    {
     "w": "aur",
-    "start": 21.793,
-    "end": 22.038
+    "start": 21.68,
+    "end": 22.04
    },
    {
     "w": "pressure",
-    "start": 22.05,
-    "end": 22.539
+    "start": 22.04,
+    "end": 22.62
    },
    {
     "w": "apne",
-    "start": 22.565,
-    "end": 22.859
+    "start": 22.62,
+    "end": 23.04
    },
    {
     "w": "aap",
-    "start": 22.874,
-    "end": 23.118
+    "start": 23.04,
+    "end": 23.22
    },
    {
     "w": "girega",
-    "start": 23.131,
-    "end": 23.523
+    "start": 23.22,
+    "end": 23.72
    },
    {
     "w": "Poora",
-    "start": 23.888,
-    "end": 24.322
+    "start": 23.92,
+    "end": 24.5
    },
    {
     "w": "thanda",
-    "start": 24.345,
-    "end": 24.84
+    "start": 24.5,
+    "end": 24.98
    },
    {
     "w": "hone",
-    "start": 24.867,
-    "end": 25.238
+    "start": 24.98,
+    "end": 25.24
    },
    {
     "w": "tak",
-    "start": 25.258,
-    "end": 25.567
+    "start": 25.24,
+    "end": 25.38
    },
    {
     "w": "dhakkan",
-    "start": 25.584,
-    "end": 26.141
+    "start": 25.38,
+    "end": 25.78
    },
    {
     "w": "mat",
-    "start": 26.171,
-    "end": 26.48
+    "start": 25.78,
+    "end": 25.96
    },
    {
     "w": "kholna",
-    "start": 26.497,
-    "end": 26.992
+    "start": 25.96,
+    "end": 26.52
    },
    {
     "w": "Dadi",
-    "start": 27.696,
-    "end": 27.984
+    "start": 26.7,
+    "end": 27.42
    },
    {
     "w": "daal",
-    "start": 27.999,
-    "end": 28.286
+    "start": 27.42,
+    "end": 28.5
    },
    {
     "w": "bach",
-    "start": 28.302,
-    "end": 28.589
+    "start": 28.5,
+    "end": 28.68
    },
    {
     "w": "gayi",
-    "start": 28.604,
-    "end": 28.892
+    "start": 28.68,
+    "end": 29.16
    },
    {
     "w": "Daal",
-    "start": 29.407,
-    "end": 29.757
+    "start": 29.5,
+    "end": 29.92
    },
    {
     "w": "chhodo",
-    "start": 29.775,
-    "end": 30.242
+    "start": 29.92,
+    "end": 30.38
    },
    {
     "w": "tu",
-    "start": 30.457,
-    "end": 30.587
+    "start": 30.38,
+    "end": 30.64
    },
    {
     "w": "bach",
-    "start": 30.594,
-    "end": 30.79
+    "start": 30.64,
+    "end": 30.88
    },
    {
     "w": "gaya",
-    "start": 30.801,
-    "end": 30.996
+    "start": 30.88,
+    "end": 31.58
    },
    {
     "w": "Agli",
-    "start": 31.828,
-    "end": 32.055
+    "start": 31.58,
+    "end": 32.209
    },
    {
     "w": "paheli",
-    "start": 32.067,
-    "end": 32.369
+    "start": 32.209,
+    "end": 32.557
    },
    {
     "w": "ke",
-    "start": 32.385,
-    "end": 32.536
+    "start": 32.557,
+    "end": 32.673
    },
    {
     "w": "liye",
-    "start": 32.543,
-    "end": 32.77
+    "start": 32.673,
+    "end": 32.812
    },
    {
     "w": "follow",
-    "start": 32.782,
-    "end": 33.084
+    "start": 32.812,
+    "end": 33.113
    },
    {
     "w": "karo",
-    "start": 33.1,
-    "end": 33.326
+    "start": 33.113,
+    "end": 33.507
    },
    {
     "w": "Ye",
-    "start": 33.338,
-    "end": 33.489
+    "start": 33.715,
+    "end": 33.854
    },
    {
     "w": "video",
-    "start": 33.497,
-    "end": 33.761
+    "start": 33.854,
+    "end": 34.318
    },
    {
     "w": "khud",
-    "start": 33.775,
-    "end": 34.002
+    "start": 34.318,
+    "end": 34.596
    },
    {
     "w": "khana",
-    "start": 34.013,
-    "end": 34.278
+    "start": 34.596,
+    "end": 34.92
    },
    {
     "w": "banane",
-    "start": 34.292,
-    "end": 34.593
+    "start": 34.92,
+    "end": 35.314
    },
    {
     "w": "wale",
-    "start": 34.609,
-    "end": 34.836
+    "start": 35.314,
+    "end": 35.499
    },
    {
     "w": "dost",
-    "start": 34.848,
-    "end": 35.074
+    "start": 35.499,
+    "end": 35.731
    },
    {
     "w": "ko",
-    "start": 35.086,
-    "end": 35.237
+    "start": 35.731,
+    "end": 35.824
    },
    {
     "w": "bhejo",
-    "start": 35.245,
-    "end": 35.509
+    "start": 35.824,
+    "end": 36.195
    },
    {
     "w": "Aur",
-    "start": 35.523,
-    "end": 35.712
+    "start": 36.38,
+    "end": 36.519
    },
    {
     "w": "pakaane",
-    "start": 35.722,
-    "end": 36.061
+    "start": 36.519,
+    "end": 37.052
    },
    {
     "w": "se",
-    "start": 36.079,
-    "end": 36.23
+    "start": 37.052,
+    "end": 37.145
    },
    {
     "w": "pehle",
-    "start": 36.238,
-    "end": 36.502
+    "start": 37.145,
+    "end": 37.446
    },
    {
     "w": "seeti",
-    "start": 36.516,
-    "end": 36.78
+    "start": 37.446,
+    "end": 37.77
    },
    {
     "w": "ki",
-    "start": 36.794,
-    "end": 36.945
+    "start": 37.77,
+    "end": 37.85
    },
    {
     "w": "nali",
-    "start": 36.953,
-    "end": 37.18
+    "start": 37.84,
+    "end": 38.141
    },
    {
     "w": "check",
-    "start": 37.192,
-    "end": 37.456
+    "start": 38.141,
+    "end": 38.396
    },
    {
     "w": "karo",
-    "start": 37.47,
-    "end": 37.696
+    "start": 38.396,
+    "end": 38.627
    },
    {
     "w": "warna",
-    "start": 37.708,
-    "end": 37.972
+    "start": 38.627,
+    "end": 38.998
    }
   ],
   "audioName": "gyan-14-part2.wav",
@@ -1331,10 +1385,595 @@
     ""
    ]
   },
-  "engine": "gemini-batch:1-request"
+  "engine": "gemini-batch:1-request",
+  "audioDuration": 39.0
  },
- "shots": [],
- "sounds": [],
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "world3d",
+   "angle": "medium",
+   "move": "drift",
+   "chars": [],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": -0.48,
+   "action": "one flight, see scene.js",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  }
+ ],
+ "sounds": [
+  {
+   "id": "a_steam_hisses_at_the_lid",
+   "name": "Steam hisses at the lid",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: steam_safety_valve.wav by Engineer_815",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Engineer_815/sounds/493558/",
+   "until": 1.62,
+   "file": "sfx/jet.mp3",
+   "gain": -18.7
+  },
+  {
+   "id": "a_lid_rattles",
+   "name": "Lid rattles",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Hubcap1.wav by snardin42",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/snardin42/sounds/73198/",
+   "until": 3.15,
+   "file": "sfx/rattle.mp3",
+   "gain": -5.8
+  },
+  {
+   "id": "a_cooker_hissing",
+   "name": "Cooker hissing",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Pressure Cooker.wav by DaniloSFX",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/DaniloSFX/sounds/391459/",
+   "until": 19.72,
+   "file": "sfx/steam.mp3",
+   "gain": -16.8
+  },
+  {
+   "id": "a_low_tension_drone",
+   "name": "Low tension drone",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 0,
+   "source": "Freesound: Dark Tension Drone by HarmonicMess",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/HarmonicMess/sounds/826597/",
+   "until": 12.59,
+   "file": "sfx/drone.mp3",
+   "gain": -28.0
+  },
+  {
+   "id": "a_tongs_touch_the_whistle",
+   "name": "Tongs touch the whistle",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 4.33,
+   "source": "Freesound: Switch Flip #2 by IanStarGem",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+   "until": "",
+   "file": "sfx/click.mp3",
+   "gain": -10.1
+  },
+  {
+   "id": "a_wrong_1_thud",
+   "name": "Wrong 1: thud",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 4.82,
+   "source": "Freesound: Heavy Metal Thud on Ground by 7of9Designs",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/7of9Designs/sounds/640204/",
+   "until": "",
+   "file": "sfx/thud.mp3",
+   "gain": -19.7
+  },
+  {
+   "id": "a_steam_shoots_out",
+   "name": "Steam shoots out",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 4.78,
+   "source": "Freesound: steam_safety_valve.wav by Engineer_815",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Engineer_815/sounds/493558/",
+   "until": 7.75,
+   "file": "sfx/jet.mp3",
+   "gain": -14.7
+  },
+  {
+   "id": "a_whistle_flies_off",
+   "name": "Whistle flies off",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 4.8,
+   "source": "Freesound: Metal Box Impacts 6 - Singles - Loose Lid - Lots of Vibration.wav by alexanderdanner",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/alexanderdanner/sounds/625601/",
+   "until": 5.68,
+   "file": "sfx/clank.mp3",
+   "gain": -15.1
+  },
+  {
+   "id": "a_daal_lands",
+   "name": "Daal lands",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 6.78,
+   "source": "Freesound: Heavy Metal Thud on Ground by 7of9Designs",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/7of9Designs/sounds/640204/",
+   "until": "",
+   "file": "sfx/thud.mp3",
+   "gain": -26.7
+  },
+  {
+   "id": "a_tap_runs",
+   "name": "Tap runs",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 7.9,
+   "source": "Freesound: Tap_Running.wav by ken788",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/ken788/sounds/386749/",
+   "until": 10.16,
+   "file": "sfx/tap.mp3",
+   "gain": 0.8
+  },
+  {
+   "id": "a_wrong_3_thud",
+   "name": "Wrong 3: thud",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 9.64,
+   "source": "Freesound: Heavy Metal Thud on Ground by 7of9Designs",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/7of9Designs/sounds/640204/",
+   "until": "",
+   "file": "sfx/thud.mp3",
+   "gain": -19.7
+  },
+  {
+   "id": "a_the_cooker_shakes_in_his_arms",
+   "name": "The cooker shakes in his arms",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 10.11,
+   "source": "Freesound: Hubcap1.wav by snardin42",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/snardin42/sounds/73198/",
+   "until": 12.54,
+   "file": "sfx/rattle.mp3",
+   "gain": -2.8
+  },
+  {
+   "id": "a_hiss_at_his_chest",
+   "name": "Hiss at his chest",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 11.3,
+   "source": "Freesound: steam_safety_valve.wav by Engineer_815",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Engineer_815/sounds/493558/",
+   "until": 12.54,
+   "file": "sfx/jet.mp3",
+   "gain": -19.7
+  },
+  {
+   "id": "a_right_answer_ding",
+   "name": "Right answer ding",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 14.0,
+   "source": "Freesound: bell ding 1.wav by 5ro4",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/5ro4/sounds/611113/",
+   "until": "",
+   "file": "sfx/sting.mp3",
+   "gain": -14.5
+  },
+  {
+   "id": "a_knob_off",
+   "name": "Knob: OFF",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 15.52,
+   "source": "Freesound: Switch Flip #2 by IanStarGem",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+   "until": "",
+   "file": "sfx/click.mp3",
+   "gain": -7.1
+  },
+  {
+   "id": "a_hands_off",
+   "name": "Hands off",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 17.4,
+   "source": "Freesound: Heavy Metal Thud on Ground by 7of9Designs",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/7of9Designs/sounds/640204/",
+   "until": "",
+   "file": "sfx/thud.mp3",
+   "gain": -24.7
+  },
+  {
+   "id": "a_cooker_calms_down",
+   "name": "Cooker calms down",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 19.72,
+   "source": "Freesound: Pressure Cooker.wav by DaniloSFX",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/DaniloSFX/sounds/391459/",
+   "until": 23.52,
+   "file": "sfx/steam.mp3",
+   "gain": -21.8
+  },
+  {
+   "id": "a_clock_ticks",
+   "name": "Clock ticks",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 23.84,
+   "source": "Freesound: ClockTickSound_01.wav by abyeditsound",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/abyeditsound/sounds/450509/",
+   "until": 25.38,
+   "file": "sfx/tick.mp3",
+   "gain": -6.0
+  },
+  {
+   "id": "a_dadi_stops_his_hand",
+   "name": "Dadi stops his hand",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 25.78,
+   "source": "Freesound: Heavy Metal Thud on Ground by 7of9Designs",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/7of9Designs/sounds/640204/",
+   "until": "",
+   "file": "sfx/thud.mp3",
+   "gain": -19.7
+  },
+  {
+   "id": "a_peeps_round_the_door",
+   "name": "Peeps round the door",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 27.46,
+   "source": "Freesound: Heavy Breathing by Under7dude",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Under7dude/sounds/163383/",
+   "until": 27.68,
+   "file": "sfx/breath.mp3",
+   "gain": -4.8
+  },
+  {
+   "id": "a_relief",
+   "name": "Relief",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 31.2,
+   "source": "Freesound: Heavy Breathing by Under7dude",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Under7dude/sounds/163383/",
+   "until": 31.8,
+   "file": "sfx/breath.mp3",
+   "gain": -1.8
+  },
+  {
+   "id": "a_follow_tap",
+   "name": "Follow tap",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 33.16,
+   "source": "Freesound: Switch Flip #2 by IanStarGem",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/IanStarGem/sounds/278204/",
+   "until": "",
+   "file": "sfx/click.mp3",
+   "gain": -7.1
+  },
+  {
+   "id": "a_kadhai_sizzles",
+   "name": "Kadhai sizzles",
+   "kind": "ambience",
+   "shot": 0,
+   "offset": 33.46,
+   "source": "Freesound: Pressure Cooker.wav by DaniloSFX",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/DaniloSFX/sounds/391459/",
+   "until": 36.68,
+   "file": "sfx/steam.mp3",
+   "gain": -18.8
+  },
+  {
+   "id": "a_nali_is_clean",
+   "name": "Nali is clean",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 38.14,
+   "source": "Freesound: bell ding 1.wav by 5ro4",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/5ro4/sounds/611113/",
+   "until": "",
+   "file": "sfx/sting.mp3",
+   "gain": -16.5
+  },
+  {
+   "id": "a_steam_comes_back",
+   "name": "Steam comes back",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 38.63,
+   "source": "Freesound: steam_safety_valve.wav by Engineer_815",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/Engineer_815/sounds/493558/",
+   "until": 41.0,
+   "file": "sfx/jet.mp3",
+   "gain": -18.7
+  },
+  {
+   "id": "a_lid_rattles_again",
+   "name": "Lid rattles again",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 38.65,
+   "source": "Freesound: Hubcap1.wav by snardin42",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/snardin42/sounds/73198/",
+   "until": 41.0,
+   "file": "sfx/rattle.mp3",
+   "gain": -5.8
+  },
+  {
+   "id": "a_flight_to_dekho",
+   "name": "Flight to dekho",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 1.42,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.5
+  },
+  {
+   "id": "a_flight_to_l2",
+   "name": "Flight to l2",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 3.05,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.5
+  },
+  {
+   "id": "a_flight_to_seeti2",
+   "name": "Flight to seeti2",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 4.06,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.5
+  },
+  {
+   "id": "a_flight_to_haath",
+   "name": "Flight to haath",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 6.68,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.5
+  },
+  {
+   "id": "a_flight_to_l3",
+   "name": "Flight to l3",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 7.65,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.5
+  },
+  {
+   "id": "a_flight_to_phatne",
+   "name": "Flight to phatne",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 10.11,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.5
+  },
+  {
+   "id": "a_flight_to_seene",
+   "name": "Flight to seene",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 11.3,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.5
+  },
+  {
+   "id": "a_flight_to_l4",
+   "name": "Flight to l4",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 12.39,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.5
+  },
+  {
+   "id": "a_flight_to_gas",
+   "name": "Flight to gas",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 15.25,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.5
+  },
+  {
+   "id": "a_flight_to_chhoona",
+   "name": "Flight to chhoona",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 16.52,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.5
+  },
+  {
+   "id": "a_flight_to_seedha4",
+   "name": "Flight to seedha4",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 17.8,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.5
+  },
+  {
+   "id": "a_flight_to_l5",
+   "name": "Flight to l5",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 19.27,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.5
+  },
+  {
+   "id": "a_flight_to_l6",
+   "name": "Flight to l6",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 23.79,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.5
+  },
+  {
+   "id": "a_flight_to_dhakkan",
+   "name": "Flight to dhakkan",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 25.08,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.5
+  },
+  {
+   "id": "a_flight_to_l7",
+   "name": "Flight to l7",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 27.36,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.5
+  },
+  {
+   "id": "a_flight_to_video",
+   "name": "Flight to video",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 33.31,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.5
+  },
+  {
+   "id": "a_flight_to_seeti9",
+   "name": "Flight to seeti9",
+   "kind": "cue",
+   "shot": 0,
+   "offset": 37.2,
+   "source": "Freesound: fire-whoosh.wav by hnhnh",
+   "licence": "CC0",
+   "url": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "until": "",
+   "file": "sfx/whoosh.mp3",
+   "gain": -27.5
+  }
+ ],
  "winners": [],
  "post": {
   "title": "Cooker ki seeti jaam ho jaaye toh kya karein? Sahi jawaab",
@@ -1349,5 +1988,260 @@
  "approvals": {
   "script": true,
   "sheets": false
+ },
+ "hud": {
+  "series": "Gyan ChorDas",
+  "tag": "Gyan #14 · Part 2",
+  "tagIcon": "bulb",
+  "mascot": "bulb",
+  "handle": "@gyan.chordas",
+  "ask": "",
+  "seamless": true,
+  "loopAt": 38.7,
+  "phases": [
+   {
+    "phase": "HOOK",
+    "from": 0
+   },
+   {
+    "phase": "QUIZ_EVAL",
+    "from": 1.62
+   },
+   {
+    "phase": "REVEAL_CORRECT",
+    "from": 12.59
+   },
+   {
+    "phase": "EXTRA_TIP",
+    "from": 19.27
+   },
+   {
+    "phase": "CTA",
+    "from": 31.85
+   },
+   {
+    "phase": "HOOK",
+    "from": 33.46
+   }
+  ],
+  "objective": {
+   "text": "SAHI JAWAAB KYA HAI?"
+  },
+  "meter": {
+   "label": "PRESSURE",
+   "targets": [
+    {
+     "at": 0,
+     "to": 80
+    },
+    {
+     "at": 4.82,
+     "to": 90
+    },
+    {
+     "at": 9.64,
+     "to": 99
+    },
+    {
+     "at": 15.4,
+     "to": 85
+    },
+    {
+     "at": 19.72,
+     "to": 70
+    },
+    {
+     "at": 22.04,
+     "to": 40
+    },
+    {
+     "at": 23.22,
+     "to": 12
+    },
+    {
+     "at": 25.24,
+     "to": 0
+    }
+   ]
+  },
+  "options": [
+   {
+    "n": 1,
+    "text": "CHIMTE SE SEETI UTHAO",
+    "hi": [
+     [
+      3.15,
+      4.82
+     ]
+    ],
+    "mark": {
+     "at": 4.82,
+     "ok": false
+    }
+   },
+   {
+    "n": 2,
+    "text": "CHHUO MAT, BAAHAR BHAAGO",
+    "hi": [],
+    "mark": {
+     "at": 14.0,
+     "ok": true
+    }
+   },
+   {
+    "n": 3,
+    "text": "SINK MEIN THANDA PAANI",
+    "hi": [
+     [
+      7.85,
+      9.64
+     ]
+    ],
+    "mark": {
+     "at": 9.64,
+     "ok": false
+    }
+   }
+  ],
+  "cards": [
+   {
+    "lines": [
+     "COOKER KI SEETI",
+     "JAAM HO GAYI!"
+    ],
+    "from": -1,
+    "to": 3.15,
+    "accent": "#ff4d4d",
+    "y": 385,
+    "size": 92
+   },
+   {
+    "lines": [
+     "SEETI UTHAO? GALAT!"
+    ],
+    "from": 4.82,
+    "to": 7.75,
+    "accent": "#ff4d4d",
+    "y": 365,
+    "size": 88
+   },
+   {
+    "lines": [
+     "THANDA PAANI? GALAT!"
+    ],
+    "from": 9.64,
+    "to": 12.54,
+    "accent": "#ff4d4d",
+    "y": 365,
+    "size": 84
+   },
+   {
+    "lines": [
+     "SAHI JAWAAB: 2"
+    ],
+    "from": 14.0,
+    "to": 15.3,
+    "accent": "#7ee08a",
+    "y": 365,
+    "size": 104
+   },
+   {
+    "lines": [
+     "GAS BAND? CHECK!"
+    ],
+    "from": 15.4,
+    "to": 16.52,
+    "accent": "#7ee08a",
+    "y": 365,
+    "size": 96
+   },
+   {
+    "lines": [
+     "CHHOONA MAT"
+    ],
+    "from": 16.62,
+    "to": 17.85,
+    "accent": "#ff4d4d",
+    "y": 365,
+    "size": 112
+   },
+   {
+    "lines": [
+     "KITCHEN SE BAAHAR!"
+    ],
+    "from": 17.9,
+    "to": 19.27,
+    "accent": "#7ee08a",
+    "y": 365,
+    "size": 92
+   },
+   {
+    "lines": [
+     "PRESSURE",
+     "APNE AAP GIREGA"
+    ],
+    "from": 20.9,
+    "to": 23.89,
+    "accent": "#7ee08a",
+    "y": 385,
+    "size": 92
+   },
+   {
+    "lines": [
+     "POORA THANDA HONE DO"
+    ],
+    "from": 23.89,
+    "to": 25.3,
+    "accent": "#ffd23f",
+    "y": 365,
+    "size": 80
+   },
+   {
+    "lines": [
+     "DHAKKAN MAT KHOLNA!"
+    ],
+    "from": 25.38,
+    "to": 27.46,
+    "accent": "#ff4d4d",
+    "y": 365,
+    "size": 84
+   },
+   {
+    "lines": [
+     "FOLLOW KARO!"
+    ],
+    "from": 31.85,
+    "to": 33.46,
+    "accent": "#7ee08a",
+    "y": 345,
+    "size": 106
+   },
+   {
+    "lines": [
+     "US DOST KO BHEJO"
+    ],
+    "from": 33.46,
+    "to": 36.38,
+    "accent": "#ffd23f",
+    "y": 345,
+    "size": 92
+   },
+   {
+    "lines": [
+     "SEETI KI NALI",
+     "CHECK KARO!"
+    ],
+    "from": 37.71,
+    "to": 38.65,
+    "accent": "#7ee08a",
+    "y": 385,
+    "size": 100
+   }
+  ],
+  "followCta": {
+   "y": 615,
+   "tapAt": 33.160000000000004,
+   "to": 33.44
+  }
  }
 }

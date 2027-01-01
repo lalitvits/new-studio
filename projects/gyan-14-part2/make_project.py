@@ -66,7 +66,7 @@ def project():
                    "frame0": "Tum screams, hands on his head, the jammed cooker shaking in front of him", "feeling": "panic, then relief and a laugh", "hookText": "",
                    "ending": "seeti ki nali check karo, warna... straight into line 1. No end card.",
                    "drift": "Same three answers as Part 1. New: why Dadi is right, when to open the lid, the daal joke, the nali tip, the loop.",
-                   "lines": [{"speaker": sp, "text": t, "voiceText": v, "punch": False, "beatAfter": BEATS[i], "gap": ""} for i, (sp, t, v) in enumerate(LINES)],
+                   "lines": [{"speaker": sp, "text": t, "voiceText": v, "punch": False, "beatAfter": BEATS[i], "gap": "", **({"tempo": 0.82} if i == 8 else {})} for i, (sp, t, v) in enumerate(LINES)],
                    "versions": []},
         "score": P1["score"], "characters": P1["characters"],
         "voice": {"source": "estimate", "clock": [], "heard": [], "audioName": "", "offset": 0, "placeholderVoices": ESPEAK, "batch": BATCH,

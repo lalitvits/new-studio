@@ -172,7 +172,7 @@ def main(project_path, out_dir):
         with wave.open(tmp) as w:
             clip = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
         clip = gv.cap_pauses(gv.trim(clip))
-        clip = shape(clip, batch["cast"][line["speaker"]])
+        clip = shape(clip, dict(batch["cast"][line["speaker"]], **({"tempo": line["tempo"]} if line.get("tempo") else {})))  # line.tempo: one line slower or faster than its speaker
         report.append(f"line {li + 1:2d} {line['speaker']:9s} {a:6.2f}-{b:6.2f}s → {len(clip) / SR:4.2f}s  check: {check}")
         toks = line["text"].split()
         groups, cur = [], []
