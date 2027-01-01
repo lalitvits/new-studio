@@ -75,7 +75,7 @@ async function renderFrames(fromT, toT, file) {
   const end = Math.min(toT ?? info.duration, info.duration);
   const n0 = Math.round(fromT * FPS), n1 = Math.round(end * FPS);
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-',
-    '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(FPS), file], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-vf', 'scale=out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-r', String(FPS), file], { stdio: ['pipe', 'inherit', 'inherit'] });
   const done = new Promise((r, j) => ff.on('close', (c) => (c === 0 ? r() : j(new Error('ffmpeg encode failed')))));
   const firstThree = [];
   await page.evaluate((tt) => window.renderAt(tt), n0 / FPS); // warm-up: the first text drawn with a font can still use the fallback
