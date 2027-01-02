@@ -809,6 +809,7 @@ export function drawHud(ctx, p, t, minimal = false) {
     }
   });
   if (hud.follow && t >= hud.follow.from && t < (hud.follow.to ?? 1e9)) drawFollowPill(ctx, hud.follow, t);
+  if (hud.followMid && t >= hud.followMid.from && t < hud.followMid.to) { const o = clamp((hud.followMid.to - t) / 0.35, 0, 1); ctx.save(); ctx.translate(0, (1 - o) * (1 - o) * 520); drawFollowPill(ctx, hud.followMid, t); ctx.restore(); } // a second pill in the middle of the story (dk-12): slides down when its time is over
   if (hud.chip && t >= hud.chip.from && t < hud.chip.to) { // small reminder under the meter, no voice
     const k = ease.out(clamp((t - hud.chip.from) / 0.3, 0, 1)) * clamp((hud.chip.to - t) / 0.2, 0, 1); ctx.globalAlpha = k;
     pill(ctx, 1040 + (1 - k) * 80, 232, hud.chip.text, { size: 28, align: 'right', bg: 'rgba(217,72,15,0.92)' }); ctx.globalAlpha = 1; }

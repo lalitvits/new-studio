@@ -9,7 +9,18 @@ Then open the app → Voice + word clock → paste the JSON → Compare → Use 
 import json
 import sys
 
+import av
 from faster_whisper import WhisperModel
+
+# newer PyAV versions no longer take metadata_errors, which faster-whisper still passes
+_open = av.open
+def _open_compat(*a, **k):
+    try:
+        return _open(*a, **k)
+    except TypeError:
+        k.pop("metadata_errors", None)
+        return _open(*a, **k)
+av.open = _open_compat
 
 audio = sys.argv[1]
 model_size = sys.argv[2] if len(sys.argv) > 2 else "small"
