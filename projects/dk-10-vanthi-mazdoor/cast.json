@@ -1,0 +1,244 @@
+{
+ "series": {
+  "name": "dharam.gita.gyan",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "SUTRADHAR": "#ffffff",
+   "SHRAMIK": "#ffe08a"
+  },
+  "shake": 0.16
+ },
+ "characters": [
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "joints": 2,
+   "id": "c_shramik",
+   "name": "Mazdoor (Mahadev)",
+   "brief": "Mahadev as a young labourer: lean, strong, warm brown skin, calm smile, cotton head cloth with a pad, wavy black hair, one rudraksha string, trace of ash on the forehead, knee-length cotton wrap with mud splashes, bamboo basket",
+   "body": "tall",
+   "height": 0.92,
+   "hair": "bun",
+   "skin": "#a8704a",
+   "hairColor": "#16100f",
+   "shirt": "#efe2c4",
+   "pants": "#e9dcbd",
+   "accent": "#b5561f",
+   "cloth": "#d8652a",
+   "accessory": "shramik",
+   "lip": "#94503f"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "joints": 2,
+   "id": "c_shiv",
+   "name": "Mahadev",
+   "brief": "Mahadev: ash-pale blue skin, tall jata with crescent moon and Ganga, tripundra, third eye closed, Vasuki, rudraksha, tiger skin, trishul with damru; serene",
+   "body": "tall",
+   "height": 0.97,
+   "hair": "bun",
+   "skin": "#9fb6cf",
+   "hairColor": "#3a2620",
+   "shirt": "#9fb6cf",
+   "pants": "#d98a34",
+   "accent": "#8a4a1c",
+   "cloth": "#d98a34",
+   "accessory": "shiv",
+   "lip": "#8f5f78"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "joints": 2,
+   "id": "c_raja",
+   "name": "Raja Arimardana Pandya",
+   "brief": "King of Madurai: middle-aged, proud, moustache, gold crown and ornaments, deep maroon silk with gold border, green uttariya; thin golden cane; white horse",
+   "body": "warrior",
+   "height": 0.92,
+   "hair": "bun",
+   "skin": "#b27a4e",
+   "hairColor": "#1b1210",
+   "shirt": "#7c1622",
+   "pants": "#8c1c2a",
+   "accent": "#d9a02c",
+   "cloth": "#2f7a4f",
+   "crown": 4,
+   "accessory": "king+mustache",
+   "lip": "#8d4a3a"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "captionColor": "#ffffff",
+   "style": "real",
+   "id": "c_vanthi",
+   "name": "Vanthi Amma",
+   "brief": "Vanthi amma: very old, small, lives alone; white hair in a low bun, kind wrinkled face, ash on the forehead, no bindi or sindoor, faded cream cotton saree with a rust border",
+   "body": "round",
+   "height": 0.78,
+   "hair": "bun",
+   "skin": "#a06a46",
+   "hairColor": "#d6d0c8",
+   "shirt": "#e6d3ae",
+   "pants": "#e6d3ae",
+   "accent": "#a14f2a",
+   "accessory": "saree+amma",
+   "lip": "#8f5144"
+  }
+ ],
+ "sheet": [
+  {
+   "c": "c_shramik",
+   "x": 190,
+   "y": 800,
+   "h": 500,
+   "label": "front",
+   "pose": {
+    "expr": "serene"
+   }
+  },
+  {
+   "c": "c_shramik",
+   "x": 520,
+   "y": 800,
+   "h": 500,
+   "label": "basket",
+   "pose": {
+    "view": "three",
+    "arm": "carry",
+    "held": "basket",
+    "expr": "serene"
+   }
+  },
+  {
+   "c": "c_shramik",
+   "x": 850,
+   "y": 800,
+   "h": 500,
+   "label": "walks",
+   "pose": {
+    "view": "three",
+    "arm": "lift",
+    "held": "basket",
+    "expr": "happy",
+    "step": 0.8
+   }
+  },
+  {
+   "c": "c_shiv",
+   "x": 1240,
+   "y": 800,
+   "h": 490,
+   "label": "Mahadev",
+   "pose": {
+    "arm": "down",
+    "held": "trishul",
+    "expr": "serene"
+   }
+  },
+  {
+   "c": "c_shiv",
+   "x": 1660,
+   "y": 800,
+   "h": 490,
+   "label": "abhay",
+   "pose": {
+    "view": "three",
+    "arm": "abhay",
+    "held": "trishul",
+    "expr": "tender"
+   }
+  },
+  {
+   "c": "c_vanthi",
+   "x": 170,
+   "y": 1650,
+   "h": 500,
+   "label": "Vanthi amma",
+   "pose": {}
+  },
+  {
+   "c": "c_vanthi",
+   "x": 440,
+   "y": 1650,
+   "h": 500,
+   "label": "cries",
+   "pose": {
+    "view": "three",
+    "expr": "sad",
+    "arm": "pranam"
+   }
+  },
+  {
+   "c": "c_vanthi",
+   "x": 710,
+   "y": 1650,
+   "h": 500,
+   "label": "gives pittu",
+   "pose": {
+    "view": "three",
+    "expr": "happy",
+    "arm": "give",
+    "held": "pittu"
+   }
+  },
+  {
+   "c": "c_raja",
+   "x": 1010,
+   "y": 1650,
+   "h": 480,
+   "label": "Raja",
+   "pose": {
+    "expr": "stern"
+   }
+  },
+  {
+   "c": "c_raja",
+   "x": 1500,
+   "y": 1650,
+   "h": 430,
+   "label": "raised cane",
+   "pose": {
+    "view": "three",
+    "expr": "stern",
+    "arm": "strike",
+    "swing": 0.0,
+    "held": "reins"
+   },
+   "mounted": 1
+  }
+ ]
+}

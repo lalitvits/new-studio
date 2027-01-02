@@ -1,0 +1,192 @@
+{
+ "series": {
+  "name": "dharam.gita.gyan",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "SUTRADHAR": "#ffffff",
+   "HANUMAN": "#ffe08a"
+  },
+  "shake": 0.16
+ },
+ "characters": [
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "style": "epic",
+   "id": "c_valmiki",
+   "name": "Valmiki",
+   "brief": "Maharshi Valmiki: old, lean, gentle; wheat skin, wide low coil of white matted locks, full wide white beard, one drop of sandal paste, rudraksha, janeu, cream dhoti, pale ochre uttariya, plain cord belt, palm-leaf pothi",
+   "body": "tall",
+   "height": 0.92,
+   "hair": "bun",
+   "skin": "#c48d62",
+   "hairColor": "#f0ece3",
+   "shirt": "#efe2c4",
+   "pants": "#efe2c4",
+   "accent": "#b98a55",
+   "cloth": "#d9b27a",
+   "accessory": "rishi+valmiki",
+   "captionColor": "#ffffff",
+   "lip": "#a8685a",
+   "joints": 2
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "hair": "short",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_hanuman",
+   "name": "Hanuman",
+   "brief": "Hanuman ji: golden fur, strong, gold mukut, kundal, Vaishnava tilak, janeu, tulsi garland, saffron short dhoti, gada, tail",
+   "body": "round",
+   "height": 1.0,
+   "skin": "#d8964a",
+   "lip": "#efae84",
+   "hairColor": "#8a4a20",
+   "shirt": "#e8841f",
+   "pants": "#ee8a22",
+   "accent": "#c22a1c",
+   "accessory": "hanuman",
+   "joints": 2
+  }
+ ],
+ "sheet": [
+  {
+   "c": "c_valmiki",
+   "x": 210,
+   "y": 790,
+   "h": 600,
+   "label": "front",
+   "pose": {
+    "view": "front"
+   }
+  },
+  {
+   "c": "c_valmiki",
+   "x": 590,
+   "y": 790,
+   "h": 600,
+   "label": "3/4 · pothi tied",
+   "pose": {
+    "view": "three",
+    "held": "pothi"
+   }
+  },
+  {
+   "c": "c_valmiki",
+   "x": 980,
+   "y": 790,
+   "h": 600,
+   "label": "abhay",
+   "pose": {
+    "view": "three",
+    "expr": "serene",
+    "arm": "abhay"
+   }
+  },
+  {
+   "c": "c_valmiki",
+   "x": 1360,
+   "y": 790,
+   "h": 600,
+   "label": "back",
+   "pose": {
+    "view": "back"
+   }
+  },
+  {
+   "c": "c_valmiki",
+   "x": 1760,
+   "y": 790,
+   "h": 600,
+   "label": "reads the pothi",
+   "pose": {
+    "view": "front",
+    "arm": "pothi",
+    "expr": "thinking"
+   }
+  },
+  {
+   "c": "c_valmiki",
+   "x": 210,
+   "y": 1660,
+   "h": 600,
+   "label": "eyes fill with tears",
+   "pose": {
+    "view": "three",
+    "expr": "sad",
+    "held": "pothi"
+   }
+  },
+  {
+   "c": "c_valmiki",
+   "x": 590,
+   "y": 1660,
+   "h": 600,
+   "label": "speaks",
+   "pose": {
+    "view": "three",
+    "expr": "sad",
+    "arm": "give",
+    "held": "pothi",
+    "talk": 0.6
+   }
+  },
+  {
+   "c": "c_valmiki",
+   "x": 980,
+   "y": 1660,
+   "h": 600,
+   "label": "smiles, pothi open",
+   "pose": {
+    "view": "three",
+    "expr": "happy",
+    "arm": "pothi"
+   }
+  },
+  {
+   "c": "c_valmiki",
+   "x": 1360,
+   "y": 1660,
+   "h": 600,
+   "label": "pranam",
+   "pose": {
+    "view": "three",
+    "expr": "serene",
+    "arm": "pranam"
+   }
+  },
+  {
+   "c": "c_hanuman",
+   "x": 1760,
+   "y": 1660,
+   "h": 600,
+   "label": "Hanuman ji · size",
+   "pose": {
+    "view": "three",
+    "facing": -1
+   }
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "series": {
+  "name": "dharam.gita.gyan",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "SUTRADHAR": "#ffffff",
+   "GANESHA": "#ffe08a"
+  },
+  "shake": 0.16
+ },
+ "characters": [
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hair": "bun",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_ganesh",
+   "name": "Ganesha",
+   "brief": "Ganesha as in dk-04 (locked colours), seated without the desk; one tusk (Ekadant); dhyan, abhay and modak hands; trunk to his left",
+   "body": "round",
+   "height": 1.12,
+   "skin": "#e9a183",
+   "hairColor": "#4a2415",
+   "shirt": "#c8321e",
+   "pants": "#f2b632",
+   "accent": "#a3202a",
+   "accessory": "ganesha"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "captionColor": "#ffffff",
+   "style": "real",
+   "body": "slim",
+   "hair": "long",
+   "hairColor": "#1a1110",
+   "id": "c_tulsi",
+   "name": "Devi Tulsi",
+   "brief": "Young devi, unmarried (no bindi, no sindoor): long open hair, slim gold mukut with a wreath of tulsi leaves, leaf-green silk saree with a maroon border, tulsi-wood mala, emerald jewels",
+   "height": 0.98,
+   "skin": "#c98d63",
+   "shirt": "#4f9a48",
+   "pants": "#4f9a48",
+   "accent": "#8e2430",
+   "accessory": "saree+devi+tulsi+earrings+bangles+nosepin",
+   "gem": "#1f8a5b",
+   "fw": 0.95,
+   "fh": 1.02
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "captionColor": "#ffffff",
+   "style": "real",
+   "body": "slim",
+   "hair": "long",
+   "hairColor": "#1a1110",
+   "id": "c_riddhi",
+   "name": "Riddhi",
+   "brief": "Wife of Ganesha: deep rose silk saree with a gold-ochre blouse, gold mukut, ruby jewels, bindi, sindoor and mangalsutra",
+   "height": 0.96,
+   "skin": "#c08a5e",
+   "shirt": "#c43a5a",
+   "pants": "#c43a5a",
+   "accent": "#d99a2c",
+   "accessory": "saree+devi+suhag+bindi+earrings+bangles+nosepin",
+   "gem": "#c0182a",
+   "fw": 1.04,
+   "fh": 0.97
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "captionColor": "#ffffff",
+   "style": "real",
+   "body": "slim",
+   "hair": "long",
+   "hairColor": "#1a1110",
+   "id": "c_siddhi",
+   "name": "Siddhi",
+   "brief": "Wife of Ganesha: marigold silk saree with a peacock-blue blouse, gold mukut, sapphire jewels, bindi, sindoor and mangalsutra",
+   "height": 0.96,
+   "skin": "#b97c54",
+   "shirt": "#eda52c",
+   "pants": "#eda52c",
+   "accent": "#1f5f8b",
+   "accessory": "saree+devi+suhag+bindi+earrings+bangles+nosepin",
+   "gem": "#2456b0",
+   "fw": 0.99,
+   "fh": 0.99
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "hairColor": "#241815",
+   "accent": "#8e2430",
+   "id": "c_bhakt",
+   "name": "Devotee",
+   "brief": "The devotee at home: Maa of dk-03 unchanged; puja thali in one hand, a tulsi sprig in the other",
+   "body": "round",
+   "height": 0.92,
+   "hair": "bun",
+   "skin": "#b97c54",
+   "shirt": "#d99a3a",
+   "pants": "#f1d9a8",
+   "accessory": "saree+bindi+earrings+bangles+nosepin",
+   "captionColor": "#ffe3b0",
+   "style": "real"
+  }
+ ],
+ "sheet": [
+  {
+   "c": "c_ganesh",
+   "x": 330,
+   "y": 640,
+   "h": 470,
+   "label": "dhyan",
+   "pose": {
+    "arm": "dhyan",
+    "expr": "serene"
+   },
+   "fx": {
+    "noDesk": 1,
+    "broken": 1,
+    "noMouse": 1
+   }
+  },
+  {
+   "c": "c_ganesh",
+   "x": 940,
+   "y": 640,
+   "h": 470,
+   "label": "abhay + modak",
+   "pose": {
+    "arm": "abhay",
+    "expr": "happy"
+   },
+   "fx": {
+    "noDesk": 1,
+    "broken": 1,
+    "noMouse": 0,
+    "modak": 1
+   }
+  },
+  {
+   "c": "c_bhakt",
+   "x": 1330,
+   "y": 640,
+   "h": 500,
+   "label": "offers",
+   "pose": {
+    "view": "three",
+    "arm": "offer",
+    "held": "tulsi",
+    "expr": "happy"
+   },
+   "fx": {}
+  },
+  {
+   "c": "c_bhakt",
+   "x": 1650,
+   "y": 640,
+   "h": 500,
+   "label": "stops",
+   "pose": {
+    "view": "three",
+    "arm": "offer",
+    "held": "tulsi",
+    "expr": "scared"
+   },
+   "fx": {}
+  },
+  {
+   "c": "c_tulsi",
+   "x": 170,
+   "y": 1690,
+   "h": 750,
+   "label": "Tulsi",
+   "pose": {
+    "expr": "serene"
+   },
+   "fx": {}
+  },
+  {
+   "c": "c_tulsi",
+   "x": 520,
+   "y": 1690,
+   "h": 750,
+   "label": "3/4",
+   "pose": {
+    "view": "three",
+    "expr": "happy"
+   },
+   "fx": {}
+  },
+  {
+   "c": "c_tulsi",
+   "x": 900,
+   "y": 1690,
+   "h": 750,
+   "label": "angry",
+   "pose": {
+    "view": "three",
+    "expr": "stern",
+    "arm": "raise"
+   },
+   "fx": {}
+  },
+  {
+   "c": "c_tulsi",
+   "x": 1240,
+   "y": 1690,
+   "h": 750,
+   "label": "forgive me",
+   "pose": {
+    "view": "three",
+    "expr": "sad",
+    "arm": "pranam"
+   },
+   "fx": {}
+  },
+  {
+   "c": "c_riddhi",
+   "x": 1560,
+   "y": 1690,
+   "h": 680,
+   "label": "Riddhi",
+   "pose": {
+    "expr": "serene"
+   },
+   "fx": {}
+  },
+  {
+   "c": "c_siddhi",
+   "x": 1840,
+   "y": 1690,
+   "h": 680,
+   "label": "Siddhi",
+   "pose": {
+    "expr": "happy"
+   },
+   "fx": {}
+  }
+ ]
+}

@@ -1,0 +1,279 @@
+{
+ "series": {
+  "name": "dharam.gita.gyan",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "SUTRADHAR": "#ffffff"
+  },
+  "shake": 0.16
+ },
+ "characters": [
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "style": "epic",
+   "id": "c_ram",
+   "name": "Shri Ram",
+   "brief": "Shri Ram: grown, calm and kind, navdurvadal-shyam (dark blue-green) skin, long black hair, tall gold kirita, Vaishnav tilak, janeu, pearl string and white-red flower garland, yellow peetambar with a red sash, golden uttariya, Kodanda bow and quiver",
+   "body": "tall",
+   "height": 0.95,
+   "hair": "bun",
+   "skin": "#517f8a",
+   "hairColor": "#15121a",
+   "shirt": "#7ea6b0",
+   "pants": "#f2c23a",
+   "accent": "#c0392b",
+   "cloth": "#e2a12a",
+   "accessory": "ram+quiver",
+   "captionColor": "#ffffff",
+   "lip": "#9a5a6a",
+   "joints": 2
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "style": "epic",
+   "id": "c_vishwamitra",
+   "name": "Vishwamitra",
+   "brief": "Brahmarshi Vishwamitra: old, upright, stern but dignified, long grey-white hair in a tall jata knot, long white beard, tripundra, rudraksha mala and bands, janeu, ochre-saffron dhoti and uttariya",
+   "body": "tall",
+   "height": 0.93,
+   "hair": "bun",
+   "skin": "#b07850",
+   "hairColor": "#dcd6cb",
+   "shirt": "#d9822b",
+   "pants": "#d9822b",
+   "accent": "#a8461c",
+   "cloth": "#e8953e",
+   "accessory": "rishi",
+   "captionColor": "#ffffff",
+   "lip": "#94584a",
+   "joints": 2
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "style": "epic",
+   "id": "c_yayati",
+   "name": "Raja Yayati",
+   "brief": "Raja Yayati (folk tale): middle-aged king, moustache, shorter gold crown, gold ornaments, cream dhoti with saffron sash, peacock-blue uttariya; frightened at first, calm at the end",
+   "body": "warrior",
+   "height": 0.9,
+   "hair": "bun",
+   "skin": "#c58a5c",
+   "hairColor": "#1d1410",
+   "shirt": "#1F5F8B",
+   "pants": "#eadcb8",
+   "accent": "#F28C28",
+   "cloth": "#1F5F8B",
+   "crown": 3,
+   "accessory": "king+mustache",
+   "captionColor": "#ffffff",
+   "lip": "#97503f",
+   "joints": 2
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "hair": "short",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_hanuman",
+   "name": "Hanuman",
+   "brief": "Hanuman ji: golden fur, strong, gold mukut, kundal, Vaishnava tilak, janeu, tulsi garland, saffron short dhoti, gada, tail",
+   "body": "round",
+   "height": 1.0,
+   "skin": "#d8964a",
+   "lip": "#efae84",
+   "hairColor": "#8a4a20",
+   "shirt": "#e8841f",
+   "pants": "#ee8a22",
+   "accent": "#c22a1c",
+   "accessory": "hanuman",
+   "joints": 2
+  }
+ ],
+ "sheet": [
+  {
+   "c": "c_ram",
+   "x": 170,
+   "y": 770,
+   "h": 560,
+   "label": "Shri Ram · front",
+   "pose": {
+    "view": "front",
+    "expr": "serene"
+   }
+  },
+  {
+   "c": "c_ram",
+   "x": 470,
+   "y": 770,
+   "h": 560,
+   "label": "3/4 · bow held",
+   "pose": {
+    "view": "three",
+    "held": "bow",
+    "expr": "serene"
+   }
+  },
+  {
+   "c": "c_ram",
+   "x": 790,
+   "y": 770,
+   "h": 560,
+   "label": "aims the bow (calm)",
+   "pose": {
+    "view": "three",
+    "arm": "aim",
+    "expr": "neutral"
+   }
+  },
+  {
+   "c": "c_ram",
+   "x": 1110,
+   "y": 770,
+   "h": 560,
+   "label": "smiles",
+   "pose": {
+    "view": "three",
+    "expr": "happy",
+    "held": "bow"
+   }
+  },
+  {
+   "c": "c_vishwamitra",
+   "x": 1400,
+   "y": 770,
+   "h": 560,
+   "label": "Vishwamitra · front",
+   "pose": {
+    "view": "front",
+    "expr": "neutral"
+   }
+  },
+  {
+   "c": "c_vishwamitra",
+   "x": 1700,
+   "y": 770,
+   "h": 560,
+   "label": "3/4 · stern, asks",
+   "pose": {
+    "view": "three",
+    "expr": "stern",
+    "arm": "abhay",
+    "talk": 0.5
+   }
+  },
+  {
+   "c": "c_yayati",
+   "x": 150,
+   "y": 1670,
+   "h": 560,
+   "label": "Raja Yayati · front",
+   "pose": {
+    "view": "front"
+   }
+  },
+  {
+   "c": "c_yayati",
+   "x": 430,
+   "y": 1670,
+   "h": 560,
+   "label": "3/4 · frightened",
+   "pose": {
+    "view": "three",
+    "expr": "scared"
+   }
+  },
+  {
+   "c": "c_yayati",
+   "x": 710,
+   "y": 1670,
+   "h": 560,
+   "label": "pranam (calm, end)",
+   "pose": {
+    "view": "three",
+    "expr": "serene",
+    "arm": "pranam"
+   }
+  },
+  {
+   "c": "c_hanuman",
+   "x": 1000,
+   "y": 1670,
+   "h": 560,
+   "label": "Hanuman ji · abhay",
+   "pose": {
+    "view": "three",
+    "arm": "abhay",
+    "expr": "serene"
+   },
+   "fx": {
+    "aura": 0.6
+   }
+  },
+  {
+   "c": "c_hanuman",
+   "x": 1330,
+   "y": 1680,
+   "h": 600,
+   "label": "Ram-naam, seated",
+   "pose": {
+    "expr": "serene",
+    "arm": "pranam"
+   },
+   "fx": {
+    "pose": "sit",
+    "aura": 1.0
+   }
+  },
+  {
+   "c": "c_ram",
+   "x": 1660,
+   "y": 1670,
+   "h": 560,
+   "label": "Ram · size",
+   "pose": {
+    "view": "three",
+    "expr": "serene"
+   }
+  },
+  {
+   "c": "c_hanuman",
+   "x": 1860,
+   "y": 1670,
+   "h": 560,
+   "label": "Hanuman · size",
+   "pose": {
+    "view": "three"
+   }
+  }
+ ]
+}
