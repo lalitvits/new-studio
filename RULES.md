@@ -286,7 +286,7 @@ have weight: they settle after stopping.
   burn `realburn, realtap, realice, realpaste, realwatch, realcloth, realwrap` · choking `realdrink, realfinger, realback, realthrust, realpop`.
   A new topic gets its own macros in the same file.
 - **Topics done** (do not repeat): #2 car in flood water, #3 oil fire, #4 gas leak, #5 stuck lift, #6 cooler shock, #7 choking, #8 hot-oil burn,
-  #9 seizure (3D), #10 wet phone, #11 night highway in fog, #12 "Happy New Year" APK scam, #13 street dogs at night (11-13 are on other branches), #14 jammed pressure cooker (Part 1 only so far, `projects/gyan-14`). #15 storm, hair standing up = lightning (Part 1, 3D, `projects/gyan-15`; answer 2, the closed car). All other Part 2s are made up to #10 (#9 Part 2 is `projects/gyan-09-part2`, 3D; #10 Part 2 is `projects/gyan-10-part2`). Update this line with every new video.
+  #9 seizure (3D), #10 wet phone, #11 night highway in fog, #12 "Happy New Year" APK scam, #13 street dogs at night (11-13 are on other branches), #14 jammed pressure cooker (Part 1 only so far, `projects/gyan-14`). #16 storm, hair standing up = lightning (Part 1, 3D, `projects/gyan-16`; answer 2, the closed car). All other Part 2s are made up to #10 (#9 Part 2 is `projects/gyan-09-part2`, 3D; #10 Part 2 is `projects/gyan-10-part2`). Update this line with every new video.
 - The gods and epic characters (`epic.js`, `ganesh.js`, `hanuman.js`, `human.js`) belong to @dharam.gita.gyan (`RULES-DHARMA.md`), never to a Gyan video.
 
 - **Neta ji** (`c_neta`: cream kurta, teal sleeveless jacket, twirled moustache) is in the locked cast since #14. Seen from behind (`view: 'back'`) every
@@ -327,12 +327,12 @@ have weight: they settle after stopping.
   lens blur: `new World(W, H, { dof: { aperture: 0.62, max: 24 } })`, sharp plane = the key's `focus` in metres. Example: `projects/gyan-14/scene.js`, plan: `projects/gyan-14/camera_plan.md`.
 - Measured target for action scenes: middle zoom speed about 35 %/s (the locked 2D version had 5). Mask the fixed texts before measuring, a tracker locks onto them.
 
-### 8.0e Seamless loop (asked for by the creator, first used in Gyan #15)
+### 8.0e Seamless loop (asked for by the creator, first used in Gyan #16)
 - No end card. The last line stays unfinished ("..., kyunki...") and the first line of the video completes it; the last 0.3 s are the picture of frame 0
   (camera, pose, meter, title), hidden behind a flash of the story (lightning, steam). `hud.seamless = true`, `hud.loopAt = end - 0.3`; ambience `until` = past the end, so nothing fades.
 - Follow ask before the options ("Ruko! Option sunne se pehle follow karo!", `hud.followCta.from`). Every adviser says his own option number. No "jawaab kal milega".
 - Lip sync: the mouth reads the speaker's own loudness, shut in pauses; TUM's mouth stays nearly shut while the narrator talks; captions never cover a talking mouth.
-- After every new voice take, compare the sound inside the finished video with `<name>.wav` (sample 1 of #15 went out with an old voice).
+- After every new voice take, compare the sound inside the finished video with `<name>.wav` (sample 1 of #16 went out with an old voice).
 
 ### 8.1 Hands off the "AI look"
 Avoid: identical faces, floating limbs, mismatched line weights, one character a different art style from another, text

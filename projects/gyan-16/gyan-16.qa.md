@@ -1,4 +1,4 @@
-# QA · Gyan #15 · Toofan Mein Baal Khade Ho Gaye!
+# QA · Gyan #16 · Toofan Mein Baal Khade Ho Gaye!
 
 | Check | Result | Value |
 |---|---|---|
@@ -17,4 +17,4 @@
 | Person in frames of 0-3 s | ok | 12/12 checked frames |
 
 All listed sounds were mixed.
-Voice: gyan-15.wav
+Voice: gyan-16.wav

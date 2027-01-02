@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Gyan #15 · Toofan Mein Baal Khade Ho Gaye! (Hard Survival Paheli, real look, engine v2, 3D park, seamless loop, no end card)
+"""Gyan #16 · Toofan Mein Baal Khade Ho Gaye! (Hard Survival Paheli, real look, engine v2, 3D park, seamless loop, no end card)
 
 Answer (for Part 2): 2, Neta ji. A closed hard-top metal car carries the charge round the outside (the metal body, not the tyres).
 Wrong 1: an open-sided pavilion does not enclose you: side flash and ground current. Wrong 3: lying flat puts the chest in the ground current.
 
-Run:  python3 projects/gyan-15/make_project.py --voice-only   (Gemini voice: ONE request, cached)
-      python3 projects/gyan-15/make_project.py --no-voice     (rebuild HUD, cues and sounds on the saved voice)
+Run:  python3 projects/gyan-16/make_project.py --voice-only   (Gemini voice: ONE request, cached)
+      python3 projects/gyan-16/make_project.py --no-voice     (rebuild HUD, cues and sounds on the saved voice)
 """
 import json
 import os
@@ -14,7 +14,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-NAME = "gyan-15"
+NAME = "gyan-16"
 G3 = json.load(open(os.path.join(ROOT, "projects", "gyan-03", "gyan-03.json")))
 CAST = {c["id"]: c for c in json.load(open(os.path.join(ROOT, "projects", "real-style", "cast.json")))["characters"]}
 COLORS = json.load(open(os.path.join(ROOT, "projects", "gyan-08", "cast.json")))["series"]["captionColors"]
@@ -51,13 +51,13 @@ CAPTION = ("Comment karo 1, 2 ya 3 👇 Baal khade = bijli girne wali hai!\n\n"
 
 def project():
     return {
-        "id": "p_gyan15", "name": "Gyan #15 · Toofan Mein Baal Khade Ho Gaye!", "created": "2026-12-30T00:00:00Z",
-        "series": dict(G3["series"], look="real", engine="v2", world3d="projects/gyan-15/scene.js", cinema={"mood": "night"},
+        "id": "p_gyan16", "name": "Gyan #16 · Toofan Mein Baal Khade Ho Gaye!", "created": "2026-12-30T00:00:00Z",
+        "series": dict(G3["series"], look="real", engine="v2", world3d="projects/gyan-16/scene.js", cinema={"mood": "night"},
                        captionColors=dict(COLORS, BUNTY="#d9e86a", NETA="#f0c86a", DADI="#ffb3c1")),
         "ideas": [{"title": "Hair stands up in a storm: pavilion, car or lie flat?", "feeling": "panic", "structure": "situation, 3 advisers, viewer picks",
                    "pain": "everyone has played on in the rain", "sendTo": "the friend who never leaves the match", "hero": "Tum", "twist": "answer in Part 2", "experiment": False}],
         "chosenIdea": 0,
-        "script": {"title": "Gyan #15 · Toofan Mein Baal Khade Ho Gaye!", "limit": 45, "wps": 3.0,
+        "script": {"title": "Gyan #16 · Toofan Mein Baal Khade Ho Gaye!", "limit": 45, "wps": 3.0,
                    "frame0": "Tum with a cricket bat in the dark ground, every hair standing up, sparks round his head", "feeling": "panic", "hookText": "",
                    "ending": "kyunki... flash, straight into frame 0. No end card.",
                    "drift": "Creator's script. Option numbers spoken; follow ask moved in front of the options; end asks joined into one unfinished line that loops.",

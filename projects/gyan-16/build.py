@@ -1,11 +1,11 @@
-"""Gyan #15: word cues for scene.js, HUD and sounds (called by make_project.py). The video ends on the picture of frame 0: no end card."""
+"""Gyan #16: word cues for scene.js, HUD and sounds (called by make_project.py). The video ends on the picture of frame 0: no end card."""
 import json
 import os
 import re
 import subprocess
 import sys
 
-# start and end of each line in gyan-15.wav (from the voice step)
+# start and end of each line in gyan-16.wav (from the voice step)
 CLIPS = [(0.27, 5.57), (5.83, 9.96), (10.28, 12.28), (12.53, 17.77), (18.08, 23.11), (23.44, 30.09), (30.5, 33.97), (34.32, 40.38)]
 HEARD = {(5, 7): 27.1, (5, 8): 27.55, (5, 9): 27.85, (5, 10): 28.1, (5, 11): 28.45, (5, 12): 28.75, (7, 18): 39.46}  # by loudness, where Whisper skipped words
 
@@ -50,7 +50,7 @@ def build(p, tmp, HERE, NAME):
     hi = lambda x, y: [[c[x], y]]  # noqa: E731
     card = lambda lines, f, to, **k: dict(lines=lines, **{"from": round(f, 2)}, to=round(to, 2), **k)  # noqa: E731
     p["hud"] = dict(
-        series="Gyan ChorDas", tag="Gyan #15", tagIcon="bulb", mascot="bulb", handle="@gyan.chordas", ask="COMMENT KARO: 1, 2 YA 3!", seamless=True, loopAt=round(c["end"] - 0.3, 2),
+        series="Gyan ChorDas", tag="Gyan #16", tagIcon="bulb", mascot="bulb", handle="@gyan.chordas", ask="COMMENT KARO: 1, 2 YA 3!", seamless=True, loopAt=round(c["end"] - 0.3, 2),
         phases=[dict(phase="HOOK", **{"from": 0}), dict(phase="QUIZ_EVAL", **{"from": c["b"]})],
         objective=dict(text="BIJLI GIRNE SE BACHO"),
         meter=dict(label="STATIC", targets=[T(0, 55), T(c["zzz"], 62), T(c["b"], 70), T(c["n"], 80), T(c["d"], 92), T(c["aas"], 98)]),
@@ -91,6 +91,6 @@ def sounds(HERE, NAME, c):
         snd("Bolt at the end, into the start", "cue", E - 0.32, "thunder", past, 7),
     ]
     out += [snd(f"Flight {i + 1}", "cue", c[k] - 0.2, "whoosh", under=19) for i, k in enumerate(["sar", "agle", "ruko", "b", "saamne", "pakki", "n", "band", "sheeshe", "d", "seedhe", "tum", "q1", "q2", "q3"])]
-    open(os.path.join(HERE, "CREDITS.md"), "w").write("# CREDITS · Gyan #15\n\nSound effects (all CC0 1.0), from Freesound:\n\n" + "".join(f"- {k}: {m['name']} by {m['username']}: {m['url']}\n" for k, m in src.items())
+    open(os.path.join(HERE, "CREDITS.md"), "w").write("# CREDITS · Gyan #16\n\nSound effects (all CC0 1.0), from Freesound:\n\n" + "".join(f"- {k}: {m['name']} by {m['username']}: {m['url']}\n" for k, m in src.items())
                                                        + "\nVoice: Gemini text-to-speech, one request.\n")
     return out

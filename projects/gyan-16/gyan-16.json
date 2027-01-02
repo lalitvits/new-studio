@@ -1,6 +1,6 @@
 {
- "id": "p_gyan15",
- "name": "Gyan #15 · Toofan Mein Baal Khade Ho Gaye!",
+ "id": "p_gyan16",
+ "name": "Gyan #16 · Toofan Mein Baal Khade Ho Gaye!",
  "created": "2026-12-30T00:00:00Z",
  "series": {
   "name": "Gyan ChorDas",
@@ -32,7 +32,7 @@
   "shake": 0.2,
   "look": "real",
   "engine": "v2",
-  "world3d": "projects/gyan-15/scene.js",
+  "world3d": "projects/gyan-16/scene.js",
   "cinema": {
    "mood": "night"
   },
@@ -83,7 +83,7 @@
  ],
  "chosenIdea": 0,
  "script": {
-  "title": "Gyan #15 · Toofan Mein Baal Khade Ho Gaye!",
+  "title": "Gyan #16 · Toofan Mein Baal Khade Ho Gaye!",
   "limit": 45,
   "wps": 3.0,
   "frame0": "Tum with a cricket bat in the dark ground, every hair standing up, sparks round his head",
@@ -1427,7 +1427,7 @@
     "end": 40.04
    }
   ],
-  "audioName": "gyan-15.wav",
+  "audioName": "gyan-16.wav",
   "offset": 0,
   "placeholderVoices": {
    "NARRATOR": [
@@ -1889,7 +1889,7 @@
  },
  "hud": {
   "series": "Gyan ChorDas",
-  "tag": "Gyan #15",
+  "tag": "Gyan #16",
   "tagIcon": "bulb",
   "mascot": "bulb",
   "handle": "@gyan.chordas",

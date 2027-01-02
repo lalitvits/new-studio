@@ -1,4 +1,4 @@
-// Gyan #15: evening ground, storm coming. One place, one unbroken camera flight; the last 0.3 s are the picture of frame 0, so the replay has no seam.
+// Gyan #16: evening ground, storm coming. One place, one unbroken camera flight; the last 0.3 s are the picture of frame 0, so the replay has no seam.
 // Metres, y up. TUM at the origin; 1 pavilion back left (Bunty), 2 car back right (Neta ji), 3 wet grass front right (Dadi).
 import { World, THREE, TEX } from '../../js/world3d/set.js';
 import { Rig } from '../../js/world3d/camera.js';
