@@ -1,0 +1,224 @@
+{
+ "series": {
+  "name": "dharam.gita.gyan",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "SUTRADHAR": "#ffffff",
+   "VASUKI": "#9ff0d0"
+  },
+  "shake": 0.16
+ },
+ "characters": [
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "hair": "short",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_hanuman",
+   "name": "Hanuman",
+   "brief": "Hanuman ji: golden fur, strong, gold mukut, kundal, Vaishnava tilak, janeu, tulsi garland, saffron short dhoti, gada, tail",
+   "body": "round",
+   "height": 1.0,
+   "skin": "#d8964a",
+   "lip": "#efae84",
+   "hairColor": "#8a4a20",
+   "shirt": "#e8841f",
+   "pants": "#ee8a22",
+   "accent": "#c22a1c",
+   "accessory": "hanuman",
+   "joints": 2
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "style": "epic",
+   "id": "c_ram",
+   "name": "Shri Ram",
+   "brief": "Shri Ram: grown, calm and kind, navdurvadal-shyam (dark blue-green) skin, long black hair, tall gold kirita, Vaishnav tilak, janeu, pearl string and white-red flower garland, yellow peetambar with a red sash, golden uttariya, Kodanda bow and quiver",
+   "body": "tall",
+   "height": 0.95,
+   "hair": "bun",
+   "skin": "#517f8a",
+   "hairColor": "#15121a",
+   "shirt": "#7ea6b0",
+   "pants": "#f2c23a",
+   "accent": "#c0392b",
+   "cloth": "#e2a12a",
+   "accessory": "ram+quiver",
+   "captionColor": "#ffffff",
+   "lip": "#9a5a6a",
+   "joints": 2
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "joints": 2,
+   "id": "c_yam",
+   "name": "Yamraj",
+   "brief": "Yamraj: dignified god of dharma, dark green skin, moustache, gold crown with buffalo horns, red dhoti and uttariya, danda; respectful, a little hesitant at the gate",
+   "body": "warrior",
+   "height": 0.96,
+   "hair": "bun",
+   "skin": "#5d7a58",
+   "lip": "#7d4a44",
+   "hairColor": "#14100f",
+   "shirt": "#8c1c2a",
+   "pants": "#a3202a",
+   "accent": "#d9a02c",
+   "cloth": "#7c1622",
+   "crown": 5,
+   "accessory": "king+mustache+yam"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "joints": 2,
+   "id": "c_vasuki",
+   "name": "Nagraj Vasuki",
+   "brief": "Nagraj Vasuki: giant five-hooded serpent king, emerald and gold scales, gold crown with the nagmani, old, calm, kind smile; no fangs",
+   "body": "round",
+   "height": 1.0,
+   "hair": "short",
+   "skin": "#2f8f6c",
+   "lip": "#f7e0a0",
+   "hairColor": "#0b3a30",
+   "shirt": "#2f8f6c",
+   "pants": "#2f8f6c",
+   "accent": "#e8b84a",
+   "accessory": "vasuki"
+  }
+ ],
+ "sheet": [
+  {
+   "c": "c_vasuki",
+   "x": 300,
+   "y": 800,
+   "h": 540,
+   "label": "Nagraj Vasuki",
+   "pose": {
+    "expr": "neutral"
+   },
+   "fx": {}
+  },
+  {
+   "c": "c_vasuki",
+   "x": 900,
+   "y": 800,
+   "h": 540,
+   "label": "smiles, speaks",
+   "pose": {
+    "expr": "happy",
+    "talk": 0.6
+   },
+   "fx": {}
+  },
+  {
+   "c": "c_yam",
+   "x": 1400,
+   "y": 800,
+   "h": 600,
+   "label": "Yamraj · front",
+   "pose": {
+    "held": "trishul"
+   },
+   "fx": {}
+  },
+  {
+   "c": "c_yam",
+   "x": 1780,
+   "y": 800,
+   "h": 600,
+   "label": "3/4 · hesitates",
+   "pose": {
+    "view": "three",
+    "held": "trishul",
+    "expr": "thinking"
+   },
+   "fx": {}
+  },
+  {
+   "c": "c_yam",
+   "x": 240,
+   "y": 1660,
+   "h": 600,
+   "label": "pranam to Shri Ram",
+   "pose": {
+    "view": "three",
+    "arm": "pranam",
+    "expr": "serene"
+   },
+   "fx": {}
+  },
+  {
+   "c": "c_ram",
+   "x": 620,
+   "y": 1660,
+   "h": 600,
+   "label": "Shri Ram · knows, smiles",
+   "pose": {
+    "view": "three",
+    "expr": "happy"
+   },
+   "fx": {}
+  },
+  {
+   "c": "c_hanuman",
+   "x": 1060,
+   "y": 1660,
+   "h": 600,
+   "label": "Hanuman ji · the ring",
+   "pose": {
+    "view": "three",
+    "arm": "give",
+    "expr": "shocked"
+   },
+   "fx": {
+    "palmRing": 1
+   }
+  },
+  {
+   "c": "c_hanuman",
+   "x": 1620,
+   "y": 1660,
+   "h": 600,
+   "label": "accepts (pranam)",
+   "pose": {
+    "view": "three",
+    "arm": "pranam",
+    "expr": "serene"
+   },
+   "fx": {}
+  }
+ ]
+}

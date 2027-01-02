@@ -1,0 +1,248 @@
+{
+ "id": "p_dk12",
+ "name": "dk-12 frame 0",
+ "script": {
+  "title": "dk-12",
+  "limit": 60,
+  "wps": 2.5,
+  "lines": [
+   {
+    "speaker": "SUTRADHAR",
+    "text": "एक जैसी हज़ारों अंगूठियाँ, और हर एक श्रीराम की!",
+    "voiceText": "एक जैसी हज़ारों अंगूठियाँ, और हर एक श्रीराम की!",
+    "punch": false,
+    "beatAfter": 0,
+    "gap": ""
+   }
+  ]
+ },
+ "voice": {
+  "source": "placeholder",
+  "clock": [
+   {
+    "t": 0.1,
+    "end": 0.48
+   },
+   {
+    "t": 0.52,
+    "end": 0.8999999999999999
+   },
+   {
+    "t": 0.94,
+    "end": 1.3199999999999998
+   },
+   {
+    "t": 1.36,
+    "end": 1.74
+   },
+   {
+    "t": 1.78,
+    "end": 2.16
+   },
+   {
+    "t": 2.2,
+    "end": 2.58
+   },
+   {
+    "t": 2.62,
+    "end": 3.0
+   },
+   {
+    "t": 3.04,
+    "end": 3.42
+   },
+   {
+    "t": 3.46,
+    "end": 3.84
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "trigger": {
+    "line": 0,
+    "word": 0
+   },
+   "offset": 0,
+   "place": "world3d",
+   "angle": "low",
+   "move": "drift",
+   "chars": [
+    {
+     "id": "c_hanuman",
+     "x": 0,
+     "enterFrom": 0,
+     "view": "three",
+     "expr": "neutral",
+     "arm": "down",
+     "held": "none",
+     "look": 0,
+     "facing": 1
+    }
+   ],
+   "prop": {
+    "kind": "none",
+    "text": ""
+   },
+   "sign": "",
+   "signX": 0,
+   "action": "",
+   "visual": "",
+   "fg": "",
+   "bg": "",
+   "light": "day"
+  }
+ ],
+ "series": {
+  "name": "dharam.gita.gyan",
+  "outline": 5,
+  "ink": "#2b1a12",
+  "font": "DK Deva, Baloo 2, Arial Rounded MT Bold, sans-serif",
+  "palette": [
+   "#F28C28",
+   "#FFC83D",
+   "#5A0F12",
+   "#FFF3D6",
+   "#3F7D3A",
+   "#2E8A8F",
+   "#FFD9B0",
+   "#5B3A21",
+   "#1F5F8B",
+   "#2B1A12"
+  ],
+  "captionColors": {
+   "SUTRADHAR": "#ffffff",
+   "VASUKI": "#9ff0d0"
+  },
+  "shake": 0.16,
+  "grade": {
+   "warm": "#ffd9a0",
+   "cool": "#29456e",
+   "coolAmt": 0.04,
+   "warmAmt": 0.12,
+   "bloom": 0.14,
+   "shafts": 0.05,
+   "dust": 10,
+   "vignette": 0.3
+  },
+  "world3d": "projects/dk-12-ram-anguthi/scene.js"
+ },
+ "characters": [
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "hair": "short",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "id": "c_hanuman",
+   "name": "Hanuman",
+   "brief": "Hanuman ji: golden fur, strong, gold mukut, kundal, Vaishnava tilak, janeu, tulsi garland, saffron short dhoti, gada, tail",
+   "body": "round",
+   "height": 1.0,
+   "skin": "#d8964a",
+   "lip": "#efae84",
+   "hairColor": "#8a4a20",
+   "shirt": "#e8841f",
+   "pants": "#ee8a22",
+   "accent": "#c22a1c",
+   "accessory": "hanuman",
+   "joints": 2
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": true,
+   "direction": "",
+   "style": "epic",
+   "id": "c_ram",
+   "name": "Shri Ram",
+   "brief": "Shri Ram: grown, calm and kind, navdurvadal-shyam (dark blue-green) skin, long black hair, tall gold kirita, Vaishnav tilak, janeu, pearl string and white-red flower garland, yellow peetambar with a red sash, golden uttariya, Kodanda bow and quiver",
+   "body": "tall",
+   "height": 0.95,
+   "hair": "bun",
+   "skin": "#517f8a",
+   "hairColor": "#15121a",
+   "shirt": "#7ea6b0",
+   "pants": "#f2c23a",
+   "accent": "#c0392b",
+   "cloth": "#e2a12a",
+   "accessory": "ram+quiver",
+   "captionColor": "#ffffff",
+   "lip": "#9a5a6a",
+   "joints": 2
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "joints": 2,
+   "id": "c_yam",
+   "name": "Yamraj",
+   "brief": "Yamraj: dignified god of dharma, dark green skin, moustache, gold crown with buffalo horns, red dhoti and uttariya, danda; respectful, a little hesitant at the gate",
+   "body": "warrior",
+   "height": 0.96,
+   "hair": "bun",
+   "skin": "#5d7a58",
+   "lip": "#7d4a44",
+   "hairColor": "#14100f",
+   "shirt": "#8c1c2a",
+   "pants": "#a3202a",
+   "accent": "#d9a02c",
+   "cloth": "#7c1622",
+   "crown": 5,
+   "accessory": "king+mustache+yam"
+  },
+  {
+   "age": "adult",
+   "eyes": "normal",
+   "head": "round",
+   "locked": false,
+   "direction": "",
+   "captionColor": "#ffffff",
+   "style": "epic",
+   "joints": 2,
+   "id": "c_vasuki",
+   "name": "Nagraj Vasuki",
+   "brief": "Nagraj Vasuki: giant five-hooded serpent king, emerald and gold scales, gold crown with the nagmani, old, calm, kind smile; no fangs",
+   "body": "round",
+   "height": 1.0,
+   "hair": "short",
+   "skin": "#2f8f6c",
+   "lip": "#f7e0a0",
+   "hairColor": "#0b3a30",
+   "shirt": "#2f8f6c",
+   "pants": "#2f8f6c",
+   "accent": "#e8b84a",
+   "accessory": "vasuki"
+  }
+ ],
+ "hud": {
+  "cards": [
+   {
+    "lines": [
+     "श्रीराम की एक अंगूठी…",
+     "पाताल में हज़ारों कैसे?"
+    ],
+    "accent": "#ffd24a",
+    "stroke": "#3a0d0a",
+    "size": 84,
+    "lead": 1.36,
+    "y": 235,
+    "from": -0.5,
+    "to": 4
+   }
+  ]
+ },
+ "sounds": [],
+ "checks": {},
+ "approvals": {}
+}

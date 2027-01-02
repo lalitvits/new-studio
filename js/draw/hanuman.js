@@ -54,7 +54,7 @@ function eyeAt(ctx, x, y, w, dir, o, look, down, droop = 0) { // almond eye, o =
   ctx.strokeStyle = '#1f0f08'; ctx.lineCap = 'round'; ctx.lineWidth = 0.6; ctx.beginPath(); if (o > 0.12) { ctx.moveTo(-2.3, 0.4); ctx.bezierCurveTo(-1.3, -up, 0.8, -up * 1.35, 2.5, -0.45); } else { ctx.moveTo(-2.3, 0.2); ctx.quadraticCurveTo(0, 1.3, 2.5, 0); } ctx.stroke(); ctx.strokeStyle = 'rgba(90,40,20,0.5)'; ctx.lineWidth = 0.24; ctx.beginPath(); ctx.moveTo(-1.8, -up * 0.75 - 0.5); ctx.quadraticCurveTo(0.4, -up * 1.2 - 0.7, 2.5, -1.1); ctx.stroke(); ctx.restore();
 }
 
-const MOOD = { neutral: [0, 0.95, 0.35], happy: [0, 0.85, 1], serene: [0.1, 0.62, 0.8], sad: [1, 0.8, -0.2], thinking: [0.7, 0.8, -0.05], scared: [0.8, 1.1, -0.4] }; // inner brow up, eye, smile
+const MOOD = { neutral: [0, 0.95, 0.35], happy: [0, 0.85, 1], serene: [0.1, 0.62, 0.8], sad: [1, 0.8, -0.2], thinking: [0.7, 0.8, -0.05], scared: [0.8, 1.1, -0.4], wonder: [0.45, 1.2, 0.05] }; // inner brow up, eye, smile
 function face(ctx, c, po, turn, o) { // head-local units, centre (0, 0), ~10 radius
   const [inner, ey, sm] = MOOD[po.expr] || MOOD.neutral, fur = c.skin, mask = c.lip || '#f0b48c', X = turn * 3.4, talk = clamp(po.talk || 0, 0, 1), van = o.van, bl = po.blink > 0 ? Math.max(0, 1 - po.blink * 1.4) : 1, josh = o.josh || 0;
   // ears with kundal
@@ -100,6 +100,12 @@ function sash(ctx, x, y, dx, dy, w, col, t, amp) { // a flying end of cloth from
 
 // dk-09: a carved stone held over the head, or a heap of them on the raised palm. Drawn in world px so the letters never mirror.
 function stoneAt(ctx, x, y, u, face, w, h, seed, o, t) { ctx.save(); ctx.translate(x, y); ctx.scale(face / u, 1 / u); slab(ctx, 0, 0, w, h, seed, o.k ?? 0.8, t, { ground: false, snow: false, ...o }); ctx.restore(); }
+
+export function ramRing(ctx, x, y, r, t = 0) { // Shri Ram's gold ring with the name on a ruby seal; centre (x, y), outer radius r
+  glow(ctx, x, y, r * 2.6 + Math.sin(t * 4) * r * 0.2, '255,226,130', 0.55); ctx.lineWidth = r * 0.5; ctx.strokeStyle = '#7a4a10'; ctx.beginPath(); ctx.ellipse(x, y, r * 0.78, r * 0.84, 0, 0, TAU); ctx.stroke(); ctx.lineWidth = r * 0.36; ctx.strokeStyle = gold(ctx, x - r, x + r); ctx.stroke();
+  ctx.fillStyle = gold(ctx, x - r, x + r); ctx.strokeStyle = '#7a4a10'; ctx.lineWidth = r * 0.07; ctx.beginPath(); ctx.ellipse(x, y - r * 0.98, r * 0.86, r * 0.62, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#b3141f'; ctx.beginPath(); ctx.ellipse(x, y - r * 0.98, r * 0.68, r * 0.47, 0, 0, TAU); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ffe9a0'; ctx.font = `900 ${r * 0.62}px "DK Deva", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('राम', x, y - r * 0.93);
+}
 
 export function drawHanuman(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true } = {}) {
   const fx = po.fx || {}, lt = po.lt ?? 99, t = po.t, van = has(c, 'vanar'), skin = c.skin, T = po.arm, aT = clamp(po.armT ?? 1, 0, 1.1), pose = fx.pose || (po.view === 'sit' ? 'sit' : 'stand');
@@ -176,6 +182,7 @@ export function drawHanuman(ctx, c, po, { x = 0, y = 0, height = 720, shadow = t
   if (!pr && !fly) { if (T === 'gada' || T === 'lift') { gadaIn(); } drawArm(arms[1]); drawArm(arms[0]); if (T === 'gada' || T === 'lift') wrap(); }
   if (fly && fx.carry) { const h = arms[1].h; [[-190, -70, 330, 330, 5, -0.24], [190, -60, 340, 300, 37, 0.2], [0, -10, 400, 400, 23, 0.03]].forEach(([ox, oy, w, hh, sd, a]) => stoneAt(ctx, h.x + 5 + ox / u, h.y - 3 + oy / u, u, 1, w, hh, sd, { rows: 3, size: 66, glow: 0.8, tilt: a + sway * 0.012, text: ['श्रीराम', 'जय राम', 'सीताराम'] }, t)); }
   if (fly) drawArm(arms[1]);
+  if (fx.palmRing && T === 'give') { const h = arms[1].h; ramRing(ctx, h.x + 5.2, h.y - 6.6 + Math.sin(t * 2) * 0.3, 4.6, t); } // dk-12: Shri Ram's ring stands on the open palm
   if (fx.ring && sit) { const h = arms[0].h, rx = h.x + 6.4, ry = h.y - 4.4; glow(ctx, rx, ry, 8 + Math.sin(t * 5), '255,236,150', 0.7); ctx.strokeStyle = '#8a5210'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(rx, ry, 1.9, 1.5, -0.2, 0, TAU); ctx.stroke(); ctx.strokeStyle = '#ffd95e'; ctx.lineWidth = 0.75; ctx.stroke(); gem(ctx, rx, ry - 1.9, 0.85, '#c0182a'); }
   ctx.save(); ctx.translate(headP.x, headP.y); ctx.rotate(headA); ctx.scale(1.12, 1.12); face(ctx, c, po, turn, { van, bow: sit ? bow : fx.bow || 0, look: fx.look, josh: fx.josh || 0, shut: pr && aT > 0.6 }); ctx.restore();
   if (pr) { if (turn && c.joints !== 2) { joined(arms[1]); drawArm(arms[1], true); drawArm(arms[0], true); joined(arms[0]); } else { drawArm(arms[1], true); drawArm(arms[0], true); joined(arms[1]); joined(arms[0]); } }

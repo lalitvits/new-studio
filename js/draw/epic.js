@@ -4,6 +4,7 @@ import { clamp, mix, TAU, hash, tone, has, FACE, lock, limb, hand, namaste, elbo
 import { jataLow, pothi, tears, valBeard, valBack } from './valmiki.js';
 import { drawLimb, ringOn, goldRing, beadRing, palm } from './joints.js';
 import { kneeWrap, headCloth, mudBasket, pittuLeaf, shivHead, vasuki, trishul, cane, CANE } from './madurai.js';
+import { yamDanda, yamHorns } from './vasuki.js';
 
 function gold(ctx, x0, x1) {
   const g = ctx.createLinearGradient(x0, 0, x1, 0);
@@ -134,7 +135,7 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
   for (let i = 0; i < 4; i++) { const q = i * 1.7; lock(ctx, [-6 - q * 0.4, -7, -8 - q - curl, 3, -5.4 - q + curl, 10, -8 - q + fl * 0.5, 17.4 - q], [-9.4 - q * 0.3, -7, -12 - q * 0.6 - curl, 4, -8.6 - q * 0.8 + curl, 11, -11.4 - q * 0.6 + fl * 0.5, 16 - q], c.hairColor, 9, 200 + i * 9); lock(ctx, [5 + q * 0.4, -7, 7 + q * (1 - turn) + curl, 3, 4.6 + q * (1 - turn) - curl, 10, 7 + q * (1 - turn) + fl * 0.5, 17 - q], [9 + q * 0.2, -7, 10.8 + q * 0.5 * (1 - turn) + curl, 4, 7.6 + q * 0.7 * (1 - turn) - curl, 11, 10.4 + q * 0.5 * (1 - turn) + fl * 0.5, 15.6 - q], c.hairColor, 9, 260 + i * 9); }
   ctx.restore();
 
-  if (shiv && po.held === 'trishul') trishul(ctx, 25 + turn * 2, 1, t);
+  if (shiv && po.held === 'trishul') trishul(ctx, 25 + turn * 2, 1, t); else if (has(c, 'yam') && po.held === 'trishul') yamDanda(ctx, 25 + turn * 2, 1);
   if (noScarf) kneeWrap(ctx, c, k, turn, t, wind, shiv, po.step || 0); else dhoti(ctx, c, k, turn, t, wind, back);
 
   // ----- torso -----
@@ -278,7 +279,7 @@ export function drawEpic(ctx, c, po, { x = 0, y = 0, height = 720, shadow = true
   lock(ctx, [7.4 + turn * 0.6, -8, 8.4 + turn * 0.4, -4, 8 + turn * 0.5, 0, 8.6 + turn * 0.4, 3.6 + curl], [10, -8, 11, -3, 10.2, 1, 10.6 - turn * 0.3, 4.6 + curl], c.hairColor, 9, 350);
   for (const sd of turn > 0.2 ? [-1] : [-1, 1]) { const ex = sd * 8.7 + turn * 1.5, dg = Math.sin(t * 2.1) * 0.25; if (plain) { beads(ctx, [[ex + dg, 6.4]], 0.95, ['#6a2e14']); continue; } ctx.strokeStyle = gold(ctx, ex - 2, ex + 2); ctx.lineWidth = 0.9; ctx.beginPath(); ctx.arc(ex + dg, 5.9, 1.65, 0, TAU); ctx.stroke(); gem(ctx, ex + dg, 7.8, 0.65, '#c0182a'); }
   if (kr) feather(ctx, 2.6 + turn * 2.4, -11.5, 0.32 + Math.sin(t * 1.3) * 0.05 + wind * 0.02, 20);
-  if (val) jataLow(ctx, turn, c.hairColor, t); else if (shr) headCloth(ctx, turn, c.cloth, t); else if (rishi || shiv) { jata(ctx, turn, c.hairColor, t); if (shiv) shivHead(ctx, turn, fx, t); } else crown(ctx, turn, kr ? 1.5 : bh ? 0.5 : ram ? 7.5 : c.crown ?? 6, t);
+  if (val) jataLow(ctx, turn, c.hairColor, t); else if (shr) headCloth(ctx, turn, c.cloth, t); else if (rishi || shiv) { jata(ctx, turn, c.hairColor, t); if (shiv) shivHead(ctx, turn, fx, t); } else { if (has(c, 'yam')) yamHorns(ctx, turn); crown(ctx, turn, kr ? 1.5 : bh ? 0.5 : ram ? 7.5 : c.crown ?? 6, t); }
   ctx.restore();
   if (po.held === 'basket' && T === 'tip') { const q = clamp(po.tip || 0, 0, 1); ctx.save(); ctx.translate(23 + turn, -80); ctx.rotate(q * 1.95); mudBasket(ctx, 0, 6, t, 1, po.full ?? 1); ctx.restore(); arms.forEach((a) => { ctx.save(); ctx.translate(a.h.x, a.h.y); ctx.scale(1.3, 1.3); hand(ctx, 0, 0, 0.3, a.s, tone(skin, a.s > 0 ? -0.2 : 0.06), 'hold'); ctx.restore(); }); }
   else if (po.held === 'pittu' && T === 'eat') { pittuLeaf(ctx, 9 + turn, -78, t, 0.95, po.left ?? 1); drawArm(arms[1]); }
