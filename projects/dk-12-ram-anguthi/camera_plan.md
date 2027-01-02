@@ -16,5 +16,5 @@ Pattern: fast travel, arrive on the spoken word, slow push. Times are nominal; t
 | 31-39 | हर कल्प में / तुम यहाँ आते हो | slow arc; above the mountain a wheel of stars turns, each light is the same scene again: ring falls, Hanuman ji arrives |
 | 39-43 | लीला पूरी | slow push to Hanuman ji's eyes; he understands; 0.7 s silence, the dust hangs still |
 | 43-49 | समय का चक्र / स्वीकार करो | the star wheel turns on; he lays the ring on the mountain, joins his palms on **स्वीकार** |
-| 49-53 | फ़ॉलो करो / जय श्री राम | slow pull-back only: the whole cavern in gold; follow pill readable, stays to the last frame |
-| 53-57 | source card | flute, gold dust moving |
+| 49-55 | फ़ॉलो करो / जय श्री राम | slow pull-back only: the whole cavern in gold; the follow pill comes in with line 14, a tap lands on **फ़ॉलो**, it stays to the last frame (over 6 s) |
+| 55-59 | source card | flute, gold dust moving |
