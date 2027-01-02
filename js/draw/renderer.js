@@ -617,6 +617,14 @@ function drawFollowPill(ctx, f, t) {
   ctx.restore(); ctx.globalAlpha = 1;
 }
 
+// a comment box under the follow pill: slides in at c.at, c.text types itself from c.typeAt, then the send arrow lights up
+function drawCommentBar(ctx, c, t, y) {
+  const S = ctx.getTransform().a, k = ease.out(clamp((t - c.at) / 0.35, 0, 1)); if (k <= 0) return; const w = 760, h = 104, seg = [...new Intl.Segmenter('hi', { granularity: 'grapheme' }).segment(c.text)].map((q) => q.segment), n = Math.round(seg.length * clamp((t - c.typeAt) / 0.75, 0, 1)), full = n === seg.length;
+  ctx.save(); ctx.globalAlpha = k; ctx.translate(W / 2, y + (1 - k) * 50); ctx.shadowColor = 'rgba(30,5,0,0.45)'; ctx.shadowBlur = 22 * S; ctx.shadowOffsetY = 6 * S; ctx.fillStyle = '#fffaf0'; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, h / 2); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.lineWidth = 4; ctx.strokeStyle = '#e59a1f'; ctx.stroke();
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = `${n ? 900 : 700} ${n ? 54 : 46}px "DK Deva", "Baloo 2", sans-serif`; ctx.fillStyle = n ? '#b3141f' : '#8a6a52'; const txt = n ? seg.slice(0, n).join('') : 'कमेंट में लिखो…'; ctx.fillText(txt, -w / 2 + 48, 5); if (!full && Math.sin(t * 9) > -0.3) { ctx.fillStyle = '#b3141f'; ctx.fillRect(-w / 2 + 52 + (n ? ctx.measureText(txt).width : -12), -26, 4, 52); }
+  const p = full ? 1 + 0.16 * Math.exp(-Math.max(0, t - c.typeAt - 0.75) * 7) : 1; ctx.translate(w / 2 - 54, 0); ctx.scale(p, p); ctx.fillStyle = full ? '#d9480f' : '#e8cfae'; ctx.beginPath(); ctx.arc(0, 0, 38, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(-15, -17); ctx.lineTo(21, 0); ctx.lineTo(-15, 17); ctx.lineTo(-8, 0); ctx.closePath(); ctx.fill(); ctx.restore(); ctx.globalAlpha = 1;
+}
+
 // ---------- dharam.gita.gyan verse card: the shloka, its source and a one-line meaning, flute-quiet, petals drifting ----------
 function drawVerseCard(ctx, p, lt, t, S) {
   const v = (p.hud && p.hud.verse) || {};
@@ -809,7 +817,7 @@ export function drawHud(ctx, p, t, minimal = false) {
     }
   });
   if (hud.follow && t >= hud.follow.from && t < (hud.follow.to ?? 1e9)) drawFollowPill(ctx, hud.follow, t);
-  if (hud.followMid && t >= hud.followMid.from && t < hud.followMid.to) { const o = clamp((hud.followMid.to - t) / 0.35, 0, 1); ctx.save(); ctx.translate(0, (1 - o) * (1 - o) * 520); drawFollowPill(ctx, hud.followMid, t); ctx.restore(); } // a second pill in the middle of the story (dk-12): slides down when its time is over
+  if (hud.followMid && t >= hud.followMid.from && t < hud.followMid.to) { const o = clamp((hud.followMid.to - t) / 0.35, 0, 1); ctx.save(); ctx.translate(0, (1 - o) * (1 - o) * 520); drawFollowPill(ctx, hud.followMid, t); if (hud.followMid.comment) drawCommentBar(ctx, hud.followMid.comment, t, (hud.followMid.y || 1400) + 142); ctx.restore(); } // a second pill in the middle of the story (dk-12): slides down when its time is over
   if (hud.chip && t >= hud.chip.from && t < hud.chip.to) { // small reminder under the meter, no voice
     const k = ease.out(clamp((t - hud.chip.from) / 0.3, 0, 1)) * clamp((hud.chip.to - t) / 0.2, 0, 1); ctx.globalAlpha = k;
     pill(ctx, 1040 + (1 - k) * 80, 232, hud.chip.text, { size: 28, align: 'right', bg: 'rgba(217,72,15,0.92)' }); ctx.globalAlpha = 1; }

@@ -38,5 +38,14 @@ p = {"id": "p_dk12", "name": "dharam.gita.gyan #12 · श्रीराम क�
 tmp = os.path.join(HERE, NAME + ".json"); json.dump(p, open(tmp, "w"), ensure_ascii=False)
 env = dict(os.environ); env.setdefault("GEMINI_TTS_BATCH_MODELS", "gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts")
 subprocess.run([sys.executable, os.path.join(ROOT, "render", "gemini_voice_batch.py"), tmp, HERE], check=True, env=env)
-q = json.load(open(tmp)); c = q["voice"]["clock"]
+# The creator wants follow AND comment in the middle and no end card: the recorded comment line moves behind the follow line (cut in the pauses, 8 ms fades).
+import numpy as np, wave
+WAV = os.path.join(HERE, NAME + ".wav"); CUT = (34.09, 49.42, 51.63)  # end of "फ़ॉलो कर लो", start and end of the comment line
+with wave.open(WAV) as w: pr = w.getparams(); a = np.frombuffer(w.readframes(pr.nframes), np.int16).astype(float)
+i = [int(x * pr.framerate) for x in CUT]; k = int(0.008 * pr.framerate); up = np.linspace(0, 1, k)
+def faded(x): x = x.copy(); x[:k] *= up; x[-k:] *= up[::-1]; return x
+b = np.concatenate([faded(a[:i[0]]), faded(a[i[1]:min(i[2], len(a))]), faded(a[i[0]:i[1]])])
+with wave.open(WAV, "w") as w: w.setparams(pr); w.writeframes(b.astype(np.int16).tobytes())
+q = json.load(open(tmp)); L = q["script"]["lines"]; q["script"]["lines"] = L[:10] + [L[14]] + L[10:14]; json.dump(q, open(tmp, "w"), ensure_ascii=False, indent=1); c = q["voice"]["clock"]
+print("after the move:", round(len(b) / pr.framerate, 2), "s")
 print(len(c), "words; ends", round(c[-1]["end"], 1), "s")
