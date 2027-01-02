@@ -13,8 +13,9 @@ Pattern: fast travel, arrive on the spoken word, slow push. Times are nominal; t
 | 20-24 | नन्हा रूप / पाताल | Hanuman ji shrinks to a point of gold on **नन्हा**; the camera chases him down the tunnel past roots and crystals, out into the cavern on **पाताल** |
 | 24-28 | नागराज वासुकी / चुन लो | along the giant coils, up to the five hoods on **वासुकी**; low angle, tiny Hanuman ji in front |
 | 28-31 | चौंक गए / एक जैसी | his face close; he lifts one ring, then a second beside it on **एक जैसी** |
-| 31-39 | हर कल्प में / तुम यहाँ आते हो | slow arc; above the mountain a wheel of stars turns, each light is the same scene again: ring falls, Hanuman ji arrives |
-| 39-43 | लीला पूरी | slow push to Hanuman ji's eyes; he understands; 0.7 s silence, the dust hangs still |
-| 43-49 | समय का चक्र / स्वीकार करो | the star wheel turns on; he lays the ring on the mountain, joins his palms on **स्वीकार** |
-| 49-55 | फ़ॉलो करो / जय श्री राम | slow pull-back only: the whole cavern in gold; the follow pill comes in with line 14, a tap lands on **फ़ॉलो**, it stays to the last frame (over 6 s) |
-| 55-59 | source card | flute, gold dust moving |
+| 31-34 | राज़ / फ़ॉलो कर लो | calm slow push on Hanuman ji, two rings in his hands, looking up at Vasuki; the follow pill comes in, the tap lands on **फ़ॉलो**, it stays 6 s, clear of both faces |
+| 34-42 | हर कल्प में / तुम यहाँ आते हो | slow arc; above the mountain a wheel of stars turns, each light is the same scene again: ring falls, Hanuman ji arrives |
+| 42-46 | लीला पूरी | slow push to Hanuman ji's eyes; he understands; 0.7 s silence, the dust hangs still |
+| 46-52 | समय का चक्र / स्वीकार करो | the star wheel turns on; he lays the ring on the mountain, joins his palms on **स्वीकार** |
+| 52-54 | जय श्री राम | slow pull-back only: the whole cavern in gold; the pill is back and stays to the last frame, over the card too |
+| 54-58 | source card | flute, gold dust moving |

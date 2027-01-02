@@ -1,4 +1,4 @@
-**श्रीराम की एक अंगूठी… पाताल में हज़ारों कैसे?** (dharam.gita.gyan #12) · 147 words · ~52 s voice, ~56 s with the card (limit 58, creator asked ~55)
+**श्रीराम की एक अंगूठी… पाताल में हज़ारों कैसे?** (dharam.gita.gyan #12) · 143 words · ~50 s voice, ~54 s with the card (limit 58, creator asked ~55)
 Status: waiting for the creator's OK on script, frame 0, characters and camera plan. No voice made yet.
 *Frame 0: Hanuman ji stands in Patal lok with one ring on his palm, stunned: behind him a mountain of thousands of the same ring* · share test 3/3 · feeling: wonder → twist → calm acceptance
 Source: लोककथा (folk tale of the Ramayana tradition), not in the Valmiki Ramayana or Ramcharitmanas.
@@ -13,12 +13,12 @@ Imagined: no (a known folk tale; the dialogue is its gist)
 7 SUTRADHAR: वहाँ नागराज वासुकी ने वह पहाड़ दिखाया:
 8 VASUKI: "अपनी अंगूठी चुन लो।"
 9 SUTRADHAR: हनुमान जी चौंक गए… सब एक जैसी!
-10 VASUKI: "हर कल्प में श्रीराम आते हैं, अंगूठी गिरती है… और तुम उसे ढूँढने यहाँ आते हो।"
-11 VASUKI: "जब तक लौटोगे, उनकी लीला पूरी हो चुकी होगी।"   (0.7 s silence)
-12 SUTRADHAR: समय का चक्र, कभी नहीं रुकता।
-13 SUTRADHAR: जो बदल रहा है, उसे आज प्रेम से स्वीकार करो।
-14 SUTRADHAR: ऐसी अनसुनी कथाएँ रोज़ सुननी हैं? तो अभी फ़ॉलो करो!   **(new)**
-15 SUTRADHAR: और कमेंट में लिखो: जय श्री राम!   **(new)**
+10 SUTRADHAR: राज़ अभी खुलेगा… पहले फ़ॉलो कर लो!   **(new)**
+11 VASUKI: "हर कल्प में श्रीराम आते हैं, अंगूठी गिरती है… और तुम उसे ढूँढने यहाँ आते हो।"
+12 VASUKI: "जब तक लौटोगे, उनकी लीला पूरी हो चुकी होगी।"   (0.7 s silence)
+13 SUTRADHAR: समय का चक्र, कभी नहीं रुकता।
+14 SUTRADHAR: जो बदल रहा है, उसे आज प्रेम से स्वीकार करो।
+15 SUTRADHAR: कमेंट में लिखो: जय श्री राम!   **(new)**
 
 Card (4 s, flute only): लोककथा · रामायण परंपरा / "समय का चक्र कभी नहीं रुकता"
 Plant and return: the one ring on his palm in frame 0; at the end he lays it back on the mountain himself, with joined palms.
@@ -36,7 +36,7 @@ Drift against the creator's script:
 - "हर युग में" is now "हर कल्प में": Shri Ram comes in the Treta yuga, not in every yuga; the retellings say kalpa
 - "पौराणिक कथा के अनुसार" is now "लोककथा है कि"
 - shorter lines: the draft is well over 55 s when read
-- "बड़ी योजना का हिस्सा" is now something to do today (line 13)
-- follow request added as its own line (creator asked), with the follow pill and a tap on **फ़ॉलो**; mid on-screen texts dropped, the captions carry them (as in dk-09 and dk-11)
+- "बड़ी योजना का हिस्सा" is now something to do today (line 14)
+- follow request in the middle, right before the secret is told (creator asked): line 10, pill with a tap on **फ़ॉलो**, on screen 6 s; the pill comes back with line 15 and stays to the last frame; mid on-screen texts dropped, the captions carry them (as in dk-09 and dk-11)
 - the rings carry राम, so none lies on the floor where people stand; a stone rim holds the mountain
 - Shri Ram's leaving is told in words only; he is shown smiling, never departing
