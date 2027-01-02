@@ -104,7 +104,8 @@ export async function build(p) {
     { t: FT + 0.62, p: [0.72, 0.85, 0.75], l: [CRACK[0], 0.02, CRACK[2]], fov: 50, y: 940 },
     { t: HN + 0.16, p: [0.8, 1.05, 2.3], l: [0.72, 0.95, -0.2], fov: 54, roll: -0.02, y: 980 },
     { t: NAN - 0.06, p: [0.8, 1.05, 2.2], l: [0.72, 0.95, -0.2], fov: 54, y: 980 },
-    { t: NAN + 0.36, p: [0.86, 0.3, 0.55], l: [0.95, 0.1, -0.12], fov: 50, roll: 0.03, y: 980 },
+    { t: NAN + 0.3, p: [0.8, 0.95, 2.05], l: [0.76, 0.8, -0.2], fov: 54, y: 980 },
+    { t: NAN + 0.64, p: [0.86, 0.3, 0.55], l: [0.95, 0.1, -0.12], fov: 50, roll: 0.03, y: 980 },
     { t: DIVE - 0.38, p: [0.84, 0.29, 0.5], l: [0.94, 0.1, -0.13], fov: 50, y: 980 },
     { t: DIVE - 0.1, p: [0.56, 0.36, 0.4], l: [CRACK[0] + 0.04, 0.06, CRACK[2]], fov: 50, y: 980 },
     { t: DIVE + 0.03, p: [CRACK[0], 0.1, CRACK[2] + 0.07], l: [CRACK[0], -0.4, CRACK[2] - 0.03], fov: 55, y: 980, ease: 'in' }],
@@ -174,7 +175,7 @@ export async function build(p) {
     // the two rings that are the same: out of the mountain, side by side before him
     const fromA = [-0.5, heapY(-0.5, -2) + 0.2, -2], out = 1 - ramp(t, RAZ - 0.05, 0.3); for (const [r, h, s0, d] of [[rA, hands.a, SAB - 0.25, 0], [rB, hands.b, JAI - 0.35, 1]]) { const k = ramp(t, s0, 0.42); r.visible = k > 0.01 && out > 0.02; if (r.visible) { const P = lerp3([fromA[0] + d * 1.6, fromA[1], fromA[2]], h, k); r.position.set(P[0], P[1] + Math.sin(k * Math.PI) * 0.5 + Math.sin(t * 2.2 + d) * 0.01, P[2]); r.rotation.set(0.72, (1 - k) * 5 + Math.sin(t * 1.3) * 0.12, 0); r.scale.setScalar(Math.max(0.01, out)); } const G = d ? gB : gA; G.position.set(r.position.x, r.position.y, r.position.z - 0.12); G.scale.setScalar(0.42 + 0.3 * Math.exp(-Math.max(0, t - s0 - 0.4) * 5)); G.material.opacity = r.visible ? 0.34 * k * out : 0; }
     // he lets the one ring go back
-    { const k = ramp(t, USE, 1.05); give.visible = t > USE - 0.03; if (give.visible) { const P = lerp3([Hx - 0.43, 1.06, H2[2] + 0.04], SPOT, k); give.position.set(P[0], P[1] + Math.sin(k * Math.PI) * 0.42, P[2]); give.rotation.set(mix(0.75, 1.0, k), Math.sin(k * 6.283) * 0.45, 0); give.scale.setScalar(1 + 1.5 * sm(k * 2)); gg.position.set(P[0], give.position.y, P[2] + 0.06); gg.scale.setScalar(0.5 + 1.6 * Math.exp(-Math.max(0, t - USE - 1.0) * 3) * (t > USE + 0.95 ? 1 : 0)); gg.material.opacity = 0.5; } else gg.material.opacity = 0; } });
+    { const k = ramp(t, USE, 1.05); give.visible = t > USE - 0.03; if (give.visible) { const P = lerp3([Hx - 0.43, 1.06, H2[2] + 0.04], SPOT, k); give.position.set(P[0], P[1] + Math.sin(k * Math.PI) * 0.16, P[2]); give.rotation.set(mix(0.75, 1.0, k), Math.sin(k * 6.283) * 0.45, 0); give.scale.setScalar(1 + 1.5 * sm(k * 2)); gg.position.set(P[0], give.position.y, P[2] + 0.06); gg.scale.setScalar(0.5 + 1.6 * Math.exp(-Math.max(0, t - USE - 1.0) * 3) * (t > USE + 0.95 ? 1 : 0)); gg.material.opacity = 0.5; } else gg.material.opacity = 0; } });
   const gg = wp.glow(0, 0, 0, 1, 0xffdc90, 0), gA = wp.glow(0, 0, 0, 1, 0xffe2a0, 0), gB = wp.glow(0, 0, 0, 1, 0xffe2a0, 0);
 
   const glows = [vg, stone, tg, gg, gA, gB], cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g2 = cv.getContext('2d'), v = new THREE.Vector3(); let last = null, heads = [];

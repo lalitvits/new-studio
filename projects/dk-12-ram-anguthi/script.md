@@ -37,6 +37,6 @@ Drift against the creator's script:
 - "पौराणिक कथा के अनुसार" is now "लोककथा है कि"
 - shorter lines: the draft is well over 55 s when read
 - "बड़ी योजना का हिस्सा" is now something to do today (line 14)
-- follow and comment are asked once, together, in the middle, right before the secret is told (creator asked): lines 10 and 11; the pill taps on **फ़ॉलो**, the comment box types जय श्री राम, both stay about 6 s; no pill and no card at the end. The comment line was recorded last and moved (voice_stage.py)
+- follow and comment are asked once, together, in the middle, right before the secret is told (creator asked): lines 10 and 11; the pill taps on **फ़ॉलो**, the comment box types जय श्री राम; the pill stays about 6 s, the comment box about 4 s; no pill and no card at the end. The comment line was recorded last and moved (voice_stage.py)
 - the rings carry राम, so none lies on the floor where people stand; a stone rim holds the mountain
 - Shri Ram's leaving is told in words only; he is shown smiling, never departing
