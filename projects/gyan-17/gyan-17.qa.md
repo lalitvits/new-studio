@@ -1,4 +1,4 @@
-# QA · Gyan #15 · Bike Accident: Helmet Utaarein Ya Nahi?
+# QA · Gyan #17 · Bike Accident: Helmet Utaarein Ya Nahi?
 
 | Check | Result | Value |
 |---|---|---|
@@ -17,4 +17,4 @@
 | Person in frames of 0-3 s | ok | 12/12 checked frames |
 
 All listed sounds were mixed.
-Voice: gyan-15.wav
+Voice: gyan-17.wav

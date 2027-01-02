@@ -1,4 +1,4 @@
-"""Fetch the CC0 sounds of Gyan #15 from Freesound (previews) and copy the ones reused from #13/#14."""
+"""Fetch the CC0 sounds of Gyan #17 from Freesound (previews) and copy the ones reused from #13/#14."""
 import json, os, shutil, subprocess, time
 H = os.path.dirname(os.path.abspath(__file__)); S = os.path.join(H, "sfx"); src = {}
 for n, keys in (("04", ["dial"]), ("10-part2", ["breath"]), ("13", ["skid", "scooty", "thud", "horn"]), ("14", ["drone", "tick", "click", "sting", "whoosh"])):

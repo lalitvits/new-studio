@@ -1,4 +1,4 @@
-// Gyan #15: the fallen motorcycle, the rider in a full-face helmet, 3D helping hands and the phone. Metres, y up. Nothing here uses a clock or random numbers.
+// Gyan #17: the fallen motorcycle, the rider in a full-face helmet, 3D helping hands and the phone. Metres, y up. Nothing here uses a clock or random numbers.
 import { THREE, loft, Limb, ik2, ball, outline } from '../../js/world3d/toon.js';
 import { TEX } from '../../js/world3d/set.js';
 import { material } from '../../js/fx/three/index.js';
@@ -7,7 +7,7 @@ const M = (c, o = {}) => material('plastic', { color: c, ...o }), CLOTH = (c) =>
 const box = (w, g, x, y, z, a, b, c, mat, r = [0, 0, 0], ink = 1.8) => { const geo = new THREE.BoxGeometry(a, b, c), m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(...r); m.castShadow = true; if (ink) w.ink(geo, m, ink); g.add(m); return m; };
 
 // a commuter bike standing on y = 0, nose to -z; lay it down with group.rotation.z
-export function motorbike(w, parent, { paint = '#c22333', plate = 'GYAN 15' } = {}) {
+export function motorbike(w, parent, { paint = '#c22333', plate = 'GYAN 17' } = {}) {
   const g = new THREE.Group(); parent.add(g); const P = material('plastic', { color: paint, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.1 }), D = M('#24242c'), S = METAL(), R = 0.3, tube = (a, b, r = 0.016, mat = S, par = g) => { const l = new Limb(par, r, r, mat, 2); l.set(a, b); return l; };
   const face = TEX.paint(256, 256, (x) => { x.clearRect(0, 0, 256, 256); x.lineWidth = 14; x.strokeStyle = '#d5dae4'; x.beginPath(); x.arc(128, 128, 96, 0, 7); x.stroke(); x.lineWidth = 3; x.strokeStyle = '#aab2c0'; for (let i = 0; i < 18; i++) { const a = i * Math.PI / 9; x.beginPath(); x.moveTo(128 + Math.cos(a + 0.5) * 20, 128 + Math.sin(a + 0.5) * 20); x.lineTo(128 + Math.cos(a) * 92, 128 + Math.sin(a) * 92); x.stroke(); } x.fillStyle = '#6b7180'; x.beginPath(); x.arc(128, 128, 26, 0, 7); x.fill(); });
   const wheel = (z) => { const q = new THREE.Group(); q.position.set(0, R, z); g.add(q); const t = new THREE.Mesh(new THREE.TorusGeometry(R - 0.045, 0.048, 14, 40), M('#17171c', { roughness: 0.85 })); t.rotation.y = Math.PI / 2; t.castShadow = true; outline(t, 2.4); q.add(t);

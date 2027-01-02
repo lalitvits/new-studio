@@ -1,6 +1,6 @@
 {
- "id": "p_gyan15",
- "name": "Gyan #15 · Bike Accident: Helmet Utaarein Ya Nahi?",
+ "id": "p_gyan17",
+ "name": "Gyan #17 · Bike Accident: Helmet Utaarein Ya Nahi?",
  "created": "2026-12-31T00:00:00Z",
  "series": {
   "name": "Gyan ChorDas",
@@ -32,7 +32,7 @@
   "shake": 0.2,
   "look": "real",
   "engine": "v2",
-  "world3d": "projects/gyan-15/scene.js",
+  "world3d": "projects/gyan-17/scene.js",
   "cues": {
    "slip": 1.58,
    "gayi": 2.04,
@@ -94,7 +94,7 @@
  ],
  "chosenIdea": 0,
  "script": {
-  "title": "Gyan #15 · Bike Accident: Helmet Utaarein Ya Nahi?",
+  "title": "Gyan #17 · Bike Accident: Helmet Utaarein Ya Nahi?",
   "limit": 42,
   "wps": 3.2,
   "frame0": "Evening road: the bike slides past with sparks, the helmeted rider is on the asphalt, Tum screams and reaches out",
@@ -1410,7 +1410,7 @@
     "end": 38.9
    }
   ],
-  "audioName": "gyan-15.wav",
+  "audioName": "gyan-17.wav",
   "offset": 0,
   "geminiVoices": {
    "NARRATOR": [
@@ -2063,7 +2063,7 @@
  },
  "hud": {
   "series": "Gyan ChorDas",
-  "tag": "Gyan #15",
+  "tag": "Gyan #17",
   "tagIcon": "bulb",
   "mascot": "bulb",
   "handle": "@gyan.chordas",

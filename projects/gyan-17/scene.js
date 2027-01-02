@@ -1,4 +1,4 @@
-// Gyan #15: a bike slip on an evening city road, one 3D scene. build(project) returns draw(ctx, t, opts, timeline) -> heads on screen (for the QA).
+// Gyan #17: a bike slip on an evening city road, one 3D scene. build(project) returns draw(ctx, t, opts, timeline) -> heads on screen (for the QA).
 // Moments come from project.series.cues (real word times). Metres, y up. The rider's helmet lies at the origin, body towards the camera's left front;
 // traffic comes from -z, the footpath is at +x, the divider at -x. Each advice is played for a moment as "what if" (hands on the strap / under the shoulders / on the visor).
 import { World, THREE, TEX } from '../../js/world3d/set.js';
@@ -76,7 +76,7 @@ export async function build(p) {
   const push = (t) => ramp(t, c.l6, c.tum - c.l6); // the crowd presses in
   [['c_chacha', 4.35, -1.7, 2.75, -1.75, 6], ['c_priya', 5.0, -3.0, 2.55, -2.65, 7], ['c_papa', 4.5, -4.0, -2.65, -2.3, 8], ['c_chacha', -3.3, -3.0, -2.2, -2.9, 9]].slice(0, 3).forEach(([id, x, z, x1, z1, s]) => add(id, '', [0, 0, 0], s, (t, q) => { const k = push(t), left = x1 < 0, X = left ? mix(-3.35, x1, k) : mix(x, x1, k); return { hide: t < c.scr ? !(t < 30) : false, dx: X, dz: left ? mix(-3.0, z1, k) : mix(z, z1, k), facing: left ? 1 : -1, walk: k > 0.01 && k < 0.99 ? 0.7 : 0, walkPhase: t * 8, expr: inn(t, c.log - 0.1, c.l3) || t > c.l6 ? 'scream' : 'shocked', arm: inn(t, c.log - 0.1, c.l3) || k > 0.3 ? (s % 2 ? 'wave' : 'point') : s === 7 ? 'throat' : 'down', talk: inn(t, c.log, c.l3 - 0.4) || inn(t, c.l6, FR) ? 0.5 + 0.5 * Math.sin(q * 17 + s) : 0 }; }, 0xf4dfe0));
   const cards = w.people.slice(); void cards;
-  const scooty = new Scooty(w, S, { paint: '#2f8f7a', dark: '#1d5a4c', plate: 'GYAN 15' }).seat({ ...who('c_rohan'), accessory: 'helmet' }); scooty.card.material = w.flat({ map: scooty.tex, transparent: true, alphaTest: 0.35 });
+  const scooty = new Scooty(w, S, { paint: '#2f8f7a', dark: '#1d5a4c', plate: 'GYAN 17' }).seat({ ...who('c_rohan'), accessory: 'helmet' }); scooty.card.material = w.flat({ map: scooty.tex, transparent: true, alphaTest: 0.35 });
 
   // ---- the advisers' hands ("what if"), the phone, the spot on the footpath ----
   const aB = new HelpArm(S, who('c_bunty').shirt, who('c_bunty').skin), aN = [0, 1].map(() => new HelpArm(S, who('c_neta').shirt, who('c_neta').skin, { long: true })), aD = new HelpArm(S, who('c_dadi').blouse, who('c_dadi').skin, { bangle: '#e8b84a' }), aP = new HelpArm(S, who('c_dadi').blouse, who('c_dadi').skin, { bangle: '#e8b84a' }), ph = phone108(w, S), R2 = (q) => rider.g.localToWorld(new THREE.Vector3(...q)).toArray();

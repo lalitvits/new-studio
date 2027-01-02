@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gyan #15 · Bike Accident: Helmet Utaarein Ya Nahi? (Hard Survival Paheli, real look, engine v2, one 3D evening road)
+"""Gyan #17 · Bike Accident: Helmet Utaarein Ya Nahi? (Hard Survival Paheli, real look, engine v2, one 3D evening road)
 
 Answer (for Part 2): 3, Dadi. Unconscious but breathing after a crash: leave the helmet on, open the visor and watch the breathing, keep
 head and neck still, stop the traffic, call 108 / 112. Helmet off only if he cannot breathe or needs CPR (two people, neck held).
@@ -8,8 +8,8 @@ cannot be stopped. Creator's script and answer key, words unchanged. "90% log" i
 Script, frame 0 and camera plan approved 2026-12-31 with 3 changes: Tum looks at all three options in the freeze, topic words in the
 caption's first line, "112 par call karo" at the end of the caption.
 
-Run:  python3 projects/gyan-15/make_project.py --voice-only   (Gemini voice: ONE request, cached)
-      python3 projects/gyan-15/make_project.py --no-voice     (rebuild cues, HUD and sounds on the saved voice)
+Run:  python3 projects/gyan-17/make_project.py --voice-only   (Gemini voice: ONE request, cached)
+      python3 projects/gyan-17/make_project.py --no-voice     (rebuild cues, HUD and sounds on the saved voice)
 """
 import json
 import os
@@ -19,7 +19,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-NAME = "gyan-15"
+NAME = "gyan-17"
 G3 = json.load(open(os.path.join(ROOT, "projects", "gyan-03", "gyan-03.json")))
 REAL = json.load(open(os.path.join(ROOT, "projects", "real-style", "cast.json")))["characters"]  # locked cast, real look
 COLORS = json.load(open(os.path.join(ROOT, "projects", "gyan-08", "cast.json")))["series"]["captionColors"]
@@ -54,13 +54,13 @@ CAPTION = ("Comment karo 1, 2 ya 3 👇 Bike accident: helmet utaarein ya nahi?\
 
 def project():
     return {
-        "id": "p_gyan15", "name": "Gyan #15 · Bike Accident: Helmet Utaarein Ya Nahi?", "created": "2026-12-31T00:00:00Z",
-        "series": dict(G3["series"], look="real", engine="v2", world3d="projects/gyan-15/scene.js", captionColors=dict(COLORS, BUNTY="#d9e86a", NETA="#f0c86a", DADI="#ffb3c1")),
+        "id": "p_gyan17", "name": "Gyan #17 · Bike Accident: Helmet Utaarein Ya Nahi?", "created": "2026-12-31T00:00:00Z",
+        "series": dict(G3["series"], look="real", engine="v2", world3d="projects/gyan-17/scene.js", captionColors=dict(COLORS, BUNTY="#d9e86a", NETA="#f0c86a", DADI="#ffb3c1")),
         "ideas": [{"title": "Crashed rider, helmet on: take it off, carry him, or leave him still", "feeling": "panic", "structure": "situation, 3 advisers, viewer picks",
                    "pain": "everyone has seen a bike slip and a crowd that lifts the rider", "sendTo": "the friend who rides every day", "hero": "Tum",
                    "twist": "answer in Part 2", "experiment": False}],
         "chosenIdea": 0,
-        "script": {"title": "Gyan #15 · Bike Accident: Helmet Utaarein Ya Nahi?", "limit": 42, "wps": 3.2,
+        "script": {"title": "Gyan #17 · Bike Accident: Helmet Utaarein Ya Nahi?", "limit": 42, "wps": 3.2,
                    "frame0": "Evening road: the bike slides past with sparks, the helmeted rider is on the asphalt, Tum screams and reaches out",
                    "feeling": "panic", "hookText": "", "ending": "Freeze on Tum, 1-2-3, share, follow, COMMENT KARO 1, 2 YA 3, end card.",
                    "drift": "Creator's words unchanged.",
@@ -88,7 +88,7 @@ def voice(tmp):
     subprocess.run([sys.executable, os.path.join(ROOT, "render", engine), tmp, HERE], check=True, env=env)
 
 
-# where each line's clip starts and ends in gyan-15.wav (from the voice step, exact)
+# where each line's clip starts and ends in gyan-17.wav (from the voice step, exact)
 CLIPS = [(0.27, 2.13), (2.54, 8.72), (9.28, 12.5), (13.07, 16.99), (17.55, 23.43), (24.05, 30.25), (30.76, 33.5), (33.95, 38.81)]
 
 

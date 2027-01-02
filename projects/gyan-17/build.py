@@ -1,4 +1,4 @@
-"""Gyan #15: cues for scene.js, HUD and sounds on the word clock (called by make_project.py)."""
+"""Gyan #17: cues for scene.js, HUD and sounds on the word clock (called by make_project.py)."""
 import json
 import os
 import re
@@ -32,7 +32,7 @@ def build(p, tmp, HERE, NAME):
     total = round(card + 1.9, 2)
     p["voice"]["audioDuration"] = total
     p["hud"] = dict(
-        series="Gyan ChorDas", tag="Gyan #15", tagIcon="bulb", mascot="bulb", handle="@gyan.chordas", endcard="v2", ask="COMMENT KARO: 1, 2 YA 3!",
+        series="Gyan ChorDas", tag="Gyan #17", tagIcon="bulb", mascot="bulb", handle="@gyan.chordas", endcard="v2", ask="COMMENT KARO: 1, 2 YA 3!",
         phases=[dict(phase="HOOK", **{"from": 0}), dict(phase="QUIZ_EVAL", **{"from": a["l3"]}), dict(phase="CTA", **{"from": a["l8"]}), dict(phase="OUTRO", **{"from": card})],
         objective=dict(text="RIDER KI JAAN BACHAO"),
         meter=dict(label="KHATRA", targets=[dict(at=0, to=50), dict(at=a["traffic1"], to=60), dict(at=a["l3"], to=65), dict(at=a["l4"], to=77), dict(at=a["l5"], to=90), dict(at=a["tum"], to=95)]),
@@ -102,7 +102,7 @@ def sounds(HERE, NAME, a):
         snd("a_click", "Bulb clicks on", "cue", a["card"] + 0.3, "click", gain=-2),
         snd("a_sting", "End-card ding", "gag", a["card"] + 0.36, "sting", under=4),
     ] + [snd(f"a_w{i}", "Camera " + n, "cue", t, "whoosh", until=t + 0.9, under=21) for i, (n, t) in enumerate(whoosh)]
-    credits = ["# CREDITS \u00b7 Gyan #15 \u00b7 Bike Accident: Helmet Utaarein Ya Nahi?", "", "Sound effects (all CC0 1.0, public domain), from Freesound:", ""]
+    credits = ["# CREDITS \u00b7 Gyan #17 \u00b7 Bike Accident: Helmet Utaarein Ya Nahi?", "", "Sound effects (all CC0 1.0, public domain), from Freesound:", ""]
     credits += [f"- {m['name']} by {m['username']}: {m['url']}" for m in src.values()]
     credits += ["", "Voice: Gemini text-to-speech, one request for the whole track (render/gemini_voice_batch.py)."]
     open(os.path.join(HERE, "CREDITS.md"), "w").write("\n".join(credits) + "\n")

@@ -1,4 +1,4 @@
-# CREDITS · Gyan #15 · Bike Accident: Helmet Utaarein Ya Nahi?
+# CREDITS · Gyan #17 · Bike Accident: Helmet Utaarein Ya Nahi?
 
 Sound effects (all CC0 1.0, public domain), from Freesound:
 
